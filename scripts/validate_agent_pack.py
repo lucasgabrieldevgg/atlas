@@ -156,8 +156,27 @@ if cases.exists():
         for case in data["cases"]:
             if not case.get("prompt") or not case.get("expected"):
                 errors.append(f"Evaluation case incomplete: {case.get('id', 'unknown')}")
+        # The fixture was stuck at 0.1.0 through two releases because nothing
+        # compared it to version.json. Keep every declared pack version honest.
     except (json.JSONDecodeError, KeyError, TypeError) as exc:
         errors.append(f"Invalid evaluation JSON: {exc}")
+
+# Any JSON file that declares a pack version must agree with version.json.
+# This covers the eval fixture and anything added later.
+for path in PACK.rglob("*.json"):
+    if path.name in ("knowledge-index.json", "version.json"):
+        continue  # checked separately above
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, OSError):
+        continue
+    if not isinstance(data, dict):
+        continue
+    for key in ("pack_version",):
+        if key in data and version_data and data[key] != version_data.get("version"):
+            errors.append(
+                f"{path.relative_to(PACK)} {key} {data[key]!r} != version.json {version_data.get('version')!r}"
+            )
 
 # Check explicit relative Markdown links; ignore anchor-only links and external URLs.
 for path in PACK.rglob("*.md"):

@@ -23,13 +23,13 @@ run() {  # run <label> <command...>
   fi
 }
 
-step "1/7 Pack structure validation"
+step "1/8 Pack structure validation"
 run "validate_agent_pack.py" "$PY" scripts/validate_agent_pack.py
 
-step "2/7 Runtime self-check (atlas.py verify)"
+step "2/8 Runtime self-check (atlas.py verify)"
 run "atlas.py verify" "$PY" agent-pack/bin/atlas.py verify
 
-step "3/7 Knowledge index is up to date"
+step "3/8 Knowledge index is up to date"
 # Regenerate and compare against the committed file. Comparing with git would
 # false-positive on any uncommitted source edit, which is the normal state
 # while working.
@@ -61,17 +61,20 @@ else
   bad "build_knowledge_index.py failed"
 fi
 
-step "4/7 Distributed zip matches the folder"
+step "4/8 Distributed zip matches the folder"
 run "agent-pack.zip is current" "$PY" scripts/verify_zip_fidelity.py
 
-step "5/7 Runtime tests (security + CLI contract)"
+step "5/8 Runtime tests (security + CLI contract)"
 run "test_runtime.py" "$PY" scripts/test_runtime.py
 
-step "6/7 Site checks (a11y, contrast, catalog sync, links)"
+step "6/8 Site checks (a11y, contrast, catalog sync, links)"
 run "check_site.py" "$PY" scripts/check_site.py
 
-step "7/7 Generated artifacts are current"
+step "7/8 Generated artifacts are current"
 run "skill mirror up to date" "$PY" scripts/sync_skill_mirror.py --check
+
+step "8/8 Eval fixture is runnable"
+run "eval cases load" "$PY" scripts/run_evals.py --list
 
 step "Result"
 if [ "$FAILED" -ne 0 ]; then

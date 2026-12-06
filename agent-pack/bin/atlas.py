@@ -27,24 +27,33 @@ import re
 import sys
 from pathlib import Path
 
+PACK_ROOT = Path(__file__).resolve().parents[1]
+
+
 def _load_version_metadata() -> tuple:
-    """Read pack/version.json; fall back to safe defaults if absent or broken."""
-    default = ("atlas-agent-pack", "0.3.0", "2026-11-28")
+    """Read pack/version.json; report honestly when it is missing or broken.
+
+    Returning a made-up version would be exactly the kind of unsupported claim
+    this pack forbids, so an unreadable version.json yields "unknown" rather
+    than a plausible-looking string.
+    """
+    unknown = ("atlas-agent-pack", "unknown", "unknown")
     meta = PACK_ROOT / "version.json"
     if not meta.is_file():
-        return default
+        return unknown
     try:
         data = json.loads(meta.read_text(encoding="utf-8"))
     except (json.JSONDecodeError, OSError):
-        return default
+        return unknown
+    if not isinstance(data, dict):
+        return unknown
     return (
-        data.get("pack") or default[0],
-        data.get("version") or default[1],
-        data.get("snapshot") or default[2],
+        data.get("pack") or unknown[0],
+        data.get("version") or unknown[1],
+        data.get("snapshot") or unknown[2],
     )
 
 
-PACK_ROOT = Path(__file__).resolve().parents[1]
 PACK_NAME, PACK_VERSION, SNAPSHOT_DATE = _load_version_metadata()
 
 REQUIRED = [

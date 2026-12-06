@@ -16,8 +16,16 @@
 | F3 | Acessibilidade e resiliência | ✅ |
 | F4 | Limpeza, licença, legado | ✅ |
 | F5 | CI, mirror web-safe, metadados, release | ✅ |
+| F5+ | Rodada 2: eval runner, RELEASE.md, versão honesta | ✅ |
 
 **22 defeitos do plano → 22 corrigidos.** Zero pendências conhecidas.
+
+> **Rodada 2 (auditoria de fechamento).** Reauditei os 22 itens um a um contra
+> o código, em vez de confiar na suíte. Encontrei **três lacunas reais** que a
+> primeira rodada não fechou, todas corrigidas nesta rodada: P2-4 (eval sem
+> runner), P2-5 (sem política de release) e uma inconsistência adicional que
+> nenhum check pegava — `evals/manager-cases.json` declarava `pack_version
+> 0.1.0` havia dois releases. Ver §8.
 
 ---
 
@@ -103,13 +111,14 @@ Coberto por `scripts/test_runtime.py` (`TestSymlinkEscape`, 5 testes).
 
 ```
 $ bash scripts/check_all.sh
-1/7 validate_agent_pack.py ........ OK   (20 arquivos obrigatórios)
-2/7 atlas.py verify ............... OK   (27 checks)
-3/7 índice atualizado ............. OK   (33 entries, 10 skills, 29 sources)
-4/7 zip == pasta .................. OK   (43 arquivos, root-ready)
-5/7 test_runtime.py ............... OK   (18 testes)
-6/7 check_site.py ................. OK   (14 checks)
-7/7 skill mirror .................. OK
+1/8 validate_agent_pack.py ........ OK   (20 arquivos obrigatórios)
+2/8 atlas.py verify ............... OK   (27 checks)
+3/8 índice atualizado ............. OK   (33 entries, 10 skills, 29 sources)
+4/8 zip == pasta .................. OK   (43 arquivos, root-ready)
+5/8 test_runtime.py ............... OK   (21 testes)
+6/8 check_site.py ................. OK   (14 checks)
+7/8 skill mirror .................. OK
+8/8 eval fixture .................. OK
 All checks passed
 ```
 
@@ -159,3 +168,91 @@ O único item que exige um ambiente que eu não tenho:
 1. Abrir `index.html` num navegador real e testar: 360 px, teclado, `prefers-reduced-motion`, e desligar JS.
 2. Publicar seguindo `DEPLOY.md` e preencher canonical/`og:image` com a origem real.
 3. Rodar `atlas-mcp.py` em um cliente MCP de verdade e registrar o teste (a matriz em `platform-support-demo.md` só sai de DEMO com isso).
+
+---
+
+## 8. Rodada 2 — auditoria de fechamento
+
+Reauditei os 22 itens do plano individualmente contra o código. A suíte estava
+verde, mas verde não é o mesmo que completo: três itens de P2 nunca tinham sido
+implementados.
+
+### 8.1 P2-4 — eval sem runner
+
+`agent-pack/evals/manager-cases.json` (13 casos) era documentação pura.
+Agora `scripts/run_evals.py` implementa o ciclo:
+
+```
+--list              imprime os casos e a nota de avaliação
+--init FILE         gera template de resultado
+--grade FILE        valida completude; falha se faltar veredito ou evidência
+--summary FILE      conta vereditos por braço (with/without pack)
+```
+
+O script **não chama modelo nenhum**, e isso é deliberado: não há chave de API
+no repositório, e um modelo se autoavaliando produziria exatamente o tipo de
+alegação que o `AGENTS.md` proíbe. O script é o portão de completude; a
+observação é feita por fora.
+
+Provado por execução:
+```
+$ python3 scripts/run_evals.py --grade /tmp/evals-test.json
+30 issue(s): harness.model not filled in; 26 verdicts not recorded
+EXIT=1
+```
+Um registro incompleto não passa — e portanto não pode ser reportado como resultado.
+
+### 8.2 P2-5 — sem política de release
+
+`RELEASE.md` define: onde a versão mora, o que é patch/minor/major neste
+projeto (semver sobre o **contrato do pack**, não sobre a aparência do site),
+o procedimento de release, e — importante — **o que os checks fazem e não
+fazem**. Ele declara explicitamente que a versão dentro de Markdown não é
+verificada por nenhum check.
+
+### 8.3 `evals/manager-cases.json` preso em `pack_version: 0.1.0`
+
+Descoberto ao rodar o runner: o fixture anunciava 0.1.0 embora o pack esteja
+em 0.4.0. Passou por dois releases porque **nada comparava**. Corrigido para
+0.4.0, e o validador agora varre **todo** JSON do pack procurando `pack_version`
+e falha em divergência.
+
+Prova que a checagem funciona (teste negativo real):
+```
+$ # pack_version adulterado para 9.9.9
+$ python3 scripts/validate_agent_pack.py
+ATLAS pack validation FAILED:
+- evals/manager-cases.json pack_version '9.9.9' != version.json '0.4.0'
+EXIT=1
+```
+
+### 8.4 Versão "honesta" quando `version.json` falta
+
+`atlas.py` fazia fallback para `("0.3.0", "2026-11-28")` — valores inventados.
+Se alguém apagasse `version.json`, o CLI relataria uma versão plausível e falsa.
+Agora relata `unknown`:
+
+```
+$ # version.json corrompido, sem índice
+$ python3 bin/atlas.py version
+atlas-agent-pack vunknown · knowledge snapshot unknown · local-first, read-only
+```
+
+Coberto por `TestVersionHonesty` (3 testes). Total: **21 testes**.
+
+### 8.5 Suíte passou de 7 para 8 etapas
+
+`check_all.sh` agora também carrega o fixture de evals, para que uma quebra no
+formato dos casos não passe silenciosamente.
+
+```
+1/8 validate_agent_pack.py   OK
+2/8 atlas.py verify          OK   (27 checks)
+3/8 índice atualizado        OK   (33 entries, 10 skills, 29 sources)
+4/8 zip == pasta             OK   (43 arquivos)
+5/8 test_runtime.py          OK   (21 testes)
+6/8 check_site.py            OK   (14 checks)
+7/8 skill mirror             OK
+8/8 eval fixture             OK
+All checks passed
+```

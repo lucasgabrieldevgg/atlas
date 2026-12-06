@@ -198,6 +198,30 @@ class TestMcpConfigPortability(PackFixture):
                 self.assertTrue(replies[0]["result"]["serverInfo"]["name"])
 
 
+class TestVersionHonesty(PackFixture):
+    """An unreadable version.json must not produce a made-up version string."""
+
+    def test_missing_version_json_reports_unknown(self) -> None:
+        (self.pack / "version.json").unlink()
+        (self.pack / "index" / "knowledge-index.json").unlink()
+        result = self.cli("version", "--json")
+        data = json.loads(result.stdout)
+        self.assertEqual(data["version"], "unknown")
+        self.assertEqual(data["snapshot"], "unknown")
+
+    def test_corrupt_version_json_reports_unknown(self) -> None:
+        (self.pack / "version.json").write_text("{ not json", encoding="utf-8")
+        (self.pack / "index" / "knowledge-index.json").unlink()
+        result = self.cli("version", "--json")
+        data = json.loads(result.stdout)
+        self.assertEqual(data["version"], "unknown")
+
+    def test_version_json_still_authoritative(self) -> None:
+        data = json.loads(self.cli("version", "--json").stdout)
+        meta = json.loads((self.pack / "version.json").read_text(encoding="utf-8"))
+        self.assertEqual(data["version"], meta["version"])
+
+
 class TestRuntimeStillWorks(PackFixture):
     """Guard against fixing security by breaking the product."""
 

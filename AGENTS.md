@@ -29,6 +29,8 @@ scripts/verify_zip_fidelity.py    zip must equal the folder
 scripts/test_runtime.py           runtime security + CLI contract tests
 scripts/check_site.py             site a11y, contrast, links, catalog sync
 scripts/sync_site_catalog.py      site catalog <- pack catalog
+scripts/sync_skill_mirror.py      .agents/skills -> agent-pack/skills (web-safe)
+scripts/run_evals.py              eval fixture: list / init / grade / summary
 scripts/check_all.sh              run every check, in order
 ```
 
@@ -51,5 +53,7 @@ bash scripts/check_all.sh             # must end with "All checks passed"
 ```
 
 If you changed `catalog/skills.json`, also run `python3 scripts/sync_site_catalog.py`.
+If you bumped `agent-pack/version.json`, follow `RELEASE.md`: several prose
+mentions and `evals/manager-cases.json` carry the version by hand.
 
 Do not claim a check was run unless it was. `scripts/check_site.py` is static analysis only — it does not render a browser, run a screen reader, or fetch external links. Say so when reporting.
