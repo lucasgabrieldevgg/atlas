@@ -289,6 +289,28 @@ try:
 except Exception as exc:  # noqa: BLE001
     fail(f"catalog: could not run sync check: {exc}")
 
+# Deployment config must be valid and must point at files that actually exist;
+# a rotted redirect is only discovered by a visitor hitting a 404.
+vercel = ROOT / "vercel.json"
+if vercel.is_file():
+    try:
+        cfg = json.loads(vercel.read_text(encoding="utf-8"))
+        broken = []
+        for redirect in cfg.get("redirects", []):
+            dest = redirect.get("destination", "")
+            if dest.startswith("/") and not dest.startswith("//"):
+                if not (ROOT / dest.lstrip("/")).exists():
+                    broken.append(f"{redirect.get('source')} -> {dest}")
+        if broken:
+            fail(f"deploy: vercel.json redirects point at missing files: {broken}")
+        else:
+            ok(f"deploy: vercel.json valid ({len(cfg.get('redirects', []))} redirects, "
+               f"{len(cfg.get('headers', []))} header rules)")
+    except json.JSONDecodeError as exc:
+        fail(f"deploy: vercel.json is not valid JSON: {exc}")
+else:
+    notes.append("deploy: no vercel.json (host-agnostic)")
+
 # ---------------------------------------------------------------------------
 # Claims hygiene: no unsupported quantified promises
 # ---------------------------------------------------------------------------

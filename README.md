@@ -1,0 +1,81 @@
+# ATLAS
+
+A local-first orientation layer for AI agents: a portable knowledge pack plus a
+static site that explains it.
+
+ATLAS is **not** a chatbot, not a model, and not a service. It is a set of
+Markdown files, a read-only Python CLI, and an optional local MCP server that
+help an agent decide what to look up, where to trust, and how to verify its own
+work. The agent you already use stays in control.
+
+**See it:** `index.html` (open directly, or the deployed URL).
+**Get the pack:** [`agent-pack.zip`](agent-pack.zip) — no account, no network, no build.
+
+## What is in here
+
+| Path | What it is |
+|---|---|
+| `index.html` | The site. Self-contained: inline CSS and JS, no build step. |
+| `agent-pack/` | The normative source of truth: guidance, protocols, catalog, runtime. |
+| `agent-pack.zip` | The same pack, packaged for download. |
+| `scripts/` | Verification. See [Verifying](#verifying). |
+| `legacy/` | An earlier PT-BR catalog. Nothing links to it; kept for provenance. |
+
+## Using the pack
+
+```bash
+# Read it with any editor, or query it locally:
+python3 agent-pack/bin/atlas.py list
+python3 agent-pack/bin/atlas.py search "skill discovery"
+python3 agent-pack/bin/atlas.py read protocols/security-and-consent
+python3 agent-pack/bin/atlas.py verify          # structural self-check
+
+# Optional local MCP server (stdio, read-only):
+python3 agent-pack/bin/atlas.py mcp-config
+```
+
+Every command accepts `--json`. Python 3.8+, standard library only, read-only.
+It never installs anything, executes third-party code, writes to your
+workspace, or sends data anywhere.
+
+## Platform support is DEMO
+
+Local desktop/CLI agents can launch the stdio server. Web agents running in a
+provider cloud **cannot** reach your PC through stdio; they need a secured
+remote endpoint or an explicit copy of the pack in their own sandbox. None of
+that is implemented. Every platform entry stays labeled `DEMO` until a
+reproducible test is recorded — see
+[`agent-pack/knowledge/agent-systems/platform-support-demo.md`](agent-pack/knowledge/agent-systems/platform-support-demo.md).
+
+## Verifying
+
+```bash
+python3 scripts/build_agent_pack.py   # regenerate index + zip
+bash scripts/check_all.sh             # must end with "All checks passed"
+```
+
+Nine steps: pack structure, runtime self-check, index freshness, zip fidelity,
+21 runtime tests, 16 site checks, skill mirror, eval fixture, and — when
+WebKitGTK is available — 25 checks in a real layout engine.
+
+`scripts/check_site.py` is static analysis; `scripts/test_browser.py` renders
+in WebKitGTK. Neither is a screen-reader test. Do not read "checks passed" as
+"accessible and verified everywhere".
+
+## Claims policy
+
+This repository does not claim that ATLAS eliminates hallucinations, guarantees
+safety, or improves accuracy by any percentage. No evaluation supporting such a
+claim exists. `agent-pack/evals/manager-cases.json` specifies behavioral tests;
+`scripts/run_evals.py` validates a recording of them. It does not call a model.
+
+## Licenses
+
+Original ATLAS material is CC BY 4.0. Third-party skills and standards remain
+under their own licenses and are not relicensed here — see [`LICENSE`](LICENSE).
+Catalog entries marked **NOT VERIFIED** have no confirmed license; do not
+redistribute them.
+
+## Status
+
+Pack `0.4.0`, knowledge snapshot `2026-12-05`. Experimental.
