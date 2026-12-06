@@ -126,8 +126,15 @@ runtime that runs the agent has to.
 ### 5. Only WebKit was tested
 
 The site was rendered in WebKitGTK, including a check that the live search demo
-returns the same ordering as the CLI (7 queries, exact match). Chromium,
-Firefox and any screen reader were **not** run.
+returns the same ordering as the CLI (7 queries locally, exact match; 5 of
+those repeated against the deployed URL, also exact). Chromium, Firefox and any
+screen reader were **not** run.
+
+WebKitGTK in this container also fails HTTPS loads intermittently with
+`WebKitErrorDomain 300` ("internal error"). It is not reproducible on demand
+and does not affect the published site — plain HTTPS fetches of the same URLs
+always succeed. Worth knowing before trusting a single red run of a
+network-dependent browser check here.
 
 ---
 
