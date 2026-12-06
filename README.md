@@ -8,7 +8,7 @@ Markdown files, a read-only Python CLI, and an optional local MCP server that
 help an agent decide what to look up, where to trust, and how to verify its own
 work. The agent you already use stays in control.
 
-**See it:** `index.html` (open directly, or the deployed URL).
+**See it:** https://atlas-chi-azure.vercel.app (or open `index.html` directly).
 **Get the pack:** [`agent-pack.zip`](agent-pack.zip) — no account, no network, no build.
 
 ## What is in here

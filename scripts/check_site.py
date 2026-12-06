@@ -295,17 +295,12 @@ vercel = ROOT / "vercel.json"
 if vercel.is_file():
     try:
         cfg = json.loads(vercel.read_text(encoding="utf-8"))
-        broken = []
-        for redirect in cfg.get("redirects", []):
-            dest = redirect.get("destination", "")
-            if dest.startswith("/") and not dest.startswith("//"):
-                if not (ROOT / dest.lstrip("/")).exists():
-                    broken.append(f"{redirect.get('source')} -> {dest}")
-        if broken:
-            fail(f"deploy: vercel.json redirects point at missing files: {broken}")
+        if cfg.get("outputDirectory") != ".":
+            fail("deploy: vercel.json outputDirectory must be '.' for a no-build static site")
+        elif cfg.get("buildCommand") or cfg.get("installCommand"):
+            fail("deploy: vercel.json declares a build step, but the site is served as-is")
         else:
-            ok(f"deploy: vercel.json valid ({len(cfg.get('redirects', []))} redirects, "
-               f"{len(cfg.get('headers', []))} header rules)")
+            ok("deploy: vercel.json is a valid no-build static config")
     except json.JSONDecodeError as exc:
         fail(f"deploy: vercel.json is not valid JSON: {exc}")
 else:

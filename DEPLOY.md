@@ -4,6 +4,35 @@ The site is fully static: HTML, CSS and JavaScript in one file, plus the
 `agent-pack/` folder and `agent-pack.zip`. Any static host works. There is no
 build step for the site itself.
 
+## Current deployment (2026-12-05)
+
+| | |
+|---|---|
+| Repository | https://github.com/lucasgabrieldevgg/atlas |
+| Live site | https://atlas-chi-azure.vercel.app |
+| Vercel project | `atlas` (`prj_SoEfua5b8PnCoMBP0HoVC9ou71lG`) |
+
+Both were created without the Vercel Git integration being available, so this
+deployment is **not** wired for auto-deploy on push. Redeploying means
+re-running the upload (see "Deploying again" below).
+
+### What was verified on the live host
+
+- `/` returns 200 and serves the real page (not a Vercel login screen).
+- `/agent-pack.zip` returns `application/zip` and its SHA-256 is identical to
+  the local file.
+- `/agent-pack/version.json` reports `0.4.0`.
+- `.md` files are served as `text/markdown`, so browsers display them instead
+  of downloading.
+
+### Known limitation: `vercel.json` is not applied
+
+Deployments created through the REST API **ignore `vercel.json`**. Redirects
+and custom headers from that file had no effect, so they were removed rather
+than left in place as a false promise. To get them: import the repo through the
+Vercel dashboard (which requires the GitHub integration), or deploy with the
+Vercel CLI, which does read the file.
+
 ## 1. Before deploying
 
 Run the suite and make sure it is green:
@@ -67,7 +96,16 @@ If you deploy to Firebase, the mirror already avoids the issue for linked
 files, but the *downloaded zip* still contains `.agents/` — which is correct,
 because the pack needs the real paths once extracted.
 
-## 5. Reference configuration
+## 5. Deploying again
+
+There is no `git push` from this environment: any network operation performed
+by git itself (`push`, `fetch`, `ls-remote`) aborts with a glibc crash before
+reaching GitHub. `scripts/push_via_api.py` replays the local history through
+the GitHub REST API instead, preserving messages, dates and byte-identical
+blobs. Then redeploy with the Vercel REST API (`POST /v13/deployments`) or the
+Vercel CLI from a machine that has git.
+
+## 6. Reference configuration
 
 Firebase Hosting (`firebase.json`), kept out of the repo root so the repo stays
 host-agnostic:
@@ -88,7 +126,7 @@ host-agnostic:
 Serving `.md` as `text/plain` matters: browsers otherwise download or mangle
 the module pages the site links to.
 
-## 6. What is still not verified
+## 7. What is still not verified
 
 Deployment has never been performed from this repository. The checks in
 `scripts/check_all.sh` are static analysis plus local HTTP serving. Nobody has
