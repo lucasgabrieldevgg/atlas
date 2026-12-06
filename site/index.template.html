@@ -1221,30 +1221,66 @@ python3 bin/atlas.py mcp-config                     <span class="c"># prints a p
 
   const RESULTS = $('#searchResults');
 
+  // Mirrors atlas.py exactly: same stopwords, same suffix stripping, same
+  // field weights. A demo that ranks differently from the CLI would be a lie.
+  const STOPWORDS = new Set(`a an and are as at be been but by can do does for from had has
+    have how i if in into is it its me my no not of on or our so than that the their them
+    then there these they this to up us was we were what when where which who why will with
+    you your`.split(/\s+/));
+
+  const SUFFIXES = ["ications","ication","ations","ation","ements","ement","ings","ing",
+                    "ities","ity","ives","ive","ions","ion","ers","er","ied","ies","es",
+                    "ed","ly","al","ic","s"];
+  const IRREGULAR = { verify: "verif", applies: "appli", apply: "appli",
+                      satisfy: "satis", specify: "specif", qualify: "qualif" };
+
   function tokenize(text) {
-    return String(text || '').toLowerCase().match(/[a-z0-9]+/g) || [];
+    return (String(text || "").toLowerCase().match(/[a-z0-9]+/g) || []);
   }
 
-  // Mirrors score_entry() in agent-pack/bin/atlas.py so the demo ranks the
-  // same way the CLI does. Divergence here would be a false demo.
+  function stem(word) {
+    const w = String(word || "").toLowerCase();
+    if (IRREGULAR[w]) return IRREGULAR[w];
+    if (w.length <= 3) return w;
+    for (const suffix of SUFFIXES) {
+      if (w.endsWith(suffix) && w.length - suffix.length >= 3) {
+        return w.slice(0, w.length - suffix.length);
+      }
+    }
+    return w;
+  }
+
+  function queryTokens(text) {
+    return tokenize(text).filter((t) => !STOPWORDS.has(t));
+  }
+
   function scoreEntry(entry, tokens) {
-    const title = (entry.title || '').toLowerCase();
-    const area = (entry.area || '').toLowerCase();
-    const summary = (entry.summary || '').toLowerCase();
-    const keywords = (entry.keywords || []).join(' ').toLowerCase();
+    const fields = [
+      [(entry.title || ""), 6],
+      [((entry.keywords || []).join(" ")), 4],
+      [(entry.area || ""), 2],
+      [((entry.headings || []).join(" ")), 2],
+      [(entry.summary || ""), 2],
+    ].map(([text, weight]) => {
+      const words = new Set(tokenize(text));
+      const roots = new Set([...words].map(stem));
+      return { words, roots, weight };
+    });
+
     let score = 0;
-    for (const t of tokens) {
-      if (title.includes(t)) score += 6;
-      if (keywords.includes(t)) score += 4;
-      if (area.includes(t)) score += 2;
-      if (summary.includes(t)) score += 2;
+    for (const token of tokens) {
+      const root = stem(token);
+      for (const field of fields) {
+        if (field.words.has(token)) score += field.weight;
+        else if (field.roots.has(root)) score += field.weight > 1 ? field.weight - 1 : 1;
+      }
     }
     return score;
   }
 
   function renderResults(query) {
     if (!RESULTS) return;
-    const tokens = tokenize(query);
+    const tokens = queryTokens(query);
 
     if (!tokens.length) {
       RESULTS.innerHTML = '<p class="result-note">Type a query, or pick one above.</p>';
@@ -1258,7 +1294,9 @@ python3 bin/atlas.py mcp-config                     <span class="c"># prints a p
     const hits = PACK_INDEX.entries
       .map((entry) => ({ entry, score: scoreEntry(entry, tokens) }))
       .filter((hit) => hit.score > 0)
-      .sort((a, b) => b.score - a.score || a.entry.id.localeCompare(b.entry.id))
+      // Tie-break by id, exactly like atlas.py: without this the browser would
+      // order equal scores by index position and the demo would disagree.
+      .sort((a, b) => b.score - a.score || (a.entry.id < b.entry.id ? -1 : a.entry.id > b.entry.id ? 1 : 0))
       .slice(0, 6);
 
     if (!hits.length) {

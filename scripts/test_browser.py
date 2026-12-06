@@ -19,6 +19,13 @@ import sys
 import tempfile
 from pathlib import Path
 
+# Imported in the parent process too: the CLI-parity check drives its own
+# WebKit view rather than shelling out to the subprocess harness.
+import gi
+gi.require_version("WebKit2", "4.1")
+gi.require_version("Gtk", "3.0")
+from gi.repository import GLib, Gtk, WebKit2  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[1]
 INDEX = ROOT / "index.html"
 
@@ -248,6 +255,112 @@ JSON.stringify((() => {
 """
 
 
+
+SEARCH_QUERIES = [
+    "how do I verify",
+    "skill discovery",
+    "security consent",
+    "context window",
+    "accessibility contrast",
+    "install a skill",
+    "test my code",
+]
+
+
+def _cli_ranking(query: str, limit: int = 6) -> list:
+    """Ask the real CLI for its ranking, so the browser can be held to it."""
+    cli = ROOT / "agent-pack" / "bin" / "atlas.py"
+    proc = subprocess.run(
+        [sys.executable, str(cli), "search", query, "--json", "--limit", str(limit)],
+        capture_output=True, text=True, timeout=60,
+    )
+    if proc.returncode != 0:
+        return []
+    return [e["id"] for e in json.loads(proc.stdout)]
+
+
+def _browser_ranking(url: str, queries: list) -> dict:
+    """Run every query in ONE page session and collect the rendered hrefs.
+
+    A fresh session per query cannot work: the results live in the DOM that the
+    previous query produced, so the page has to stay loaded. Each query gets its
+    own callback chain because WebKitGTK cannot resolve a Promise from
+    run_javascript ("Unsupported result type").
+    """
+    results: dict = {}
+    view = WebKit2.WebView()
+    window = Gtk.Window()
+    window.set_default_size(1280, 900)
+    window.add(view)
+    window.show_all()
+
+    def evaluate(code, callback):
+        def done(view_ref, res, user_data=None):
+            try:
+                callback(view_ref.run_javascript_finish(res).get_js_value().to_string())
+            except Exception:  # noqa: BLE001 - a failed eval yields no result
+                callback("")
+        view.run_javascript(code, None, done, None)
+
+    def ask(index: int) -> bool:
+        if index >= len(queries):
+            Gtk.main_quit()
+            return False
+        query = queries[index]
+
+        def read(_ignored=None) -> bool:
+            def store(raw: str) -> None:
+                results[query] = (
+                    [h.replace("agent-pack/", "").replace(".md", "") for h in json.loads(raw)]
+                    if raw.startswith("[") else []
+                )
+                ask(index + 1)
+            evaluate(
+                "(() => JSON.stringify([...document.querySelectorAll("
+                "'#searchResults a.result')].map(a => a.getAttribute('href'))))()",
+                store,
+            )
+            return False
+
+        evaluate(
+            "(() => { const el = document.getElementById('skillSearch');"
+            f" if (!el) return 'noinput'; el.value = {json.dumps(query)};"
+            " el.dispatchEvent(new Event('input', {bubbles: true})); return 'ok'; })()",
+            lambda _r: GLib.timeout_add(700, read),
+        )
+        return False
+
+    def start(_view=None, event=None) -> bool:
+        GLib.timeout_add(1400, ask, 0)
+        return False
+
+    view.connect("load-changed",
+                 lambda v, e: start() if e == WebKit2.LoadEvent.FINISHED else None)
+    view.load_uri(url)
+    GLib.timeout_add(90000, lambda: (Gtk.main_quit(), False)[1])
+    Gtk.main()
+    return results
+
+
+def _cli_parity(url: str) -> dict:
+    """Compare the browser demo against `atlas.py search` for every query."""
+    web = _browser_ranking(url, SEARCH_QUERIES)
+    mismatches = []
+    for query in SEARCH_QUERIES:
+        cli_ids = [i.replace(".md", "") for i in _cli_ranking(query)]
+        web_ids = web.get(query, [])
+        if not web_ids:
+            mismatches.append(f"{query!r}: browser returned nothing")
+        elif cli_ids[: len(web_ids)] != web_ids:
+            mismatches.append(f"{query!r}: cli={cli_ids[:3]} web={web_ids[:3]}")
+    return {
+        "ok": not mismatches,
+        "detail": f"{len(SEARCH_QUERIES)} queries agree" if not mismatches
+                  else f"{len(mismatches)} differ",
+        "mismatches": mismatches,
+    }
+
+
 def main() -> int:
     if not INDEX.is_file():
         print(f"error: {INDEX} not found")
@@ -337,6 +450,15 @@ def main() -> int:
         record("no-JS: catalog still renders", n["catalogCards"] == 10, f"{n['catalogCards']} cards")
         record("no-JS: details fallback present", n["detailsCount"] == 10, f"{n['detailsCount']} <details>")
         record("no-JS: content is readable", bool(n["firstCardTitle"]), str(n["firstCardTitle"]))
+
+    # --- the demo must agree with the CLI ----------------------------------
+    # A demo that ranks differently from `atlas.py search` would teach visitors
+    # a retrieval order the tool cannot reproduce.
+    parity = _cli_parity(url)
+    record("demo: browser ranking matches the CLI", parity["ok"], parity["detail"])
+    if not parity["ok"]:
+        for line in parity["mismatches"][:5]:
+            print(f"       {line}")
 
     # --- report ------------------------------------------------------------
     failed = [r for r in results if not r[1]]

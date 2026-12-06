@@ -13,6 +13,7 @@ help an agent decide what to look up, where to trust, and how to verify its own
 work. The agent you already use stays in control.
 
 **See it:** https://atlas-chi-azure.vercel.app (or open `index.html` directly).
+**How it works:** [HOW-IT-WORKS.md](HOW-IT-WORKS.md) — the mechanism, and its weak points.
 **Get the pack:** [`agent-pack.zip`](agent-pack.zip) — no account, no network, no build.
 
 ## What is in here

@@ -247,5 +247,52 @@ class TestRuntimeStillWorks(PackFixture):
         })
 
 
+
+class TestSearchQuality(PackFixture):
+    """Retrieval regressions found while auditing the site's live demo.
+
+    Before the fix, "how do I verify" returned none of the verification
+    protocol: the single-letter token "i" matched all 33 notes and dominated
+    the ranking. The CLI and the browser demo share this scoring, so both were
+    wrong in the same way.
+    """
+
+    # (query, substring of the document that must appear in the top 3)
+    EXPECTED = [
+        ("how do I verify", "verification"),
+        ("verify my work", "verification"),
+        ("skill discovery", "skill-discovery"),
+        ("security consent", "security-and-consent"),
+        ("context window", "context-management"),
+        ("accessibility contrast", "ux-and-accessibility"),
+        ("install a skill", "skill-discovery"),
+    ]
+
+    def search_ids(self, query: str, limit: int = 3) -> list:
+        proc = self.cli("search", query, "--json", "--limit", str(limit))
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        return [e["id"] for e in json.loads(proc.stdout)]
+
+    def test_expected_document_is_in_top_three(self):
+        for query, needle in self.EXPECTED:
+            with self.subTest(query=query):
+                ids = self.search_ids(query)
+                self.assertTrue(
+                    any(needle in i for i in ids),
+                    f"query {query!r} expected a document containing {needle!r}; got {ids}",
+                )
+
+    def test_function_words_do_not_match_everything(self):
+        # A query of pure noise must not return the whole corpus.
+        ids = self.search_ids("a the i of", limit=50)
+        self.assertLess(len(ids), 5, f"stopword-only query matched {len(ids)} documents")
+
+    def test_stemming_is_exposed_and_stable(self):
+        # The stemmer is part of the contract now: keep it conservative.
+        proc = self.cli("search", "verification", "--json", "--limit", "1")
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        top = json.loads(proc.stdout)[0]["id"]
+        self.assertIn("verification", top)
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

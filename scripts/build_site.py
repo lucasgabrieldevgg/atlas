@@ -34,7 +34,11 @@ STATIC_END = "<!-- static:catalog:end -->"
 
 # Fields the demo actually needs. Dropping the rest keeps the page small enough
 # to inline; `headings` and `reviewed` are only used by the CLI.
-SEARCH_FIELDS = ("id", "title", "area", "summary", "keywords", "path", "sources", "license")
+# `headings` is included because the CLI scores it (weight 2): dropping it from
+# the payload made the demo rank equal-score entries in a different order than
+# the command line. The payload is only ~2 KB larger.
+SEARCH_FIELDS = ("id", "title", "area", "summary", "keywords", "headings",
+                 "path", "sources", "license")
 
 CATEGORY_LABELS = {
     "engineering": "Engineering",

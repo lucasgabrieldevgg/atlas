@@ -153,8 +153,61 @@ def scan_pack(pack: Path) -> dict:
     }
 
 
+# Query terms and document text rarely share an exact surface form: a user asks
+# "how do I verify" while the note says "verification". Pure substring matching
+# silently loses most of the corpus (measured: "verify" found 4 of the 11 notes
+# that "verif" finds). This is a deliberately small suffix-stripper, not a real
+# stemmer -- it must stay predictable, explainable, and identical to the
+# browser demo. It only strips endings that never change the meaning of the root.
+_SUFFIXES = (
+    # Longest first: "verification" must lose "ation" whole, not just "ion".
+    "ications", "ication", "ations", "ation", "ements", "ement",
+    "ings", "ing", "ities", "ity", "ives", "ive", "ions", "ion",
+    "ers", "er", "ied", "ies", "es", "ed", "ly", "al", "ic", "s",
+)
+
+# A few English verbs form their noun with a spelling change that no suffix rule
+# recovers: "verify" -> "verification", "apply" -> "application". Folding these
+# by hand is honest and bounded; a real stemmer would be a new dependency.
+_IRREGULAR = {"verify": "verif", "applies": "appli", "apply": "appli",
+              "satisfy": "satis", "specify": "specif", "qualify": "qualif"}
+
+
+def stem(word: str) -> str:
+    """Reduce a word to a comparable root, conservatively."""
+    w = (word or "").lower()
+    if w in _IRREGULAR:
+        return _IRREGULAR[w]
+    if len(w) <= 3:
+        return w
+    for suffix in _SUFFIXES:
+        if w.endswith(suffix) and len(w) - len(suffix) >= 3:
+            return w[: -len(suffix)]
+    return w
+
+
 def tokenize(text: str) -> list:
     return WORD_RE.findall((text or "").lower())
+
+
+# Substring matching makes short function words catastrophic: the token "i"
+# occurs inside 33 of 33 notes, so a query like "how do I verify" is dominated
+# by noise instead of the one word that matters. Drop them from queries.
+_STOPWORDS = frozenset("""
+a an and are as at be been but by can do does for from had has have how i if in
+into is it its me my no not of on or our so than that the their them then there
+these they this to up us was we were what when where which who why will with you
+your
+""".split())
+
+
+def query_tokens(text: str) -> list:
+    """Tokens from a user query, with noise removed."""
+    return [t for t in tokenize(text) if t not in _STOPWORDS]
+
+
+def tokenize_stemmed(text: str) -> list:
+    return [stem(t) for t in tokenize(text)]
 
 
 def area_of(rel: str) -> str:
@@ -281,29 +334,50 @@ def load_index(pack: Path) -> dict:
 # ---------------------------------------------------------------------------
 
 def score_entry(entry: dict, tokens: list) -> int:
-    title = entry.get("title", "").lower()
-    area = entry.get("area", "").lower()
-    summary = entry.get("summary", "").lower()
-    kw = " ".join(entry.get("keywords", [])).lower()
-    headings = " ".join(entry.get("headings", [])).lower()
+    """Rank one entry against query tokens.
+
+    Each token is matched at word level, not by raw substring, so "verify" no
+    longer hits every note containing "verifiable". A token that matches a
+    document's own word form scores full weight; matching only through the
+    shared stem scores a little less. Both are word-level comparisons, which is
+    what makes the stem useful without letting a near-miss outrank a real hit.
+
+    Field weights, highest first: title 6, keywords 4, area 2, headings 2,
+    summary 2. A field contributes once per token, using the best form available.
+    """
+    fields = {
+        "title": (entry.get("title", ""), 6),
+        "keywords": (" ".join(entry.get("keywords", [])), 4),
+        "area": (entry.get("area", ""), 2),
+        "headings": (" ".join(entry.get("headings", [])), 2),
+        "summary": (entry.get("summary", ""), 2),
+    }
+    prepared = {}
+    for name, (text, weight) in fields.items():
+        low = text.lower()
+        prepared[name] = (
+            set(tokenize(low)),
+            set(tokenize_stemmed(low)),
+            weight,
+        )
+
     score = 0
-    for t in tokens:
-        if t in title:
-            score += 6
-        if t in kw:
-            score += 4
-        if t in headings:
-            score += 2
-        if t in area:
-            score += 2
-        if t in summary:
-            score += 2
+    for token in tokens:
+        root = stem(token)
+        for name, (words, roots, weight) in prepared.items():
+            if token in words:
+                score += weight           # exact word form
+            elif root in roots:
+                score += weight - 1 if weight > 1 else 1   # shared stem only
     return score
 
 
 def api_search(pack: Path, query: str, limit: int = 8, area: str = None) -> list:
     index = load_index(pack)
-    tokens = tokenize(query)
+    # Never fall back to the raw tokens: a query made only of function words
+    # ("a the i") would then match most of the corpus, which is worse than
+    # returning nothing and telling the caller the query was too generic.
+    tokens = query_tokens(query)
     if not tokens:
         return []
     results = []
