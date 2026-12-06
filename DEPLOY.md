@@ -73,6 +73,15 @@ crawler and the repo card stays blank.
 Changing the domain means updating three places: `canonical`, `og:url`,
 `og:image`/`twitter:image`. The suite fails if `og:image` breaks.
 
+### GitHub repository card
+
+The README starts with `assets/social-preview.png`, so a visitor sees it
+immediately. GitHub's *social preview* (the card shown when the repo is shared
+on social media) is a separate setting with **no public API**: it must be
+uploaded by hand at
+`Settings -> General -> Social preview -> Upload an image`.
+Use the same `assets/social-preview.png`.
+
 ## 4. Dot-directories: the one real hosting risk
 
 `agent-pack/.agents/skills/` contains dot-directories. Most static hosts
