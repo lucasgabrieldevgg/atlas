@@ -306,6 +306,44 @@ if vercel.is_file():
 else:
     notes.append("deploy: no vercel.json (host-agnostic)")
 
+# Social preview images must exist AND survive .vercelignore, otherwise
+# og:image silently 404s for every crawler and the repo card stays blank.
+ignore_file = ROOT / ".vercelignore"
+ignore_lines = []
+if ignore_file.is_file():
+    ignore_lines = [ln.strip() for ln in ignore_file.read_text(encoding="utf-8").splitlines()
+                    if ln.strip() and not ln.strip().startswith("#")]
+
+og_image = re.search(r'property="og:image"\s+content="([^"]+)"', source)
+if not og_image:
+    fail("social: no og:image — link previews will be blank")
+else:
+    url = og_image.group(1)
+    rel = re.sub(r"^https?://[^/]+/", "", url)
+    problem = None
+    if not (ROOT / rel).is_file():
+        problem = f"file does not exist: {rel}"
+    else:
+        for pattern in ignore_lines:
+            if pattern.endswith("/") and rel.startswith(pattern):
+                problem = f"{rel} is excluded by .vercelignore line {pattern!r} and will 404"
+                break
+            if pattern == rel:
+                problem = f"{rel} is excluded by .vercelignore and will 404"
+                break
+    if problem:
+        fail(f"social: og:image is broken — {problem}")
+    else:
+        ok(f"social: og:image resolves and is published ({rel})")
+
+canonical = re.search(r'<link rel="canonical" href="([^"]+)"', source)
+if not canonical:
+    fail("social: no canonical link")
+elif "example.invalid" in canonical.group(1):
+    fail(f"social: canonical is a placeholder: {canonical.group(1)}")
+else:
+    ok(f"social: canonical set to {canonical.group(1)}")
+
 # ---------------------------------------------------------------------------
 # Claims hygiene: no unsupported quantified promises
 # ---------------------------------------------------------------------------

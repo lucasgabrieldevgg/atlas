@@ -56,20 +56,22 @@ agent-pack/**            (needed: the site links into it)
 Do **not** publish `.git/`, `legacy/`, `scripts/`, or `PLANO-DESENVOLVIMENTO.md`.
 `legacy/` is the old PT-BR catalog; nothing links to it.
 
-## 3. Set the real origin (required before going live)
+## 3. Origin, canonical and social preview
 
-`index.html` intentionally ships **without** an absolute `og:image` or
-`<link rel="canonical">`, because a placeholder URL would be worse than none.
-Once you know the domain, add inside `<head>`:
+Already configured for the current deployment:
 
 ```html
-<link rel="canonical" href="https://YOUR-DOMAIN/">
-<meta property="og:url" content="https://YOUR-DOMAIN/">
-<meta property="og:image" content="https://YOUR-DOMAIN/atlas-preview.png">
+<link rel="canonical" href="https://atlas-chi-azure.vercel.app/">
+<meta property="og:image" content="https://atlas-chi-azure.vercel.app/assets/social-preview.png">
 ```
 
-Then add `scripts/check_site.py` coverage for the origin, or at minimum
-re-run the suite.
+`assets/social-preview.png` is 1200×630, the size social crawlers expect.
+`scripts/check_site.py` verifies that the image exists **and** is not excluded
+by `.vercelignore` — a preview image inside an ignored folder 404s for every
+crawler and the repo card stays blank.
+
+Changing the domain means updating three places: `canonical`, `og:url`,
+`og:image`/`twitter:image`. The suite fails if `og:image` breaks.
 
 ## 4. Dot-directories: the one real hosting risk
 

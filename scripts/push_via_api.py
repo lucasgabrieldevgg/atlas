@@ -82,7 +82,9 @@ def main() -> int:
     parser.add_argument("--owner", required=True)
     parser.add_argument("--repo", required=True)
     parser.add_argument("--branch", default="main")
-    parser.add_argument("--from-commit", help="existing commit SHA to use as the first parent")
+    parser.add_argument("--from-commit", help="existing remote commit SHA to use as the first parent")
+    parser.add_argument("--skip", type=int, default=0,
+                        help="skip the first N local commits (they are already on the remote)")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
 
@@ -105,6 +107,9 @@ def main() -> int:
             "committer_email": ce, "committer_date": ci, "message": body,
         })
 
+    if args.skip:
+        print(f"skipping {args.skip} local commit(s) already on the remote")
+        commits = commits[args.skip:]
     print(f"{len(commits)} commit(s) to replay into {args.owner}/{args.repo}:{args.branch}")
 
     blob_cache: dict = {}

@@ -1,5 +1,9 @@
 # ATLAS
 
+<a href="https://atlas-chi-azure.vercel.app/">
+  <img src="assets/social-preview.png" alt="ATLAS — a knowledge guide for AI agents" width="100%">
+</a>
+
 A local-first orientation layer for AI agents: a portable knowledge pack plus a
 static site that explains it.
 
@@ -46,6 +50,17 @@ remote endpoint or an explicit copy of the pack in their own sandbox. None of
 that is implemented. Every platform entry stays labeled `DEMO` until a
 reproducible test is recorded — see
 [`agent-pack/knowledge/agent-systems/platform-support-demo.md`](agent-pack/knowledge/agent-systems/platform-support-demo.md).
+
+## What it looks like
+
+| Desktop | Mobile |
+|---|---|
+| ![The ATLAS site at 1280px](docs/screenshots/desktop-1280.png) | ![The ATLAS site at 390px](docs/screenshots/mobile-390.png) |
+
+![The skill catalog section](docs/screenshots/catalog-1280.png)
+
+These are real captures from WebKitGTK, produced by `scripts/test_browser.py`
+— not mockups.
 
 ## Verifying
 
