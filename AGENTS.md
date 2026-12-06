@@ -5,18 +5,51 @@ These instructions are for agents changing this website/repository. They are dis
 ## Project
 
 - Static, English-language ATLAS knowledge/skills library and agent-orientation site.
-- `index.html` is the primary page and currently contains inline styles and scripts.
-- `app.js`, `data.js`, `styles.css`, and `biblioteca/` contain the earlier catalog implementation; inspect references before editing or removing them.
-- `agent-pack/` is the portable Markdown source of truth for the downloadable agent orientation package.
-- `scripts/validate_agent_pack.py` validates pack structure and local links.
-- `scripts/build_agent_pack.py` builds `agent-pack.zip` for download.
+- `index.html` is the primary page and is self-contained: it carries its own inline styles and scripts. Keep it that way unless a measured reason justifies splitting it.
+- `agent-pack/` is the portable Markdown source of truth for the downloadable agent orientation package. **The pack is normative; the site summarizes and links to it.**
+- `scripts/sync_site_catalog.py` generates the site's catalog (both the JS data block and the no-JavaScript static cards) from `agent-pack/catalog/skills.json`. Never hand-edit either block.
+- `agent-pack/version.json` is the single source of truth for the pack version and knowledge snapshot date.
+- `legacy/` holds the earlier PT-BR Códex catalog. Nothing links to it; it exists for provenance only.
+
+## Layout
+
+```
+index.html                  the site (inline CSS + JS)
+agent-pack/                 normative portable pack
+  version.json              version + snapshot (single source)
+  bin/atlas.py              read-only stdio CLI
+  bin/atlas-mcp.py          read-only stdio MCP server
+  catalog/skills.json       the catalog; drives the site
+  knowledge/ protocols/     guidance
+agent-pack.zip              distributable build of agent-pack/
+scripts/validate_agent_pack.py    pack structure + links
+scripts/build_knowledge_index.py  regenerate index/knowledge-index.json
+scripts/build_agent_pack.py       rebuild index + zip
+scripts/verify_zip_fidelity.py    zip must equal the folder
+scripts/test_runtime.py           runtime security + CLI contract tests
+scripts/check_site.py             site a11y, contrast, links, catalog sync
+scripts/sync_site_catalog.py      site catalog <- pack catalog
+scripts/check_all.sh              run every check, in order
+```
 
 ## Working rules
 
 - Keep claims evidence-based. Do not state that ATLAS eliminates hallucinations, guarantees safety, or improves accuracy by a percentage without an evaluation supporting that exact claim.
-- Keep the agent pack and the website consistent; the pack is normative, while the site summarizes and links to it.
-- Preserve attribution and verified licenses; unknown license means do not redistribute the source.
-- Keep the first-use experience focused. No fake metrics, fake “peer-reviewed” claims, or decorative demo interactions presented as product capability.
-- Motion must have purpose, use reduced-motion alternatives, and avoid hiding essential content.
-- After pack edits, run `python3 scripts/validate_agent_pack.py` and rebuild `python3 scripts/build_agent_pack.py`.
-- Check all links, installation commands, responsive behavior, and claims before reporting done. Do not claim a check was run unless it was.
+- Preserve attribution and verified licenses; unknown license means do not redistribute the source. Entries marked `NOT VERIFIED` must stay visibly flagged on the site.
+- Keep the first-use experience focused. No fake metrics, fake "peer-reviewed" claims, or decorative demo interactions presented as product capability.
+- Motion must have purpose, use reduced-motion alternatives, and avoid hiding essential content. Content must never depend on an optional browser API to become visible.
+- The catalog renders without JavaScript. If you touch the registry section, keep the static cards working.
+- Accessibility is a checked property, not an intention: `scripts/check_site.py` enforces landmarks, labels, heading order, focus styles, contrast and table captions.
+
+## Before reporting done
+
+Run the full suite and paste the result:
+
+```bash
+python3 scripts/build_agent_pack.py   # after any pack edit
+bash scripts/check_all.sh             # must end with "All checks passed"
+```
+
+If you changed `catalog/skills.json`, also run `python3 scripts/sync_site_catalog.py`.
+
+Do not claim a check was run unless it was. `scripts/check_site.py` is static analysis only — it does not render a browser, run a screen reader, or fetch external links. Say so when reporting.

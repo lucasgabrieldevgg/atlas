@@ -11,29 +11,9 @@
    Zero generic gradients, authentic typography, deliberate motion
    ========================================================================== */
 :root {
-  --bg-canvas: #090b10;
-  --bg-surface: #0e121b;
-  --bg-subtle: #141a26;
-  --bg-elevated: #1a2232;
-  --bg-highlight: #222d42;
-
-  --border-subtle: #1e2638;
-  --border-default: #2a354c;
-  --border-focus: #4b628b;
-
-  --text-primary: #f0f3f9;
-  --text-secondary: #9aa7c0;
-  --text-muted: #5f6e89;
-  --text-inverse: #090b10;
-
-  --accent-cyan: #22d3ee;
-  --accent-cyan-dim: rgba(34, 211, 238, 0.12);
-  --accent-emerald: #10b981;
-  --accent-emerald-dim: rgba(16, 185, 129, 0.12);
-  --accent-amber: #f59e0b;
-  --accent-amber-dim: rgba(245, 158, 11, 0.12);
-  --accent-indigo: #6366f1;
-
+  /* Typography and layout only. Colors live in the single palette block below
+     (see "Art direction"). Keeping a second color palette here previously
+     meant every value was silently overridden. */
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: "JetBrains Mono", "SF Mono", Menlo, Consolas, Monaco, monospace;
   --max-w: 1220px;
@@ -199,12 +179,6 @@ nav.nav-links a:hover { color: var(--text-primary); }
 .spec-title { display: flex; align-items: center; gap: 8px; color: var(--text-secondary); font-weight: 600; }
 .spec-body { padding: 18px; font-family: var(--font-mono); font-size: 12.5px; line-height: 1.7; color: var(--text-secondary); }
 .spec-body .hl { color: var(--accent-cyan); font-weight: 600; }
-.spec-body .comment { color: var(--text-muted); }
-.spec-body .token-box {
-  margin: 12px 0; padding: 10px 12px; border-radius: 6px;
-  background: var(--bg-canvas); border: 1px solid var(--border-subtle);
-  color: var(--text-primary);
-}
 .spec-footer {
   padding: 10px 16px; background: var(--bg-subtle);
   border-top: 1px solid var(--border-subtle);
@@ -604,7 +578,6 @@ footer.site-footer {
   --bg-surface: #12110f;
   --bg-subtle: #191714;
   --bg-elevated: #211e19;
-  --bg-highlight: #2b261e;
   --border-subtle: #26221c;
   --border-default: #393127;
   --border-focus: #8f7143;
@@ -615,10 +588,8 @@ footer.site-footer {
   --accent-cyan: #c89a5b;
   --accent-cyan-dim: rgba(200,154,91,.12);
   --accent-emerald: #a7a278;
-  --accent-emerald-dim: rgba(167,162,120,.12);
   --accent-amber: #d2a76b;
   --accent-amber-dim: rgba(210,167,107,.12);
-  --accent-indigo: #9d8162;
   --motion-ease: cubic-bezier(.22,.68,0,1);
 }
 html { scroll-behavior: smooth; }
@@ -646,8 +617,7 @@ html { scroll-behavior: smooth; }
 .motion-ready .site-section .layer-code-preview,
 .motion-ready .site-section .registry-grid,
 .motion-ready .site-section .terminal-content,
-.motion-ready .site-section .credits-table-wrap,
-.motion-ready .site-section .section-content {
+.motion-ready .site-section .credits-table-wrap {
   opacity: 0; transform: translateY(18px); clip-path: inset(0 0 12% 0);
   transition: opacity 650ms var(--motion-ease), transform 750ms var(--motion-ease), clip-path 850ms var(--motion-ease);
 }
@@ -658,8 +628,7 @@ html { scroll-behavior: smooth; }
 .motion-ready .site-section.is-visible .layer-code-preview,
 .motion-ready .site-section.is-visible .registry-grid,
 .motion-ready .site-section.is-visible .terminal-content,
-.motion-ready .site-section.is-visible .credits-table-wrap,
-.motion-ready .site-section.is-visible .section-content { opacity:1; transform:none; clip-path:inset(0); }
+.motion-ready .site-section.is-visible .credits-table-wrap { opacity:1; transform:none; clip-path:inset(0); }
 .protocol-card:nth-child(2) { transition-delay: 75ms !important; }
 .protocol-card:nth-child(3) { transition-delay: 150ms !important; }
 .protocol-card:nth-child(4) { transition-delay: 225ms !important; }
@@ -678,8 +647,7 @@ html { scroll-behavior: smooth; }
   .motion-ready .site-section .layer-code-preview,
   .motion-ready .site-section .registry-grid,
   .motion-ready .site-section .terminal-content,
-  .motion-ready .site-section .credits-table-wrap,
-  .motion-ready .site-section .section-content { opacity:1; transform:none; clip-path:none; }
+  .motion-ready .site-section .credits-table-wrap { opacity:1; transform:none; clip-path:none; }
   .site-section::before { width:100%; }
   .motion-ready .site-section .registry-card { opacity:1; transform:none; }
 }
