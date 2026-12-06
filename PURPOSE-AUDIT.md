@@ -13,7 +13,7 @@ assumed.
 
 | # | Promise (as written on the page) | Test | Result |
 |---|---|---|---|
-| 1 | "The search is real" — runs the pack's ranked search | Typed `skill discovery` in a WebKit session | **PASS** — 6 results, `protocols/skill-discovery.md` first, same ordering as `atlas.py` |
+| 1 | "The search is real" — runs the pack's ranked search | Typed `skill discovery` in WebKit (local) and `security consent` (production) | **PASS** — 6 and 3 results respectively, same ordering as `atlas.py`, both local and on the live domain |
 | 2 | "Searching 33 indexed notes" | Compared to `knowledge-index.json` | **PASS** — count now generated from the pack; a build with 20 entries printed 20 |
 | 3 | "works offline, sends nothing anywhere" | Loaded from `file://` with no server; inspected the script | **PASS** — index is embedded, no `fetch`, no `XMLHttpRequest` |
 | 4 | "no account, no API key, no telemetry" | Grep for network calls and analytics | **PASS** — zero outbound requests in the page |
@@ -80,6 +80,19 @@ These are limits of this environment, and the page does not claim otherwise.
   is a specification. `scripts/run_evals.py` validates a recording of it and
   never calls a model, so nothing here measures whether ATLAS improves an
   agent's output.
+
+---
+
+## Note on the verification itself
+
+The production check initially reported zero results. That was a false
+negative in my harness: it read the DOM while the page was still settling, so
+the debounced handler had not run yet. Re-run with a settled page, production
+returns the same 3 hits for `security consent` as the local file.
+
+Worth recording because the opposite mistake — reporting a pass from a test
+that never exercised the feature — is the failure mode this whole audit
+exists to prevent.
 
 ---
 
