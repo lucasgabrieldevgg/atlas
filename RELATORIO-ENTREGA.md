@@ -141,8 +141,12 @@ Verificações adicionais feitas fora da suíte:
 
 Repetindo o que o `AGENTS.md` exige não maquiar:
 
-- **Nenhum navegador real.** Não há Chromium/Puppeteer neste ambiente. Layout, nav mobile e motion foram validados por análise estática e sintaxe, não por renderização. Não sei como o menu colapsável se comporta em 360 px de verdade.
-- **Nenhum leitor de tela.** As correções de ARIA seguem o padrão esperado, mas ninguém rodou NVDA/VoiceOver/Orca.
+- ~~**Nenhum navegador real.**~~ **Resolvido na rodada 3.** Instalei WebKitGTK e
+  `scripts/test_browser.py` renderiza a página num motor real: 25 checagens de
+  layout, responsividade, foco e caminho sem JavaScript. Ver §9. Continua sem
+  prova em Chromium/Firefox — só WebKit foi possível instalar aqui.
+- **Nenhum leitor de tela.** As correções de ARIA seguem o padrão esperado e o
+  DOM foi verificado num motor real, mas ninguém rodou NVDA/VoiceOver/Orca.
 - **Nenhum cliente MCP real.** O servidor foi testado por pipes JSON-RPC, não em Cursor/Claude Desktop/Codex.
 - **Nenhum deploy.** `DEPLOY.md` descreve o procedimento; ele nunca foi executado. O risco de dotfiles é inferido da documentação dos hosts.
 - **Conteúdo de terceiros não reauditado.** Só verifiquei que as 11 URLs respondem 200, não as licenças atuais dos repositórios.
@@ -165,7 +169,8 @@ Repetindo o que o `AGENTS.md` exige não maquiar:
 
 O único item que exige um ambiente que eu não tenho:
 
-1. Abrir `index.html` num navegador real e testar: 360 px, teclado, `prefers-reduced-motion`, e desligar JS.
+1. ~~Abrir num navegador real~~ — feito em WebKitGTK (§9). Falta confirmar em
+   Chromium/Firefox e com `prefers-reduced-motion` forçado.
 2. Publicar seguindo `DEPLOY.md` e preencher canonical/`og:image` com a origem real.
 3. Rodar `atlas-mcp.py` em um cliente MCP de verdade e registrar o teste (a matriz em `platform-support-demo.md` só sai de DEMO com isso).
 
@@ -256,3 +261,68 @@ formato dos casos não passe silenciosamente.
 8/8 eval fixture             OK
 All checks passed
 ```
+
+---
+
+## 9. Rodada 3 — renderização real
+
+A rodada anterior dizia "nenhum navegador real". Isso deixou de ser verdade.
+Instalei **WebKitGTK 2.52** + `xvfb` via apt e escrevi
+`scripts/test_browser.py`, que carrega `index.html` num motor de layout de
+verdade e executa sondas JS contra o DOM vivo.
+
+Chromium não foi possível: o pacote `chromium` no Ubuntu 24.04 é só snap e o
+CDN do Playwright recusa o download neste ambiente (400/404). WebKit foi a
+alternativa que funcionou.
+
+### 25 checagens, todas passando
+
+| Grupo | O que foi provado |
+|---|---|
+| Desktop 1280×900 | página pinta (main 7982px), JS inicializa, catálogo renderiza 10 cards, nav visível com 7 links, toggle oculto, sem overflow horizontal, nenhuma seção presa em `opacity:0`, canvas com `aria-hidden`, 1 `<h1>`, 0 saltos de heading, `<caption>` presente, token `#9a9081` aplicado |
+| Mobile 390×844 | `scrollWidth=390` = viewport (sem overflow), nav colapsada, toggle visível e com `aria-expanded="false"` |
+| Menu mobile | clique abre (7 links visíveis, `aria-expanded="true"`), **Esc fecha** |
+| Teclado | skip link é o **primeiro** tab stop, input de busca recebe outline visível, toggle tem `aria-label` e `aria-controls="site-nav"` |
+| Sem JavaScript | cópia do HTML com `<script>` removido: catálogo **ainda renderiza 10 cards**, com 10 `<details>` e conteúdo legível |
+
+O teste "sem JavaScript" inicialmente **passou por engano**: eu só tinha
+desligado o JS no WebView, mas o motor continuava executando o script inline.
+Corrigido servindo uma cópia sem a tag `<script>` — que é exatamente o DOM de
+quem está sem JS.
+
+### Bug real encontrado pelo teste
+
+O header sticky (`.site-header`) ainda usava `rgba(9, 11, 16, .88)` — a paleta
+fria removida na rodada F4. O cabeçalho ficava num tom diferente do resto da
+página. Corrigido para `rgba(11, 10, 9, .88)`.
+
+`check_site.py` ganhou uma checagem de desvio de paleta e **replay do bug**
+confirma que ela pega:
+
+```
+$ # com rgba(9,11,16,.88) reinjetado
+  FAIL palette: 1 hard-coded cool-toned colour(s) outside the warm palette: [(9, 11, 16)]
+```
+
+### Artefatos visuais
+
+`docs/screenshots/` contém capturas reais do motor:
+`desktop-1280.png`, `mobile-390.png`, `catalog-1280.png`.
+
+### Suíte agora tem 9 etapas
+
+```
+1/9 validate_agent_pack.py   OK
+2/9 atlas.py verify          OK
+3/9 índice atualizado        OK
+4/9 zip == pasta             OK
+5/9 test_runtime.py          OK   (21 testes)
+6/9 check_site.py            OK   (15 checks)
+7/9 skill mirror             OK
+8/9 eval fixture             OK
+9/9 test_browser.py          OK   (25 checks)
+All checks passed
+```
+
+A etapa 9 é opcional: sem WebKitGTK/xvfb ela imprime SKIP e a suíte continua.
+No CI, o job 3.12 instala as dependências para que ela rode de verdade.
