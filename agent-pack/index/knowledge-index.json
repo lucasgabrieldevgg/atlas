@@ -1,0 +1,1464 @@
+{
+  "pack": "atlas-agent-pack",
+  "version": "0.3.0",
+  "generated": "2026-11-28",
+  "note": "Generated index. Read-only. Knowledge snapshot; verify volatile facts against the listed sources.",
+  "entries": [
+    {
+      "id": ".agents/skills/atlas-consult/SKILL",
+      "title": "ATLAS Consult",
+      "area": "skill",
+      "path": ".agents/skills/atlas-consult/SKILL.md",
+      "summary": "description: Use this skill when a task needs deliberate planning, relevant knowledge retrieval, source research, external skill discovery, project context mapping, risk-sensitive actions, or a documented verification pass. Do not invoke it for simple, self-contained questions or edits that need no specialized context.",
+      "keywords": [
+        "atlas",
+        "consult",
+        "workflow",
+        "context",
+        "discipline",
+        "outputs",
+        "skill"
+      ],
+      "headings": [
+        "Workflow",
+        "Ask vs. act",
+        "Context discipline",
+        "Outputs"
+      ],
+      "sources": [],
+      "license": "CC-BY-4.0",
+      "reviewed": "2026-11-28"
+    },
+    {
+      "id": ".agents/skills/atlas-consult/references/request-triage",
+      "title": "Request Triage Reference",
+      "area": "skill",
+      "path": ".agents/skills/atlas-consult/references/request-triage.md",
+      "summary": "Use this small decision tree before loading domain material.",
+      "keywords": [
+        "request",
+        "triage",
+        "reference",
+        "risk",
+        "reversibility",
+        "prompts",
+        "fast",
+        "response",
+        "patterns"
+      ],
+      "headings": [
+        "Risk and reversibility prompts",
+        "Fast response patterns"
+      ],
+      "sources": [],
+      "license": "CC BY 4.0 (ATLAS original)",
+      "reviewed": "2026-11-28"
+    },
+    {
+      "id": ".agents/skills/atlas-web-studio/SKILL",
+      "title": "ATLAS Web Studio",
+      "area": "skill",
+      "path": ".agents/skills/atlas-web-studio/SKILL.md",
+      "summary": "description: Plan, design, implement, and verify a professional website using the ATLAS Web Studio knowledge modules. Use when creating or substantially revising websites, landing pages, portfolios, product pages, or web applications. Route to only the relevant modules; do not load everything by default.",
+      "keywords": [
+        "atlas",
+        "studio",
+        "workflow",
+        "route",
+        "modules",
+        "negotiable",
+        "boundaries",
+        "skill"
+      ],
+      "headings": [
+        "Workflow",
+        "Route to modules",
+        "Non-negotiable boundaries"
+      ],
+      "sources": [],
+      "license": "CC BY 4.0 (ATLAS original synthesis)",
+      "reviewed": "2026-11-28"
+    },
+    {
+      "id": "AGENTS",
+      "title": "ATLAS Agent Orientation",
+      "area": "orientation",
+      "path": "AGENTS.md",
+      "summary": "1. Read this file once per task/session when your host supports AGENTS.md.",
+      "keywords": [
+        "atlas",
+        "agent",
+        "orientation",
+        "start",
+        "here",
+        "operating",
+        "contract",
+        "task",
+        "lifecycle",
+        "interaction",
+        "rules",
+        "pack",
+        "limitations",
+        "agents"
+      ],
+      "headings": [
+        "Start here",
+        "Operating contract",
+        "Task lifecycle",
+        "Interaction rules",
+        "Pack map",
+        "Limitations"
+      ],
+      "sources": [],
+      "license": "CC BY 4.0 (ATLAS original)",
+      "reviewed": "2026-11-28"
+    },
+    {
+      "id": "README",
+      "title": "ATLAS Agent Pack",
+      "area": "orientation",
+      "path": "README.md",
+      "summary": "A lightweight, portable orientation and knowledge-retrieval pack for compatible coding/research agents. It does not host a chatbot or execute tasks itself. The user's agent remains the conversational and action-taking interface; this pack guides how it plans, consults evidence, discovers Skills, respects boundaries, an...",
+      "keywords": [
+        "atlas",
+        "agent",
+        "pack",
+        "local",
+        "first",
+        "runtime",
+        "platform",
+        "compatibility",
+        "status",
+        "demo",
+        "contents",
+        "install",
+        "safety",
+        "honesty",
+        "publishing",
+        "model",
+        "version",
+        "review",
+        "readme"
+      ],
+      "headings": [
+        "Local-first runtime",
+        "Platform compatibility status — DEMO",
+        "Contents",
+        "Install / use",
+        "Safety and honesty",
+        "Publishing model",
+        "Version and review"
+      ],
+      "sources": [],
+      "license": "CC BY 4.0 (ATLAS original)",
+      "reviewed": "2026-11-28"
+    },
+    {
+      "id": "knowledge/agent-systems/README",
+      "title": "Agent systems knowledge area",
+      "area": "knowledge/agent-systems",
+      "path": "knowledge/agent-systems/README.md",
+      "summary": "This domain explains how agent orientation materials fit together and how to improve behavior through measured iteration.",
+      "keywords": [
+        "agent",
+        "systems",
+        "knowledge",
+        "area",
+        "readme"
+      ],
+      "headings": [],
+      "sources": [],
+      "license": "CC BY 4.0 (ATLAS original)",
+      "reviewed": "2026-11-28"
+    },
+    {
+      "id": "knowledge/agent-systems/improving-agent-quality",
+      "title": "Improving agent quality: a measured operating loop",
+      "area": "knowledge/agent-systems",
+      "path": "knowledge/agent-systems/improving-agent-quality.md",
+      "summary": "Do not equate more instructions or more Skills with better outcomes. Identify an observed failure, choose the smallest intervention likely to address it, and evaluate against representative tasks. Keep the change only if it helps without unacceptable regressions in safety, scope, latency, or context cost.",
+      "keywords": [
+        "improving",
+        "agent",
+        "quality",
+        "measured",
+        "operating",
+        "loop",
+        "principle",
+        "improvement",
+        "dimensions",
+        "atlas",
+        "evidence",
+        "limits",
+        "sources"
+      ],
+      "headings": [
+        "Principle",
+        "Improvement loop",
+        "Quality dimensions for ATLAS",
+        "Evidence limits",
+        "Sources"
+      ],
+      "sources": [
+        "https://agentskills.io/skill-creation/evaluating-skills",
+        "https://agentskills.io/skill-creation/optimizing-descriptions",
+        "https://platform.openai.com/docs/guides/agent-evals",
+        "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf"
+      ],
+      "license": "CC BY 4.0 (ATLAS original)",
+      "reviewed": "2026-11-28"
+    },
+    {
+      "id": "knowledge/agent-systems/knowledge-vs-skills",
+      "title": "Instructions, knowledge, Skills, and tools are different layers",
+      "area": "knowledge/agent-systems",
+      "path": "knowledge/agent-systems/knowledge-vs-skills.md",
+      "summary": "Use the lightest layer that solves the need. A dependable setup usually combines concise always-relevant instructions, focused on-demand Skills, source-backed knowledge, and explicitly authorized tools. These layers complement one another; none automatically makes an agent more capable or correct.",
+      "keywords": [
+        "instructions",
+        "knowledge",
+        "skills",
+        "tools",
+        "different",
+        "layers",
+        "short",
+        "answer",
+        "selection",
+        "procedure",
+        "progressive",
+        "disclosure",
+        "context",
+        "cost",
+        "boundaries",
+        "failure",
+        "modes",
+        "sources",
+        "synthesis"
+      ],
+      "headings": [
+        "Short answer",
+        "Selection procedure",
+        "Progressive disclosure and context cost",
+        "Boundaries and failure modes",
+        "Sources and synthesis"
+      ],
+      "sources": [
+        "https://agentskills.io/specification",
+        "https://agentskills.io/skill-creation/best-practices",
+        "https://agents.md/",
+        "https://modelcontextprotocol.io/specification/2025-11-25",
+        "https://docs.github.com/en/copilot/concepts/prompting-and-context/custom-instructions"
+      ],
+      "license": "CC BY 4.0 (ATLAS original)",
+      "reviewed": "2026-11-28"
+    },
+    {
+      "id": "knowledge/agent-systems/local-runtime",
+      "title": "Running ATLAS locally: pack, CLI, and optional local MCP",
+      "area": "knowledge/agent-systems",
+      "path": "knowledge/agent-systems/local-runtime.md",
+      "summary": "ATLAS runs where the agent runs. The pack ships three consumption modes over the same Markdown source of truth: (1) plain files an agent can read, (2) bin/atlas.py, a dependency-free read-only CLI the agent can execute in its sandbox, and (3) bin/atlas-mcp.py, an optional minimal MCP server over stdio for hosts that su...",
+      "keywords": [
+        "running",
+        "atlas",
+        "locally",
+        "pack",
+        "optional",
+        "local",
+        "short",
+        "answer",
+        "three",
+        "consumption",
+        "modes",
+        "first",
+        "boundaries",
+        "honest",
+        "limits",
+        "verification",
+        "sources",
+        "agents",
+        "cloud",
+        "sandboxes",
+        "demo",
+        "only",
+        "runtime"
+      ],
+      "headings": [
+        "Short answer",
+        "The three consumption modes",
+        "Why local-first",
+        "Boundaries and honest limits",
+        "Verification",
+        "Sources",
+        "Web agents and cloud sandboxes — DEMO only"
+      ],
+      "sources": [
+        "https://modelcontextprotocol.io/specification/2026-07-28/basic/transports",
+        "https://modelcontextprotocol.io/registry/remote-servers",
+        "https://vercel.com/docs/mcp/deploy-mcp-servers-to-vercel",
+        "https://agentskills.io/specification",
+        "https://agents.md/"
+      ],
+      "license": "CC BY 4.0 (ATLAS original)",
+      "reviewed": "2026-11-28"
+    },
+    {
+      "id": "knowledge/agent-systems/platform-support-demo",
+      "title": "ATLAS platform integration matrix — DEMO",
+      "area": "knowledge/agent-systems",
+      "path": "knowledge/agent-systems/platform-support-demo.md",
+      "summary": "MCP is a protocol, not a bridge through a sandbox boundary. A local stdio MCP server runs as a child process of a client on that same machine. It is a fit for desktop/CLI agents that can launch local commands. A web agent whose tools execute in a provider cloud cannot launch a process on the user's PC or read its files...",
+      "keywords": [
+        "atlas",
+        "platform",
+        "integration",
+        "matrix",
+        "demo",
+        "core",
+        "rule",
+        "where",
+        "agent",
+        "reach",
+        "runtime",
+        "support",
+        "targets",
+        "case",
+        "route",
+        "safe",
+        "boundaries",
+        "test",
+        "gate",
+        "before",
+        "changing",
+        "verified",
+        "primary",
+        "documentation",
+        "consulted"
+      ],
+      "headings": [
+        "Core rule: where can the agent reach the runtime?",
+        "DEMO support targets and case-by-case route",
+        "Safe demo boundaries",
+        "Test gate before changing DEMO to verified",
+        "Primary documentation consulted"
+      ],
+      "sources": [
+        "https://docs.anthropic.com/en/docs/claude-code/mcp",
+        "https://developers.openai.com/codex/mcp",
+        "https://docs.cursor.com/context/mcp",
+        "https://code.visualstudio.com/docs/copilot/chat/mcp-servers",
+        "https://google.github.io/gemini-cli/docs/tools/mcp-server.html",
+        "https://docs.cline.bot/mcp/mcp-overview",
+        "https://docs.windsurf.com/plugins/cascade/mcp",
+        "https://docs.roocode.com/features/mcp/server-transports"
+      ],
+      "license": "CC BY 4.0 (ATLAS original)",
+      "reviewed": "2026-11-28"
+    },
+    {
+      "id": "knowledge/context/README",
+      "title": "Context management knowledge area",
+      "area": "knowledge/context",
+      "path": "knowledge/context/README.md",
+      "summary": "Goal: retrieve enough context to perform the task, not to build the largest possible project summary. The current method is in ../../protocols/context-management.md.",
+      "keywords": [
+        "context",
+        "management",
+        "knowledge",
+        "area",
+        "readme"
+      ],
+      "headings": [],
+      "sources": [],
+      "license": "CC BY 4.0 (ATLAS original)",
+      "reviewed": "2026-11-28"
+    },
+    {
+      "id": "knowledge/engineering/README",
+      "title": "Engineering knowledge area",
+      "area": "knowledge/engineering",
+      "path": "knowledge/engineering/README.md",
+      "summary": "This area is for implementation-specific knowledge the agent can apply to coding tasks. The first route is the project's own source, tests, manifests, and instructions; then consult official documentation matching the installed versions. Do not universalize one framework's conventions.",
+      "keywords": [
+        "engineering",
+        "knowledge",
+        "area",
+        "readme"
+      ],
+      "headings": [],
+      "sources": [],
+      "license": "CC BY 4.0 (ATLAS original)",
+      "reviewed": "2026-11-28"
+    },
+    {
+      "id": "knowledge/index",
+      "title": "ATLAS Knowledge Map",
+      "area": "knowledge",
+      "path": "knowledge/index.md",
+      "summary": "This is a router, not a document to dump into every prompt. Read the route matching the task, then follow its source links and stop when you have enough evidence to decide.",
+      "keywords": [
+        "atlas",
+        "knowledge",
+        "layers",
+        "route",
+        "user",
+        "intent",
+        "retrieval",
+        "policy",
+        "entry",
+        "contract",
+        "what",
+        "does",
+        "assert",
+        "index"
+      ],
+      "headings": [
+        "Knowledge layers",
+        "Route by user intent",
+        "Retrieval policy",
+        "Knowledge entry contract",
+        "What ATLAS does not assert"
+      ],
+      "sources": [],
+      "license": "CC BY 4.0 (ATLAS original)",
+      "reviewed": "2026-11-28"
+    },
+    {
+      "id": "knowledge/quality/README",
+      "title": "Quality and evaluation knowledge area",
+      "area": "knowledge/quality",
+      "path": "knowledge/quality/README.md",
+      "summary": "Use ../../protocols/verification-and-evals.md for the initial evaluation process. Quality is task-specific: correctness, completeness, usability, safety, citations, efficiency, and scope may matter differently for different tasks.",
+      "keywords": [
+        "quality",
+        "evaluation",
+        "knowledge",
+        "area",
+        "readme"
+      ],
+      "headings": [],
+      "sources": [],
+      "license": "CC BY 4.0 (ATLAS original)",
+      "reviewed": "2026-11-28"
+    },
+    {
+      "id": "knowledge/research/README",
+      "title": "Research knowledge area",
+      "area": "knowledge/research",
+      "path": "knowledge/research/README.md",
+      "summary": "Use this directory for researched, bounded topic notes—not generic advice copied from search snippets. Each note needs a question, scope, method, claims, source ledger, limitations, review date, and an owner/maintainer. Start with ../../protocols/research-routing.md and ../../sources/registry.md.",
+      "keywords": [
+        "research",
+        "knowledge",
+        "area",
+        "readme"
+      ],
+      "headings": [],
+      "sources": [],
+      "license": "CC BY 4.0 (ATLAS original)",
+      "reviewed": "2026-11-28"
+    },
+    {
+      "id": "knowledge/security/README",
+      "title": "Security knowledge area",
+      "area": "knowledge/security",
+      "path": "knowledge/security/README.md",
+      "summary": "Security advice is contextual and can become stale. Use ../../protocols/security-and-consent.md as the operating baseline, then inspect the actual system and current vendor/standard guidance. The initial baseline covers trust boundaries, prompt injection, least privilege, skill supply chain, user consent, and safe hand...",
+      "keywords": [
+        "security",
+        "knowledge",
+        "area",
+        "readme"
+      ],
+      "headings": [],
+      "sources": [],
+      "license": "CC BY 4.0 (ATLAS original)",
+      "reviewed": "2026-11-28"
+    },
+    {
+      "id": "knowledge/web-studio/01-product-and-content",
+      "title": "1. Product, audience and content",
+      "area": "knowledge/web-studio",
+      "path": "knowledge/web-studio/01-product-and-content.md",
+      "summary": "A professional website begins with a useful job, not a visual template. Before coding, establish the audience, their situation, the site's purpose, one primary task, and the evidence/content the site can honestly provide.",
+      "keywords": [
+        "product",
+        "audience",
+        "content",
+        "brief",
+        "design",
+        "contract",
+        "architecture",
+        "review",
+        "sources"
+      ],
+      "headings": [
+        "Brief → design contract",
+        "Content architecture",
+        "Content review",
+        "Sources"
+      ],
+      "sources": [
+        "https://developers.google.com/search/docs/fundamentals/creating-helpful-content",
+        "https://github.com/anthropics/skills/tree/main/skills/frontend-design",
+        "https://github.com/addyosmani/agent-skills/tree/main/skills/frontend-ui-engineering"
+      ],
+      "license": "CC BY 4.0 (ATLAS original)",
+      "reviewed": "2026-11-28"
+    },
+    {
+      "id": "knowledge/web-studio/02-visual-design",
+      "title": "2. Visual design and art direction",
+      "area": "knowledge/web-studio",
+      "path": "knowledge/web-studio/02-visual-design.md",
+      "summary": "Visual polish comes from choices that fit this product and its content, then consistent execution. No style recipe guarantees quality. Treat references as evidence to analyze, not templates to reproduce.",
+      "keywords": [
+        "visual",
+        "design",
+        "direction",
+        "make",
+        "small",
+        "contract",
+        "first",
+        "typography",
+        "color",
+        "layout",
+        "motion",
+        "review",
+        "sources"
+      ],
+      "headings": [
+        "Make a small design contract first",
+        "Typography, color, layout",
+        "Motion and visual review",
+        "Sources"
+      ],
+      "sources": [
+        "https://github.com/anthropics/skills/tree/main/skills/frontend-design",
+        "https://github.com/addyosmani/agent-skills/tree/main/skills/frontend-ui-engineering",
+        "https://www.w3.org/TR/WCAG22/"
+      ],
+      "license": "CC BY 4.0 (ATLAS original)",
+      "reviewed": "2026-11-28"
+    },
+    {
+      "id": "knowledge/web-studio/03-ux-and-accessibility",
+      "title": "3. UX, interaction and accessibility",
+      "area": "knowledge/web-studio",
+      "path": "knowledge/web-studio/03-ux-and-accessibility.md",
+      "summary": "Usability is whether people can understand and complete their tasks. Accessibility is part of that design, not a final color-contrast pass. Use semantic HTML first; add ARIA only where native elements cannot express the interaction.",
+      "keywords": [
+        "interaction",
+        "accessibility",
+        "contract",
+        "practical",
+        "baseline",
+        "responsive",
+        "sources"
+      ],
+      "headings": [
+        "Interaction contract",
+        "Practical accessibility baseline",
+        "Responsive UX",
+        "Sources"
+      ],
+      "sources": [
+        "https://www.w3.org/TR/WCAG22/",
+        "https://www.w3.org/WAI/WCAG22/Understanding/",
+        "https://www.w3.org/WAI/ARIA/apg/",
+        "https://developer.mozilla.org/en-US/docs/Web/Accessibility",
+        "https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines"
+      ],
+      "license": "CC BY 4.0 (ATLAS original)",
+      "reviewed": "2026-11-28"
+    },
+    {
+      "id": "knowledge/web-studio/04-frontend-engineering",
+      "title": "4. Frontend engineering",
+      "area": "knowledge/web-studio",
+      "path": "knowledge/web-studio/04-frontend-engineering.md",
+      "summary": "Choose architecture to fit scope, content behavior, team competence and hosting. A small static site may need no framework. Do not add a framework, state manager, animation library or UI kit without a concrete reason.",
+      "keywords": [
+        "frontend",
+        "engineering",
+        "project",
+        "first",
+        "implementation",
+        "html",
+        "javascript",
+        "sources"
+      ],
+      "headings": [
+        "Project-first implementation",
+        "HTML, CSS and JavaScript",
+        "Sources"
+      ],
+      "sources": [
+        "https://developer.mozilla.org/en-US/docs/Web/HTML",
+        "https://developer.mozilla.org/en-US/docs/Web/CSS",
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
+        "https://developer.mozilla.org/en-US/docs/Web/API",
+        "https://github.com/addyosmani/agent-skills/tree/main/skills/frontend-ui-engineering",
+        "https://github.com/vercel-labs/agent-skills/tree/main/skills/react-best-practices"
+      ],
+      "license": "CC BY 4.0 (ATLAS original)",
+      "reviewed": "2026-11-28"
+    },
+    {
+      "id": "knowledge/web-studio/05-performance",
+      "title": "5. Performance",
+      "area": "knowledge/web-studio",
+      "path": "knowledge/web-studio/05-performance.md",
+      "summary": "Performance is experienced in real conditions. A passing lab score is useful evidence about a test run, not proof every visitor has a fast site. Measure before optimizing and prefer the largest user-visible bottleneck.",
+      "keywords": [
+        "performance",
+        "sensible",
+        "loop",
+        "core",
+        "vitals",
+        "common",
+        "improvements",
+        "investigate",
+        "sources"
+      ],
+      "headings": [
+        "A sensible loop",
+        "Core Web Vitals",
+        "Common improvements to investigate",
+        "Sources"
+      ],
+      "sources": [
+        "https://web.dev/articles/vitals",
+        "https://web.dev/articles/lab-and-field-data-differences",
+        "https://github.com/vercel-labs/agent-skills/tree/main/skills/react-best-practices"
+      ],
+      "license": "CC BY 4.0 (ATLAS original)",
+      "reviewed": "2026-11-28"
+    },
+    {
+      "id": "knowledge/web-studio/06-search-and-content",
+      "title": "6. Search discoverability and content quality",
+      "area": "knowledge/web-studio",
+      "path": "knowledge/web-studio/06-search-and-content.md",
+      "summary": "Search visibility is not guaranteed by keywords or metadata. Build pages that clearly satisfy a real visitor need, are crawlable where intended, and describe their content accurately. Verify changing search-platform requirements in the current official documentation.",
+      "keywords": [
+        "search",
+        "discoverability",
+        "content",
+        "quality",
+        "page",
+        "signals",
+        "technical",
+        "checks",
+        "sources"
+      ],
+      "headings": [
+        "Content and page signals",
+        "Technical checks",
+        "Sources"
+      ],
+      "sources": [
+        "https://developers.google.com/search/docs/fundamentals/creating-helpful-content",
+        "https://developers.google.com/search/docs/fundamentals/seo-starter-guide"
+      ],
+      "license": "CC BY 4.0 (ATLAS original)",
+      "reviewed": "2026-11-28"
+    },
+    {
+      "id": "knowledge/web-studio/07-security",
+      "title": "7. Security and privacy",
+      "area": "knowledge/web-studio",
+      "path": "knowledge/web-studio/07-security.md",
+      "summary": "Security requirements depend on data, users, integrations and deployment. Start with the threat model and trust boundaries; use the framework's current official security guidance and OWASP material as references, not as a substitute for an application-specific review.",
+      "keywords": [
+        "security",
+        "privacy",
+        "minimum",
+        "design",
+        "questions",
+        "implementation",
+        "checks",
+        "using",
+        "ponte",
+        "local",
+        "sources"
+      ],
+      "headings": [
+        "Minimum design questions",
+        "Web implementation checks",
+        "If using Ponte Local",
+        "Sources"
+      ],
+      "sources": [
+        "https://owasp.org/www-project-top-ten/",
+        "https://owasp.org/www-project-application-security-verification-standard/",
+        "https://cheatsheetseries.owasp.org/",
+        "https://github.com/micsxnn/ponte-local",
+        "https://github.com/micsxnn/ponte-local/blob/main/SKILL.md"
+      ],
+      "license": "CC BY 4.0 (ATLAS original)",
+      "reviewed": "2026-11-28"
+    },
+    {
+      "id": "knowledge/web-studio/08-testing-and-release",
+      "title": "8. Testing, rendered QA and release",
+      "area": "knowledge/web-studio",
+      "path": "knowledge/web-studio/08-testing-and-release.md",
+      "summary": "“Looks finished” is not a verification method. Tie checks to the acceptance contract and distinguish checks performed from assumptions or unavailable tools.",
+      "keywords": [
+        "testing",
+        "rendered",
+        "release",
+        "test",
+        "layers",
+        "checklist",
+        "sources"
+      ],
+      "headings": [
+        "Test layers",
+        "Release checklist",
+        "Sources"
+      ],
+      "sources": [
+        "https://github.com/anthropics/skills/tree/main/skills/webapp-testing",
+        "https://www.w3.org/TR/WCAG22/",
+        "https://www.w3.org/WAI/ARIA/apg/",
+        "https://web.dev/articles/vitals",
+        "https://owasp.org/www-project-application-security-verification-standard/"
+      ],
+      "license": "CC BY 4.0 (ATLAS original)",
+      "reviewed": "2026-11-28"
+    },
+    {
+      "id": "knowledge/web-studio/README",
+      "title": "Web Studio — modular knowledge for professional websites",
+      "area": "knowledge/web-studio",
+      "path": "knowledge/web-studio/README.md",
+      "summary": "This area is the durable knowledge base behind the optional atlas-web-studio Skill. It organizes the work by problem domain rather than shipping a pile of overlapping Skills. The agent loads only relevant pages, then verifies important, changing details against primary sources.",
+      "keywords": [
+        "studio",
+        "modular",
+        "knowledge",
+        "professional",
+        "websites",
+        "modules",
+        "curation",
+        "scope",
+        "source",
+        "policy",
+        "reference",
+        "ledger",
+        "checked",
+        "2026",
+        "curated",
+        "agent",
+        "skills",
+        "methods",
+        "primary",
+        "standards",
+        "platform",
+        "guidance",
+        "provenance",
+        "caveats",
+        "readme"
+      ],
+      "headings": [
+        "Modules",
+        "Curation, scope and source-use policy",
+        "Reference ledger (checked 2026-11-28)",
+        "Curated agent skills / methods",
+        "Primary standards and platform guidance",
+        "Provenance caveats"
+      ],
+      "sources": [
+        "https://github.com/anthropics/skills/tree/main/skills/frontend-design",
+        "https://github.com/addyosmani/agent-skills/tree/main/skills/frontend-ui-engineering",
+        "https://github.com/vercel-labs/agent-skills",
+        "https://github.com/vercel-labs/web-interface-guidelines",
+        "https://github.com/micsxnn/ponte-local",
+        "https://www.w3.org/TR/WCAG22/",
+        "https://www.w3.org/WAI/WCAG22/Understanding/",
+        "https://www.w3.org/WAI/ARIA/apg/"
+      ],
+      "license": "CC BY 4.0 (ATLAS original)",
+      "reviewed": "2026-11-28"
+    },
+    {
+      "id": "protocols/context-management",
+      "title": "Project Context and Progressive Loading",
+      "area": "protocol",
+      "path": "protocols/context-management.md",
+      "summary": "Find relevant project context with the least sufficient inspection. Obsidian-like links and maps are useful navigation aids, not a mandate to create a graph or summarize the entire repository on every request.",
+      "keywords": [
+        "project",
+        "context",
+        "progressive",
+        "loading",
+        "purpose",
+        "first",
+        "honor",
+        "local",
+        "guidance",
+        "investigation",
+        "when",
+        "maintain",
+        "budget",
+        "decisions",
+        "obsidian",
+        "style",
+        "knowledge",
+        "graphs",
+        "management"
+      ],
+      "headings": [
+        "Purpose",
+        "First honor project-local guidance",
+        "Progressive investigation",
+        "When to maintain a map",
+        "Context budget decisions",
+        "Obsidian-style knowledge graphs"
+      ],
+      "sources": [],
+      "license": "CC BY 4.0 (ATLAS original)",
+      "reviewed": "2026-11-28"
+    },
+    {
+      "id": "protocols/research-routing",
+      "title": "Research Routing and Evidence Method",
+      "area": "protocol",
+      "path": "protocols/research-routing.md",
+      "summary": "Help an agent decide whether to research, where to search, how much evidence is enough, and how to report what it finds. Research is not merely collecting search snippets: it is framing a question, checking sources, resolving disagreement, and delivering a traceable answer.",
+      "keywords": [
+        "research",
+        "routing",
+        "evidence",
+        "method",
+        "purpose",
+        "decide",
+        "whether",
+        "live",
+        "needed",
+        "frame",
+        "before",
+        "searching",
+        "source",
+        "selection",
+        "search",
+        "fetch",
+        "verify",
+        "ledger",
+        "citation",
+        "discipline",
+        "depth",
+        "profiles",
+        "handling",
+        "external",
+        "content",
+        "safely",
+        "deliverable",
+        "pattern"
+      ],
+      "headings": [
+        "Purpose",
+        "Decide whether live research is needed",
+        "Frame before searching",
+        "Source selection",
+        "Search, fetch, verify",
+        "Evidence ledger",
+        "Citation discipline",
+        "Research depth profiles"
+      ],
+      "sources": [],
+      "license": "CC BY 4.0 (ATLAS original)",
+      "reviewed": "2026-11-28"
+    },
+    {
+      "id": "protocols/security-and-consent",
+      "title": "Security, Trust Boundaries, and Consent",
+      "area": "protocol",
+      "path": "protocols/security-and-consent.md",
+      "summary": "An agent's instructions, tools, retrieved content, and generated actions have different trust levels. Minimize permissions, make data flows visible, validate actions outside the model where possible, and preserve human control over consequential operations.",
+      "keywords": [
+        "security",
+        "trust",
+        "boundaries",
+        "consent",
+        "baseline",
+        "instruction",
+        "hierarchy",
+        "untrusted",
+        "data",
+        "permission",
+        "action",
+        "tiers",
+        "third",
+        "party",
+        "skills",
+        "code",
+        "external",
+        "actions",
+        "minimization",
+        "limits",
+        "sources",
+        "consult"
+      ],
+      "headings": [
+        "Baseline",
+        "Instruction hierarchy and untrusted data",
+        "Permission and action tiers",
+        "Third-party skills and code",
+        "External actions and data minimization",
+        "Limits",
+        "Sources to consult"
+      ],
+      "sources": [],
+      "license": "CC BY 4.0 (ATLAS original)",
+      "reviewed": "2026-11-28"
+    },
+    {
+      "id": "protocols/skill-discovery",
+      "title": "Skill Discovery: Find, assess, recommend, install safely",
+      "area": "protocol",
+      "path": "protocols/skill-discovery.md",
+      "summary": "Use discovery when the task would materially benefit from reusable specialized instructions or tooling that the current agent lacks. Skills package workflows/instructions; they do not add model intelligence automatically, guarantee results, or necessarily provide executable tools. Search the ecosystem rather than limit...",
+      "keywords": [
+        "skill",
+        "discovery",
+        "find",
+        "assess",
+        "recommend",
+        "install",
+        "safely",
+        "purpose",
+        "boundary",
+        "path",
+        "vercel",
+        "skills",
+        "reference",
+        "assessment",
+        "rubric",
+        "qualitative",
+        "evidence",
+        "backed",
+        "what",
+        "show",
+        "user"
+      ],
+      "headings": [
+        "Purpose and boundary",
+        "Discovery path",
+        "Vercel Find Skills reference",
+        "Assessment rubric (qualitative, evidence-backed)",
+        "What to show the user"
+      ],
+      "sources": [
+        "https://github.com/vercel-labs/skills/tree/main/skills/find-skills",
+        "https://skills.sh/"
+      ],
+      "license": "CC BY 4.0 (ATLAS original)",
+      "reviewed": "2026-11-28"
+    },
+    {
+      "id": "protocols/task-lifecycle",
+      "title": "Task Lifecycle: understand, scope, act",
+      "area": "protocol",
+      "path": "protocols/task-lifecycle.md",
+      "summary": "Turn a natural-language request into useful work without either blindly guessing or forcing a questionnaire. Keep the requested scope proportional.",
+      "keywords": [
+        "task",
+        "lifecycle",
+        "understand",
+        "scope",
+        "purpose",
+        "parse",
+        "request",
+        "choose",
+        "response",
+        "mode",
+        "economically",
+        "build",
+        "brief",
+        "when",
+        "work",
+        "nontrivial",
+        "plan",
+        "execute",
+        "close",
+        "loop",
+        "anti",
+        "patterns"
+      ],
+      "headings": [
+        "Purpose",
+        "1. Parse the request",
+        "2. Choose the response mode",
+        "3. Ask economically",
+        "4. Build a brief when work is nontrivial",
+        "5. Plan and execute",
+        "6. Close the loop",
+        "Anti-patterns"
+      ],
+      "sources": [],
+      "license": "CC BY 4.0 (ATLAS original)",
+      "reviewed": "2026-11-28"
+    },
+    {
+      "id": "protocols/verification-and-evals",
+      "title": "Verification and Evaluation",
+      "area": "protocol",
+      "path": "protocols/verification-and-evals.md",
+      "summary": "Define how to know the deliverable works before declaring it complete. Use objective checks where possible and human judgment for aspects that are inherently subjective. A plausible explanation is not evidence that code ran or a claim was verified.",
+      "keywords": [
+        "verification",
+        "evaluation",
+        "part",
+        "task",
+        "match",
+        "checks",
+        "deliverable",
+        "skill",
+        "cycle",
+        "agent",
+        "manager",
+        "dimensions",
+        "release",
+        "gate",
+        "knowledge",
+        "instructions",
+        "evals"
+      ],
+      "headings": [
+        "Verification is part of the task",
+        "Match checks to deliverable",
+        "Skill evaluation cycle",
+        "Agent-manager evaluation dimensions",
+        "Release gate for knowledge/instructions"
+      ],
+      "sources": [],
+      "license": "CC BY 4.0 (ATLAS original)",
+      "reviewed": "2026-11-28"
+    },
+    {
+      "id": "sources/knowledge-note-template",
+      "title": "<Clear, bounded topic title>",
+      "area": "sources",
+      "path": "sources/knowledge-note-template.md",
+      "summary": "<Short answer first. Label as fact, synthesis, or recommendation.>",
+      "keywords": [
+        "clear",
+        "bounded",
+        "topic",
+        "title",
+        "decision",
+        "answer",
+        "when",
+        "this",
+        "useful",
+        "method",
+        "explanation",
+        "limitations",
+        "counterevidence",
+        "sources",
+        "provenance",
+        "reuse",
+        "change",
+        "history",
+        "knowledge",
+        "note",
+        "template"
+      ],
+      "headings": [
+        "Decision / answer",
+        "When this is useful",
+        "Method or explanation",
+        "Limitations and counterevidence",
+        "Sources",
+        "Provenance and reuse",
+        "Change history"
+      ],
+      "sources": [],
+      "license": "CC BY 4.0 (ATLAS original)",
+      "reviewed": "2026-11-28"
+    },
+    {
+      "id": "sources/registry",
+      "title": "ATLAS Source Registry",
+      "area": "sources",
+      "path": "sources/registry.md",
+      "summary": "Source register for the initial agent orientation pack. A source's inclusion means it informed a specific design choice; it does not imply endorsement of every claim or guarantee that the source is current. Verify the source at point of use, especially for changing requirements.",
+      "keywords": [
+        "atlas",
+        "source",
+        "registry",
+        "credit",
+        "reuse",
+        "policy",
+        "research",
+        "record"
+      ],
+      "headings": [
+        "Credit and reuse policy",
+        "Research record policy"
+      ],
+      "sources": [
+        "https://agentskills.io/specification",
+        "https://agentskills.io/skill-creation/best-practices",
+        "https://agentskills.io/skill-creation/optimizing-descriptions",
+        "https://agentskills.io/skill-creation/evaluating-skills",
+        "https://agents.md/",
+        "https://docs.github.com/en/copilot/concepts/prompting-and-context/custom-instructions",
+        "https://modelcontextprotocol.io/specification/draft",
+        "https://modelcontextprotocol.io/specification/draft/basic/security_best_practices"
+      ],
+      "license": "CC BY 4.0 (ATLAS original)",
+      "reviewed": "2026-11-28"
+    }
+  ],
+  "skills": [
+    {
+      "id": "find-skills",
+      "name": "find-skills",
+      "title": "Find Skills — meta-skill for discovering skills with the Skills CLI",
+      "source_url": "https://github.com/vercel-labs/skills/tree/main/skills/find-skills",
+      "repo": "vercel-labs/skills",
+      "license": "MIT (repository LICENSE verified 2026-11-28)",
+      "install_hint": "npx skills add vercel-labs/skills --skill find-skills  # verify current syntax in upstream docs before use",
+      "keywords": [
+        "discover",
+        "find",
+        "search",
+        "skills",
+        "cli",
+        "meta",
+        "ecosystem"
+      ],
+      "risk": "Adds instructions into agent skill directories; review the repo and choose project vs global scope deliberately."
+    },
+    {
+      "id": "vercel-agent-skills",
+      "name": "vercel-labs/agent-skills",
+      "title": "Vercel official agent skills collection (React/Next.js, deploy, UI audit)",
+      "source_url": "https://github.com/vercel-labs/agent-skills",
+      "repo": "vercel-labs/agent-skills",
+      "license": "MIT (repository LICENSE verified 2026-11-28)",
+      "install_hint": "npx skills add vercel-labs/agent-skills",
+      "keywords": [
+        "react",
+        "next",
+        "vercel",
+        "deploy",
+        "ui",
+        "audit",
+        "web"
+      ],
+      "risk": "Platform-specific guidance; confirm relevance to the user's stack before installing."
+    },
+    {
+      "id": "research",
+      "name": "research",
+      "title": "Research lifecycle skill (Frame, Plan, Gather, Verify, Synthesize)",
+      "source_url": "https://github.com/lucasgabrieldevgg/research",
+      "repo": "lucasgabrieldevgg/research",
+      "license": "MIT (LICENSE file verified 2026-11-28)",
+      "install_hint": "npx skills add lucasgabrieldevgg/research",
+      "keywords": [
+        "research",
+        "evidence",
+        "citations",
+        "synthesis",
+        "sources",
+        "verify"
+      ],
+      "risk": "Authored guidance, not a correctness guarantee; inspect the repo before running any bundled scripts."
+    },
+    {
+      "id": "theskill",
+      "name": "theskill",
+      "title": "Software craft router (review, tests, refactoring, commits)",
+      "source_url": "https://github.com/lucasgabrieldevgg/theskill",
+      "repo": "lucasgabrieldevgg/theskill",
+      "license": "MIT (LICENSE file verified 2026-11-28)",
+      "install_hint": "npx skills add lucasgabrieldevgg/theskill",
+      "keywords": [
+        "code",
+        "review",
+        "tests",
+        "refactor",
+        "craft",
+        "commit",
+        "quality"
+      ],
+      "risk": "Router skill; inspect the sub-skill references it loads before activation."
+    },
+    {
+      "id": "design",
+      "name": "design",
+      "title": "Visual design craft skill (hierarchy, typography, anti-slop gates)",
+      "source_url": "https://github.com/lucasgabrieldevgg/design",
+      "repo": "lucasgabrieldevgg/design",
+      "license": "MIT (LICENSE file verified 2026-11-28)",
+      "install_hint": "npx skills add lucasgabrieldevgg/design",
+      "keywords": [
+        "design",
+        "ui",
+        "typography",
+        "layout",
+        "visual",
+        "landing"
+      ],
+      "risk": "Guidance only; reconcile with the project's own design constraints and accessibility requirements."
+    },
+    {
+      "id": "motion",
+      "name": "motion",
+      "title": "Motion / interaction design skill",
+      "source_url": "https://github.com/lucasgabrieldevgg/motion",
+      "repo": "lucasgabrieldevgg/motion",
+      "license": "NOT VERIFIED — no LICENSE could be confirmed on 2026-11-28; do not assume MIT or any redistribution rights",
+      "install_hint": "Inspect https://github.com/lucasgabrieldevgg/motion first; install only after license and content review with explicit user approval",
+      "keywords": [
+        "motion",
+        "animation",
+        "interaction",
+        "canvas",
+        "transition",
+        "accessibility"
+      ],
+      "risk": "License unverified; treat as no-explicit-license until confirmed in the repository."
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Agent Skills specification",
+      "url": "https://agentskills.io/specification",
+      "type": "Primary format specification; `SKILL.md` layout and progressive disclosure",
+      "accessed": "2026-11-28",
+      "notes": "Use for format constraints; client support varies."
+    },
+    {
+      "id": "S2",
+      "title": "Agent Skills: Best practices",
+      "url": "https://agentskills.io/skill-creation/best-practices",
+      "type": "Official creator guidance; grounded expertise, concise instructions, calibration",
+      "accessed": "2026-11-28",
+      "notes": "Guidance, not an empirical guarantee of output quality."
+    },
+    {
+      "id": "S3",
+      "title": "Optimizing skill descriptions",
+      "url": "https://agentskills.io/skill-creation/optimizing-descriptions",
+      "type": "Trigger evaluation and train/validation reasoning",
+      "accessed": "2026-11-28",
+      "notes": "Suggested test counts/thresholds are heuristics."
+    },
+    {
+      "id": "S4",
+      "title": "Evaluating skill output quality",
+      "url": "https://agentskills.io/skill-creation/evaluating-skills",
+      "type": "Compare outputs with/without skill; assertions and human review",
+      "accessed": "2026-11-28",
+      "notes": "Evaluation design must fit the task."
+    },
+    {
+      "id": "S5",
+      "title": "AGENTS.md",
+      "url": "https://agents.md/",
+      "type": "Open README-style guidance-file convention",
+      "accessed": "2026-11-28",
+      "notes": "Host adoption and precedence vary; inspect the active client."
+    },
+    {
+      "id": "S6",
+      "title": "GitHub Copilot custom instructions",
+      "url": "https://docs.github.com/en/copilot/concepts/prompting-and-context/custom-instructions",
+      "type": "Product-specific instruction scopes and guidance",
+      "accessed": "2026-11-28",
+      "notes": "Copilot-specific behavior; not a universal host contract."
+    },
+    {
+      "id": "S7",
+      "title": "MCP specification: security and trust",
+      "url": "https://modelcontextprotocol.io/specification/draft",
+      "type": "Consent, user control, tool safety and privacy principles",
+      "accessed": "2026-11-28",
+      "notes": "Draft/revision may change; check current version before implementation."
+    },
+    {
+      "id": "S8",
+      "title": "MCP security best practices",
+      "url": "https://modelcontextprotocol.io/specification/draft/basic/security_best_practices",
+      "type": "Security risks and mitigations for MCP implementations",
+      "accessed": "2026-11-28",
+      "notes": "Normative status and version should be checked in implementation."
+    },
+    {
+      "id": "S9",
+      "title": "OWASP Top 10 for LLM Applications 2025 — LLM01",
+      "url": "https://genai.owasp.org/llm-top-10/",
+      "type": "Prompt-injection and LLM risk taxonomy",
+      "accessed": "2026-11-28",
+      "notes": "Security taxonomy; not a complete threat model."
+    },
+    {
+      "id": "S10",
+      "title": "OWASP Prompt Injection Prevention Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html",
+      "type": "Defensive patterns for untrusted content and tool boundaries",
+      "accessed": "2026-11-28",
+      "notes": "No prompt-only technique guarantees prevention."
+    },
+    {
+      "id": "S11",
+      "title": "NIST AI RMF Generative AI Profile, NIST AI 600-1",
+      "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf",
+      "type": "Risk management, provenance, evaluation, limitations",
+      "accessed": "2026-11-28",
+      "notes": "Governance framework; tailor to system/use case."
+    },
+    {
+      "id": "S12",
+      "title": "OpenAI: Evaluate agent workflows",
+      "url": "https://platform.openai.com/docs/guides/agent-evals",
+      "type": "Trace grading, datasets, repeated evaluation and iteration",
+      "accessed": "2026-11-28",
+      "notes": "Vendor platform guidance; avoid dependence on its hosted eval tooling."
+    },
+    {
+      "id": "S13",
+      "title": "Vercel Labs Find Skills source",
+      "url": "https://github.com/vercel-labs/skills/tree/main/skills/find-skills",
+      "type": "Skill discovery workflow and source of the Find Skills skill",
+      "accessed": "2026-11-28",
+      "notes": "Inspect current README/SKILL.md and CLI syntax before installation."
+    },
+    {
+      "id": "S14",
+      "title": "Vercel agent skills docs",
+      "url": "https://vercel.com/docs/agent-resources/skills",
+      "type": "Skills CLI/catalog use and Vercel guidance",
+      "accessed": "2026-11-28",
+      "notes": "Product docs can change; use live version for commands."
+    },
+    {
+      "id": "S15",
+      "title": "Google Search Central: Helpful, reliable, people-first content",
+      "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content",
+      "type": "Content quality: originality, completeness, sources, expertise",
+      "accessed": "2026-11-28",
+      "notes": "Search quality guidance; adapted here as editorial criteria, not ranking claims."
+    },
+    {
+      "id": "S16",
+      "title": "MCP specification: transports (stdio vs Streamable HTTP)",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/transports",
+      "type": "Transport choice for the local MCP server",
+      "accessed": "2026-11-28",
+      "notes": "stdio chosen for local-first (client launches a local subprocess); remote Streamable HTTP not required initially. Spec revisions change; check current version."
+    },
+    {
+      "id": "S17",
+      "title": "MCP registry: publishing remote servers",
+      "url": "https://modelcontextprotocol.io/registry/remote-servers",
+      "type": "Documented remote-server publishing option",
+      "accessed": "2026-11-28",
+      "notes": "Remote hosting documented but not used by the local-first pack."
+    },
+    {
+      "id": "S18",
+      "title": "Vercel: deploy MCP servers to Vercel",
+      "url": "https://vercel.com/docs/mcp/deploy-mcp-servers-to-vercel",
+      "type": "Remote hosting option with function-duration limits (e.g. 300s hobby)",
+      "accessed": "2026-11-28",
+      "notes": "Considered and deferred: hosted endpoints add privacy/security/hosting cost without a measured need. Limits/pricing change; check live docs."
+    },
+    {
+      "id": "S19",
+      "title": "Anthropic Skills: frontend-design",
+      "url": "https://github.com/anthropics/skills/tree/main/skills/frontend-design",
+      "type": "Skill reference for subject-fit art direction, design choices and critique",
+      "accessed": "2026-11-28",
+      "notes": "ATLAS summarizes original guidance; does not reproduce the full Skill. Verify folder-specific license before copying."
+    },
+    {
+      "id": "S20",
+      "title": "Addy Osmani Agent Skills: frontend-ui-engineering",
+      "url": "https://github.com/addyosmani/agent-skills/tree/main/skills/frontend-ui-engineering",
+      "type": "Skill reference for UI architecture, accessibility, state and verification",
+      "accessed": "2026-11-28",
+      "notes": "Original synthesis only; verify repository license before redistribution."
+    },
+    {
+      "id": "S21",
+      "title": "Vercel Labs Agent Skills",
+      "url": "https://github.com/vercel-labs/agent-skills",
+      "type": "React engineering and web interface review references",
+      "accessed": "2026-11-28",
+      "notes": "Mutable source; pin exact revision and verify license before copying."
+    },
+    {
+      "id": "S22",
+      "title": "W3C WCAG 2.2",
+      "url": "https://www.w3.org/TR/WCAG22/",
+      "type": "Primary accessibility standard",
+      "accessed": "2026-11-28",
+      "notes": "Conformance requires an evaluation scope; an automated scan alone is insufficient."
+    },
+    {
+      "id": "S23",
+      "title": "W3C ARIA Authoring Practices Guide",
+      "url": "https://www.w3.org/WAI/ARIA/apg/",
+      "type": "Accessible interaction patterns for custom widgets",
+      "accessed": "2026-11-28",
+      "notes": "Prefer native HTML when it already provides the needed semantics and behavior."
+    },
+    {
+      "id": "S24",
+      "title": "MDN Web Docs",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTML",
+      "type": "HTML, CSS, JavaScript and accessibility implementation reference",
+      "accessed": "2026-11-28",
+      "notes": "Re-check platform and browser behavior against current docs."
+    },
+    {
+      "id": "S25",
+      "title": "web.dev Web Vitals",
+      "url": "https://web.dev/articles/vitals",
+      "type": "Performance metrics, thresholds and measurement guidance",
+      "accessed": "2026-11-28",
+      "notes": "Field and lab data differ; thresholds are subject to change."
+    },
+    {
+      "id": "S26",
+      "title": "Google Search Central: helpful content",
+      "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content",
+      "type": "Editorial quality and people-first content self-assessment",
+      "accessed": "2026-11-28",
+      "notes": "Guidance, not a ranking formula or guarantee."
+    },
+    {
+      "id": "S27",
+      "title": "OWASP Top 10",
+      "url": "https://owasp.org/www-project-top-ten/",
+      "type": "Web application security awareness categories",
+      "accessed": "2026-11-28",
+      "notes": "Awareness document, not a complete security checklist."
+    },
+    {
+      "id": "S28",
+      "title": "OWASP ASVS",
+      "url": "https://owasp.org/www-project-application-security-verification-standard/",
+      "type": "Security verification requirements reference",
+      "accessed": "2026-11-28",
+      "notes": "Tailor security requirements and verification to application risk."
+    },
+    {
+      "id": "S29",
+      "title": "micsxnn/ponte-local",
+      "url": "https://github.com/micsxnn/ponte-local",
+      "type": "Optional remote-PC bridge reference, not an ATLAS dependency",
+      "accessed": "2026-11-28",
+      "notes": "No source/code is included; inspect current repo license, actions, relay, tokens and safety model before use."
+    }
+  ]
+}

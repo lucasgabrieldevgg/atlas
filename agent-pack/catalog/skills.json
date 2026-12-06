@@ -1,0 +1,72 @@
+{
+  "catalog_version": "2026-11-28",
+  "policy": "Discovery aid only. ATLAS does not install, execute, or endorse third-party skills. Before installing anything, open the original repository, verify its license and any bundled scripts, and obtain explicit user approval. Install counts and catalog rankings are not proof of quality or safety.",
+  "skills": [
+    {
+      "id": "find-skills",
+      "name": "find-skills",
+      "title": "Find Skills — meta-skill for discovering skills with the Skills CLI",
+      "source_url": "https://github.com/vercel-labs/skills/tree/main/skills/find-skills",
+      "repo": "vercel-labs/skills",
+      "license": "MIT (repository LICENSE verified 2026-11-28)",
+      "install_hint": "npx skills add vercel-labs/skills --skill find-skills  # verify current syntax in upstream docs before use",
+      "keywords": ["discover", "find", "search", "skills", "cli", "meta", "ecosystem"],
+      "risk": "Adds instructions into agent skill directories; review the repo and choose project vs global scope deliberately."
+    },
+    {
+      "id": "vercel-agent-skills",
+      "name": "vercel-labs/agent-skills",
+      "title": "Vercel official agent skills collection (React/Next.js, deploy, UI audit)",
+      "source_url": "https://github.com/vercel-labs/agent-skills",
+      "repo": "vercel-labs/agent-skills",
+      "license": "MIT (repository LICENSE verified 2026-11-28)",
+      "install_hint": "npx skills add vercel-labs/agent-skills",
+      "keywords": ["react", "next", "vercel", "deploy", "ui", "audit", "web"],
+      "risk": "Platform-specific guidance; confirm relevance to the user's stack before installing."
+    },
+    {
+      "id": "research",
+      "name": "research",
+      "title": "Research lifecycle skill (Frame, Plan, Gather, Verify, Synthesize)",
+      "source_url": "https://github.com/lucasgabrieldevgg/research",
+      "repo": "lucasgabrieldevgg/research",
+      "license": "MIT (LICENSE file verified 2026-11-28)",
+      "install_hint": "npx skills add lucasgabrieldevgg/research",
+      "keywords": ["research", "evidence", "citations", "synthesis", "sources", "verify"],
+      "risk": "Authored guidance, not a correctness guarantee; inspect the repo before running any bundled scripts."
+    },
+    {
+      "id": "theskill",
+      "name": "theskill",
+      "title": "Software craft router (review, tests, refactoring, commits)",
+      "source_url": "https://github.com/lucasgabrieldevgg/theskill",
+      "repo": "lucasgabrieldevgg/theskill",
+      "license": "MIT (LICENSE file verified 2026-11-28)",
+      "install_hint": "npx skills add lucasgabrieldevgg/theskill",
+      "keywords": ["code", "review", "tests", "refactor", "craft", "commit", "quality"],
+      "risk": "Router skill; inspect the sub-skill references it loads before activation."
+    },
+    {
+      "id": "design",
+      "name": "design",
+      "title": "Visual design craft skill (hierarchy, typography, anti-slop gates)",
+      "source_url": "https://github.com/lucasgabrieldevgg/design",
+      "repo": "lucasgabrieldevgg/design",
+      "license": "MIT (LICENSE file verified 2026-11-28)",
+      "install_hint": "npx skills add lucasgabrieldevgg/design",
+      "keywords": ["design", "ui", "typography", "layout", "visual", "landing"],
+      "risk": "Guidance only; reconcile with the project's own design constraints and accessibility requirements."
+    },
+    {
+      "id": "motion",
+      "name": "motion",
+      "title": "Motion / interaction design skill",
+      "source_url": "https://github.com/lucasgabrieldevgg/motion",
+      "repo": "lucasgabrieldevgg/motion",
+      "license": "NOT VERIFIED — no LICENSE could be confirmed on 2026-11-28; do not assume MIT or any redistribution rights",
+      "install_hint": "Inspect https://github.com/lucasgabrieldevgg/motion first; install only after license and content review with explicit user approval",
+      "keywords": ["motion", "animation", "interaction", "canvas", "transition", "accessibility"],
+      "risk": "License unverified; treat as no-explicit-license until confirmed in the repository."
+    }
+  ]
+}

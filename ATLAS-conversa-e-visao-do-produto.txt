@@ -1,0 +1,102 @@
+ATLAS — EXPORTAÇÃO DA IDEIA E DAS DECISÕES
+Data da exportação: 28/11/2026
+
+PROPÓSITO
+
+ATLAS é uma biblioteca de conhecimento e orientação para agentes de IA que o usuário já utiliza. Não é chatbot, não substitui o agente e não promete eliminar erros ou melhorar resultados por uma porcentagem sem avaliação. A ideia central é orientar o agente sobre quando buscar conhecimento, onde encontrar fontes confiáveis, como usar ferramentas autorizadas e como verificar o trabalho.
+
+PRINCÍPIOS DE PRODUTO
+
+- Prioridade inicial: agentes rodando no PC do usuário.
+- Não exigir serviço online para a experiência local principal.
+- Distinguir claramente quatro camadas:
+  1. Pack: arquivos portáveis com conhecimento, instruções e índice.
+  2. Runtime/app local: pesquisa e recuperação de conhecimento no computador onde roda.
+  3. MCP: adaptador/protocolo para que um cliente compatível chame ferramentas do runtime; não é o app inteiro.
+  4. Skill opcional: instrução curta que orienta o agente sobre quando e como consultar ATLAS; não é a biblioteca nem o runtime.
+- Compatibilidade varia por plataforma. Ter MCP não garante comportamento universal nem instalação pronta.
+- Segurança proporcional: leitura como padrão, consentimento para ações consequenciais, terceiros examinados antes de executar, sem afirmar eficácia ainda não medida.
+- Não tornar Supabase ou outro banco uma dependência sem necessidade demonstrada.
+
+RUNTIME LOCAL E MCP
+
+O pack existente possui conteúdo Markdown, índice, CLI Python (stdlib) e servidor MCP local por stdio. O servidor MCP é somente de leitura e expõe ferramentas de busca/leitura. O cliente inicia o servidor como um processo local. Isso funciona apenas quando o host tem permissão e capacidade de iniciar esse processo e ler os arquivos locais.
+
+O MCP local atual não é um serviço remoto, não é chatbot e não se atualiza sozinho. A configuração anteriormente gerada pela CLI continha caminho absoluto deste ambiente (/home/user/...), portanto não deve ser distribuída sem correção de portabilidade e testes.
+
+CLIENTES E STATUS
+
+O planejamento incluiu Claude Code, Codex, Cursor, Claude Desktop, VS Code/GitHub Copilot, Gemini CLI, Cline, Windsurf/Cascade e Roo Code como alvos candidatos, além de superfícies web específicas. A documentação dos clientes indica opções MCP em certos produtos e versões, mas o ATLAS não foi validado em todos eles.
+
+Decisão explícita: todas as integrações devem ficar marcadas DEMO até haver testes reproduzíveis por produto, versão, sistema operacional, plano/conta, transporte e percurso de instalação. A matriz de demonstração fica em:
+agent-pack/knowledge/agent-systems/platform-support-demo.md
+
+AGENTES WEB, SANDBOX E SERVIÇO REMOTO
+
+- Um agente web cuja execução ocorre na nuvem não pode acessar diretamente os arquivos do PC via stdio.
+- A superfície web pode precisar de endpoint MCP remoto HTTPS autenticado, se o host aceitar essa integração; cada plataforma tem requisitos e limitações próprios.
+- Um agente em sandbox pode consultar uma cópia do pack explicitamente colocada dentro do seu ambiente, ou usar um serviço remoto autorizado. A cópia no sandbox é snapshot, não acesso vivo ao computador do usuário.
+- A conexão remota exigiria projeto separado: transporte MCP remoto (Streamable HTTP), autenticação, autorização, privacidade, TLS, limites de uso, monitoramento e implantação segura. Nenhum endpoint remoto foi implementado ou publicado.
+- Firebase pode hospedar o site estático. Para backend remoto, Cloud Run é uma alternativa a considerar; Cloud Functions for Firebase também pode ser avaliada, porém exige plano Blaze/faturamento habilitado para esse uso. Franquias sem custo não são garantia de custo zero: ultrapassá-las pode gerar cobrança. A sugestão de arquitetura discutida foi Firebase Hosting para o site e Cloud Run para backend, sem Firestore inicialmente, porque o conteúdo é majoritariamente estático. Isso é recomendação, não decisão/implantação aprovada.
+
+PONTE LOCAL (TERCEIRO)
+
+Foi localizada a ponte-local de micsxnn no GitHub: https://github.com/micsxnn/ponte-local
+
+O projeto pode conectar um agente remoto ao agente local do usuário via relay e oferece ações para arquivos e comandos de sistema. É separado do ATLAS e não é necessário para criar sites. Trata-se de acesso remoto ao PC e, portanto, de uma fronteira de confiança importante. Usar apenas se o usuário pedir explicitamente; ler instruções e código atuais, explicar fluxo de dados, permissões e consequências, não iniciar o agente do PC na VM do modelo e nunca habilitar modo irrestrito sem decisão expressa e informada do usuário. ATLAS não inclui código da ponte.
+
+O QUE O ATLAS CLI FAZ
+
+O CLI não é agente, chatbot ou modelo. Ele recupera informação local do pack para uma pessoa ou agente:
+- list: lista entradas de conhecimento, opcionalmente filtradas por área.
+- search "termos": busca textual ordenada no índice local; não é busca semântica por embeddings.
+- read <id-ou-caminho>: mostra o Markdown completo de uma entrada.
+- skills find <termos>: pesquisa catálogo de Skills externas; não instala nem executa.
+- skills list: lista esse catálogo.
+- sources: lista as fontes registradas; não implica que foram verificadas ao vivo naquela execução.
+- verify: verifica estrutura do pack, índice, catálogo e compilação; não testa host real.
+- mcp-config: imprime configuração para cadastrar servidor stdio; não configura automaticamente o host.
+- version: informa versão e data do snapshot.
+
+Esses comandos aceitam --json. O CLI é somente de leitura, depende dos arquivos locais, e não envia conteúdo para um backend.
+
+WEB STUDIO: CONHECIMENTO PARA SITES PROFISSIONAIS
+
+Foi criado um sistema modular para o agente planejar, criar e verificar sites. Em vez de instalar uma pilha de Skills redundantes, o agente usa um roteador curto e carrega apenas os módulos pertinentes:
+1. Produto, público e conteúdo.
+2. Direção visual e design.
+3. UX, interação e acessibilidade.
+4. Engenharia frontend.
+5. Performance.
+6. Busca e qualidade de conteúdo.
+7. Segurança e privacidade.
+8. Testes e publicação.
+
+O fluxo recomendado: compreender público/objetivo/restrições e critérios de pronto; inspecionar o projeto de forma seletiva; definir direção visual; escolher a implementação mínima adequada; construir em fatias; verificar responsividade, acessibilidade, funcionamento e segurança; entregar com evidências e limitações claras.
+
+A curadoria foi inspirada por referências de Anthropic (frontend-design), Addy Osmani (frontend-ui-engineering), Vercel Labs (Agent Skills e interface guidelines), W3C/WCAG/APG, MDN, web.dev, Google Search Central e OWASP. Não se copiou o conteúdo integral das Skills de terceiros. O material ATLAS é uma síntese original, com créditos e links. Licenças precisam ser verificadas por repositório e arquivo antes de redistribuir código/texto upstream.
+
+ARQUIVOS PRINCIPAIS NO WORKSPACE
+
+- /home/user/index.html — site ATLAS; recebeu a seção Web Studio e links de créditos/módulos.
+- /home/user/agent-pack/.agents/skills/atlas-web-studio/SKILL.md — skill roteadora para trabalho web.
+- /home/user/agent-pack/knowledge/web-studio/README.md — mapa e política de curadoria/fontes.
+- /home/user/agent-pack/knowledge/web-studio/01-product-and-content.md
+- /home/user/agent-pack/knowledge/web-studio/02-visual-design.md
+- /home/user/agent-pack/knowledge/web-studio/03-ux-and-accessibility.md
+- /home/user/agent-pack/knowledge/web-studio/04-frontend-engineering.md
+- /home/user/agent-pack/knowledge/web-studio/05-performance.md
+- /home/user/agent-pack/knowledge/web-studio/06-search-and-content.md
+- /home/user/agent-pack/knowledge/web-studio/07-security.md
+- /home/user/agent-pack/knowledge/web-studio/08-testing-and-release.md
+- /home/user/agent-pack/knowledge/agent-systems/platform-support-demo.md — matriz DEMO de clientes e limitações.
+- /home/user/agent-pack/sources/registry.md — registro de fontes e proveniência.
+- /home/user/agent-pack.zip — pacote reconstruído.
+
+ESTADO AO EXPORTAR
+
+- Pack: versão 0.3.0.
+- Foram executados scripts de geração do índice e do ZIP.
+- Validação do pack passou; `atlas.py verify` passou; a busca CLI encontrou notas Web Studio; o HTML foi aceito pelo parser.
+- Essas verificações são estruturais. Não equivalem a teste real de uso em todos os agentes, nem certificação de acessibilidade, segurança, performance ou resultados.
+- Próximos passos possíveis: corrigir portabilidade do comando mcp-config; executar testes E2E locais em clientes selecionados; escolher se/quando implementar backend remoto; avaliar a Skill Web Studio com tarefas reais; manter fontes e licenças atualizadas.

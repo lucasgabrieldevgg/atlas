@@ -1,0 +1,43 @@
+# ATLAS Source Registry
+
+Source register for the initial agent orientation pack. A source's inclusion means it informed a specific design choice; it does not imply endorsement of every claim or guarantee that the source is current. Verify the source at point of use, especially for changing requirements.
+
+| ID | Source | Type / use | Accessed | Notes / limits |
+|---|---|---|---|---|
+| S1 | [Agent Skills specification](https://agentskills.io/specification) | Primary format specification; `SKILL.md` layout and progressive disclosure | 2026-11-28 | Use for format constraints; client support varies. |
+| S2 | [Agent Skills: Best practices](https://agentskills.io/skill-creation/best-practices) | Official creator guidance; grounded expertise, concise instructions, calibration | 2026-11-28 | Guidance, not an empirical guarantee of output quality. |
+| S3 | [Optimizing skill descriptions](https://agentskills.io/skill-creation/optimizing-descriptions) | Trigger evaluation and train/validation reasoning | 2026-11-28 | Suggested test counts/thresholds are heuristics. |
+| S4 | [Evaluating skill output quality](https://agentskills.io/skill-creation/evaluating-skills) | Compare outputs with/without skill; assertions and human review | 2026-11-28 | Evaluation design must fit the task. |
+| S5 | [AGENTS.md](https://agents.md/) | Open README-style guidance-file convention | 2026-11-28 | Host adoption and precedence vary; inspect the active client. |
+| S6 | [GitHub Copilot custom instructions](https://docs.github.com/en/copilot/concepts/prompting-and-context/custom-instructions) | Product-specific instruction scopes and guidance | 2026-11-28 | Copilot-specific behavior; not a universal host contract. |
+| S7 | [MCP specification: security and trust](https://modelcontextprotocol.io/specification/draft) | Consent, user control, tool safety and privacy principles | 2026-11-28 | Draft/revision may change; check current version before implementation. |
+| S8 | [MCP security best practices](https://modelcontextprotocol.io/specification/draft/basic/security_best_practices) | Security risks and mitigations for MCP implementations | 2026-11-28 | Normative status and version should be checked in implementation. |
+| S9 | [OWASP Top 10 for LLM Applications 2025 — LLM01](https://genai.owasp.org/llm-top-10/) | Prompt-injection and LLM risk taxonomy | 2026-11-28 | Security taxonomy; not a complete threat model. |
+| S10 | [OWASP Prompt Injection Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html) | Defensive patterns for untrusted content and tool boundaries | 2026-11-28 | No prompt-only technique guarantees prevention. |
+| S11 | [NIST AI RMF Generative AI Profile, NIST AI 600-1](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf) | Risk management, provenance, evaluation, limitations | 2026-11-28 | Governance framework; tailor to system/use case. |
+| S12 | [OpenAI: Evaluate agent workflows](https://platform.openai.com/docs/guides/agent-evals) | Trace grading, datasets, repeated evaluation and iteration | 2026-11-28 | Vendor platform guidance; avoid dependence on its hosted eval tooling. |
+| S13 | [Vercel Labs Find Skills source](https://github.com/vercel-labs/skills/tree/main/skills/find-skills) | Skill discovery workflow and source of the Find Skills skill | 2026-11-28 | Inspect current README/SKILL.md and CLI syntax before installation. |
+| S14 | [Vercel agent skills docs](https://vercel.com/docs/agent-resources/skills) | Skills CLI/catalog use and Vercel guidance | 2026-11-28 | Product docs can change; use live version for commands. |
+| S15 | [Google Search Central: Helpful, reliable, people-first content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content) | Content quality: originality, completeness, sources, expertise | 2026-11-28 | Search quality guidance; adapted here as editorial criteria, not ranking claims. |
+| S16 | [MCP specification: transports (stdio vs Streamable HTTP)](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports) | Transport choice for the local MCP server | 2026-11-28 | stdio chosen for local-first (client launches a local subprocess); remote Streamable HTTP not required initially. Spec revisions change; check current version. |
+| S17 | [MCP registry: publishing remote servers](https://modelcontextprotocol.io/registry/remote-servers) | Documented remote-server publishing option | 2026-11-28 | Remote hosting documented but not used by the local-first pack. |
+| S18 | [Vercel: deploy MCP servers to Vercel](https://vercel.com/docs/mcp/deploy-mcp-servers-to-vercel) | Remote hosting option with function-duration limits (e.g. 300s hobby) | 2026-11-28 | Considered and deferred: hosted endpoints add privacy/security/hosting cost without a measured need. Limits/pricing change; check live docs. |
+| S19 | [Anthropic Skills: frontend-design](https://github.com/anthropics/skills/tree/main/skills/frontend-design) | Skill reference for subject-fit art direction, design choices and critique | 2026-11-28 | ATLAS summarizes original guidance; does not reproduce the full Skill. Verify folder-specific license before copying. |
+| S20 | [Addy Osmani Agent Skills: frontend-ui-engineering](https://github.com/addyosmani/agent-skills/tree/main/skills/frontend-ui-engineering) | Skill reference for UI architecture, accessibility, state and verification | 2026-11-28 | Original synthesis only; verify repository license before redistribution. |
+| S21 | [Vercel Labs Agent Skills](https://github.com/vercel-labs/agent-skills) | React engineering and web interface review references | 2026-11-28 | Mutable source; pin exact revision and verify license before copying. |
+| S22 | [W3C WCAG 2.2](https://www.w3.org/TR/WCAG22/) | Primary accessibility standard | 2026-11-28 | Conformance requires an evaluation scope; an automated scan alone is insufficient. |
+| S23 | [W3C ARIA Authoring Practices Guide](https://www.w3.org/WAI/ARIA/apg/) | Accessible interaction patterns for custom widgets | 2026-11-28 | Prefer native HTML when it already provides the needed semantics and behavior. |
+| S24 | [MDN Web Docs](https://developer.mozilla.org/en-US/docs/Web/HTML) | HTML, CSS, JavaScript and accessibility implementation reference | 2026-11-28 | Re-check platform and browser behavior against current docs. |
+| S25 | [web.dev Web Vitals](https://web.dev/articles/vitals) | Performance metrics, thresholds and measurement guidance | 2026-11-28 | Field and lab data differ; thresholds are subject to change. |
+| S26 | [Google Search Central: helpful content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content) | Editorial quality and people-first content self-assessment | 2026-11-28 | Guidance, not a ranking formula or guarantee. |
+| S27 | [OWASP Top 10](https://owasp.org/www-project-top-ten/) | Web application security awareness categories | 2026-11-28 | Awareness document, not a complete security checklist. |
+| S28 | [OWASP ASVS](https://owasp.org/www-project-application-security-verification-standard/) | Security verification requirements reference | 2026-11-28 | Tailor security requirements and verification to application risk. |
+| S29 | [micsxnn/ponte-local](https://github.com/micsxnn/ponte-local) | Optional remote-PC bridge reference, not an ATLAS dependency | 2026-11-28 | No source/code is included; inspect current repo license, actions, relay, tokens and safety model before use. |
+
+## Credit and reuse policy
+
+ATLAS should credit upstream authors, repositories, standards, and licenses on the relevant skill/catalog page. Do not copy entire third-party Skills or reference files into ATLAS by default. Prefer links and concise original summaries. Before redistribution, inspect the source repository's explicit license and comply with attribution, notices, and share-alike terms when applicable. If no clear license is present, record `unknown / no explicit license found` and do not assume permission to redistribute.
+
+## Research record policy
+
+For every future knowledge page, add exact source URL, source class (primary/secondary/community), title/author if available, publication or revision date, date checked, claim(s) supported, caveats, license where relevant, and next review date. Record disagreements and superseded guidance rather than silently rewriting history.

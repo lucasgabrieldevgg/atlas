@@ -1,0 +1,512 @@
+#!/usr/bin/env python3
+"""ATLAS local query CLI — read-only, stdlib-only interface over the agent pack.
+
+Runs inside an agent's sandbox or on the user's machine. No network,
+account, database, or hosted service is required. ATLAS is not a chatbot
+and does not answer questions by itself: this tool only retrieves pack
+content so the agent can read it, cite it, and act on it.
+
+Commands:
+  list                  list indexed pack entries (--area to filter)
+  search <query>        ranked search over the local knowledge index
+  read <id|path>        print one entry's full Markdown
+  skills find <query>   search the vetted external-skill catalog (discovery only)
+  skills list           list the external-skill catalog
+  sources               list registered external sources and licenses
+  verify                structural self-check of the pack
+  mcp-config            print an MCP client config for the local stdio server
+  version               print pack version and snapshot date
+
+Every command accepts --json for machine-readable output.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+
+PACK_VERSION = "0.3.0"
+SNAPSHOT_DATE = "2026-11-28"
+
+REQUIRED = [
+    "AGENTS.md",
+    "README.md",
+    ".agents/skills/atlas-consult/SKILL.md",
+    "knowledge/index.md",
+    "protocols/task-lifecycle.md",
+    "protocols/research-routing.md",
+    "protocols/skill-discovery.md",
+    "protocols/context-management.md",
+    "protocols/security-and-consent.md",
+    "protocols/verification-and-evals.md",
+    "sources/registry.md",
+    "catalog/skills.json",
+    "index/knowledge-index.json",
+    "bin/atlas.py",
+    "bin/atlas-mcp.py",
+]
+
+WORD_RE = re.compile(r"[a-z0-9]+")
+URL_RE = re.compile(r"https?://[^\s)\]`]+")
+
+
+# ---------------------------------------------------------------------------
+# Pack loading and indexing (generated index with live-scan fallback)
+# ---------------------------------------------------------------------------
+
+def default_pack() -> Path:
+    return Path(__file__).resolve().parents[1]
+
+
+def within(child: Path, parent: Path) -> bool:
+    try:
+        child.resolve().relative_to(parent.resolve())
+        return True
+    except ValueError:
+        return False
+
+
+def tokenize(text: str) -> list:
+    return WORD_RE.findall((text or "").lower())
+
+
+def area_of(rel: str) -> str:
+    if rel.startswith("protocols/"):
+        return "protocol"
+    if rel.startswith("knowledge/"):
+        parts = rel.split("/")
+        return "knowledge/" + parts[1] if len(parts) > 2 else "knowledge"
+    if rel.startswith(".agents/"):
+        return "skill"
+    if rel.startswith("sources/"):
+        return "sources"
+    return "orientation"
+
+
+def md_title(text: str) -> str:
+    for raw in text.splitlines():
+        if raw.startswith("# "):
+            return raw[2:].strip()
+    return ""
+
+
+def md_headings(text: str) -> list:
+    heads = []
+    for raw in text.splitlines():
+        if raw.startswith("### "):
+            heads.append(raw[4:].strip())
+        elif raw.startswith("## "):
+            heads.append(raw[3:].strip())
+    return heads
+
+
+def md_summary(text: str, limit: int = 320) -> str:
+    skip = ("#", ">", "|", "-", "*", "```")
+    for raw in text.splitlines():
+        line = raw.strip()
+        if not line or line.startswith(skip):
+            continue
+        clean = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", line)
+        clean = re.sub(r"[*_`]", "", clean)
+        if len(clean) > 40:
+            return clean[:limit].rstrip() + ("..." if len(clean) > limit else "")
+    return ""
+
+
+def md_license(text: str) -> str:
+    m = re.match(r"^---\s*\n(.*?)\n---", text, re.S)
+    if m:
+        lm = re.search(r"(?m)^license:\s*(.+)$", m.group(1))
+        if lm:
+            return lm.group(1).strip()
+    return "CC BY 4.0 (ATLAS original)"
+
+
+def entry_from_file(pack: Path, path: Path) -> dict:
+    rel = path.relative_to(pack).as_posix()
+    text = path.read_text(encoding="utf-8", errors="replace")
+    headings = md_headings(text)
+    kw = tokenize(md_title(text) + " " + " ".join(headings) + " " + path.stem.replace("-", " ").replace("_", " "))
+    kw = [k for k in dict.fromkeys(kw) if len(k) > 3]
+    return {
+        "id": rel[:-3] if rel.endswith(".md") else rel,
+        "title": md_title(text) or rel,
+        "area": area_of(rel),
+        "path": rel,
+        "summary": md_summary(text),
+        "keywords": kw,
+        "headings": headings[:8],
+        "sources": [u.rstrip(".,;)") for u in URL_RE.findall(text)][:8],
+        "license": md_license(text),
+        "reviewed": SNAPSHOT_DATE,
+    }
+
+
+def parse_registry_sources(pack: Path) -> list:
+    reg = pack / "sources" / "registry.md"
+    out = []
+    if not reg.is_file():
+        return out
+    for line in reg.read_text(encoding="utf-8").splitlines():
+        if not line.startswith("| S"):
+            continue
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if len(cells) < 5:
+            continue
+        link = re.search(r"\((https?://[^)]+)\)", cells[1])
+        out.append({
+            "id": cells[0],
+            "title": re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", cells[1]),
+            "url": link.group(1) if link else "",
+            "type": cells[2],
+            "accessed": cells[3],
+            "notes": cells[4],
+        })
+    return out
+
+
+def load_catalog(pack: Path) -> list:
+    cat = pack / "catalog" / "skills.json"
+    if cat.is_file():
+        try:
+            return json.loads(cat.read_text(encoding="utf-8")).get("skills", [])
+        except (json.JSONDecodeError, OSError):
+            return []
+    return []
+
+
+def scan_pack(pack: Path) -> dict:
+    entries = [entry_from_file(pack, p) for p in sorted(pack.rglob("*.md"))]
+    return {
+        "pack": "atlas-agent-pack",
+        "version": PACK_VERSION,
+        "generated": SNAPSHOT_DATE,
+        "entries": entries,
+        "skills": load_catalog(pack),
+        "sources": parse_registry_sources(pack),
+    }
+
+
+def load_index(pack: Path) -> dict:
+    idx = pack / "index" / "knowledge-index.json"
+    if idx.is_file():
+        try:
+            data = json.loads(idx.read_text(encoding="utf-8"))
+            if isinstance(data.get("entries"), list) and data["entries"]:
+                data.setdefault("skills", load_catalog(pack))
+                data.setdefault("sources", parse_registry_sources(pack))
+                return data
+        except (json.JSONDecodeError, OSError):
+            pass
+    return scan_pack(pack)
+
+
+# ---------------------------------------------------------------------------
+# Read-only API (shared with bin/atlas-mcp.py)
+# ---------------------------------------------------------------------------
+
+def score_entry(entry: dict, tokens: list) -> int:
+    title = entry.get("title", "").lower()
+    area = entry.get("area", "").lower()
+    summary = entry.get("summary", "").lower()
+    kw = " ".join(entry.get("keywords", [])).lower()
+    headings = " ".join(entry.get("headings", [])).lower()
+    score = 0
+    for t in tokens:
+        if t in title:
+            score += 6
+        if t in kw:
+            score += 4
+        if t in headings:
+            score += 2
+        if t in area:
+            score += 2
+        if t in summary:
+            score += 2
+    return score
+
+
+def api_search(pack: Path, query: str, limit: int = 8, area: str = None) -> list:
+    index = load_index(pack)
+    tokens = tokenize(query)
+    if not tokens:
+        return []
+    results = []
+    for e in index["entries"]:
+        if area and not e.get("area", "").startswith(area):
+            continue
+        s = score_entry(e, tokens)
+        if s > 0:
+            results.append(dict(e, score=s))
+    results.sort(key=lambda e: (-e["score"], e["id"]))
+    return results[: max(1, limit)]
+
+
+def api_read(pack: Path, ref: str) -> dict:
+    index = load_index(pack)
+    norm = ref.strip().lstrip("./")
+    for e in index["entries"]:
+        if norm in (e["id"], e["path"]) or e["path"].endswith("/" + norm) or e["id"].endswith("/" + norm):
+            content = (pack / e["path"]).read_text(encoding="utf-8")
+            return {"id": e["id"], "title": e["title"], "path": e["path"], "content": content}
+    candidate = pack / norm
+    if candidate.is_file() and within(candidate, pack):
+        content = candidate.read_text(encoding="utf-8")
+        rel = candidate.relative_to(pack).as_posix()
+        return {"id": rel[:-3] if rel.endswith(".md") else rel, "title": md_title(content) or rel, "path": rel, "content": content}
+    raise KeyError(ref)
+
+
+def api_list(pack: Path, area: str = None) -> list:
+    index = load_index(pack)
+    entries = index["entries"]
+    if area:
+        entries = [e for e in entries if e.get("area", "").startswith(area)]
+    return sorted(({"id": e["id"], "title": e["title"], "area": e.get("area", ""), "path": e["path"], "summary": e.get("summary", "")} for e in entries), key=lambda e: e["id"])
+
+
+SKILLS_POLICY = (
+    "Discovery only — ATLAS does not install or execute third-party skills. "
+    "Before installing: open the original repository, verify license and bundled scripts, "
+    "and obtain explicit user approval."
+)
+
+
+def api_find_skills(pack: Path, query: str) -> dict:
+    tokens = tokenize(query)
+    skills = load_index(pack).get("skills", [])
+    scored = []
+    for s in skills:
+        hay = " ".join([s.get("name", ""), s.get("title", ""), " ".join(s.get("keywords", []))]).lower()
+        score = sum(4 if t in s.get("name", "").lower() else 2 if t in hay else 0 for t in tokens)
+        if score > 0:
+            scored.append(dict(s, score=score))
+    scored.sort(key=lambda s: (-s["score"], s["id"]))
+    return {"policy": SKILLS_POLICY, "query": query, "results": scored}
+
+
+def api_skills_list(pack: Path) -> dict:
+    return {"policy": SKILLS_POLICY, "results": load_index(pack).get("skills", [])}
+
+
+def api_sources(pack: Path) -> list:
+    return load_index(pack).get("sources", [])
+
+
+def api_verify(pack: Path) -> dict:
+    checks = []
+
+    def add(name: str, ok: bool, detail: str = ""):
+        checks.append({"check": name, "ok": bool(ok), "detail": detail})
+
+    for rel in REQUIRED:
+        add(f"file:{rel}", (pack / rel).is_file())
+    index = load_index(pack)
+    entries = index.get("entries", [])
+    add("index:entries-nonempty", len(entries) > 0, f"{len(entries)} entries")
+    ids = [e.get("id") for e in entries]
+    add("index:unique-ids", len(ids) == len(set(ids)))
+    missing = [e.get("path") for e in entries if e.get("path") and not (pack / e["path"]).is_file()]
+    add("index:paths-resolve", not missing, ",".join(str(m) for m in missing[:3]))
+    abs_paths = [e.get("path") for e in entries if str(e.get("path", "")).startswith("/")]
+    add("index:relative-paths", not abs_paths)
+    skills = index.get("skills", [])
+    bad = [s.get("id") for s in skills if not all(s.get(k) for k in ("id", "name", "source_url", "license"))]
+    add("catalog:required-fields", not bad, ",".join(str(b) for b in bad))
+    for rel in ("bin/atlas.py", "bin/atlas-mcp.py"):
+        p = pack / rel
+        if p.is_file():
+            try:
+                compile(p.read_text(encoding="utf-8"), str(p), "exec")
+                add(f"compile:{rel}", True)
+            except SyntaxError as exc:
+                add(f"compile:{rel}", False, str(exc))
+    return {
+        "ok": all(c["ok"] for c in checks),
+        "pack_version": index.get("version", PACK_VERSION),
+        "snapshot": index.get("generated", SNAPSHOT_DATE),
+        "checks": checks,
+    }
+
+
+# ---------------------------------------------------------------------------
+# Human-readable CLI output
+# ---------------------------------------------------------------------------
+
+def emit(payload, as_json: bool):
+    if as_json:
+        print(json.dumps(payload, indent=2, ensure_ascii=False))
+    else:
+        print(payload)
+
+
+def print_search(results: list, query: str, index: dict):
+    print(f'{len(results)} result(s) for "{query}" · pack v{index.get("version", PACK_VERSION)} · snapshot {index.get("generated", SNAPSHOT_DATE)}\n')
+    for i, e in enumerate(results, 1):
+        print(f"[{i}] {e['id']}  (score {e['score']}, area {e.get('area', '?')})")
+        print(f"    title: {e.get('title', '')}")
+        if e.get("summary"):
+            print(f"    {e['summary']}")
+        print(f"    path:  {e['path']}")
+        if e.get("sources"):
+            print(f"    sources: {', '.join(e['sources'][:3])}")
+        print(f"    read:  python3 bin/atlas.py read {e['id']}\n")
+    if not results:
+        print("No matches. Try broader terms, or: python3 bin/atlas.py list")
+
+
+def print_skills(payload: dict):
+    print(payload["policy"] + "\n")
+    for s in payload["results"]:
+        print(f"- {s.get('name')} — {s.get('title')}")
+        print(f"    source:  {s.get('source_url')}")
+        print(f"    license: {s.get('license')}")
+        print(f"    risk:    {s.get('risk')}")
+        print(f"    install (verify first, approval needed): {s.get('install_hint')}\n")
+    if not payload["results"]:
+        print("No catalog match. Use the ecosystem search (e.g. `npx skills find <query>`) if your host allows it, then inspect the original repo.")
+
+
+def print_sources(sources: list):
+    print(f"{len(sources)} registered source(s) · verify at point of use\n")
+    for s in sources:
+        print(f"{s['id']:>3}  {s['title']}")
+        print(f"     {s.get('url', '')}  · {s.get('type', '')} · accessed {s.get('accessed', '?')}")
+        if s.get("notes"):
+            print(f"     {s['notes']}\n")
+
+
+def print_verify(result: dict) -> int:
+    for c in result["checks"]:
+        mark = "ok  " if c["ok"] else "FAIL"
+        line = f"{mark} {c['check']}"
+        if c.get("detail") and not c["ok"]:
+            line += f" — {c['detail']}"
+        print(line)
+    print(f"\npack v{result['pack_version']} · snapshot {result['snapshot']} · overall: {'PASS' if result['ok'] else 'FAIL'}")
+    return 0 if result["ok"] else 1
+
+
+# ---------------------------------------------------------------------------
+# CLI entry point
+# ---------------------------------------------------------------------------
+
+def build_parser() -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(prog="atlas.py", description="ATLAS local read-only query CLI (stdlib only).", epilog=__doc__)
+    p.add_argument("--pack", default=None, help="agent-pack root (default: the pack containing this script)")
+    sub = p.add_subparsers(dest="command", required=True)
+
+    def base(name):
+        sp = sub.add_parser(name)
+        sp.add_argument("--json", action="store_true", help="machine-readable output")
+        sp.add_argument("--pack", default=None, help=argparse.SUPPRESS)
+        return sp
+
+    sp = base("list"); sp.add_argument("--area", default=None)
+    sp = base("search"); sp.add_argument("query"); sp.add_argument("--limit", type=int, default=8); sp.add_argument("--area", default=None)
+    sp = base("read"); sp.add_argument("ref")
+    sp = base("sources")
+    sp = base("verify")
+    sp = base("mcp-config")
+    sp = base("version")
+
+    sp = sub.add_parser("skills")
+    sp.add_argument("--json", action="store_true")
+    sp.add_argument("--pack", default=None, help=argparse.SUPPRESS)
+    ssub = sp.add_subparsers(dest="skills_command", required=True)
+    sf = ssub.add_parser("find"); sf.add_argument("query")
+    ssub.add_parser("list")
+    return p
+
+
+def main(argv=None) -> int:
+    args = build_parser().parse_args(argv)
+    pack = Path(args.pack or getattr(args, "pack", None) or default_pack()).resolve()
+    if not pack.is_dir():
+        print(f"error: pack root not found: {pack}", file=sys.stderr)
+        return 2
+
+    if args.command == "list":
+        payload = api_list(pack, getattr(args, "area", None))
+        if args.json:
+            emit(payload, True)
+        else:
+            print(f"{len(payload)} pack entries · pack v{load_index(pack).get('version', PACK_VERSION)} · snapshot {SNAPSHOT_DATE}\n")
+            for e in payload:
+                print(f"{e['id']}  [{e['area']}]  {e['title']}")
+                if e.get("summary"):
+                    print(f"    {e['summary']}")
+        return 0
+
+    if args.command == "search":
+        results = api_search(pack, args.query, limit=args.limit, area=args.area)
+        if args.json:
+            emit(results, True)
+        else:
+            print_search(results, args.query, load_index(pack))
+        return 0
+
+    if args.command == "read":
+        try:
+            entry = api_read(pack, args.ref)
+        except KeyError:
+            print(f"error: no pack entry matches '{args.ref}'. Try: python3 bin/atlas.py list", file=sys.stderr)
+            return 2
+        if args.json:
+            emit(entry, True)
+        else:
+            sys.stdout.write(entry["content"] if entry["content"].endswith("\n") else entry["content"] + "\n")
+        return 0
+
+    if args.command == "skills":
+        if args.skills_command == "find":
+            payload = api_find_skills(pack, args.query)
+        else:
+            payload = api_skills_list(pack)
+        if args.json:
+            emit(payload, True)
+        else:
+            print_skills(payload)
+        return 0
+
+    if args.command == "sources":
+        sources = api_sources(pack)
+        if args.json:
+            emit(sources, True)
+        else:
+            print_sources(sources)
+        return 0
+
+    if args.command == "verify":
+        result = api_verify(pack)
+        if args.json:
+            emit(result, True)
+            return 0 if result["ok"] else 1
+        return print_verify(result)
+
+    if args.command == "mcp-config":
+        cfg = {"mcpServers": {"atlas": {"command": "python3", "args": [str(pack / "bin" / "atlas-mcp.py")]}}}
+        if args.json:
+            emit(cfg, True)
+        else:
+            print("# Paste into your MCP-capable host's config (e.g. .cursor/mcp.json, ~/.codex/mcp.json):")
+            print(json.dumps(cfg, indent=2))
+            print("\n# Read-only local server over stdio. If the host does not support MCP, use bin/atlas.py or the Markdown files directly.")
+        return 0
+
+    if args.command == "version":
+        index = load_index(pack)
+        payload = {"pack": index.get("pack", "atlas-agent-pack"), "version": index.get("version", PACK_VERSION), "snapshot": index.get("generated", SNAPSHOT_DATE)}
+        if args.json:
+            emit(payload, True)
+        else:
+            print(f"atlas-agent-pack v{payload['version']} · knowledge snapshot {payload['snapshot']} · local-first, read-only")
+        return 0
+
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

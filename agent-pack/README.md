@@ -1,0 +1,53 @@
+# ATLAS Agent Pack
+
+A lightweight, portable orientation and knowledge-retrieval pack for compatible coding/research agents. It does not host a chatbot or execute tasks itself. The user's agent remains the conversational and action-taking interface; this pack guides how it plans, consults evidence, discovers Skills, respects boundaries, and verifies results.
+
+## Local-first runtime
+
+The pack **runs where the agent runs** — in the agent's sandbox or on the user's machine. No account, hosted API, database, or network is required for core use. The website is only the entry point and documentation.
+
+- **Read the files** — `AGENTS.md` → `knowledge/index.md` → the routed note. Works with file access alone.
+- **Run the CLI** — `python3 bin/atlas.py search "skill discovery"`, plus `read`, `list`, `skills find`, `sources`, `verify`, `mcp-config`, `version`. Every command accepts `--json`. Python 3.8+, standard library only, read-only.
+- **Optional local MCP** — for MCP-capable hosts, `python3 bin/atlas.py mcp-config` prints a ready-to-paste `mcpServers` block pointing at `bin/atlas-mcp.py`, a minimal read-only MCP server over stdio exposing `atlas_search`, `atlas_read`, `atlas_list`, `atlas_find_skills`, `atlas_sources`, `atlas_verify`. If the host does not support MCP, use the CLI or the Markdown directly.
+
+The CLI searches `index/knowledge-index.json`; if that file is absent it scans the Markdown directly. To regenerate the index after editing notes, run `python3 scripts/build_knowledge_index.py` from the repository root (outside the zip, run `python3 bin/atlas.py verify` instead — it works without the index).
+
+## Platform compatibility status — DEMO
+
+All platform integrations are demos until tested end-to-end on an identified host version, operating system, account tier, and configuration. Local desktop/CLI agents can use stdio when the host can launch local processes. Web agents execute remotely and cannot access the user's PC through stdio; they require a secured remote MCP endpoint or an explicitly provided pack snapshot inside their own sandbox. The current ATLAS server is local stdio only. No remote endpoint, tunnel, authentication service, or cloud upload is implemented. See `knowledge/agent-systems/platform-support-demo.md` for the per-platform matrix, caveats, and test gate.
+
+## Contents
+
+- `AGENTS.md` — concise workspace-level orientation.
+- `.agents/skills/atlas-consult/SKILL.md` — on-demand orchestrator for relevant ATLAS protocols.
+- `.agents/skills/atlas-web-studio/SKILL.md` — optional website-building and review workflow router.
+- `knowledge/web-studio/` — eight focused knowledge modules for professional website work, with an explicit source ledger and attribution policy; original synthesis, not full upstream Skill copies.
+- `bin/atlas.py` / `bin/atlas-mcp.py` — local read-only query CLI and optional stdio MCP server.
+- `index/knowledge-index.json` — generated search index (fallback: live scan).
+- `knowledge/` — routing index and curated domain notes.
+- `protocols/` — task, research, discovery, context, security, verification procedures.
+- `catalog/skills.json` — vetted shortlist of external Skills with source and license status; discovery aid only.
+- `sources/registry.md` — primary references and provenance rules.
+- `evals/` — realistic tests for manager behavior (specifications, not achieved results).
+
+## Install / use
+
+Extract the archive and copy the **contents of the pack root together**, preserving paths (`AGENTS.md`, `.agents/`, `bin/`, `index/`, `knowledge/`, `protocols/`, `catalog/`, `sources/`, and `evals/`) into a compatible workspace. If that project already has an `AGENTS.md`, review and merge the guidance rather than overwrite it. Then ask the agent to inspect the added pack. Host support and paths differ; do not claim activation unless confirmed. Alternatively, browse the Markdown files directly in the ATLAS site.
+
+The included `atlas-consult` skill is original ATLAS guidance. It is not the Vercel `find-skills` skill and does not install third-party code. It points the agent to the external discovery protocol when a skill capability gap exists.
+
+## Safety and honesty
+
+- `bin/atlas.py` and `bin/atlas-mcp.py` are read-only over pack files: they never install Skills, execute third-party code, write to the workspace, or send data anywhere. Installing or running anything third-party still requires inspecting the source and explicit user approval.
+- The knowledge index is a snapshot (reviewed 2026-11-28). For volatile facts, verify against the live sources in `sources/registry.md` and record the checked date.
+- MCP support varies by host; the bundled server implements only core JSON-RPC methods over stdio.
+
+## Publishing model
+
+Markdown files are the source of truth and can be served statically from GitHub/Vercel. The initial pack needs no database, account, telemetry, hosted API, or remote MCP server; the local stdio MCP is included because it adds no hosting or privacy cost. Add remote/hosted APIs only if measured user needs justify the privacy, maintenance, security, and hosting costs.
+
+## Version and review
+
+Pack version: `0.3.0` (local read-only runtime + optional stdio MCP + modular Web Studio skill and knowledge)
+Last source review: `2026-11-28`
+Status: experimental; not a claim of measured performance improvement.
