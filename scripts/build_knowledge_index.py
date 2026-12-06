@@ -14,8 +14,20 @@ ROOT = Path(__file__).resolve().parents[1]
 PACK = ROOT / "agent-pack"
 OUT = PACK / "index" / "knowledge-index.json"
 
-VERSION = "0.3.0"
-SNAPSHOT = "2026-11-28"
+VERSION_FILE = PACK / "version.json"
+
+
+def _version_metadata() -> tuple:
+    """Version and snapshot come from agent-pack/version.json — one source of truth."""
+    try:
+        data = json.loads(VERSION_FILE.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, OSError):
+        print(f"error: cannot read {VERSION_FILE.relative_to(ROOT)}", file=sys.stderr)
+        raise SystemExit(2)
+    return data.get("pack", "atlas-agent-pack"), data["version"], data["snapshot"]
+
+
+PACK_NAME, VERSION, SNAPSHOT = _version_metadata()
 WORD_RE = re.compile(r"[a-z0-9]+")
 URL_RE = re.compile(r"https?://[^\s)\]`]+")
 
@@ -122,7 +134,7 @@ def main() -> int:
     if catalog.is_file():
         skills = json.loads(catalog.read_text(encoding="utf-8")).get("skills", [])
     index = {
-        "pack": "atlas-agent-pack",
+        "pack": PACK_NAME,
         "version": VERSION,
         "generated": SNAPSHOT,
         "note": "Generated index. Read-only. Knowledge snapshot; verify volatile facts against the listed sources.",

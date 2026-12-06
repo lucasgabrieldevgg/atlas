@@ -27,14 +27,35 @@ import re
 import sys
 from pathlib import Path
 
-PACK_VERSION = "0.3.0"
-SNAPSHOT_DATE = "2026-11-28"
+def _load_version_metadata() -> tuple:
+    """Read pack/version.json; fall back to safe defaults if absent or broken."""
+    default = ("atlas-agent-pack", "0.3.0", "2026-11-28")
+    meta = PACK_ROOT / "version.json"
+    if not meta.is_file():
+        return default
+    try:
+        data = json.loads(meta.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, OSError):
+        return default
+    return (
+        data.get("pack") or default[0],
+        data.get("version") or default[1],
+        data.get("snapshot") or default[2],
+    )
+
+
+PACK_ROOT = Path(__file__).resolve().parents[1]
+PACK_NAME, PACK_VERSION, SNAPSHOT_DATE = _load_version_metadata()
 
 REQUIRED = [
     "AGENTS.md",
     "README.md",
+    "version.json",
+    "LICENSE",
     ".agents/skills/atlas-consult/SKILL.md",
+    ".agents/skills/atlas-web-studio/SKILL.md",
     "knowledge/index.md",
+    "knowledge/agent-systems/local-runtime.md",
     "protocols/task-lifecycle.md",
     "protocols/research-routing.md",
     "protocols/skill-discovery.md",
@@ -46,6 +67,7 @@ REQUIRED = [
     "index/knowledge-index.json",
     "bin/atlas.py",
     "bin/atlas-mcp.py",
+    "evals/manager-cases.json",
 ]
 
 WORD_RE = re.compile(r"[a-z0-9]+")
@@ -66,6 +88,60 @@ def within(child: Path, parent: Path) -> bool:
         return True
     except ValueError:
         return False
+
+
+# Directories that must never be indexed even if they exist inside the pack
+# (vendored dependencies, VCS metadata, caches). Keeps the live-scan fallback
+# from surfacing unrelated third-party files as if they were ATLAS knowledge.
+SCAN_SKIP_PARTS = {
+    "node_modules", ".git", "__pycache__", ".venv", "venv",
+    "dist", "build", ".mypy_cache", ".pytest_cache",
+}
+
+
+def safe_pack_file(pack: Path, rel: str) -> Path | None:
+    """Resolve a pack-relative path, rejecting escapes and symlinks.
+
+    Returns None unless the path stays inside the pack and is a regular file.
+    Symlinks are refused outright: the pack is a reviewed, static snapshot,
+    so a link pointing outside it can only be an escape or an accident.
+    """
+    if not rel or rel.startswith(("/", "\\")):
+        return None
+    candidate = pack / rel
+    try:
+        if candidate.is_symlink():
+            return None
+        resolved = candidate.resolve()
+        root = pack.resolve()
+        resolved.relative_to(root)
+    except (OSError, ValueError):
+        return None
+    if not resolved.is_file():
+        return None
+    return resolved
+
+
+def scan_pack(pack: Path) -> dict:
+    entries = []
+    for path in sorted(pack.rglob("*.md")):
+        try:
+            rel_parts = path.relative_to(pack).parts
+        except ValueError:
+            continue
+        if any(part in SCAN_SKIP_PARTS for part in rel_parts):
+            continue
+        if path.is_symlink() or not within(path, pack):
+            continue
+        entries.append(entry_from_file(pack, path))
+    return {
+        "pack": "atlas-agent-pack",
+        "version": PACK_VERSION,
+        "generated": SNAPSHOT_DATE,
+        "entries": entries,
+        "skills": load_catalog(pack),
+        "sources": parse_registry_sources(pack),
+    }
 
 
 def tokenize(text: str) -> list:
@@ -177,18 +253,6 @@ def load_catalog(pack: Path) -> list:
     return []
 
 
-def scan_pack(pack: Path) -> dict:
-    entries = [entry_from_file(pack, p) for p in sorted(pack.rglob("*.md"))]
-    return {
-        "pack": "atlas-agent-pack",
-        "version": PACK_VERSION,
-        "generated": SNAPSHOT_DATE,
-        "entries": entries,
-        "skills": load_catalog(pack),
-        "sources": parse_registry_sources(pack),
-    }
-
-
 def load_index(pack: Path) -> dict:
     idx = pack / "index" / "knowledge-index.json"
     if idx.is_file():
@@ -249,12 +313,21 @@ def api_read(pack: Path, ref: str) -> dict:
     norm = ref.strip().lstrip("./")
     for e in index["entries"]:
         if norm in (e["id"], e["path"]) or e["path"].endswith("/" + norm) or e["id"].endswith("/" + norm):
-            content = (pack / e["path"]).read_text(encoding="utf-8")
-            return {"id": e["id"], "title": e["title"], "path": e["path"], "content": content}
-    candidate = pack / norm
-    if candidate.is_file() and within(candidate, pack):
-        content = candidate.read_text(encoding="utf-8")
-        rel = candidate.relative_to(pack).as_posix()
+            # Guard the indexed path itself: an index built elsewhere (or a
+            # stale/hand-edited one) must not be able to point outside the pack.
+            safe = safe_pack_file(pack, e["path"])
+            if safe is None:
+                raise KeyError(f"{ref} (entry path is outside the pack or is a symlink)")
+            return {
+                "id": e["id"],
+                "title": e["title"],
+                "path": e["path"],
+                "content": safe.read_text(encoding="utf-8"),
+            }
+    safe = safe_pack_file(pack, norm)
+    if safe is not None:
+        content = safe.read_text(encoding="utf-8")
+        rel = safe.relative_to(pack.resolve()).as_posix()
         return {"id": rel[:-3] if rel.endswith(".md") else rel, "title": md_title(content) or rel, "path": rel, "content": content}
     raise KeyError(ref)
 
@@ -360,11 +433,14 @@ def print_search(results: list, query: str, index: dict):
 def print_skills(payload: dict):
     print(payload["policy"] + "\n")
     for s in payload["results"]:
-        print(f"- {s.get('name')} — {s.get('title')}")
+        local = s.get("kind") == "protocol"
+        heading = s.get("title") if local else f"{s.get('name')} — {s.get('title')}"
+        print(f"- {heading}{'  [ATLAS original]' if local else ''}")
         print(f"    source:  {s.get('source_url')}")
         print(f"    license: {s.get('license')}")
         print(f"    risk:    {s.get('risk')}")
-        print(f"    install (verify first, approval needed): {s.get('install_hint')}\n")
+        label = "use (nothing to install)" if local else "install (verify first, approval needed)"
+        print(f"    {label}: {s.get('install_hint')}\n")
     if not payload["results"]:
         print("No catalog match. Use the ecosystem search (e.g. `npx skills find <query>`) if your host allows it, then inspect the original repo.")
 
@@ -410,14 +486,21 @@ def build_parser() -> argparse.ArgumentParser:
     sp = base("sources")
     sp = base("verify")
     sp = base("mcp-config")
+    sp.add_argument("--absolute", action="store_true", help="emit this machine's absolute server path instead of a relative one")
     sp = base("version")
 
     sp = sub.add_parser("skills")
     sp.add_argument("--json", action="store_true")
     sp.add_argument("--pack", default=None, help=argparse.SUPPRESS)
     ssub = sp.add_subparsers(dest="skills_command", required=True)
-    sf = ssub.add_parser("find"); sf.add_argument("query")
-    ssub.add_parser("list")
+    # --json is accepted on the subcommands too, so `skills list --json`
+    # works exactly like every other command. SUPPRESS keeps the parent value
+    # when the flag is absent.
+    sf = ssub.add_parser("find")
+    sf.add_argument("query")
+    sf.add_argument("--json", action="store_true", default=argparse.SUPPRESS)
+    sl = ssub.add_parser("list")
+    sl.add_argument("--json", action="store_true", default=argparse.SUPPRESS)
     return p
 
 
@@ -487,13 +570,28 @@ def main(argv=None) -> int:
         return print_verify(result)
 
     if args.command == "mcp-config":
-        cfg = {"mcpServers": {"atlas": {"command": "python3", "args": [str(pack / "bin" / "atlas-mcp.py")]}}}
+        # Portable by default: a relative path resolved against the host's
+        # configured working directory. An absolute path from *this* machine
+        # would be useless on the reader's machine, which is what the previous
+        # version emitted. --absolute opts into the real path when the host
+        # does not support a working directory.
+        server_path = str(pack / "bin" / "atlas-mcp.py") if args.absolute else "bin/atlas-mcp.py"
+        server = {"command": "python3", "args": [server_path]}
+        if not args.absolute:
+            server["cwd"] = "<absolute path to your extracted agent-pack>"
+        cfg = {"mcpServers": {"atlas": server}}
         if args.json:
             emit(cfg, True)
         else:
             print("# Paste into your MCP-capable host's config (e.g. .cursor/mcp.json, ~/.codex/mcp.json):")
             print(json.dumps(cfg, indent=2))
-            print("\n# Read-only local server over stdio. If the host does not support MCP, use bin/atlas.py or the Markdown files directly.")
+            if args.absolute:
+                print(f"\n# Absolute path resolved on this machine ({pack}).")
+                print("# Portability note: this path only works where the pack is unpacked exactly here.")
+            else:
+                print("\n# Replace <absolute path to your extracted agent-pack> with the folder that contains bin/, knowledge/, protocols/.")
+                print("# Run `python3 bin/atlas.py mcp-config --absolute` if your host cannot set a working directory.")
+            print("# Read-only local server over stdio. If the host does not support MCP, use bin/atlas.py or the Markdown files directly.")
         return 0
 
     if args.command == "version":

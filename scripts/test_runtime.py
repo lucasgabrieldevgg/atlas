@@ -1,0 +1,227 @@
+#!/usr/bin/env python3
+"""Regression tests for the ATLAS read-only runtime.
+
+Covers the failures found in the 2026-12 audit:
+  1. symlink / index escape reading files outside the pack
+  2. live-scan fallback indexing vendored dirs (node_modules, .git, ...)
+  3. `--json` rejected on `skills find|list`
+  4. `mcp-config` emitting a machine-specific absolute path
+  5. `atlas-mcp.py --pack DIR` (space form) not accepted
+  6. MCP tools/call refusing out-of-pack reads
+
+Stdlib only, no network. Run: python3 scripts/test_runtime.py
+"""
+from __future__ import annotations
+
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+PACK = ROOT / "agent-pack"
+ATLAS = PACK / "bin" / "atlas.py"
+MCP = PACK / "bin" / "atlas-mcp.py"
+
+
+def run_cli(*args: str, cwd: str | None = None) -> subprocess.CompletedProcess:
+    return subprocess.run(
+        [sys.executable, str(ATLAS), *args],
+        capture_output=True, text=True, cwd=cwd, timeout=60,
+    )
+
+
+def run_mcp(messages: list, pack: str | None = None, pack_args: str = "equals") -> list:
+    argv = [sys.executable, str(MCP)]
+    if pack:
+        argv += [f"--pack={pack}"] if pack_args == "equals" else ["--pack", pack]
+    payload = "".join(json.dumps(m) + "\n" for m in messages)
+    proc = subprocess.run(argv, input=payload, capture_output=True, text=True, timeout=60)
+    out = []
+    for line in proc.stdout.splitlines():
+        line = line.strip()
+        if line.startswith("{"):
+            out.append(json.loads(line))
+    return out
+
+
+class PackFixture(unittest.TestCase):
+    """Copies the pack into a temp dir so tests can mutate it freely."""
+
+    def setUp(self) -> None:
+        self.tmp = Path(tempfile.mkdtemp(prefix="atlas-test-"))
+        self.pack = self.tmp / "agent-pack"
+        shutil.copytree(PACK, self.pack)
+        self.addCleanup(shutil.rmtree, self.tmp, ignore_errors=True)
+
+    def cli(self, *args: str) -> subprocess.CompletedProcess:
+        return subprocess.run(
+            [sys.executable, str(self.pack / "bin" / "atlas.py"), *args],
+            capture_output=True, text=True, timeout=60,
+        )
+
+    def mcp(self, messages: list) -> list:
+        payload = "".join(json.dumps(m) + "\n" for m in messages)
+        proc = subprocess.run(
+            [sys.executable, str(self.pack / "bin" / "atlas-mcp.py")],
+            input=payload, capture_output=True, text=True, timeout=60,
+        )
+        return [json.loads(l) for l in proc.stdout.splitlines() if l.strip().startswith("{")]
+
+
+class TestSymlinkEscape(PackFixture):
+    """A symlink inside the pack must never expose an outside file."""
+
+    def _link_outside(self) -> Path:
+        target = self.pack / "knowledge" / "leak.md"
+        try:
+            os.symlink("/etc/passwd", target)
+        except (OSError, NotImplementedError):
+            self.skipTest("symlinks unavailable on this platform")
+        return target
+
+    def test_symlink_blocked_with_index(self) -> None:
+        self._link_outside()
+        result = self.cli("read", "knowledge/leak.md")
+        self.assertNotEqual(result.returncode, 0, "reading a symlink must fail")
+        self.assertNotIn("root:x:0:0", result.stdout, "must not leak /etc/passwd")
+
+    def test_symlink_blocked_without_index(self) -> None:
+        self._link_outside()
+        (self.pack / "index" / "knowledge-index.json").unlink()
+        result = self.cli("read", "knowledge/leak.md")
+        self.assertNotEqual(result.returncode, 0, "live-scan fallback must also refuse the symlink")
+        self.assertNotIn("root:x:0:0", result.stdout)
+
+    def test_symlink_not_listed(self) -> None:
+        self._link_outside()
+        (self.pack / "index" / "knowledge-index.json").unlink()
+        result = self.cli("list")
+        self.assertNotIn("leak", result.stdout.lower())
+
+    def test_malicious_index_entry_blocked(self) -> None:
+        index_path = self.pack / "index" / "knowledge-index.json"
+        data = json.loads(index_path.read_text(encoding="utf-8"))
+        data["entries"].append({
+            "id": "evil", "title": "Evil", "area": "x", "path": "../../../etc/passwd",
+            "summary": "", "keywords": [], "headings": [], "sources": [],
+            "license": "", "reviewed": "",
+        })
+        index_path.write_text(json.dumps(data), encoding="utf-8")
+        result = self.cli("read", "evil")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertNotIn("root:x:0:0", result.stdout)
+
+    def test_mcp_blocks_traversal(self) -> None:
+        replies = self.mcp([
+            {"jsonrpc": "2.0", "id": 1, "method": "initialize",
+             "params": {"protocolVersion": "2024-11-05", "capabilities": {}, "clientInfo": {"name": "t", "version": "1"}}},
+            {"jsonrpc": "2.0", "id": 2, "method": "tools/call",
+             "params": {"name": "atlas_read", "arguments": {"id": "../../../etc/passwd"}}},
+        ])
+        call = next(r for r in replies if r.get("id") == 2)
+        self.assertTrue(call["result"]["isError"])
+        self.assertNotIn("root:x:0:0", call["result"]["content"][0]["text"])
+
+
+class TestScanHygiene(PackFixture):
+    """The live-scan fallback must stay inside the reviewed knowledge tree."""
+
+    def test_node_modules_excluded(self) -> None:
+        noisy = self.pack / "node_modules" / "pkg" / "readme.md"
+        noisy.parent.mkdir(parents=True)
+        noisy.write_text("# vendored dependency\n", encoding="utf-8")
+        (self.pack / "index" / "knowledge-index.json").unlink()
+        result = self.cli("list")
+        self.assertNotIn("node_modules", result.stdout)
+
+    def test_git_dir_excluded(self) -> None:
+        noisy = self.pack / ".git" / "notes.md"
+        noisy.parent.mkdir(parents=True)
+        noisy.write_text("# internal\n", encoding="utf-8")
+        (self.pack / "index" / "knowledge-index.json").unlink()
+        result = self.cli("list")
+        self.assertNotIn(".git", result.stdout)
+
+
+class TestCliJsonContract(PackFixture):
+    """`every command accepts --json` is a public promise; enforce it."""
+
+    def test_skills_list_json_trailing(self) -> None:
+        result = self.cli("skills", "list", "--json")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("policy", json.loads(result.stdout))
+
+    def test_skills_find_json_trailing(self) -> None:
+        result = self.cli("skills", "find", "motion", "--json")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(json.loads(result.stdout)["query"], "motion")
+
+    def test_skills_json_leading_still_works(self) -> None:
+        result = self.cli("skills", "--json", "list")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        json.loads(result.stdout)
+
+    def test_all_commands_json(self) -> None:
+        for args in (["list"], ["search", "web studio"], ["read", "knowledge/index"],
+                     ["sources"], ["verify"], ["mcp-config"], ["version"]):
+            with self.subTest(command=" ".join(args)):
+                result = self.cli(*args, "--json")
+                self.assertEqual(result.returncode, 0, f"{args}: {result.stderr}")
+                json.loads(result.stdout)
+
+
+class TestMcpConfigPortability(PackFixture):
+    """A config written on the author's machine must not leak that path."""
+
+    def test_relative_by_default(self) -> None:
+        cfg = json.loads(self.cli("mcp-config", "--json").stdout)
+        args = cfg["mcpServers"]["atlas"]["args"]
+        self.assertEqual(args, ["bin/atlas-mcp.py"], "default output must be portable")
+        self.assertIn("cwd", cfg["mcpServers"]["atlas"])
+        self.assertNotIn(str(ROOT), json.dumps(cfg), "must not embed this machine's path")
+
+    def test_absolute_opt_in(self) -> None:
+        cfg = json.loads(self.cli("mcp-config", "--json", "--absolute").stdout)
+        self.assertTrue(cfg["mcpServers"]["atlas"]["args"][0].startswith("/"))
+
+    def test_mcp_accepts_both_pack_forms(self) -> None:
+        msg = {"jsonrpc": "2.0", "id": 1, "method": "initialize",
+               "params": {"protocolVersion": "2024-11-05", "capabilities": {}, "clientInfo": {"name": "t", "version": "1"}}}
+        for form in ("equals", "space"):
+            with self.subTest(form=form):
+                replies = run_mcp([msg], pack=str(self.pack), pack_args=form)
+                self.assertTrue(replies[0]["result"]["serverInfo"]["name"])
+
+
+class TestRuntimeStillWorks(PackFixture):
+    """Guard against fixing security by breaking the product."""
+
+    def test_search_returns_hits(self) -> None:
+        results = json.loads(self.cli("search", "web studio", "--json").stdout)
+        self.assertTrue(results)
+        self.assertEqual(results[0]["area"], "knowledge/web-studio")
+
+    def test_read_returns_markdown(self) -> None:
+        data = json.loads(self.cli("read", "knowledge/index", "--json").stdout)
+        self.assertTrue(data["content"].startswith("# ATLAS Knowledge Map"))
+
+    def test_verify_passes(self) -> None:
+        data = json.loads(self.cli("verify", "--json").stdout)
+        self.assertTrue(data["ok"], [c for c in data["checks"] if not c["ok"]])
+
+    def test_mcp_exposes_six_tools(self) -> None:
+        tools = run_mcp([{"jsonrpc": "2.0", "id": 2, "method": "tools/list"}])
+        names = {t["name"] for t in tools[0]["result"]["tools"]}
+        self.assertEqual(names, {
+            "atlas_search", "atlas_read", "atlas_list",
+            "atlas_find_skills", "atlas_sources", "atlas_verify",
+        })
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

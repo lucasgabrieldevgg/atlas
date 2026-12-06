@@ -160,9 +160,18 @@ def write(message: dict):
 
 def main() -> int:
     pack = atlas.default_pack()
-    for arg in sys.argv[1:]:
+    # Accept both `--pack=DIR` and `--pack DIR`, matching bin/atlas.py so a
+    # host config written for one form works for the other.
+    argv = sys.argv[1:]
+    i = 0
+    while i < len(argv):
+        arg = argv[i]
         if arg.startswith("--pack="):
             pack = Path(arg.split("=", 1)[1]).resolve()
+        elif arg == "--pack" and i + 1 < len(argv):
+            i += 1
+            pack = Path(argv[i]).resolve()
+        i += 1
     log(f"starting · pack={pack} · python={sys.version.split()[0]} · read-only stdio MCP")
     for line in sys.stdin:
         line = line.strip()

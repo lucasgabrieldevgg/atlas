@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """Dependency-free structural validation for the ATLAS agent pack."""
+from __future__ import annotations
+
 from pathlib import Path
 import json
 import re
@@ -9,10 +11,16 @@ ROOT = Path(__file__).resolve().parents[1]
 PACK = ROOT / "agent-pack"
 errors: list[str] = []
 
+# Keep this list identical to REQUIRED in agent-pack/bin/atlas.py. The two
+# verifiers must agree, otherwise `atlas.py verify` can pass a pack that this
+# script rejects (or vice versa).
 required = [
     "AGENTS.md",
     "README.md",
+    "version.json",
+    "LICENSE",
     ".agents/skills/atlas-consult/SKILL.md",
+    ".agents/skills/atlas-web-studio/SKILL.md",
     "bin/atlas.py",
     "bin/atlas-mcp.py",
     "index/knowledge-index.json",
@@ -32,6 +40,16 @@ for rel in required:
     if not (PACK / rel).is_file():
         errors.append(f"Missing required pack file: {rel}")
 
+# version.json is the single source of truth; the generated index must match it.
+try:
+    version_data = json.loads((PACK / "version.json").read_text(encoding="utf-8"))
+    for key in ("pack", "version", "snapshot"):
+        if not version_data.get(key):
+            errors.append(f"version.json: missing {key}")
+except (json.JSONDecodeError, OSError) as exc:
+    version_data = {}
+    errors.append(f"version.json is unreadable: {exc}")
+
 # Local runtime: both bin/ scripts must compile, and the generated index must
 # be valid JSON whose entries resolve to real files.
 for rel in ("bin/atlas.py", "bin/atlas-mcp.py"):
@@ -49,6 +67,15 @@ if index_path.exists():
         entries = index.get("entries", [])
         if not entries:
             errors.append("knowledge-index.json: no entries")
+        if version_data:
+            if index.get("version") != version_data.get("version"):
+                errors.append(
+                    f"knowledge-index.json version {index.get('version')!r} != version.json {version_data.get('version')!r} (regenerate the index)"
+                )
+            if index.get("generated") != version_data.get("snapshot"):
+                errors.append(
+                    f"knowledge-index.json snapshot {index.get('generated')!r} != version.json snapshot {version_data.get('snapshot')!r} (regenerate the index)"
+                )
         ids = [e.get("id") for e in entries]
         if len(ids) != len(set(ids)):
             errors.append("knowledge-index.json: duplicate entry ids")
@@ -57,7 +84,7 @@ if index_path.exists():
             if not rel or rel.startswith("/") or not (PACK / rel).is_file():
                 errors.append(f"knowledge-index.json: entry path does not resolve: {rel!r}")
         for skill in index.get("skills", []):
-            for key in ("id", "name", "source_url", "license"):
+            for key in ("id", "name", "title", "source_url", "license", "kind"):
                 if not skill.get(key):
                     errors.append(f"knowledge-index.json: catalog skill missing {key}: {skill.get('id', '?')}")
         for source in index.get("sources", []):
@@ -72,33 +99,52 @@ catalog_path = PACK / "catalog" / "skills.json"
 if catalog_path.exists():
     try:
         catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
+        kinds = set(catalog.get("kinds", {}))
+        seen_ids = set()
         for skill in catalog.get("skills", []):
-            for key in ("id", "name", "source_url", "license", "risk", "install_hint"):
+            sid = skill.get("id", "?")
+            if sid in seen_ids:
+                errors.append(f"catalog/skills.json: duplicate id: {sid}")
+            seen_ids.add(sid)
+            for key in ("id", "name", "title", "kind", "source_url", "license", "risk", "install_hint"):
                 if not skill.get(key):
-                    errors.append(f"catalog/skills.json: skill missing {key}: {skill.get('id', '?')}")
+                    errors.append(f"catalog/skills.json: skill missing {key}: {sid}")
+            if kinds and skill.get("kind") not in kinds:
+                errors.append(f"catalog/skills.json: unknown kind {skill.get('kind')!r} for {sid}")
+            # Local (ATLAS original) entries must resolve to a real pack note.
+            if skill.get("kind") == "protocol":
+                rel = skill.get("pack_path", "")
+                if not rel or not (PACK / rel).is_file():
+                    errors.append(f"catalog/skills.json: local entry path does not resolve: {sid} -> {rel!r}")
+            else:
+                if not str(skill.get("source_url", "")).startswith("http"):
+                    errors.append(f"catalog/skills.json: third-party entry needs an https source_url: {sid}")
     except json.JSONDecodeError as exc:
         errors.append(f"catalog/skills.json is not valid JSON: {exc}")
 
-skill = PACK / ".agents/skills/atlas-consult/SKILL.md"
-if skill.exists():
+# Every SKILL.md under .agents/skills/ must have valid frontmatter whose
+# `name` matches its directory. Previously only atlas-consult was checked.
+skills_root = PACK / ".agents" / "skills"
+for skill in sorted(skills_root.glob("*/SKILL.md")) if skills_root.is_dir() else []:
     text = skill.read_text(encoding="utf-8")
+    dirname = skill.parent.name
     match = re.match(r"^---\s*\n(.*?)\n---\s*\n", text, re.S)
     if not match:
-        errors.append("atlas-consult/SKILL.md: missing YAML frontmatter")
-    else:
-        front = match.group(1)
-        name = re.search(r"(?m)^name:\s*([a-z0-9-]+)\s*$", front)
-        desc = re.search(r"(?m)^description:\s*(.+(?:\n  .+)*)", front)
-        if not name or name.group(1) != "atlas-consult":
-            errors.append("Skill name must be atlas-consult and match its directory")
-        if not desc or not desc.group(1).strip():
-            errors.append("Skill description is missing")
-        elif len(desc.group(1).replace("\n  ", " ")) > 1024:
-            errors.append("Skill description exceeds 1024 characters")
+        errors.append(f"{dirname}/SKILL.md: missing YAML frontmatter")
+        continue
+    front = match.group(1)
+    name = re.search(r"(?m)^name:\s*([a-z0-9-]+)\s*$", front)
+    desc = re.search(r"(?m)^description:\s*(.+(?:\n  .+)*)", front)
+    if not name or name.group(1) != dirname:
+        errors.append(f"{dirname}/SKILL.md: name must be {dirname} and match its directory")
+    if not desc or not desc.group(1).strip():
+        errors.append(f"{dirname}/SKILL.md: description is missing")
+    elif len(desc.group(1).replace("\n  ", " ")) > 1024:
+        errors.append(f"{dirname}/SKILL.md: description exceeds 1024 characters")
     for rel in re.findall(r"`((?:\.\.?/)[^`]+\.md)`", text):
         target = (skill.parent / rel).resolve()
         if not target.is_file():
-            errors.append(f"Broken skill reference: {rel}")
+            errors.append(f"Broken skill reference in {dirname}: {rel}")
 
 cases = PACK / "evals/manager-cases.json"
 if cases.exists():
