@@ -23,13 +23,13 @@ run() {  # run <label> <command...>
   fi
 }
 
-step "1/8 Pack structure validation"
+step "1/9 Pack structure validation"
 run "validate_agent_pack.py" "$PY" scripts/validate_agent_pack.py
 
-step "2/8 Runtime self-check (atlas.py verify)"
+step "2/9 Runtime self-check (atlas.py verify)"
 run "atlas.py verify" "$PY" agent-pack/bin/atlas.py verify
 
-step "3/8 Knowledge index is up to date"
+step "3/9 Knowledge index is up to date"
 # Regenerate and compare against the committed file. Comparing with git would
 # false-positive on any uncommitted source edit, which is the normal state
 # while working.
@@ -61,20 +61,32 @@ else
   bad "build_knowledge_index.py failed"
 fi
 
-step "4/8 Distributed zip matches the folder"
+step "4/9 Distributed zip matches the folder"
 run "agent-pack.zip is current" "$PY" scripts/verify_zip_fidelity.py
 
-step "5/8 Runtime tests (security + CLI contract)"
+step "5/9 Runtime tests (security + CLI contract)"
 run "test_runtime.py" "$PY" scripts/test_runtime.py
 
-step "6/8 Site checks (a11y, contrast, catalog sync, links)"
+step "6/9 Site checks (a11y, contrast, catalog sync, links)"
 run "check_site.py" "$PY" scripts/check_site.py
 
-step "7/8 Generated artifacts are current"
+step "7/9 Generated artifacts are current"
 run "skill mirror up to date" "$PY" scripts/sync_skill_mirror.py --check
 
-step "8/8 Eval fixture is runnable"
+step "8/9 Eval fixture is runnable"
 run "eval cases load" "$PY" scripts/run_evals.py --list
+
+step "9/9 Browser render (optional — needs WebKitGTK + xvfb)"
+if command -v xvfb-run >/dev/null 2>&1 && "$PY" -c "import gi; gi.require_version('WebKit2','4.1')" 2>/dev/null; then
+  if out=$(xvfb-run -a "$PY" scripts/test_browser.py 2>&1); then
+    [ "$QUIET" != "--quiet" ] && ok "test_browser.py ($(printf '%s' "$out" | grep -c '^  ok') checks)"
+  else
+    bad "test_browser.py"
+    printf '%s\n' "$out" | tail -20 | sed 's/^/        /'
+  fi
+else
+  printf '  \033[33mSKIP\033[0m no WebKitGTK/xvfb — browser checks not run (install python3-gi gir1.2-webkit2-4.1 xvfb)\n'
+fi
 
 step "Result"
 if [ "$FAILED" -ne 0 ]; then

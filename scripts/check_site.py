@@ -225,6 +225,29 @@ else:
     else:
         ok(f"contrast: all {len(TEXT_TOKENS)} text tokens pass AA on {len(SURFACES)} surfaces")
 
+# Hard-coded colours drift from the palette. Any rgb()/rgba() in the stylesheet
+# that does not match a declared token is a leftover from an earlier design
+# (one such leftover kept the sticky header on the old cold palette).
+css_text = "\n".join(re.findall(r"<style[^>]*>(.*?)</style>", source, re.S))
+palette_rgb = set()
+for hexval in tokens.values():
+    hexval = hexval.lstrip("#")
+    if len(hexval) == 6:
+        palette_rgb.add(tuple(int(hexval[i:i + 2], 16) for i in (0, 2, 4)))
+stray = []
+for r, g, b in re.findall(r"rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)", css_text):
+    triple = (int(r), int(g), int(b))
+    if triple not in palette_rgb and triple != (0, 0, 0) and triple != (255, 255, 255):
+        stray.append(triple)
+stray = sorted(set(stray))
+# Warm accents used inside badges are intentional accents, not palette drift;
+# they are allowed as long as they are not a cool grey/blue from the old theme.
+cool = [t for t in stray if t[2] > t[0] + 2]  # warm palette keeps blue <= red
+if cool:
+    fail(f"palette: {len(cool)} hard-coded cool-toned colour(s) outside the warm palette: {cool}")
+else:
+    ok(f"palette: no stray cool-toned colours ({len(stray)} warm accent(s) allowed)")
+
 # ---------------------------------------------------------------------------
 # Local links and catalog sync
 # ---------------------------------------------------------------------------
