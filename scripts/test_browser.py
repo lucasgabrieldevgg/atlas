@@ -29,7 +29,33 @@ def record(name: str, ok: bool, detail: str = "") -> None:
     results.append((name, ok, detail))
 
 
-def render(url: str, width: int, height: int, script: str, timeout_ms: int = 8000) -> dict:
+def _parse_color(value: str):
+    """Parse '#rgb', '#rrggbb' or 'rgb(r, g, b)' into an (r, g, b) tuple."""
+    value = (value or "").strip()
+    if value.startswith("#"):
+        h = value[1:]
+        if len(h) == 3:
+            h = "".join(c * 2 for c in h)
+        if len(h) >= 6:
+            return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
+        return None
+    m = re.search(r"(\d+)\s*,\s*(\d+)\s*,\s*(\d+)", value)
+    return tuple(int(g) for g in m.groups()) if m else None
+
+
+def _contrast(fg, bg) -> float:
+    a, b = _parse_color(fg), _parse_color(bg)
+    if not a or not b:
+        return 0.0
+    def lum(c):
+        f = lambda x: (x / 255) / 12.92 if x / 255 <= 0.03928 else (((x / 255) + .055) / 1.055) ** 2.4
+        return .2126 * f(c[0]) + .7152 * f(c[1]) + .0722 * f(c[2])
+    la, lb = lum(a), lum(b)
+    return round((max(la, lb) + .05) / (min(la, lb) + .05), 2)
+
+
+def render(url: str, width: int, height: int, script: str, timeout_ms: int = 8000,
+           delay_ms: int = 600) -> dict:
     """Load `url`, run `script` in the page, return its JSON result."""
     out_path = Path(tempfile.mkstemp(suffix=".json")[1])
     harness = Path(tempfile.mkstemp(suffix=".py")[1])
@@ -39,6 +65,7 @@ def render(url: str, width: int, height: int, script: str, timeout_ms: int = 800
         "height": height,
         "script": json.dumps(script),
         "timeout": timeout_ms,
+        "delay": delay_ms,
         "out": json.dumps(str(out_path)),
     }, encoding="utf-8")
 
@@ -70,6 +97,7 @@ WIDTH = %(width)d
 HEIGHT = %(height)d
 SCRIPT = %(script)s
 TIMEOUT = %(timeout)d
+DELAY = %(delay)d
 OUT = %(out)s
 
 result = {"done": False}
@@ -102,7 +130,7 @@ def on_load(view, event):
         except Exception as exc:
             finish({"error": "eval failed: %%s" %% exc})
     # Give layout/paint a beat before measuring.
-    GLib.timeout_add(600, lambda: (view.run_javascript(SCRIPT, None, done, None), False)[1])
+    GLib.timeout_add(DELAY, lambda: (view.run_javascript(SCRIPT, None, done, None), False)[1])
 
 view.connect("load-changed", on_load)
 
@@ -141,6 +169,9 @@ JSON.stringify((() => {
     unverifiedLicenseCards: licenseFlags,
     unverifiedText: grid ? [...grid.querySelectorAll('.card-license.is-unverified')].map(e => e.textContent.trim().slice(0, 40)) : [],
     canvasAriaHidden: canvas ? canvas.getAttribute('aria-hidden') : null,
+    canvasCount: document.querySelectorAll('canvas').length,
+    mutedColor: getComputedStyle(document.documentElement).getPropertyValue('--text-muted').trim(),
+    bgColor: getComputedStyle(document.body).backgroundColor,
     docScrollWidth: document.documentElement.scrollWidth,
     bodyScrollWidth: body.scrollWidth,
     viewportWidth: window.innerWidth,
@@ -240,11 +271,16 @@ def main() -> int:
         record("desktop: no horizontal overflow", not d["horizontalOverflow"],
                f"scrollWidth={d['docScrollWidth']} vs viewport={d['viewportWidth']}")
         record("desktop: sections not stuck hidden", d["hiddenSections"] == 0, f"{d['hiddenSections']} hidden")
-        record("desktop: canvas aria-hidden", d["canvasAriaHidden"] == "true")
+        record("desktop: no decorative canvas", d["canvasCount"] == 0,
+               f"{d['canvasCount']} canvas element(s)")
         record("desktop: single h1 / no level skips", d["h1Count"] == 1 and d["levelSkips"] == 0,
                f"h1={d['h1Count']}, skips={d['levelSkips']}")
         record("desktop: table caption present", bool(d["tableCaption"]))
-        record("desktop: muted token applied", d["textMuted"] == "#9a9081", d["textMuted"])
+        record("desktop: muted token is defined", bool(d["textMuted"]) and d["textMuted"] != "none",
+               d["textMuted"])
+        record("desktop: muted text meets AA on this background",
+               _contrast(d["mutedColor"], d["bgColor"]) >= 4.5,
+               f"{_contrast(d['mutedColor'], d['bgColor'])}:1")
 
     # --- mobile ------------------------------------------------------------
     mobile = render(url, 360, 780, PROBE)

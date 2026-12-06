@@ -199,8 +199,10 @@ def ratio(fg: str, bg: str) -> float:
 
 
 tokens = {}
+token_values = []  # every declared value, both themes
 for name, value in re.findall(r"(--[a-z0-9-]+):\s*(#[0-9a-fA-F]{3,8})", source):
     tokens[name] = value  # last declaration wins, matching the cascade
+    token_values.append(value)
 
 TEXT_TOKENS = ["--text-primary", "--text-secondary", "--text-muted",
                "--accent-cyan", "--accent-emerald", "--accent-amber"]
@@ -225,28 +227,48 @@ else:
     else:
         ok(f"contrast: all {len(TEXT_TOKENS)} text tokens pass AA on {len(SURFACES)} surfaces")
 
-# Hard-coded colours drift from the palette. Any rgb()/rgba() in the stylesheet
-# that does not match a declared token is a leftover from an earlier design
-# (one such leftover kept the sticky header on the old cold palette).
+# Hard-coded colours drift from the palette. Only colours that are NOT declared
+# as a token (and are not pure black/white/transparent) are suspicious: they
+# bypass theme switching and survive redesigns as invisible leftovers.
 css_text = "\n".join(re.findall(r"<style[^>]*>(.*?)</style>", source, re.S))
-palette_rgb = set()
-for hexval in tokens.values():
-    hexval = hexval.lstrip("#")
-    if len(hexval) == 6:
-        palette_rgb.add(tuple(int(hexval[i:i + 2], 16) for i in (0, 2, 4)))
-stray = []
+
+def _hex_to_rgb(value: str):
+    value = value.strip()
+    if not re.fullmatch(r"#[0-9a-fA-F]{3,8}", value):
+        return None
+    h = value.lstrip("#")
+    if len(h) == 3:
+        h = "".join(c * 2 for c in h)
+    if len(h) < 6:
+        return None
+    return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
+
+declared = set()
+for v in token_values:
+    rgb = _hex_to_rgb(v)
+    if rgb:
+        declared.add(rgb)
+# Every custom property whose value is an rgba() is a token too.
+for name, value in re.findall(r"(--[a-z0-9-]+):\s*(rgba?\([^)]*\))", source):
+    m = re.search(r"rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)", value)
+    if m:
+        declared.add(tuple(int(g) for g in m.groups()))
+
+# A token's own RGB components are legitimate anywhere: rgba() is how the
+# translucency variants are written, and color-mix()/shadows reuse them.
+stray = set()
 for r, g, b in re.findall(r"rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)", css_text):
     triple = (int(r), int(g), int(b))
-    if triple not in palette_rgb and triple != (0, 0, 0) and triple != (255, 255, 255):
-        stray.append(triple)
-stray = sorted(set(stray))
-# Warm accents used inside badges are intentional accents, not palette drift;
-# they are allowed as long as they are not a cool grey/blue from the old theme.
-cool = [t for t in stray if t[2] > t[0] + 2]  # warm palette keeps blue <= red
-if cool:
-    fail(f"palette: {len(cool)} hard-coded cool-toned colour(s) outside the warm palette: {cool}")
+    if triple in declared:
+        continue
+    if triple in ((0, 0, 0), (255, 255, 255)):
+        continue  # pure black/white are legitimate in shadows and overlays
+    stray.add(triple)
+if stray:
+    fail("palette: hard-coded colour(s) that bypass the token system: "
+         + ", ".join(f"rgb{t}" for t in sorted(stray)))
 else:
-    ok(f"palette: no stray cool-toned colours ({len(stray)} warm accent(s) allowed)")
+    ok(f"palette: every colour resolves to a declared token ({len(declared)} tokens)")
 
 # ---------------------------------------------------------------------------
 # Local links and catalog sync
@@ -278,16 +300,34 @@ else:
     else:
         ok(f"catalog: {cards} static cards render without JavaScript")
 
+# Purpose: the page claims a live, offline search. If the demo is ever removed,
+# or starts making network calls, that claim becomes false. Enforce both.
+if re.search(r'id="skillSearch"', source):
+    if "PACK_INDEX" not in source:
+        fail("purpose: search input exists but no embedded index — the demo would be fake")
+    elif "fetch(" in source or "XMLHttpRequest" in source:
+        fail("purpose: the page makes network calls, but claims to work offline")
+    else:
+        ok("purpose: search demo is live and fully embedded (no network)")
+else:
+    fail("purpose: the live search demo is gone; the page's central claim is now unbacked")
+
+# No analytics, ever: the page promises zero telemetry.
+if re.search(r"googletagmanager|gtag\(|sendBeacon|analytics\.js", source, re.I):
+    fail("purpose: analytics detected, but the page claims no telemetry")
+else:
+    ok("purpose: no telemetry")
+
 try:
     import subprocess
-    sync = subprocess.run([sys.executable, str(ROOT / "scripts" / "sync_site_catalog.py"), "--check"],
-                          capture_output=True, text=True, timeout=60)
-    if sync.returncode != 0:
-        fail("catalog: site catalog is out of sync with the pack\n" + sync.stdout.strip())
+    build = subprocess.run([sys.executable, str(ROOT / "scripts" / "build_site.py"), "--check"],
+                           capture_output=True, text=True, timeout=90)
+    if build.returncode != 0:
+        fail("catalog: index.html is out of date with the template or the pack\n" + build.stdout.strip())
     else:
-        ok("catalog: site and pack agree (JS + static)")
+        ok("catalog: index.html is current (template + pack catalog + search index)")
 except Exception as exc:  # noqa: BLE001
-    fail(f"catalog: could not run sync check: {exc}")
+    fail(f"catalog: could not run build check: {exc}")
 
 # Deployment config must be valid and must point at files that actually exist;
 # a rotted redirect is only discovered by a visitor hitting a 404.

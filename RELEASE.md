@@ -52,7 +52,7 @@ Editing prose does not move the snapshot.
 #    agent-pack/evals/manager-cases.json -> pack_version
 # 3. Regenerate everything
 python3 scripts/build_agent_pack.py
-python3 scripts/sync_site_catalog.py   # only if catalog/skills.json changed
+python3 scripts/build_site.py          # index.html <- template + pack data
 # 4. Verify
 bash scripts/check_all.sh              # must print "All checks passed"
 # 5. Commit

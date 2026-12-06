@@ -72,6 +72,7 @@ run "check_site.py" "$PY" scripts/check_site.py
 
 step "7/9 Generated artifacts are current"
 run "skill mirror up to date" "$PY" scripts/sync_skill_mirror.py --check
+run "index.html current with template" "$PY" scripts/build_site.py --check
 
 step "8/9 Eval fixture is runnable"
 run "eval cases load" "$PY" scripts/run_evals.py --list

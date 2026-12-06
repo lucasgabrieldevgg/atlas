@@ -19,7 +19,9 @@ work. The agent you already use stays in control.
 
 | Path | What it is |
 |---|---|
-| `index.html` | The site. Self-contained: inline CSS and JS, no build step. |
+| `site/index.template.html` | The site source: markup, CSS, script. |
+| `index.html` | Generated from the template + pack data by `scripts/build_site.py`. Do not edit. |
+| `assets/social-preview.png` | 1200×630 link-preview card. |
 | `agent-pack/` | The normative source of truth: guidance, protocols, catalog, runtime. |
 | `agent-pack.zip` | The same pack, packaged for download. |
 | `scripts/` | Verification. See [Verifying](#verifying). |
@@ -70,8 +72,9 @@ bash scripts/check_all.sh             # must end with "All checks passed"
 ```
 
 Nine steps: pack structure, runtime self-check, index freshness, zip fidelity,
-21 runtime tests, 16 site checks, skill mirror, eval fixture, and — when
-WebKitGTK is available — 25 checks in a real layout engine.
+21 runtime tests, 19 site checks, skill mirror, eval fixture, and — when
+WebKitGTK is available — 26 checks in a real layout engine (including the live
+search demo and the no-JavaScript path).
 
 `scripts/check_site.py` is static analysis; `scripts/test_browser.py` renders
 in WebKitGTK. Neither is a screen-reader test. Do not read "checks passed" as

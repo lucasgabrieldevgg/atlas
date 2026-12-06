@@ -7,7 +7,7 @@ These instructions are for agents changing this website/repository. They are dis
 - Static, English-language ATLAS knowledge/skills library and agent-orientation site.
 - `index.html` is the primary page and is self-contained: it carries its own inline styles and scripts. Keep it that way unless a measured reason justifies splitting it.
 - `agent-pack/` is the portable Markdown source of truth for the downloadable agent orientation package. **The pack is normative; the site summarizes and links to it.**
-- `scripts/sync_site_catalog.py` generates the site's catalog (both the JS data block and the no-JavaScript static cards) from `agent-pack/catalog/skills.json`. Never hand-edit either block.
+- `index.html` is **generated** by `scripts/build_site.py` from `site/index.template.html` + the pack catalog + the search index. Never hand-edit `index.html`: edit the template and rebuild.
 - `agent-pack/version.json` is the single source of truth for the pack version and knowledge snapshot date.
 - `legacy/` holds the earlier PT-BR Códex catalog. Nothing links to it; it exists for provenance only.
 
@@ -28,7 +28,7 @@ scripts/build_agent_pack.py       rebuild index + zip
 scripts/verify_zip_fidelity.py    zip must equal the folder
 scripts/test_runtime.py           runtime security + CLI contract tests
 scripts/check_site.py             site a11y, contrast, links, catalog sync
-scripts/sync_site_catalog.py      site catalog <- pack catalog
+scripts/build_site.py             index.html <- template + pack data
 scripts/sync_skill_mirror.py      .agents/skills -> agent-pack/skills (web-safe)
 scripts/run_evals.py              eval fixture: list / init / grade / summary
 scripts/check_all.sh              run every check, in order
@@ -52,7 +52,7 @@ python3 scripts/build_agent_pack.py   # after any pack edit
 bash scripts/check_all.sh             # must end with "All checks passed"
 ```
 
-If you changed `catalog/skills.json`, also run `python3 scripts/sync_site_catalog.py`.
+If you changed `catalog/skills.json` or the template, run `python3 scripts/build_site.py`.
 If you bumped `agent-pack/version.json`, follow `RELEASE.md`: several prose
 mentions and `evals/manager-cases.json` carry the version by hand.
 

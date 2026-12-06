@@ -43,7 +43,7 @@ bash scripts/check_all.sh
 ```
 
 If you changed `agent-pack/catalog/skills.json`, run
-`python3 scripts/sync_site_catalog.py` first. CI enforces both.
+`python3 scripts/build_site.py` first. CI enforces it.
 
 ## 2. Publish these paths
 
