@@ -1,8 +1,8 @@
 # Running ATLAS locally: pack, CLI, and optional local MCP
 
 > Scope: how an agent consumes the ATLAS pack at runtime on the user's machine or inside the agent's own sandbox. Local-first by design: no hosted service, account, or network is required for core use.  
-> Status: researched synthesis + shipped implementation (pack v0.3.0)  
-> Last researched: 2026-11-28  
+> Status: researched synthesis + shipped implementation (pack v0.4.0)  
+> Last researched: 2026-12-05  
 > Review trigger: changes to the MCP stdio transport, the Agent Skills spec, or a host's local-command/MCP support
 
 ## Short answer
@@ -30,7 +30,7 @@ The CLI searches a generated index (`index/knowledge-index.json`). If that file 
 
 - The CLI and the MCP server are **read-only** over pack files. They never install skills, run third-party code, write to the workspace, or transmit data.
 - Running any code — including ATLAS's own scripts — is still an action. On first use the agent should say what it is about to run; per `../../protocols/security-and-consent.md`, installing or executing *third-party* code always requires explicit user approval.
-- The knowledge index is a **snapshot** (reviewed 2026-11-28). For volatile facts (versions, pricing, security advisories, current support), the agent must verify against the live sources listed by `atlas.py sources` / `../../sources/registry.md` and record the checked date. Do not present snapshot content as current without checking.
+- The knowledge index is a **snapshot** (reviewed 2026-12-05). For volatile facts (versions, pricing, security advisories, current support), the agent must verify against the live sources listed by `atlas.py sources` / `../../sources/registry.md` and record the checked date. Do not present snapshot content as current without checking.
 - MCP support varies by host. The bundled server implements the core JSON-RPC methods (`initialize`, `ping`, `tools/list`, `tools/call`) over stdio and nothing more. Hosts that require resources, prompts, sampling, or newer spec revisions may not be fully satisfied — in that case use the CLI or read the Markdown directly.
 - The pack cannot force an agent to behave well, and adds no capability the host does not already allow (file access, shell, MCP). Confirm what the host supports instead of assuming.
 

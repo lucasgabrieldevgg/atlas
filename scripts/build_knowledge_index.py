@@ -128,7 +128,14 @@ def registry_sources() -> list:
 
 
 def main() -> int:
-    entries = [entry_from_file(p) for p in sorted(PACK.rglob("*.md"))]
+    # `skills/` is a generated web-safe mirror of `.agents/skills/`, kept only
+    # because static hosts skip dot-directories. Indexing both would duplicate
+    # every skill entry.
+    def indexed(path: Path) -> bool:
+        rel_parts = path.relative_to(PACK).parts
+        return not (rel_parts and rel_parts[0] == "skills")
+
+    entries = [entry_from_file(p) for p in sorted(PACK.rglob("*.md")) if indexed(p)]
     catalog = PACK / "catalog" / "skills.json"
     skills = []
     if catalog.is_file():

@@ -1,0 +1,55 @@
+name: checks
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # The pack advertises Python 3.8+ in its README and on the site, so the
+        # oldest supported interpreter is tested, not just the newest.
+        python-version: ["3.8", "3.12"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Verify the Python 3.8 claim
+        if: matrix.python-version == '3.8'
+        run: |
+          python - <<'PY'
+          import ast, sys
+          from pathlib import Path
+          # A claim that the runtime is 3.8-compatible is only worth something
+          # if the grammar is actually parsed as 3.8.
+          files = ["agent-pack/bin/atlas.py", "agent-pack/bin/atlas-mcp.py"]
+          files += [str(p) for p in Path("scripts").glob("*.py")]
+          for name in files:
+              ast.parse(Path(name).read_text(encoding="utf-8"), filename=name,
+                        feature_version=(3, 8))
+          print(f"all {len(files)} Python files parse as 3.8")
+          PY
+
+      - name: Build the distributable pack
+        run: python scripts/build_agent_pack.py
+
+      - name: Fail if generated artifacts are not committed
+        run: |
+          if ! git diff --quiet; then
+            echo "::error::Generated files changed. Commit the result of scripts/build_agent_pack.py."
+            git --no-pager diff --stat
+            exit 1
+          fi
+
+      - name: Run every check
+        run: bash scripts/check_all.sh

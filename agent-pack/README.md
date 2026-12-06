@@ -18,15 +18,17 @@ All platform integrations are demos until tested end-to-end on an identified hos
 
 ## Contents
 
+- `version.json` — pack version and knowledge snapshot date. Single source of truth; `bin/atlas.py` and the index generator read it.
 - `AGENTS.md` — concise workspace-level orientation.
 - `.agents/skills/atlas-consult/SKILL.md` — on-demand orchestrator for relevant ATLAS protocols.
 - `.agents/skills/atlas-web-studio/SKILL.md` — optional website-building and review workflow router.
+- `skills/` — generated web-safe mirror of `.agents/skills/`, used only because static hosts commonly ignore dot-directories. The `.agents/` copy is canonical; never edit the mirror by hand.
 - `knowledge/web-studio/` — eight focused knowledge modules for professional website work, with an explicit source ledger and attribution policy; original synthesis, not full upstream Skill copies.
 - `bin/atlas.py` / `bin/atlas-mcp.py` — local read-only query CLI and optional stdio MCP server.
 - `index/knowledge-index.json` — generated search index (fallback: live scan).
 - `knowledge/` — routing index and curated domain notes.
 - `protocols/` — task, research, discovery, context, security, verification procedures.
-- `catalog/skills.json` — vetted shortlist of external Skills with source and license status; discovery aid only.
+- `catalog/skills.json` — the vetted catalog: third-party Skills plus ATLAS's own protocols, each with `kind`, source, license and risk status. Discovery aid only; the site is generated from this file.
 - `sources/registry.md` — primary references and provenance rules.
 - `evals/` — realistic tests for manager behavior (specifications, not achieved results).
 
@@ -39,7 +41,7 @@ The included `atlas-consult` skill is original ATLAS guidance. It is not the Ver
 ## Safety and honesty
 
 - `bin/atlas.py` and `bin/atlas-mcp.py` are read-only over pack files: they never install Skills, execute third-party code, write to the workspace, or send data anywhere. Installing or running anything third-party still requires inspecting the source and explicit user approval.
-- The knowledge index is a snapshot (reviewed 2026-11-28). For volatile facts, verify against the live sources in `sources/registry.md` and record the checked date.
+- The knowledge index is a snapshot (reviewed 2026-12-05). For volatile facts, verify against the live sources in `sources/registry.md` and record the checked date.
 - MCP support varies by host; the bundled server implements only core JSON-RPC methods over stdio.
 
 ## Publishing model
@@ -48,6 +50,6 @@ Markdown files are the source of truth and can be served statically from GitHub/
 
 ## Version and review
 
-Pack version: `0.3.0` (local read-only runtime + optional stdio MCP + modular Web Studio skill and knowledge)
-Last source review: `2026-11-28`
+Pack version: `0.4.0` (local read-only runtime + optional stdio MCP + modular Web Studio skill and knowledge)
+Last source review: `2026-12-05`
 Status: experimental; not a claim of measured performance improvement.
