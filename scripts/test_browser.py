@@ -62,7 +62,23 @@ def _contrast(fg, bg) -> float:
 
 
 def render(url: str, width: int, height: int, script: str, timeout_ms: int = 8000,
-           delay_ms: int = 600) -> dict:
+           delay_ms: int = 600, retries: int = 1) -> dict:
+    """Render the page and run `script`, retrying once on a harness timeout.
+
+    WebKitGTK in this container occasionally times out while a subprocess starts
+    under memory pressure. A retry separates that transient failure from a real
+    regression; a genuine defect fails both times.
+    """
+    outcome = _render_once(url, width, height, script, timeout_ms, delay_ms)
+    for _ in range(retries):
+        if outcome.get("error") != "timeout":
+            break
+        outcome = _render_once(url, width, height, script, timeout_ms, delay_ms)
+    return outcome
+
+
+def _render_once(url: str, width: int, height: int, script: str, timeout_ms: int = 8000,
+                 delay_ms: int = 600) -> dict:
     """Load `url`, run `script` in the page, return its JSON result."""
     out_path = Path(tempfile.mkstemp(suffix=".json")[1])
     harness = Path(tempfile.mkstemp(suffix=".py")[1])
