@@ -1,12 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script>/* mobile motion: hold entrance animations until first paint so they
-   are not spent while the phone is still loading fonts/layout */
-document.documentElement.classList.add('m-anim');
-setTimeout(function(){document.documentElement.classList.add('m-go')},1600);
-if(window.requestAnimationFrame)requestAnimationFrame(function(){requestAnimationFrame(function(){
-  document.documentElement.classList.add('m-go')})});</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
@@ -770,7 +764,7 @@ td strong { color: var(--text-primary); font-weight: 600; }
 /* marquee of coordinates — the pack's own verbs, drifting like a map legend */
 .marquee { margin-block-start: clamp(2.5rem, 5vw, 3.5rem); border-block: 1px solid var(--rule); overflow: hidden; padding-block: .7rem; -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent); }
 .marquee-track { display: flex; inline-size: max-content; animation: atlas-marquee 30s linear infinite; }
-.marquee:hover .marquee-track { animation-play-state: paused; }
+@media (hover:hover){ .marquee:hover .marquee-track { animation-play-state: paused; } }
 .marquee-track span { font-family: var(--font-mono); font-size: .6875rem; letter-spacing: .22em; text-transform: uppercase; color: var(--text-muted); padding-inline-end: 2.75rem; white-space: nowrap; }
 .marquee-track b { color: var(--accent-primary); font-weight: 600; }
 
@@ -822,11 +816,15 @@ td strong { color: var(--text-primary); font-weight: 600; }
 }
 
 
-/* ===== mobile motion fix + relaxing sounds (universal layer) =====
-   Entrance animations used to start during load and finish before the
-   phone showed the page, so everything looked static. They now wait for
-   the first paint (.m-go, added by the head script; no-JS = normal). */
-.m-anim:not(.m-go) *, .m-anim:not(.m-go) *::before, .m-anim:not(.m-go) *::after{animation-play-state:paused!important}
+/* ===== mobile motion + relaxing sounds (universal layer) =====
+   No JS gate: the old universal animation-play-state:paused rule froze
+   every loop on phones whenever the release class never arrived
+   (throttled timers/rAF in webviews, any early JS error). Entrance
+   timing now relies on animation-delay alone, and the signature loops
+   below always run unless the user prefers reduced motion. */
+@media (prefers-reduced-motion:no-preference){
+  .hero-compass,.marquee-track{animation-play-state:running}
+}
 :where(svg,img){flex-shrink:0}
 @keyframes m-fade{from{opacity:0}to{opacity:1}}
 /* reduced-motion middle ground: short opacity fades only — no travel,
@@ -865,7 +863,8 @@ td strong { color: var(--text-primary); font-weight: 600; }
 }
 @keyframes atlas-waypoint-pulse{0%,100%{transform:scale(1);opacity:.55}50%{transform:scale(1.9);opacity:1}}
 @media (prefers-reduced-motion: reduce){
-  .hero-compass,}
+  .hero-compass{animation:none!important}
+}
 
 </style>
 </head>
