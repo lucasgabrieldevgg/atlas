@@ -257,7 +257,7 @@ p a:hover, li a:hover { color: var(--text-primary); }
   transition: background 140ms var(--ease), border-color 140ms var(--ease), color 140ms var(--ease);
 }
 .btn-primary { background: var(--text-primary); color: var(--text-inverse); }
-.btn-primary:hover { background: var(--accent-primary); color: #fff; }
+.btn-primary:hover { background: var(--accent-primary); color: var(--text-inverse); }
 .btn:active { transform: translateY(1px); }
 .btn-ghost {
   background: transparent; color: var(--text-primary);
@@ -696,6 +696,25 @@ td strong { color: var(--text-primary); font-weight: 600; }
   body { background: #fff; color: #000; }
   .section { break-inside: avoid; }
 }
+
+  /* UX refinement: 44px targets, calmer rhythm, state clarity */
+  .btn { min-block-size: 2.75rem; }
+  .nav-links a { padding-block: .625rem; }
+  .nav-toggle { inline-size: 2.75rem; block-size: 2.75rem; }
+  .brand { min-block-size: 2.75rem; }
+  .tag-btn { min-block-size: 2.75rem; display: inline-flex; align-items: center; }
+  .card-details-toggle, .card-static-details summary { display: flex; align-items: center; min-block-size: 2.75rem; }
+  .search-input { font-size: 1rem; }
+  .eyebrow { font-size: .75rem; }
+  h1, h2, h3 { text-wrap: balance; }
+  p, li { text-wrap: pretty; }
+  .btn:active { transform: translateY(1px); }
+  .btn:disabled, .btn[aria-disabled="true"] { opacity: .55; cursor: not-allowed; transform: none; }
+  @media (max-width: 30rem) {
+    .header-row { gap: .625rem; }
+    .nav-actions .btn { padding-inline: .75rem; }
+    .section { padding-block: clamp(2.5rem, 9vw, 4rem); }
+  }
 </style>
 </head>
 <body>
