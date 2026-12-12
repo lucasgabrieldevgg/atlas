@@ -217,9 +217,15 @@ p a:hover, li a:hover { color: var(--text-primary); }
   text-decoration: none; flex-shrink: 0;
 }
 .brand-mark {
-  inline-size: 1.5rem; block-size: 1.5rem; border-radius: .3125rem;
-  background: var(--text-primary); color: var(--bg-canvas);
-  display: grid; place-items: center; font-size: .75rem;
+  inline-size: 1.625rem; block-size: 1.625rem; border-radius: .375rem;
+  background: var(--text-primary); color: var(--accent-primary);
+  display: grid; place-items: center; flex-shrink: 0;
+}
+.brand-mark svg { inline-size: 1.25rem; block-size: 1.25rem; }
+.brand-mark .brand-star { fill: var(--bg-canvas); }
+@media (prefers-reduced-motion: no-preference) {
+  .brand-mark svg { transition: transform 320ms var(--ease); }
+  .brand:hover .brand-mark svg, .brand:focus-visible .brand-mark svg { transform: rotate(-8deg); }
 }
 .brand-sub {
   font-family: var(--font-sans); font-size: .75rem; font-weight: 400;
@@ -252,6 +258,7 @@ p a:hover, li a:hover { color: var(--text-primary); }
 }
 .btn-primary { background: var(--text-primary); color: var(--text-inverse); }
 .btn-primary:hover { background: var(--accent-primary); color: #fff; }
+.btn:active { transform: translateY(1px); }
 .btn-ghost {
   background: transparent; color: var(--text-primary);
   border-color: var(--border-default);
@@ -701,7 +708,7 @@ td strong { color: var(--text-primary); font-weight: 600; }
   <div class="wrap">
     <div class="header-row">
       <a class="brand" href="#top">
-        <span class="brand-mark" aria-hidden="true">A</span>
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><path d="M32 12 15 52h7.8l3.4-8h11.6l3.4 8H49L32 12zm0 16.8 3.8 8.7h-7.6L32 28.8z" fill="currentColor"/><circle cx="32" cy="12" r="3.4" class="brand-star"/></svg></span>
         <span>ATLAS<span class="brand-sub">agent knowledge</span></span>
       </a>
 
@@ -781,7 +788,7 @@ td strong { color: var(--text-primary); font-weight: 600; }
   </section>
 
   <!-- ============ LIVE DEMO ============ -->
-  <section class="section" id="demo">
+  <section class="section reveal" id="demo">
     <div class="wrap">
       <div class="section-head">
         <div>
@@ -830,7 +837,7 @@ td strong { color: var(--text-primary); font-weight: 600; }
   </section>
 
   <!-- ============ LAYERS ============ -->
-  <section class="section" id="layers">
+  <section class="section reveal" id="layers">
     <div class="wrap">
       <div class="section-head">
         <div>
@@ -875,7 +882,7 @@ td strong { color: var(--text-primary); font-weight: 600; }
   </section>
 
   <!-- ============ PROTOCOLS ============ -->
-  <section class="section" id="protocols">
+  <section class="section reveal" id="protocols">
     <div class="wrap">
       <div class="section-head">
         <div>
@@ -932,7 +939,7 @@ td strong { color: var(--text-primary); font-weight: 600; }
   </section>
 
   <!-- ============ CATALOG ============ -->
-  <section class="section" id="catalog">
+  <section class="section reveal" id="catalog">
     <div class="wrap">
       <div class="section-head">
         <div>
@@ -1090,7 +1097,7 @@ td strong { color: var(--text-primary); font-weight: 600; }
   </section>
 
   <!-- ============ PLATFORMS ============ -->
-  <section class="section" id="platforms">
+  <section class="section reveal" id="platforms">
     <div class="wrap">
       <div class="section-head">
         <div>
@@ -1135,7 +1142,7 @@ td strong { color: var(--text-primary); font-weight: 600; }
   </section>
 
   <!-- ============ RUNTIME ============ -->
-  <section class="section" id="runtime">
+  <section class="section reveal" id="runtime">
     <div class="wrap">
       <div class="section-head">
         <div>
@@ -1169,7 +1176,7 @@ python3 bin/atlas.py mcp-config                     <span class="c"># prints a p
   </section>
 
   <!-- ============ LIMITS ============ -->
-  <section class="section" id="limits">
+  <section class="section reveal" id="limits">
     <div class="wrap">
       <div class="section-head">
         <div>
@@ -1210,7 +1217,7 @@ python3 bin/atlas.py mcp-config                     <span class="c"># prints a p
   </section>
 
   <!-- ============ CREDITS ============ -->
-  <section class="section" id="credits">
+  <section class="section reveal" id="credits">
     <div class="wrap">
       <div class="section-head">
         <div>

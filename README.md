@@ -1,5 +1,9 @@
 # ATLAS
 
+<p><img src="assets/logo.svg" alt="ATLAS logo" width="72" height="72"></p>
+
+[Português](README.pt-BR.md)
+
 <a href="https://atlas-chi-azure.vercel.app/">
   <img src="assets/social-preview.png" alt="ATLAS — a knowledge guide for AI agents" width="100%">
 </a>
@@ -39,6 +43,21 @@ python3 agent-pack/bin/atlas.py verify          # structural self-check
 
 # Optional local MCP server (stdio, read-only):
 python3 agent-pack/bin/atlas.py mcp-config
+```
+
+That prints a ready-to-paste config for an MCP-capable host
+(e.g. `.cursor/mcp.json`, `~/.codex/mcp.json`):
+
+```json
+{
+  "mcpServers": {
+    "atlas": {
+      "command": "python3",
+      "args": ["bin/atlas-mcp.py"],
+      "cwd": "<absolute path to your extracted agent-pack>"
+    }
+  }
+}
 ```
 
 Every command accepts `--json`. Python 3.8+, standard library only, read-only.
