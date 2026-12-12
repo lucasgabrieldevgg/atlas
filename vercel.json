@@ -9,6 +9,5 @@
     "deploymentEnabled": {
       "main": true
     }
-  },
-  "$comment": "Redirects and headers are intentionally absent: they only apply when the deployment is created by the Vercel Git integration or the Vercel CLI. Projects created through the REST API ignore this file. See DEPLOY.md."
+  }
 }
