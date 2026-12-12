@@ -853,6 +853,20 @@ td strong { color: var(--text-primary); font-weight: 600; }
 
 @media (max-width:40rem){.hero-route{opacity:.5;inset-block-end:52px}.hero-route .waypoint{rx:15px;ry:6px}.marquee{position:relative;z-index:1}}
 .brand-mark,.nav-toggle{flex:none;aspect-ratio:1}
+
+/* vida-visivel: compass needle visibly sweeps the first screen.
+   110s/rev at 10% opacity read as static on a phone; 26s at 22% is a
+   calm cartographic rotation you can actually see within 2s. */
+.hero-compass{opacity:.26;animation:atlas-compass-spin 22s linear infinite}
+@supports (animation-timeline: scroll()){
+  @media (prefers-reduced-motion: no-preference){
+    .hero-compass{animation:atlas-compass-spin 22s linear infinite, atlas-compass-drift linear both;animation-timeline:auto, scroll(root block);animation-range:normal, 0 90vh}
+  }
+}
+@keyframes atlas-waypoint-pulse{0%,100%{transform:scale(1);opacity:.55}50%{transform:scale(1.9);opacity:1}}
+@media (prefers-reduced-motion: reduce){
+  .hero-compass,}
+
 </style>
 </head>
 <body>
