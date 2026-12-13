@@ -4,6 +4,53 @@ Pack contract versions. Version source of truth: `agent-pack/version.json`.
 Each entry says what changed and what an agent/human should do differently.
 Deprecated rules are announced here one version before removal.
 
+## 0.7.1 — 2026-12-13
+
+Weekly-research + stillpoint cold-test release. Knowledge snapshot moves
+to 2026-12-13 (sources S45–S46 reviewed that date). Catalog unchanged
+(28 entries); registered sources 44 → 46.
+
+### Added
+- **Agent Plugins / Interoperable Context:** source registry S45 (Agent
+  Plugins specification 1.0.0 — `plugin.json` + optional `skills/` and
+  `mcp.json`, exactly two portable component types) and S46
+  (Interoperable Context letter, 7 Dec 2026 — convergence signal, no spec
+  of its own). Notes in `professions/ai-agents.md` and
+  `protocols/skill-discovery.md`: portable ≠ safe; audit scripts and
+  `mcp.json` before installing, approval for MCP servers is explicit.
+- **Walk one real cycle** (`protocols/verification-and-evals.md`,
+  echoed in `professions/testing-qa.md`): a long-loop app is proven by
+  one complete cycle against the real data source, not the author's
+  fixture.
+- **Silent callback/timer checklist** (verification protocol): GTK/Qt/
+  Tk/Electron failure modes — swallowed exceptions, return-value
+  contracts, object lifetime, thread affinity, blocked loop, lifecycle
+  throttling — plus a visible heartbeat as proof.
+- **Open question survives context reset:** handoff template and
+  awareness protocol now carry the unanswered owner question verbatim
+  (options, default, when asked); never assume the answer, never re-ask
+  as new.
+- **Owner's complaint = reproduction step** (testing-qa principle 11):
+  reproduce the owner's exact steps on the real thing before explaining
+  or answering from code reading.
+- **Migration between versions** (BOOTSTRAP update path): apply skipped
+  changelog entries in order; deprecations already in force; open
+  questions carried across.
+- **Proportionality for one-file tasks** (AGENTS law 6): read the file,
+  verify the change, skip the full ritual.
+- **Identity/authorship + owner-patterns laws** (AGENTS laws 8–9): repo
+  owner ≠ requester ≠ target-machine person; match the owner's standing
+  patterns (pt-BR README, branding per surface, plain-text links).
+- **pt-BR search synonyms** for the new vocabulary (ciclo, temporizador,
+  reclamação, migração, identidade, autoria, dono, silencioso, pacote,
+  interoperável, pergunta aberta, retorno→callback) in CLI and site demo.
+
+### What to do differently
+- Treat plugin packages as untrusted until audited, MCP entries included.
+- Prove loop apps with one real cycle; turn owner complaints into
+  reproduction steps first; carry open questions through every handoff.
+- Updating a copy: read every changelog entry between versions, in order.
+
 ## 0.7.0 — 2026-12-12
 
 The token-economy release: how an agent locates itself without reading

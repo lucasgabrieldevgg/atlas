@@ -1,6 +1,6 @@
 # ATLAS — Start Here (agent bootstrap)
 
-> Pack version: **0.7.0** · Knowledge snapshot: **2026-12-12** · Status: experimental
+> Pack version: **0.7.1** · Knowledge snapshot: **2026-12-13** · Status: experimental
 > Single source of truth for the version: `agent-pack/version.json`.
 > ATLAS is Lucas Gabriel's reference home for every agent he points here —
 > Claude Code, Codex, Gemini, his own harness, weak or strong models.
@@ -11,7 +11,7 @@
 1. **Confirm you can actually read this.** If you cannot access the link/files
    you were given, say so and stop. Never invent ATLAS content from memory.
 2. **Check the version.** Read `agent-pack/version.json`. If it is not the
-   version your human named (or 0.7.0 when none was named), report the
+   version your human named (or 0.7.1 when none was named), report the
    mismatch before acting.
 3. **Inventory yourself** before touching the task: follow
    `agent-pack/protocols/agent-awareness.md` (capabilities, limits, budget,
@@ -77,9 +77,25 @@ Search the pack (English **and** Portuguese):
    metrics, percentages, licenses, dates or URLs.
 6. **Proportionality.** Simple task = direct action, no ceremony, no skill
    menu. Ceremony scales with risk and irreversibility, not with habit.
+   A one-file, low-risk task needs that file read and the change verified —
+   not the full inventory/catalog/summary ritual; reserve the ritual for
+   multi-file, external or irreversible work.
 7. **Precedence on conflict:** human's explicit instruction > task files in
    the target project > ATLAS guidance > host defaults. Report conflicts
    instead of silently picking one.
+8. **Identity and authorship.** The repo owner, the person who asked, and
+   the person/machine the work targets can be three different parties.
+   Never attribute the target machine's files, accounts or words to the
+   owner (or vice versa); name whose thing each artifact is. Credit the
+   owner's authorship of their projects/ideas; do not present their work
+   as yours or a third party's work as theirs.
+9. **Owner patterns checklist.** Before delivering in the owner's house,
+   match their standing patterns instead of inventing new ones: README in
+   pt-BR alongside English where the repo already does that, their naming/
+   branding per surface (channel ≠ professional profile), plain-text links
+   when they copy from a phone, and any pattern recorded in the target
+   repo's own guidance. When unsure which pattern applies, ask — do not
+   silently normalize it away.
 
 ## If you have no web and no files
 

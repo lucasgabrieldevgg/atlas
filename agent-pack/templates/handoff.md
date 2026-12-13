@@ -6,7 +6,13 @@
 - Not done (explicit): <list; "nothing" only if true>
 - Files changed: <paths>
 - Decisions: <choice — why — rejected alternative>
-- Open questions / blockers: <list>
+- **Open question awaiting the owner:** <exact question as asked, verbatim;
+  options offered; what happens by default if unanswered; when it was asked.
+  "none" only if truly none. A context reset / new agent must carry this
+  question forward unchanged — never silently assume the answer, never
+  re-ask it reworded as if new, never let work that depends on it proceed
+  as if it were answered.>
+- Other blockers: <list>
 - Next concrete step: <one action a fresh agent can start immediately>
 - Verify with: <exact command or check + expected result>
 

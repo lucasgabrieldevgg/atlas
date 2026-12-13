@@ -37,6 +37,48 @@ claim is "unverified because …" — never upgrade it silently.
 
 Do not mechanically run every check for every task. Choose the cheapest checks that can detect likely failures; increase rigor with consequence.
 
+## Walk one real cycle (long-loop apps)
+
+An app whose value is a repeating loop — poller, watcher, reminder,
+scheduler, sync, game tick, refresh cycle — is not verified by unit tests
+or by the author's fixture. Before claiming it works, **walk one complete
+real cycle**: start it the way the owner starts it, feed it the real data
+source (real API/file/device/clock, not a stub shaped like the author's
+assumption), let one full period elapse, and observe the user-visible
+result of that cycle end to end. Fixtures prove the code matches the
+author's mental model; one real cycle proves the model matches reality
+(field names, timing, permissions, empty states, first-run state).
+If a full cycle is too slow to wait out, shorten the period via the app's
+own configuration — never by stubbing the data source — and say which
+period you actually observed.
+
+## Silent callback / timer death checklist (GUI toolkits)
+
+Callbacks and timers in GTK/Qt/Tk/Electron (and browser `setInterval`)
+can die silently: no exception, no log, the UI just stops updating.
+When a periodic update "sometimes stops", check in this order:
+
+- **Exception swallowed:** an error inside the callback kills that timer
+  chain (Tk `after`, GTK `timeout_add` returning falsy/None, Qt slot
+  exceptions). Log inside the callback; wrap the body so one failure
+  reschedules instead of ending the loop.
+- **Return value contract:** GTK `timeout_add`/`idle_add` callbacks must
+  return True to repeat; returning None/False removes the source.
+- **Object lifetime:** Qt `QTimer`/worker or Electron interval owned by an
+  object that got garbage-collected or a window that closed; keep a
+  strong reference for the loop's lifetime.
+- **Thread affinity:** UI updates from a non-UI thread (Qt/GTK/Tk) may be
+  dropped or crash later; marshal back to the main loop (signals,
+  `idle_add`, queue + `after` poll).
+- **Event loop blocked:** a long synchronous handler starves timers;
+  they fire late or coalesce. Measure handler duration before blaming
+  the timer.
+- **Lifecycle pauses:** Electron/browser throttling in background tabs,
+  system sleep, and modal dialogs pause or delay timers — design for
+  "fires late", compare against wall-clock timestamps, not tick counts.
+- **Proof:** instrument one real cycle (above) with a visible heartbeat
+  (log line or UI timestamp) so silent death is observable, not inferred.
+
 ## Skill evaluation cycle
 
 1. Define target behavior and failure modes before editing instructions.

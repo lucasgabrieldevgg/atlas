@@ -2,7 +2,7 @@
 title: "Testing & QA"
 category: testing-qa
 version: 0.6.0
-updated: 2026-12-12
+updated: 2026-12-13
 keywords: [testing, qa, unit tests, integration tests, e2e, tdd, regression, verification, flaky tests, testes, qualidade, testes unitários, integração, regressão, verificação]
 ---
 
@@ -52,6 +52,12 @@ keywords: [testing, qa, unit tests, integration tests, e2e, tdd, regression, ver
    are their maintainers' tests. Stub at your boundary; contract-test the seam you depend on.
 10. **Proportionality.** Risk decides depth: money, auth, data loss, and public APIs get the
     full treatment; a throwaway prototype gets a smoke check and an honest label.
+11. **The owner's complaint is a reproduction step, not an opinion to rebut.** When the
+    owner reports "it doesn't work / it stopped / it's wrong", first turn their exact
+    words into reproduction steps and run them on the real thing (their data, their
+    device state if reachable) *before* explaining, theorizing or answering from code
+    reading. If you cannot reproduce it, report what you ran, what differed from their
+    setup, and ask for the one missing detail — never close with "works here".
 
 ## Standards & patterns
 
@@ -173,6 +179,9 @@ keywords: [testing, qa, unit tests, integration tests, e2e, tdd, regression, ver
 
 - Exploratory testing with a charter (mission, areas, timebox ~30–60 min) finds what scripted
   tests can't imagine. Record findings as bugs or new automated tests, not as vibes.
+- Long-loop apps (poller, watcher, reminder, sync): walk one complete real cycle with
+  the real data source before claiming done — fixtures only prove the author's model
+  (protocol: `protocols/verification-and-evals.md`, "Walk one real cycle").
 - Bug report that gets fixed fast: title = symptom + context; steps to reproduce (minimal);
   expected vs. actual; environment/version; evidence (log, trace, screenshot, failing test);
   severity/impact; regression? (when did it last work — bisect if known).
@@ -232,6 +241,8 @@ keywords: [testing, qa, unit tests, integration tests, e2e, tdd, regression, ver
 | "Tests pass" | Fresh run in this session; command + output + exit code + counts read | Old run, "should pass", subagent/CI badge alone |
 | "Regression test works" | Red without the fix, green with it (both observed) | Test passes once, after the fix only |
 | "Bug is fixed" | Original reproduction now passes + regression test in suite + siblings checked | Symptom not re-run; fix by inspection |
+| "Owner's complaint addressed" | Owner's exact steps reproduced first, then re-run after fix on real data/state | Explanation from code reading; "works on my fixture" |
+| "Loop app works" | One full real cycle observed end to end with the real data source | Unit tests + author fixture only |
 | "Coverage is good" | Report inspected; critical paths/branches covered; blind spots named | A percentage with no look at what is uncovered |
 | "E2E proves the flow" | Real browser run, user-visible assertions, trace/report available on failure | Screenshot alone; DOM/class assertions; mocked-away core |
 | "Not flaky" | Repeated runs (e.g. 10×) and/or CI history with flake rate; isolated data/state | Passed twice; retries hiding failures |

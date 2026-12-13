@@ -265,6 +265,12 @@ SYNONYMS = {
     "notation": ["notacao"], "telegrafico": ["telegraphic", "compact"],
     "mapa": ["map"], "localizar": ["locate", "map", "search"],
     "siglas": ["abbreviations"], "cache": ["cache"],
+    "ciclo": ["cycle", "loop"], "temporizador": ["timer"], "timer": ["temporizador"],
+    "reclamacao": ["complaint", "reproduction"], "migracao": ["migration", "update"],
+    "identidade": ["identity"], "autoria": ["authorship", "owner"],
+    "dono": ["owner"], "silencioso": ["silent"], "pacote": ["package", "plugin"],
+    "plugin": ["package"], "interoperavel": ["interoperable"],
+    "pergunta": ["question"], "aberta": ["open"], "retorno": ["callback"],
 }
 
 

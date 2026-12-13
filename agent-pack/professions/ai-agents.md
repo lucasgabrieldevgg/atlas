@@ -2,7 +2,7 @@
 title: "AI & Agents"
 category: ai-agents
 version: 0.6.0
-updated: 2026-12-12
+updated: 2026-12-13
 keywords:
   en: [ai-agents, agent-design, skills, skill-md, prompts, mcp, tools, memory, context, evals, multi-agent, harness, agents-md, llms-txt]
   pt-BR: [agentes-de-ia, design-de-agentes, skills, prompts, mcp, ferramentas, memória, contexto, avaliações, multiagente, harness]
@@ -243,6 +243,21 @@ injection, context efficiency, verification honesty, useful delivery.
   training opt-out signal. Design for coding agents/RAG fetching docs on
   purpose; do not promise visibility gains.
 
+### Agent Plugins & Interoperable Context (Dec 2026)
+
+- **Agent Plugins spec 1.0.0** (registry S45): a plugin is a directory with
+  required `plugin.json` (closed schema, canonical `$schema`), optional
+  `skills/` and `mcp.json`. Exactly two portable component types — skills
+  and MCP servers. Installation, permissions and trust are explicitly each
+  client's job, so portability never implies safety: audit scripts and
+  `mcp.json` before installing (see `protocols/skill-discovery.md`).
+- **Interoperable Context** (7 Dec 2026, S46): OpenAI, Microsoft, NVIDIA
+  and Notion published a public letter + working group naming MCP,
+  `AGENTS.md`, Agent Skills and Agent Plugins as foundations ("just the
+  start"). No spec, deadline or governance of its own yet — treat it as a
+  convergence signal when choosing formats, not as a standard to implement
+  against. Prefer the named foundations over inventing a new package format.
+
 ## Anti-patterns
 
 - **Agent without a verification gate.** Fluent output accepted as done;
@@ -318,11 +333,13 @@ Original synthesis in the author's words; no source text copied.
 | obra/superpowers | https://github.com/obra/superpowers | MIT | methodology-as-skills, bootstrap forcing skill check, subagent review loop (discipline adapted, text not copied) |
 | Model Context Protocol | https://modelcontextprotocol.io/specification/draft | unknown (spec; verify current revision) | tools/resources/prompts control hierarchy, consent |
 | llms.txt proposal | https://llmstxt.org/ | unknown (proposal; verify) | curated Markdown index for agents; proposal-not-standard honesty |
+| Agent Plugins specification 1.0.0 | https://agent-plugins.org/specification | unknown (spec; verify) | portable plugin package: plugin.json + skills/ + mcp.json; trust stays client-side |
+| Interoperable Context letter (secondary coverage) | https://www.maximem.ai/blog/interoperable-context | unknown (secondary; verify primary) | convergence signal naming MCP/AGENTS.md/Skills/Agent Plugins; no spec yet |
 | GoogleChrome/modern-web-guidance | https://github.com/GoogleChrome/modern-web-guidance | Apache-2.0 (code); guides CC BY 4.0 per repo | token-efficient expert guides for agents, eval-pruned content |
 | ATLAS protocols & knowledge | `protocols/agent-awareness.md`, `protocols/verification-and-evals.md`, `knowledge/agent-systems/` (in pack) | CC BY 4.0 (ATLAS original) | inventory, evidence gate, eval loop, quality dimensions |
 | ATLAS catalog | `catalog/skills.json` (in pack) | CC BY 4.0 (ATLAS original) | catalog-first routing, provenance/license flags |
 
 Honest limits: host support for `AGENTS.md`/skills/MCP varies and changes;
-verify per host. MCP and llms.txt details reflect sources checked
-2026-12-12 (search extracts + spec pages); re-check revisions before
+verify per host. MCP, llms.txt and Agent Plugins details reflect sources checked
+2026-12-13 (search extracts + spec pages); re-check revisions before
 implementing. No agent system here was benchmarked in this session.

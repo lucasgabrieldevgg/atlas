@@ -49,6 +49,8 @@ Source register for the initial agent orientation pack. A source's inclusion mea
 | S42 | [Chain of Draft](https://arxiv.org/html/2502.18600v2) | Paper; <=5-word reasoning steps vs verbose CoT token cost/accuracy | 2026-12-12 | Needs few-shot format examples; small accuracy cost. |
 | S43 | [MetaGlyph](https://arxiv.org/pdf/2601.07354) | Preprint; symbol instructions cut tokens, operator fidelity collapses on weak models | 2026-12-12 | Preprint; fidelity varies strongly by model. |
 | S44 | [TOON format](https://github.com/toon-format/toon) | Project repo/benchmark; tabular notation vs JSON token cost | 2026-12-12 | Project's own benchmark; independent agentic eval found parse/retry costs. |
+| S45 | [Agent Plugins specification 1.0.0](https://agent-plugins.org/specification) | Primary specification; portable plugin package (`plugin.json` + optional `skills/` and `mcp.json`) | 2026-12-13 | Exactly two portable component types (skills + MCP servers); installation, permissions and trust stay with each client — a valid package is not a safety verdict. |
+| S46 | [Interoperable Context letter (7 Dec 2026), secondary coverage](https://www.maximem.ai/blog/interoperable-context) | Secondary coverage of the OpenAI/Microsoft/NVIDIA/Notion public letter + working group naming MCP, AGENTS.md, Agent Skills and Agent Plugins as foundations | 2026-12-13 | No spec of its own, no deadline/governance published; read via concordant secondary sources — re-check for a primary text before quoting. |
 
 ## Credit and reuse policy
 

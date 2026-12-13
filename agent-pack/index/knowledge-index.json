@@ -1,7 +1,7 @@
 {
   "pack": "atlas-agent-pack",
-  "version": "0.7.0",
-  "generated": "2026-12-12",
+  "version": "0.7.1",
+  "generated": "2026-12-13",
   "note": "Generated index. Read-only. Knowledge snapshot; verify volatile facts against the listed sources.",
   "entries": [
     {
@@ -69,7 +69,7 @@
       ],
       "sources": [],
       "license": "CC-BY-4.0",
-      "reviewed": "2026-12-12"
+      "reviewed": "2026-12-13"
     },
     {
       "id": ".agents/skills/atlas-consult/references/request-triage",
@@ -136,7 +136,7 @@
       ],
       "sources": [],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-12"
+      "reviewed": "2026-12-13"
     },
     {
       "id": ".agents/skills/atlas-web-studio/SKILL",
@@ -203,7 +203,7 @@
       ],
       "sources": [],
       "license": "CC-BY-4.0",
-      "reviewed": "2026-12-12"
+      "reviewed": "2026-12-13"
     },
     {
       "id": "AGENTS",
@@ -279,7 +279,7 @@
       ],
       "sources": [],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-12"
+      "reviewed": "2026-12-13"
     },
     {
       "id": "CHANGELOG",
@@ -300,58 +300,58 @@
       "body_keywords": [
         "agent",
         "pack",
-        "atlas",
-        "compact",
         "agents",
         "2026",
-        "index",
+        "atlas",
+        "compact",
         "protocol",
+        "index",
         "catalog",
-        "release",
-        "rules",
-        "site",
-        "version",
-        "bootstrap",
-        "knowledge",
-        "search",
         "entries",
-        "entry",
+        "owner",
+        "release",
+        "site",
+        "bootstrap",
         "handoff",
-        "host",
-        "llms",
-        "snapshot",
-        "awareness",
+        "knowledge",
+        "rules",
+        "search",
+        "version",
         "before",
-        "body",
-        "demo",
-        "differently",
-        "economy",
+        "entry",
         "every",
         "file",
-        "instead",
-        "reading",
-        "root",
-        "section",
+        "json",
+        "snapshot",
         "sources",
-        "token",
-        "added",
-        "bilingual",
-        "budget",
-        "changelog"
+        "awareness",
+        "changelog",
+        "context",
+        "demo",
+        "differently",
+        "host",
+        "llms",
+        "professions",
+        "protocols",
+        "read",
+        "reading",
+        "real",
+        "source",
+        "verification"
       ],
       "headings": [
+        "0.7.1 — 2026-12-13",
+        "Added",
+        "What to do differently",
         "0.7.0 — 2026-12-12",
         "Added",
         "What to do differently",
         "0.6.0 — 2026-12-12",
-        "Added",
-        "What to do differently",
-        "0.5.0 — 2026-12-12",
         "Added"
       ],
       "sources": [],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-12"
+      "reviewed": "2026-12-13"
     },
     {
       "id": "README",
@@ -393,18 +393,17 @@
         "host",
         "local",
         "skill",
+        "sources",
         "stdio",
         "version",
         "json",
         "source",
-        "sources",
         "protocols",
         "server",
         "user",
         "discovery",
         "files",
         "markdown",
-        "optional",
         "party",
         "platform",
         "python3",
@@ -420,7 +419,8 @@
         "directly",
         "execute",
         "file",
-        "find"
+        "find",
+        "generated"
       ],
       "headings": [
         "Local-first runtime",
@@ -433,7 +433,7 @@
       ],
       "sources": [],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-12"
+      "reviewed": "2026-12-13"
     },
     {
       "id": "knowledge/agent-systems/README",
@@ -493,7 +493,7 @@
       "headings": [],
       "sources": [],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-12"
+      "reviewed": "2026-12-13"
     },
     {
       "id": "knowledge/agent-systems/improving-agent-quality",
@@ -572,7 +572,7 @@
         "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-12"
+      "reviewed": "2026-12-13"
     },
     {
       "id": "knowledge/agent-systems/knowledge-vs-skills",
@@ -658,7 +658,7 @@
         "https://docs.github.com/en/copilot/concepts/prompting-and-context/custom-instructions"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-12"
+      "reviewed": "2026-12-13"
     },
     {
       "id": "knowledge/agent-systems/local-runtime",
@@ -750,7 +750,7 @@
         "https://agents.md/"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-12"
+      "reviewed": "2026-12-13"
     },
     {
       "id": "knowledge/agent-systems/platform-support-demo",
@@ -845,7 +845,7 @@
         "https://docs.roocode.com/features/mcp/server-transports"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-12"
+      "reviewed": "2026-12-13"
     },
     {
       "id": "knowledge/context/README",
@@ -905,7 +905,7 @@
       "headings": [],
       "sources": [],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-12"
+      "reviewed": "2026-12-13"
     },
     {
       "id": "knowledge/engineering/README",
@@ -964,7 +964,7 @@
       "headings": [],
       "sources": [],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-12"
+      "reviewed": "2026-12-13"
     },
     {
       "id": "knowledge/index",
@@ -1039,7 +1039,7 @@
       ],
       "sources": [],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-12"
+      "reviewed": "2026-12-13"
     },
     {
       "id": "knowledge/quality/README",
@@ -1099,7 +1099,7 @@
       "headings": [],
       "sources": [],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-12"
+      "reviewed": "2026-12-13"
     },
     {
       "id": "knowledge/research/README",
@@ -1158,7 +1158,7 @@
       "headings": [],
       "sources": [],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-12"
+      "reviewed": "2026-12-13"
     },
     {
       "id": "knowledge/security/README",
@@ -1217,7 +1217,7 @@
       "headings": [],
       "sources": [],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-12"
+      "reviewed": "2026-12-13"
     },
     {
       "id": "knowledge/web-studio/01-product-and-content",
@@ -1290,7 +1290,7 @@
         "https://github.com/addyosmani/agent-skills/tree/main/skills/frontend-ui-engineering"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-12"
+      "reviewed": "2026-12-13"
     },
     {
       "id": "knowledge/web-studio/02-visual-design",
@@ -1367,7 +1367,7 @@
         "https://www.w3.org/TR/WCAG22/"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-12"
+      "reviewed": "2026-12-13"
     },
     {
       "id": "knowledge/web-studio/03-ux-and-accessibility",
@@ -1440,7 +1440,7 @@
         "https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-12"
+      "reviewed": "2026-12-13"
     },
     {
       "id": "knowledge/web-studio/04-frontend-engineering",
@@ -1514,7 +1514,7 @@
         "https://github.com/vercel-labs/agent-skills/tree/main/skills/react-best-practices"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-12"
+      "reviewed": "2026-12-13"
     },
     {
       "id": "knowledge/web-studio/05-performance",
@@ -1587,7 +1587,7 @@
         "https://github.com/vercel-labs/agent-skills/tree/main/skills/react-best-practices"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-12"
+      "reviewed": "2026-12-13"
     },
     {
       "id": "knowledge/web-studio/06-search-and-content",
@@ -1658,7 +1658,7 @@
         "https://developers.google.com/search/docs/fundamentals/seo-starter-guide"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-12"
+      "reviewed": "2026-12-13"
     },
     {
       "id": "knowledge/web-studio/07-security",
@@ -1735,7 +1735,7 @@
         "https://github.com/micsxnn/ponte-local/blob/main/SKILL.md"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-12"
+      "reviewed": "2026-12-13"
     },
     {
       "id": "knowledge/web-studio/08-testing-and-release",
@@ -1807,7 +1807,7 @@
         "https://owasp.org/www-project-application-security-verification-standard/"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-12"
+      "reviewed": "2026-12-13"
     },
     {
       "id": "knowledge/web-studio/README",
@@ -1903,7 +1903,7 @@
         "https://www.w3.org/WAI/ARIA/apg/"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-12"
+      "reviewed": "2026-12-13"
     },
     {
       "id": "professions/README",
@@ -1969,7 +1969,7 @@
       ],
       "sources": [],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-12"
+      "reviewed": "2026-12-13"
     },
     {
       "id": "professions/accessibility-performance",
@@ -2081,7 +2081,7 @@
         "https://github.com/GoogleChrome/modern-web-guidance"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-12"
+      "reviewed": "2026-12-13"
     },
     {
       "id": "professions/ai-agents",
@@ -2119,6 +2119,9 @@
         "building",
         "your",
         "llms",
+        "plugins",
+        "interoperable",
+        "2026",
         "anti",
         "workflow",
         "verification",
@@ -2130,14 +2133,14 @@
         "skill",
         "agent",
         "agents",
-        "model",
         "skills",
         "context",
+        "model",
         "tool",
         "tools",
         "without",
-        "only",
         "before",
+        "only",
         "files",
         "instructions",
         "memory",
@@ -2149,11 +2152,14 @@
         "eval",
         "verification",
         "human",
+        "never",
         "session",
+        "unknown",
+        "verify",
         "approval",
         "check",
         "evidence",
-        "never",
+        "https",
         "prompts",
         "state",
         "task",
@@ -2162,11 +2168,8 @@
         "done",
         "load",
         "output",
-        "trigger",
-        "unknown",
-        "verify",
-        "folder",
-        "gate"
+        "scripts",
+        "spec"
       ],
       "headings": [
         "When to load",
@@ -2185,10 +2188,11 @@
         "https://github.com/obra/superpowers",
         "https://modelcontextprotocol.io/specification/draft",
         "https://llmstxt.org/",
-        "https://github.com/GoogleChrome/modern-web-guidance"
+        "https://agent-plugins.org/specification",
+        "https://www.maximem.ai/blog/interoperable-context"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-12"
+      "reviewed": "2026-12-13"
     },
     {
       "id": "professions/business-marketing",
@@ -2296,7 +2300,7 @@
         "https://github.com/kostja94/marketing-skills"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-12"
+      "reviewed": "2026-12-13"
     },
     {
       "id": "professions/code-engineering",
@@ -2410,7 +2414,7 @@
         "https://www.typescriptlang.org/tsconfig/strict.html"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-12"
+      "reviewed": "2026-12-13"
     },
     {
       "id": "professions/data",
@@ -2513,7 +2517,7 @@
         "https://cheatsheetseries.owasp.org/cheatsheets/Secure_Application_Development_Cheat_Sheet.html"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-12"
+      "reviewed": "2026-12-13"
     },
     {
       "id": "professions/design-ux",
@@ -2616,7 +2620,7 @@
         "https://www.nngroup.com/articles/ten-usability-heuristics/"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-12"
+      "reviewed": "2026-12-13"
     },
     {
       "id": "professions/devops-deploy",
@@ -2722,7 +2726,7 @@
         "https://vercel.com/academy/vercel-foundations/vercel-account-setup"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-12"
+      "reviewed": "2026-12-13"
     },
     {
       "id": "professions/media-video-3d",
@@ -2838,7 +2842,7 @@
         "https://gltf-transform.dev/cli"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-12"
+      "reviewed": "2026-12-13"
     },
     {
       "id": "professions/projects-product",
@@ -2965,7 +2969,7 @@
         "https://whimsical.com/learn/guides/product-roadmap"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-12"
+      "reviewed": "2026-12-13"
     },
     {
       "id": "professions/research",
@@ -3073,7 +3077,7 @@
         "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-12"
+      "reviewed": "2026-12-13"
     },
     {
       "id": "professions/security",
@@ -3182,7 +3186,7 @@
         "https://www.gov.br/mds/pt-br/acesso-a-informacao/lgpd/principios-da-lgpd"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-12"
+      "reviewed": "2026-12-13"
     },
     {
       "id": "professions/testing-qa",
@@ -3237,42 +3241,42 @@
         "tests",
         "code",
         "only",
-        "behavior",
         "real",
-        "level",
+        "behavior",
         "before",
-        "green",
+        "level",
         "never",
+        "data",
+        "green",
+        "state",
+        "unit",
         "change",
+        "first",
         "integration",
         "suite",
         "testing",
-        "unit",
         "evidence",
         "skills",
-        "state",
         "fast",
-        "first",
         "regression",
+        "verification",
         "agent",
         "assertions",
         "critical",
-        "data",
         "each",
+        "full",
         "https",
         "mock",
         "order",
         "pass",
-        "verification",
         "assert",
         "asserting",
         "coverage",
-        "full",
+        "exact",
         "name",
+        "report",
         "seam",
-        "browser",
-        "down",
-        "fail"
+        "source"
       ],
       "headings": [
         "When to load",
@@ -3295,7 +3299,7 @@
         "https://github.com/beginwithu/agent-skills"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-12"
+      "reviewed": "2026-12-13"
     },
     {
       "id": "professions/writing-communication",
@@ -3408,7 +3412,7 @@
         "https://www.gov.br/inpi/pt-br/central-de-conteudo/linguagem-simples-no-inpi/o-que-e-linguagem-simples"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-12"
+      "reviewed": "2026-12-13"
     },
     {
       "id": "protocols/agent-awareness",
@@ -3452,27 +3456,27 @@
       "body_keywords": [
         "human",
         "host",
-        "tool",
-        "files",
         "handoff",
+        "tool",
+        "agent",
+        "files",
         "list",
+        "next",
         "session",
         "state",
         "step",
         "task",
         "cannot",
         "never",
-        "next",
         "templates",
-        "agent",
         "capability",
         "commands",
+        "context",
         "done",
         "note",
         "read",
         "stop",
         "atlas",
-        "context",
         "each",
         "evidence",
         "exact",
@@ -3484,12 +3488,12 @@
         "line",
         "models",
         "process",
+        "question",
         "results",
         "same",
         "steps",
         "unknown",
-        "verified",
-        "weak"
+        "verified"
       ],
       "headings": [
         "Weak model first (modelo fraco)",
@@ -3502,7 +3506,7 @@
       ],
       "sources": [],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-12"
+      "reviewed": "2026-12-13"
     },
     {
       "id": "protocols/atlas-compact",
@@ -3615,7 +3619,7 @@
         "https://github.com/toon-format/toon"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-12"
+      "reviewed": "2026-12-13"
     },
     {
       "id": "protocols/context-management",
@@ -3696,7 +3700,7 @@
       ],
       "sources": [],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-12"
+      "reviewed": "2026-12-13"
     },
     {
       "id": "protocols/research-routing",
@@ -3788,7 +3792,7 @@
       ],
       "sources": [],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-12"
+      "reviewed": "2026-12-13"
     },
     {
       "id": "protocols/security-and-consent",
@@ -3873,7 +3877,7 @@
       ],
       "sources": [],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-12"
+      "reviewed": "2026-12-13"
     },
     {
       "id": "protocols/skill-discovery",
@@ -3895,6 +3899,12 @@
         "vercel",
         "skills",
         "reference",
+        "portable",
+        "packages",
+        "agent",
+        "plugins",
+        "interoperable",
+        "context",
         "assessment",
         "rubric",
         "qualitative",
@@ -3907,26 +3917,34 @@
       "body_keywords": [
         "skills",
         "skill",
+        "agent",
         "discovery",
         "find",
+        "capability",
+        "permissions",
         "task",
         "vercel",
-        "agent",
+        "before",
+        "each",
         "install",
+        "installation",
+        "json",
         "labs",
         "license",
         "user",
         "after",
         "automatically",
         "available",
-        "before",
-        "capability",
         "command",
-        "installation",
+        "ecosystem",
+        "installing",
         "instructions",
         "only",
         "original",
-        "permissions",
+        "package",
+        "plugin",
+        "plugins",
+        "portable",
         "repository",
         "review",
         "scope",
@@ -3934,22 +3952,15 @@
         "search",
         "show",
         "source",
+        "spec",
         "verified",
-        "workflow",
-        "access",
-        "against",
-        "approval",
-        "assess",
-        "author",
-        "catalog",
-        "compatibility",
-        "content",
-        "current"
+        "workflow"
       ],
       "headings": [
         "Purpose and boundary",
         "Discovery path",
         "Vercel Find Skills reference",
+        "Portable packages: Agent Plugins / Interoperable Context",
         "Assessment rubric (qualitative, evidence-backed)",
         "What to show the user"
       ],
@@ -3958,7 +3969,7 @@
         "https://skills.sh/"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-12"
+      "reviewed": "2026-12-13"
     },
     {
       "id": "protocols/task-lifecycle",
@@ -4044,7 +4055,7 @@
       ],
       "sources": [],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-12"
+      "reviewed": "2026-12-13"
     },
     {
       "id": "protocols/token-economy",
@@ -4162,7 +4173,7 @@
         "https://cms.llms.blog/how-your-coding-agent-reads-your-codebase-four-strategies-compared/"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-12"
+      "reviewed": "2026-12-13"
     },
     {
       "id": "protocols/verification-and-evals",
@@ -4181,8 +4192,19 @@
         "match",
         "checks",
         "deliverable",
-        "skill",
+        "walk",
+        "real",
         "cycle",
+        "long",
+        "loop",
+        "apps",
+        "silent",
+        "callback",
+        "timer",
+        "death",
+        "checklist",
+        "toolkits",
+        "skill",
         "agent",
         "manager",
         "dimensions",
@@ -4192,58 +4214,60 @@
         "evals"
       ],
       "body_keywords": [
+        "source",
         "claim",
+        "cycle",
+        "real",
+        "before",
         "evidence",
         "skill",
-        "source",
-        "before",
-        "checks",
         "code",
+        "loop",
+        "checks",
+        "data",
+        "full",
         "without",
         "cases",
+        "check",
+        "failure",
+        "model",
         "output",
         "pass",
         "path",
         "read",
         "review",
         "scope",
+        "tests",
         "version",
+        "works",
+        "after",
+        "author",
+        "callback",
         "changed",
-        "check",
         "checked",
-        "data",
         "date",
         "deliverable",
+        "electron",
         "eval",
         "evaluation",
-        "failure",
-        "full",
+        "file",
         "human",
         "instructions",
-        "judgment",
-        "relevant",
-        "sample",
-        "task",
-        "test",
-        "tests",
-        "validation",
-        "verification",
-        "works",
-        "agent",
-        "alone",
-        "asks"
+        "judgment"
       ],
       "headings": [
         "Verification is part of the task",
         "The evidence gate (law, not advice)",
         "Match checks to deliverable",
+        "Walk one real cycle (long-loop apps)",
+        "Silent callback / timer death checklist (GUI toolkits)",
         "Skill evaluation cycle",
         "Agent-manager evaluation dimensions",
         "Release gate for knowledge/instructions"
       ],
       "sources": [],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-12"
+      "reviewed": "2026-12-13"
     },
     {
       "id": "sources/knowledge-note-template",
@@ -4327,7 +4351,7 @@
       ],
       "sources": [],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-12"
+      "reviewed": "2026-12-13"
     },
     {
       "id": "sources/registry",
@@ -4354,17 +4378,20 @@
         "skill",
         "guidance",
         "source",
+        "specification",
         "security",
         "vercel",
         "before",
-        "specification",
+        "agents",
+        "context",
         "cost",
         "engineering",
         "github",
         "html",
         "license",
         "owasp",
-        "agents",
+        "primary",
+        "secondary",
         "arxiv",
         "content",
         "current",
@@ -4374,18 +4401,15 @@
         "atlas",
         "best",
         "change",
-        "context",
+        "check",
         "local",
-        "primary",
         "prompt",
         "token",
         "benchmark",
-        "check",
+        "blog",
         "design",
         "evaluation",
-        "instructions",
-        "practices",
-        "project"
+        "instructions"
       ],
       "headings": [
         "Credit and reuse policy",
@@ -4402,7 +4426,7 @@
         "https://modelcontextprotocol.io/specification/draft/basic/security_best_practices"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-12"
+      "reviewed": "2026-12-13"
     },
     {
       "id": "templates/capability-inventory",
@@ -4456,14 +4480,14 @@
       "headings": [],
       "sources": [],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-12"
+      "reviewed": "2026-12-13"
     },
     {
       "id": "templates/handoff",
       "title": "Handoff — <task name> (<YYYY-MM-DD>)",
       "area": "template",
       "path": "templates/handoff.md",
-      "summary": "Budget: ≤2,000 tokens (target 800–1,200) — see protocols/token-economy.md.",
+      "summary": "options offered; what happens by default if unanswered; when it was asked.",
       "keywords": [
         "handoff",
         "task",
@@ -4471,13 +4495,20 @@
         "yyyy"
       ],
       "body_keywords": [
-        "done",
         "agent",
+        "done",
+        "never",
+        "question",
+        "asked",
         "command",
         "compact",
+        "exact",
         "line",
         "list",
         "next",
+        "none",
+        "only",
+        "owner",
         "protocols",
         "result",
         "step",
@@ -4486,36 +4517,29 @@
         "action",
         "alternative",
         "always",
+        "answer",
+        "answered",
+        "assume",
         "atlas",
+        "awaiting",
         "blocked",
         "blockers",
         "budget",
+        "carry",
         "changed",
         "check",
         "choice",
         "concrete",
+        "context",
         "decisions",
-        "economy",
-        "evid",
-        "evidence",
-        "exact",
-        "expected",
-        "explicit",
-        "field",
-        "file",
-        "files",
-        "form",
-        "fresh",
-        "goal",
-        "handoff",
-        "human",
-        "immediately",
-        "name"
+        "default",
+        "depends",
+        "economy"
       ],
       "headings": [],
       "sources": [],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-12"
+      "reviewed": "2026-12-13"
     },
     {
       "id": "templates/verification-report",
@@ -4562,7 +4586,7 @@
       "headings": [],
       "sources": [],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-12"
+      "reviewed": "2026-12-13"
     }
   ],
   "skills": [
@@ -6028,6 +6052,22 @@
       "type": "Project repo/benchmark; tabular notation vs JSON token cost",
       "accessed": "2026-12-12",
       "notes": "Project's own benchmark; independent agentic eval found parse/retry costs."
+    },
+    {
+      "id": "S45",
+      "title": "Agent Plugins specification 1.0.0",
+      "url": "https://agent-plugins.org/specification",
+      "type": "Primary specification; portable plugin package (`plugin.json` + optional `skills/` and `mcp.json`)",
+      "accessed": "2026-12-13",
+      "notes": "Exactly two portable component types (skills + MCP servers); installation, permissions and trust stay with each client — a valid package is not a safety verdict."
+    },
+    {
+      "id": "S46",
+      "title": "Interoperable Context letter (7 Dec 2026), secondary coverage",
+      "url": "https://www.maximem.ai/blog/interoperable-context",
+      "type": "Secondary coverage of the OpenAI/Microsoft/NVIDIA/Notion public letter + working group naming MCP, AGENTS.md, Agent Skills and Agent Plugins as foundations",
+      "accessed": "2026-12-13",
+      "notes": "No spec of its own, no deadline/governance published; read via concordant secondary sources — re-check for a primary text before quoting."
     }
   ]
 }

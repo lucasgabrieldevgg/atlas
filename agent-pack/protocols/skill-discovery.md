@@ -19,6 +19,24 @@ Use discovery when the task would materially benefit from reusable specialized i
 
 The Vercel Labs repository provides a `find-skills` meta-skill for discovering skills with the Skills CLI. Official source: `https://github.com/vercel-labs/skills/tree/main/skills/find-skills`. The documented manual install command is `npx skills add vercel-labs/skills --skill find-skills`; verify the latest instructions before use. The website `https://skills.sh/` is a discovery/catalog surface; consult the original repo for authoritative content and licensing.
 
+## Portable packages: Agent Plugins / Interoperable Context
+
+Since Dec 2026 the ecosystem also packages capability as **Agent Plugins**
+(spec 1.0.0, registry S45): a directory with a required `plugin.json`
+(closed schema), optional `skills/` (`SKILL.md` in immediate children) and
+optional `mcp.json` — exactly two portable component types, skills and MCP
+servers. The **Interoperable Context** letter (S46) names MCP, `AGENTS.md`,
+Agent Skills and Agent Plugins as shared foundations; it is a direction
+statement with a working group, not a spec with deadlines or governance.
+
+Portable ≠ safe. The spec deliberately leaves installation, permissions and
+trust to each client, so a well-formed package proves format, not intent.
+Before installing any plugin, audit every component as you would a skill:
+read `plugin.json`, each `SKILL.md`, every bundled script, and `mcp.json`
+(server commands, URLs, environment variables it expects). An MCP server
+entry is executable capability with the client's permissions — approve it
+explicitly, never as a side effect of installing the skills beside it.
+
 ## Assessment rubric (qualitative, evidence-backed)
 
 Assess each item; do not manufacture a numeric “trust score”:

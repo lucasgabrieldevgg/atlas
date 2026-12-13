@@ -49,6 +49,11 @@ must be written down where the human can see it.
 - **Handoff** (session end, agent switch, context running out): fill
   `templates/handoff.md`. Include exact paths, commands run and their
   results, decisions and why, and what is explicitly NOT done.
+- **Open question survives the reset:** if a question to the owner is
+  unanswered when context resets or the agent switches, the handoff
+  carries it verbatim (options, default-if-unanswered, when asked).
+  The next agent neither assumes the answer nor re-asks it as new;
+  work depending on it stays visibly blocked on that question.
 - **Decisions:** record consequential choices with the rejected alternative
   in one line each. Future-you must be able to disagree intelligently.
 - **Promotion:** a lesson becomes ATLAS protocol only by human-reviewed edit
