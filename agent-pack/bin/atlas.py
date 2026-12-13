@@ -276,6 +276,8 @@ def tokenize_stemmed(text: str) -> list:
 
 
 def area_of(rel: str) -> str:
+    if rel.startswith("professions/"):
+        return "profession"
     if rel.startswith("protocols/"):
         return "protocol"
     if rel.startswith("knowledge/"):
@@ -632,7 +634,7 @@ def print_search(results: list, query: str, index: dict):
 def print_skills(payload: dict):
     print(payload["policy"] + "\n")
     for s in payload["results"]:
-        local = s.get("kind") in ("protocol", "atlas-skill")
+        local = s.get("kind") in ("protocol", "atlas-skill", "profession")
         heading = s.get("title") if local else f"{s.get('name')} — {s.get('title')}"
         print(f"- {heading}{'  [ATLAS original]' if local else ''}")
         print(f"    source:  {s.get('source_url')}")

@@ -119,7 +119,7 @@ if catalog_path.exists():
             if kinds and skill.get("kind") not in kinds:
                 errors.append(f"catalog/skills.json: unknown kind {skill.get('kind')!r} for {sid}")
             # Local (ATLAS original) entries must resolve to a real pack note.
-            if skill.get("kind") in ("protocol", "atlas-skill"):
+            if skill.get("kind") in ("protocol", "atlas-skill", "profession"):
                 rel = skill.get("pack_path", "")
                 if not rel or not (PACK / rel).is_file():
                     errors.append(f"catalog/skills.json: local entry path does not resolve: {sid} -> {rel!r}")

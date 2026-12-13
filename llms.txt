@@ -1,6 +1,6 @@
 # ATLAS
 
-> Reference home for AI agents (pack 0.5.0, knowledge snapshot 2026-12-05,
+> Reference home for AI agents (pack 0.6.0, knowledge snapshot 2026-12-12,
 > experimental). Guidance, protocols, skills catalog and verification rules
 > for any agent Lucas Gabriel points here. Start with AGENTS.md; load only
 > what the task needs. Host integrations are DEMO until tested and recorded.
@@ -30,6 +30,22 @@ Site (short link): https://atlas-lg.vercel.app
 - [catalog/skills.json](https://raw.githubusercontent.com/lucasgabrieldevgg/atlas/main/agent-pack/catalog/skills.json): full catalog — ATLAS skills, protocols and vetted externals with license, risk and pinned refs.
 - [atlas-consult](https://raw.githubusercontent.com/lucasgabrieldevgg/atlas/main/agent-pack/skills/atlas-consult/SKILL.md): triage/orchestration skill for non-trivial tasks.
 - [atlas-web-studio](https://raw.githubusercontent.com/lucasgabrieldevgg/atlas/main/agent-pack/skills/atlas-web-studio/SKILL.md): website building/revision router.
+
+## Professions (professional formation, load one category)
+
+- [Design & UX](https://raw.githubusercontent.com/lucasgabrieldevgg/atlas/main/agent-pack/professions/design-ux.md): visual design, UX, UI, design systems, typography, color, layout, interface motion. Formação: Design e UX.
+- [Code & Engineering](https://raw.githubusercontent.com/lucasgabrieldevgg/atlas/main/agent-pack/professions/code-engineering.md): architecture, clean code, refactoring, APIs, debugging, code review. Formação: Código e Engenharia.
+- [Projects & Product](https://raw.githubusercontent.com/lucasgabrieldevgg/atlas/main/agent-pack/professions/projects-product.md): specs, planning, roadmap, prioritization, delivery, product. Formação: Projetos e Produto.
+- [Research](https://raw.githubusercontent.com/lucasgabrieldevgg/atlas/main/agent-pack/professions/research.md): primary sources, fact verification, synthesis, citation, comparison. Formação: Pesquisa.
+- [Writing & Communication](https://raw.githubusercontent.com/lucasgabrieldevgg/atlas/main/agent-pack/professions/writing-communication.md): documentation, README, reports, messages, copy, tone. Formação: Escrita e Comunicação.
+- [Data](https://raw.githubusercontent.com/lucasgabrieldevgg/atlas/main/agent-pack/professions/data.md): modeling, SQL, spreadsheets, analysis, visualization, pipelines, privacy. Formação: Dados.
+- [Security](https://raw.githubusercontent.com/lucasgabrieldevgg/atlas/main/agent-pack/professions/security.md): app security, secrets, auth, OWASP, prompt injection, consent. Formação: Segurança.
+- [Testing & QA](https://raw.githubusercontent.com/lucasgabrieldevgg/atlas/main/agent-pack/professions/testing-qa.md): unit, integration, E2E, TDD, regression, quality gates. Formação: Testes e QA.
+- [DevOps & Deploy](https://raw.githubusercontent.com/lucasgabrieldevgg/atlas/main/agent-pack/professions/devops-deploy.md): CI/CD, hosting, domains, observability, rollback, cost. Formação: DevOps e Deploy.
+- [AI & Agents](https://raw.githubusercontent.com/lucasgabrieldevgg/atlas/main/agent-pack/professions/ai-agents.md): agent design, skills, prompts, MCP, memory, evals, harness. Formação: IA e Agentes.
+- [Business & Marketing](https://raw.githubusercontent.com/lucasgabrieldevgg/atlas/main/agent-pack/professions/business-marketing.md): positioning, landing, conversion, SEO, metrics, pricing, brand. Formação: Negócios e Marketing.
+- [Media, Video & 3D](https://raw.githubusercontent.com/lucasgabrieldevgg/atlas/main/agent-pack/professions/media-video-3d.md): video editing, Shorts, motion graphics, 3D, audio, image. Formação: Mídia, Vídeo e 3D.
+- [Accessibility & Performance](https://raw.githubusercontent.com/lucasgabrieldevgg/atlas/main/agent-pack/professions/accessibility-performance.md): WCAG, keyboard, screen reader, Core Web Vitals, weak devices. Formação: Acessibilidade e Performance.
 
 ## Knowledge
 

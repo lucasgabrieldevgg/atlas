@@ -4,6 +4,28 @@ Pack contract versions. Version source of truth: `agent-pack/version.json`.
 Each entry says what changed and what an agent/human should do differently.
 Deprecated rules are announced here one version before removal.
 
+## 0.6.0 — 2026-12-12
+
+The professions release: ATLAS is now trained in every category. Knowledge
+snapshot moved to 2026-12-12 (profession sources reviewed this date).
+
+### Added
+- **13 professional formation files** in `agent-pack/professions/` — Design &
+  UX; Code & Engineering; Projects & Product; Research; Writing &
+  Communication; Data; Security; Testing & QA; DevOps & Deploy; AI & Agents;
+  Business & Marketing; Media, Video & 3D; Accessibility & Performance.
+  Each is an original synthesis (CC BY 4.0) adapted from the best open skills,
+  official guides and big-company references, with every source credited in
+  the file: principles, standards with numbers, anti-patterns, workflow,
+  verification checklist, when to load / not load, pt-BR summary.
+- Catalog kind `profession` with 13 entries; site Professions section and
+  catalog filter; bilingual search indexes the formation files (area
+  `profession`); AGENTS.md and llms.txt route to them.
+
+### What to do differently
+- Before a category task, load the one matching formation file — not all 13 —
+  and prove the deliverable with its verification checklist.
+
 ## 0.5.0 — 2026-12-12
 
 The reference-home release: one obvious entry for every agent, awareness

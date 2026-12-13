@@ -46,6 +46,7 @@ CATEGORY_LABELS = {
     "research": "Research",
     "interface": "Interface & Motion",
     "protocol": "Protocols",
+    "profession": "Professions",
 }
 ORIGIN_BADGE = {"pack": "badge-core", "author": "badge-author", "vercel": "badge-ext"}
 
@@ -73,7 +74,7 @@ def build_search_payload() -> str:
 def site_entry(skill: dict) -> dict:
     origins = skill.get("origins") or ["pack"]
     kind = skill.get("kind", "skill")
-    is_local = kind in ("protocol", "atlas-skill")
+    is_local = kind in ("protocol", "atlas-skill", "profession")
     license_text = skill.get("license", "")
     return {
         "id": skill["id"],
@@ -115,7 +116,7 @@ def render_static_cards(entries: list) -> str:
         if entry["url"]:
             link = f'<a href="{h(entry["url"])}" target="_blank" rel="noopener">Upstream repo</a>'
         else:
-            label = "Read the skill" if entry["kind"] == "atlas-skill" else "Read the protocol"
+            label = {"atlas-skill": "Read the skill", "profession": "Read the formation"}.get(entry["kind"], "Read the protocol")
             link = f'<a href="agent-pack/{h(entry["localPath"])}">{label}</a>'
         lic_class = ' class="card-license is-unverified"' if entry["licenseBadge"] == "unverified" else ' class="card-license"'
         label = "License not verified:" if entry["licenseBadge"] == "unverified" else "License:"

@@ -95,7 +95,7 @@ bash scripts/check_all.sh             # must end with "All checks passed"
 ```
 
 Nine steps: pack structure, runtime self-check, index freshness, zip fidelity,
-37 runtime test methods, 19 site checks, skill mirror, eval fixture, and — when
+21 runtime tests, 19 site checks, skill mirror, eval fixture, and — when
 WebKitGTK is available — 26 checks in a real layout engine (including the live
 search demo and the no-JavaScript path).
 
@@ -121,6 +121,6 @@ redistribute them.
 
 ## Status
 
-Pack `0.5.0`, knowledge snapshot `2026-12-05`. Experimental. See
+Pack `0.6.0`, knowledge snapshot `2026-12-12`. Experimental. See
 [`CHANGELOG.md`](CHANGELOG.md) and [`COMPATIBILITY.md`](COMPATIBILITY.md)
 (every host integration is DEMO until a reproducible test is recorded).

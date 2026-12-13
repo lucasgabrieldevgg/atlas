@@ -6,7 +6,8 @@
     "router": "Third-party skill whose job is to route to narrower sub-skills.",
     "meta": "Third-party skill that discovers or installs other skills.",
     "protocol": "ATLAS original method shipped inside this pack. Nothing to install; read the linked note.",
-    "atlas-skill": "ATLAS original skill shipped inside this pack (open SKILL.md format). Nothing to install; copy the folder or read it."
+    "atlas-skill": "ATLAS original skill shipped inside this pack (open SKILL.md format). Nothing to install; copy the folder or read it.",
+    "profession": "ATLAS professional formation file shipped inside this pack: one synthesized, credited category manual. Nothing to install; read the linked file."
   },
   "skills": [
     {
@@ -513,6 +514,515 @@
       "pinned_at": "2026-12-12",
       "license_verified": "2026-11-28",
       "reverify_due": "2027-03-12"
+    },
+    {
+      "id": "profession-design-ux",
+      "name": "Design & UX formation",
+      "kind": "profession",
+      "title": "Design & UX — Professional Formation",
+      "area": "Profession",
+      "category": "profession",
+      "source_url": "professions/design-ux.md",
+      "pack_path": "professions/design-ux.md",
+      "repo": "ATLAS Agent Pack",
+      "origins": [
+        "pack"
+      ],
+      "license": "CC BY 4.0 (ATLAS original synthesis; sources credited in file)",
+      "install_hint": "Nothing to install. Read professions/design-ux.md or run: python3 bin/atlas.py read professions/design-ux",
+      "summary": "Formação profissional de Design e UX: princípios, padrões com números, anti-padrões, workflow e checklist de verificação, síntese adaptada com créditos. Design & UX professional formation.",
+      "trigger": "visual design, UX, UI, design systems, typography, color, layout, interface motion; design, interface, experiência do usuário, tipografia, cor",
+      "checklist": [
+        "Load only this category file",
+        "Apply principles and standards",
+        "Avoid the listed anti-patterns",
+        "Prove with the verification checklist"
+      ],
+      "gate": "Deliverable passes the category verification checklist with evidence.",
+      "risk": "None: guidance with no executable component.",
+      "keywords": [
+        "visual design",
+        "UX",
+        "UI",
+        "design systems",
+        "typography",
+        "color",
+        "layout",
+        "interface motion",
+        "design",
+        "interface",
+        "experiência do usuário",
+        "tipografia",
+        "cor"
+      ]
+    },
+    {
+      "id": "profession-code-engineering",
+      "name": "Code & Engineering formation",
+      "kind": "profession",
+      "title": "Code & Engineering — Professional Formation",
+      "area": "Profession",
+      "category": "profession",
+      "source_url": "professions/code-engineering.md",
+      "pack_path": "professions/code-engineering.md",
+      "repo": "ATLAS Agent Pack",
+      "origins": [
+        "pack"
+      ],
+      "license": "CC BY 4.0 (ATLAS original synthesis; sources credited in file)",
+      "install_hint": "Nothing to install. Read professions/code-engineering.md or run: python3 bin/atlas.py read professions/code-engineering",
+      "summary": "Formação profissional de Código e Engenharia: princípios, padrões com números, anti-padrões, workflow e checklist de verificação, síntese adaptada com créditos. Code & Engineering professional formation.",
+      "trigger": "architecture, clean code, refactoring, APIs, debugging, code review; código, arquitetura, refatoração, depuração, revisão de código",
+      "checklist": [
+        "Load only this category file",
+        "Apply principles and standards",
+        "Avoid the listed anti-patterns",
+        "Prove with the verification checklist"
+      ],
+      "gate": "Deliverable passes the category verification checklist with evidence.",
+      "risk": "None: guidance with no executable component.",
+      "keywords": [
+        "architecture",
+        "clean code",
+        "refactoring",
+        "APIs",
+        "debugging",
+        "code review",
+        "código",
+        "arquitetura",
+        "refatoração",
+        "depuração",
+        "revisão de código"
+      ]
+    },
+    {
+      "id": "profession-projects-product",
+      "name": "Projects & Product formation",
+      "kind": "profession",
+      "title": "Projects & Product — Professional Formation",
+      "area": "Profession",
+      "category": "profession",
+      "source_url": "professions/projects-product.md",
+      "pack_path": "professions/projects-product.md",
+      "repo": "ATLAS Agent Pack",
+      "origins": [
+        "pack"
+      ],
+      "license": "CC BY 4.0 (ATLAS original synthesis; sources credited in file)",
+      "install_hint": "Nothing to install. Read professions/projects-product.md or run: python3 bin/atlas.py read professions/projects-product",
+      "summary": "Formação profissional de Projetos e Produto: princípios, padrões com números, anti-padrões, workflow e checklist de verificação, síntese adaptada com créditos. Projects & Product professional formation.",
+      "trigger": "specs, planning, roadmap, prioritization, delivery, product; projeto, planejamento, especificação, priorização, entrega, produto",
+      "checklist": [
+        "Load only this category file",
+        "Apply principles and standards",
+        "Avoid the listed anti-patterns",
+        "Prove with the verification checklist"
+      ],
+      "gate": "Deliverable passes the category verification checklist with evidence.",
+      "risk": "None: guidance with no executable component.",
+      "keywords": [
+        "specs",
+        "planning",
+        "roadmap",
+        "prioritization",
+        "delivery",
+        "product",
+        "projeto",
+        "planejamento",
+        "especificação",
+        "priorização",
+        "entrega",
+        "produto"
+      ]
+    },
+    {
+      "id": "profession-research",
+      "name": "Research formation",
+      "kind": "profession",
+      "title": "Research — Professional Formation",
+      "area": "Profession",
+      "category": "profession",
+      "source_url": "professions/research.md",
+      "pack_path": "professions/research.md",
+      "repo": "ATLAS Agent Pack",
+      "origins": [
+        "pack"
+      ],
+      "license": "CC BY 4.0 (ATLAS original synthesis; sources credited in file)",
+      "install_hint": "Nothing to install. Read professions/research.md or run: python3 bin/atlas.py read professions/research",
+      "summary": "Formação profissional de Pesquisa: princípios, padrões com números, anti-padrões, workflow e checklist de verificação, síntese adaptada com créditos. Research professional formation.",
+      "trigger": "primary sources, fact verification, synthesis, citation, comparison; pesquisa, fontes, verificação, citação, comparação",
+      "checklist": [
+        "Load only this category file",
+        "Apply principles and standards",
+        "Avoid the listed anti-patterns",
+        "Prove with the verification checklist"
+      ],
+      "gate": "Deliverable passes the category verification checklist with evidence.",
+      "risk": "None: guidance with no executable component.",
+      "keywords": [
+        "primary sources",
+        "fact verification",
+        "synthesis",
+        "citation",
+        "comparison",
+        "pesquisa",
+        "fontes",
+        "verificação",
+        "citação",
+        "comparação"
+      ]
+    },
+    {
+      "id": "profession-writing-communication",
+      "name": "Writing & Communication formation",
+      "kind": "profession",
+      "title": "Writing & Communication — Professional Formation",
+      "area": "Profession",
+      "category": "profession",
+      "source_url": "professions/writing-communication.md",
+      "pack_path": "professions/writing-communication.md",
+      "repo": "ATLAS Agent Pack",
+      "origins": [
+        "pack"
+      ],
+      "license": "CC BY 4.0 (ATLAS original synthesis; sources credited in file)",
+      "install_hint": "Nothing to install. Read professions/writing-communication.md or run: python3 bin/atlas.py read professions/writing-communication",
+      "summary": "Formação profissional de Escrita e Comunicação: princípios, padrões com números, anti-padrões, workflow e checklist de verificação, síntese adaptada com créditos. Writing & Communication professional formation.",
+      "trigger": "documentation, README, reports, messages, copy, tone; escrita, documentação, relatório, mensagem, comunicação",
+      "checklist": [
+        "Load only this category file",
+        "Apply principles and standards",
+        "Avoid the listed anti-patterns",
+        "Prove with the verification checklist"
+      ],
+      "gate": "Deliverable passes the category verification checklist with evidence.",
+      "risk": "None: guidance with no executable component.",
+      "keywords": [
+        "documentation",
+        "README",
+        "reports",
+        "messages",
+        "copy",
+        "tone",
+        "escrita",
+        "documentação",
+        "relatório",
+        "mensagem",
+        "comunicação"
+      ]
+    },
+    {
+      "id": "profession-data",
+      "name": "Data formation",
+      "kind": "profession",
+      "title": "Data — Professional Formation",
+      "area": "Profession",
+      "category": "profession",
+      "source_url": "professions/data.md",
+      "pack_path": "professions/data.md",
+      "repo": "ATLAS Agent Pack",
+      "origins": [
+        "pack"
+      ],
+      "license": "CC BY 4.0 (ATLAS original synthesis; sources credited in file)",
+      "install_hint": "Nothing to install. Read professions/data.md or run: python3 bin/atlas.py read professions/data",
+      "summary": "Formação profissional de Dados: princípios, padrões com números, anti-padrões, workflow e checklist de verificação, síntese adaptada com créditos. Data professional formation.",
+      "trigger": "modeling, SQL, spreadsheets, analysis, visualization, pipelines, privacy; dados, planilha, análise, gráfico, banco de dados",
+      "checklist": [
+        "Load only this category file",
+        "Apply principles and standards",
+        "Avoid the listed anti-patterns",
+        "Prove with the verification checklist"
+      ],
+      "gate": "Deliverable passes the category verification checklist with evidence.",
+      "risk": "None: guidance with no executable component.",
+      "keywords": [
+        "modeling",
+        "SQL",
+        "spreadsheets",
+        "analysis",
+        "visualization",
+        "pipelines",
+        "privacy",
+        "dados",
+        "planilha",
+        "análise",
+        "gráfico",
+        "banco de dados"
+      ]
+    },
+    {
+      "id": "profession-security",
+      "name": "Security formation",
+      "kind": "profession",
+      "title": "Security — Professional Formation",
+      "area": "Profession",
+      "category": "profession",
+      "source_url": "professions/security.md",
+      "pack_path": "professions/security.md",
+      "repo": "ATLAS Agent Pack",
+      "origins": [
+        "pack"
+      ],
+      "license": "CC BY 4.0 (ATLAS original synthesis; sources credited in file)",
+      "install_hint": "Nothing to install. Read professions/security.md or run: python3 bin/atlas.py read professions/security",
+      "summary": "Formação profissional de Segurança: princípios, padrões com números, anti-padrões, workflow e checklist de verificação, síntese adaptada com créditos. Security professional formation.",
+      "trigger": "app security, secrets, auth, OWASP, prompt injection, consent; segurança, segredos, autenticação, vulnerabilidade",
+      "checklist": [
+        "Load only this category file",
+        "Apply principles and standards",
+        "Avoid the listed anti-patterns",
+        "Prove with the verification checklist"
+      ],
+      "gate": "Deliverable passes the category verification checklist with evidence.",
+      "risk": "None: guidance with no executable component.",
+      "keywords": [
+        "app security",
+        "secrets",
+        "auth",
+        "OWASP",
+        "prompt injection",
+        "consent",
+        "segurança",
+        "segredos",
+        "autenticação",
+        "vulnerabilidade"
+      ]
+    },
+    {
+      "id": "profession-testing-qa",
+      "name": "Testing & QA formation",
+      "kind": "profession",
+      "title": "Testing & QA — Professional Formation",
+      "area": "Profession",
+      "category": "profession",
+      "source_url": "professions/testing-qa.md",
+      "pack_path": "professions/testing-qa.md",
+      "repo": "ATLAS Agent Pack",
+      "origins": [
+        "pack"
+      ],
+      "license": "CC BY 4.0 (ATLAS original synthesis; sources credited in file)",
+      "install_hint": "Nothing to install. Read professions/testing-qa.md or run: python3 bin/atlas.py read professions/testing-qa",
+      "summary": "Formação profissional de Testes e QA: princípios, padrões com números, anti-padrões, workflow e checklist de verificação, síntese adaptada com créditos. Testing & QA professional formation.",
+      "trigger": "unit, integration, E2E, TDD, regression, quality gates; testes, qualidade, regressão, verificação",
+      "checklist": [
+        "Load only this category file",
+        "Apply principles and standards",
+        "Avoid the listed anti-patterns",
+        "Prove with the verification checklist"
+      ],
+      "gate": "Deliverable passes the category verification checklist with evidence.",
+      "risk": "None: guidance with no executable component.",
+      "keywords": [
+        "unit",
+        "integration",
+        "E2E",
+        "TDD",
+        "regression",
+        "quality gates",
+        "testes",
+        "qualidade",
+        "regressão",
+        "verificação"
+      ]
+    },
+    {
+      "id": "profession-devops-deploy",
+      "name": "DevOps & Deploy formation",
+      "kind": "profession",
+      "title": "DevOps & Deploy — Professional Formation",
+      "area": "Profession",
+      "category": "profession",
+      "source_url": "professions/devops-deploy.md",
+      "pack_path": "professions/devops-deploy.md",
+      "repo": "ATLAS Agent Pack",
+      "origins": [
+        "pack"
+      ],
+      "license": "CC BY 4.0 (ATLAS original synthesis; sources credited in file)",
+      "install_hint": "Nothing to install. Read professions/devops-deploy.md or run: python3 bin/atlas.py read professions/devops-deploy",
+      "summary": "Formação profissional de DevOps e Deploy: princípios, padrões com números, anti-padrões, workflow e checklist de verificação, síntese adaptada com créditos. DevOps & Deploy professional formation.",
+      "trigger": "CI/CD, hosting, domains, observability, rollback, cost; deploy, publicação, hospedagem, domínio, rollback",
+      "checklist": [
+        "Load only this category file",
+        "Apply principles and standards",
+        "Avoid the listed anti-patterns",
+        "Prove with the verification checklist"
+      ],
+      "gate": "Deliverable passes the category verification checklist with evidence.",
+      "risk": "None: guidance with no executable component.",
+      "keywords": [
+        "CI/CD",
+        "hosting",
+        "domains",
+        "observability",
+        "rollback",
+        "cost",
+        "deploy",
+        "publicação",
+        "hospedagem",
+        "domínio",
+        "rollback"
+      ]
+    },
+    {
+      "id": "profession-ai-agents",
+      "name": "AI & Agents formation",
+      "kind": "profession",
+      "title": "AI & Agents — Professional Formation",
+      "area": "Profession",
+      "category": "profession",
+      "source_url": "professions/ai-agents.md",
+      "pack_path": "professions/ai-agents.md",
+      "repo": "ATLAS Agent Pack",
+      "origins": [
+        "pack"
+      ],
+      "license": "CC BY 4.0 (ATLAS original synthesis; sources credited in file)",
+      "install_hint": "Nothing to install. Read professions/ai-agents.md or run: python3 bin/atlas.py read professions/ai-agents",
+      "summary": "Formação profissional de IA e Agentes: princípios, padrões com números, anti-padrões, workflow e checklist de verificação, síntese adaptada com créditos. AI & Agents professional formation.",
+      "trigger": "agent design, skills, prompts, MCP, memory, evals, harness; agentes, skills, prompts, memória, avaliação",
+      "checklist": [
+        "Load only this category file",
+        "Apply principles and standards",
+        "Avoid the listed anti-patterns",
+        "Prove with the verification checklist"
+      ],
+      "gate": "Deliverable passes the category verification checklist with evidence.",
+      "risk": "None: guidance with no executable component.",
+      "keywords": [
+        "agent design",
+        "skills",
+        "prompts",
+        "MCP",
+        "memory",
+        "evals",
+        "harness",
+        "agentes",
+        "skills",
+        "prompts",
+        "memória",
+        "avaliação"
+      ]
+    },
+    {
+      "id": "profession-business-marketing",
+      "name": "Business & Marketing formation",
+      "kind": "profession",
+      "title": "Business & Marketing — Professional Formation",
+      "area": "Profession",
+      "category": "profession",
+      "source_url": "professions/business-marketing.md",
+      "pack_path": "professions/business-marketing.md",
+      "repo": "ATLAS Agent Pack",
+      "origins": [
+        "pack"
+      ],
+      "license": "CC BY 4.0 (ATLAS original synthesis; sources credited in file)",
+      "install_hint": "Nothing to install. Read professions/business-marketing.md or run: python3 bin/atlas.py read professions/business-marketing",
+      "summary": "Formação profissional de Negócios e Marketing: princípios, padrões com números, anti-padrões, workflow e checklist de verificação, síntese adaptada com créditos. Business & Marketing professional formation.",
+      "trigger": "positioning, landing, conversion, SEO, metrics, pricing, brand; negócios, marketing, vendas, marca, preço",
+      "checklist": [
+        "Load only this category file",
+        "Apply principles and standards",
+        "Avoid the listed anti-patterns",
+        "Prove with the verification checklist"
+      ],
+      "gate": "Deliverable passes the category verification checklist with evidence.",
+      "risk": "None: guidance with no executable component.",
+      "keywords": [
+        "positioning",
+        "landing",
+        "conversion",
+        "SEO",
+        "metrics",
+        "pricing",
+        "brand",
+        "negócios",
+        "marketing",
+        "vendas",
+        "marca",
+        "preço"
+      ]
+    },
+    {
+      "id": "profession-media-video-3d",
+      "name": "Media, Video & 3D formation",
+      "kind": "profession",
+      "title": "Media, Video & 3D — Professional Formation",
+      "area": "Profession",
+      "category": "profession",
+      "source_url": "professions/media-video-3d.md",
+      "pack_path": "professions/media-video-3d.md",
+      "repo": "ATLAS Agent Pack",
+      "origins": [
+        "pack"
+      ],
+      "license": "CC BY 4.0 (ATLAS original synthesis; sources credited in file)",
+      "install_hint": "Nothing to install. Read professions/media-video-3d.md or run: python3 bin/atlas.py read professions/media-video-3d",
+      "summary": "Formação profissional de Mídia, Vídeo e 3D: princípios, padrões com números, anti-padrões, workflow e checklist de verificação, síntese adaptada com créditos. Media, Video & 3D professional formation.",
+      "trigger": "video editing, Shorts, motion graphics, 3D, audio, image; vídeo, edição, shorts, animação, áudio, imagem",
+      "checklist": [
+        "Load only this category file",
+        "Apply principles and standards",
+        "Avoid the listed anti-patterns",
+        "Prove with the verification checklist"
+      ],
+      "gate": "Deliverable passes the category verification checklist with evidence.",
+      "risk": "None: guidance with no executable component.",
+      "keywords": [
+        "video editing",
+        "Shorts",
+        "motion graphics",
+        "3D",
+        "audio",
+        "image",
+        "vídeo",
+        "edição",
+        "shorts",
+        "animação",
+        "áudio",
+        "imagem"
+      ]
+    },
+    {
+      "id": "profession-accessibility-performance",
+      "name": "Accessibility & Performance formation",
+      "kind": "profession",
+      "title": "Accessibility & Performance — Professional Formation",
+      "area": "Profession",
+      "category": "profession",
+      "source_url": "professions/accessibility-performance.md",
+      "pack_path": "professions/accessibility-performance.md",
+      "repo": "ATLAS Agent Pack",
+      "origins": [
+        "pack"
+      ],
+      "license": "CC BY 4.0 (ATLAS original synthesis; sources credited in file)",
+      "install_hint": "Nothing to install. Read professions/accessibility-performance.md or run: python3 bin/atlas.py read professions/accessibility-performance",
+      "summary": "Formação profissional de Acessibilidade e Performance: princípios, padrões com números, anti-padrões, workflow e checklist de verificação, síntese adaptada com créditos. Accessibility & Performance professional formation.",
+      "trigger": "WCAG, keyboard, screen reader, Core Web Vitals, weak devices; acessibilidade, performance, velocidade, celular fraco",
+      "checklist": [
+        "Load only this category file",
+        "Apply principles and standards",
+        "Avoid the listed anti-patterns",
+        "Prove with the verification checklist"
+      ],
+      "gate": "Deliverable passes the category verification checklist with evidence.",
+      "risk": "None: guidance with no executable component.",
+      "keywords": [
+        "WCAG",
+        "keyboard",
+        "screen reader",
+        "Core Web Vitals",
+        "weak devices",
+        "acessibilidade",
+        "performance",
+        "velocidade",
+        "celular fraco"
+      ]
     }
   ]
 }

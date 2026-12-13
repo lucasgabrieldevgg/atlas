@@ -57,6 +57,8 @@ URL_RE = re.compile(r"https?://[^\s)\]`]+")
 
 
 def area_of(rel: str) -> str:
+    if rel.startswith("professions/"):
+        return "profession"
     if rel.startswith("protocols/"):
         return "protocol"
     if rel.startswith("knowledge/"):

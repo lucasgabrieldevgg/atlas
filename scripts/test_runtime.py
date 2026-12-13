@@ -348,7 +348,7 @@ class TestCatalogComplete(PackFixture):
     def test_external_entries_pinned(self):
         proc = self.cli("skills", "list", "--json")
         for s in json.loads(proc.stdout)["results"]:
-            if s.get("kind") not in ("protocol", "atlas-skill"):
+            if s.get("kind") not in ("protocol", "atlas-skill", "profession"):
                 self.assertTrue(s.get("pinned_ref"), s["id"])
                 self.assertTrue(s.get("reverify_due"), s["id"])
 
@@ -392,8 +392,8 @@ class TestVerifyAndReadRobustness(PackFixture):
         self.assertTrue(json.loads(proc.stdout))
 
     def test_ambiguous_suffix_errors_with_candidates(self):
-        # Many notes share the suffix "README"; first-match-wins was a bug.
-        proc = self.cli("read", "README")
+        # Two skills share the suffix "SKILL"; first-match-wins was a bug.
+        proc = self.cli("read", "SKILL")
         self.assertNotEqual(proc.returncode, 0)
         self.assertIn("ambiguous", proc.stderr)
 

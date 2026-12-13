@@ -1,7 +1,7 @@
 {
   "pack": "atlas-agent-pack",
-  "version": "0.5.0",
-  "snapshot": "2026-12-05",
+  "version": "0.6.0",
+  "snapshot": "2026-12-12",
   "previous_snapshot": "2026-12-05",
   "status": "experimental",
   "note": "Single source of truth for the pack version and knowledge snapshot date. bin/atlas.py, scripts/build_knowledge_index.py and the README read this file; do not duplicate the numbers."

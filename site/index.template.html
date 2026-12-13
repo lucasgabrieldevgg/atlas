@@ -860,6 +860,7 @@ td strong { color: var(--text-primary); font-weight: 600; }
         <a href="#start">Start</a>
         <a href="#layers">Architecture</a>
         <a href="#protocols">Method</a>
+        <a href="#professions">Professions</a>
         <a href="#catalog">Catalog</a>
         <a href="#platforms">Platforms</a>
         <a href="#runtime">Runtime</a>
@@ -902,8 +903,15 @@ td strong { color: var(--text-primary); font-weight: 600; }
             trustworthy sources, route to the right guidance, and verify its own
             work. It runs where the agent runs — no account, no API key, no telemetry.
           </p>
+          <p class="hero-lede"><strong>Agent arriving with only this link?</strong>
+            Read <a href="llms.txt">llms.txt</a>, then the bootstrap
+            <a href="https://raw.githubusercontent.com/lucasgabrieldevgg/atlas/main/AGENTS.md">AGENTS.md</a>:
+            inventory yourself, check the catalog, load the one
+            <a href="#professions">profession formation</a> your task needs,
+            summarize in at most 5 lines, and verify with evidence before claiming done.
+            Agente que chegou só com o link: comece pelo llms.txt e pelo AGENTS.md.</p>
           <div class="hero-actions">
-            <button class="btn btn-primary" type="button" id="copyBootstrapHero">Copiar prompt · Copy prompt</button>
+            <button class="btn btn-primary copy-bootstrap" type="button">Copiar prompt · Copy prompt</button>
             <a class="btn btn-ghost" href="#start">Point your agent here</a>
             <a class="btn btn-ghost" href="https://github.com/lucasgabrieldevgg/atlas/archive/refs/heads/main.zip">Download repo (.zip)</a>
           </div>
@@ -964,12 +972,12 @@ td strong { color: var(--text-primary); font-weight: 600; }
 2. Confira a versão em agent-pack/version.json; se não for {{PACK_VERSION}}, avise antes de agir.
 3. Siga as leis e o índice dele: inventarie suas capacidades
    (agent-pack/protocols/agent-awareness.md), cheque o catálogo antes de agir
-   e carregue só a skill/protocolo que a tarefa pedir.
+   e carregue só a skill/protocolo e a formação da categoria (agent-pack/professions/) que a tarefa pedir.
 4. Antes de agir, resuma em até 5 linhas: o que entendeu, qual skill/protocolo
    vai usar e como vai verificar. Espere meu ok se algo for irreversível.
 Tarefa: &lt;descreva a tarefa&gt;</pre>
       <p style="margin-block-start:1rem">
-        <button class="btn btn-primary" type="button" id="copyBootstrap">Copy bootstrap phrase</button>
+        <button class="btn btn-primary copy-bootstrap" type="button" id="copyBootstrap">Copy bootstrap phrase</button>
         <span id="copyStatus" role="status" aria-live="polite"></span>
       </p>
       <p class="hero-note" style="margin-block-start:1rem">
@@ -1141,6 +1149,43 @@ Tarefa: &lt;descreva a tarefa&gt;</pre>
   </section>
 
   <!-- ============ CATALOG ============ -->
+  <!-- ============ PROFESSIONS ============ -->
+  <section class="section reveal" id="professions">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Professions · Formações</p>
+          <h2 class="section-title">Trained in every category.</h2>
+        </div>
+        <div>
+          <p class="section-lede">
+            Thirteen professional formation files — one per category — synthesized
+            from the best open skills, official guides and big-company references,
+            adapted in ATLAS words with every source credited. An agent loads the
+            one category the task needs and leaves better than it arrived:
+            principles, standards with numbers, anti-patterns, workflow and a
+            verification checklist. Formação profissional por categoria, com créditos.
+          </p>
+        </div>
+      </div>
+      <div class="grid" data-stagger>
+        <article class="card"><span class="card-index">Design & UX</span><h3>Design e UX</h3><p>Visual design, ux, ui, design systems, typography, color, layout, interface motion.</p><p><a href="agent-pack/professions/design-ux.md">Read the formation</a></p></article>
+        <article class="card"><span class="card-index">Code & Engineering</span><h3>Código e Engenharia</h3><p>Architecture, clean code, refactoring, apis, debugging, code review.</p><p><a href="agent-pack/professions/code-engineering.md">Read the formation</a></p></article>
+        <article class="card"><span class="card-index">Projects & Product</span><h3>Projetos e Produto</h3><p>Specs, planning, roadmap, prioritization, delivery, product.</p><p><a href="agent-pack/professions/projects-product.md">Read the formation</a></p></article>
+        <article class="card"><span class="card-index">Research</span><h3>Pesquisa</h3><p>Primary sources, fact verification, synthesis, citation, comparison.</p><p><a href="agent-pack/professions/research.md">Read the formation</a></p></article>
+        <article class="card"><span class="card-index">Writing & Communication</span><h3>Escrita e Comunicação</h3><p>Documentation, readme, reports, messages, copy, tone.</p><p><a href="agent-pack/professions/writing-communication.md">Read the formation</a></p></article>
+        <article class="card"><span class="card-index">Data</span><h3>Dados</h3><p>Modeling, sql, spreadsheets, analysis, visualization, pipelines, privacy.</p><p><a href="agent-pack/professions/data.md">Read the formation</a></p></article>
+        <article class="card"><span class="card-index">Security</span><h3>Segurança</h3><p>App security, secrets, auth, owasp, prompt injection, consent.</p><p><a href="agent-pack/professions/security.md">Read the formation</a></p></article>
+        <article class="card"><span class="card-index">Testing & QA</span><h3>Testes e QA</h3><p>Unit, integration, e2e, tdd, regression, quality gates.</p><p><a href="agent-pack/professions/testing-qa.md">Read the formation</a></p></article>
+        <article class="card"><span class="card-index">DevOps & Deploy</span><h3>DevOps e Deploy</h3><p>Ci/cd, hosting, domains, observability, rollback, cost.</p><p><a href="agent-pack/professions/devops-deploy.md">Read the formation</a></p></article>
+        <article class="card"><span class="card-index">AI & Agents</span><h3>IA e Agentes</h3><p>Agent design, skills, prompts, mcp, memory, evals, harness.</p><p><a href="agent-pack/professions/ai-agents.md">Read the formation</a></p></article>
+        <article class="card"><span class="card-index">Business & Marketing</span><h3>Negócios e Marketing</h3><p>Positioning, landing, conversion, seo, metrics, pricing, brand.</p><p><a href="agent-pack/professions/business-marketing.md">Read the formation</a></p></article>
+        <article class="card"><span class="card-index">Media, Video & 3D</span><h3>Mídia, Vídeo e 3D</h3><p>Video editing, shorts, motion graphics, 3d, audio, image.</p><p><a href="agent-pack/professions/media-video-3d.md">Read the formation</a></p></article>
+        <article class="card"><span class="card-index">Accessibility & Performance</span><h3>Acessibilidade e Performance</h3><p>Wcag, keyboard, screen reader, core web vitals, weak devices.</p><p><a href="agent-pack/professions/accessibility-performance.md">Read the formation</a></p></article>
+      </div>
+    </div>
+  </section>
+
   <section class="section reveal" id="catalog">
     <div class="wrap">
       <div class="section-head">
@@ -1163,6 +1208,7 @@ Tarefa: &lt;descreva a tarefa&gt;</pre>
           <button class="tag-btn active" type="button" data-cat="all">All</button>
           <button class="tag-btn" type="button" data-cat="atlas">ATLAS skills</button>
           <button class="tag-btn" type="button" data-cat="protocol">Protocols</button>
+          <button class="tag-btn" type="button" data-cat="profession">Professions</button>
           <button class="tag-btn" type="button" data-cat="engineering">Engineering</button>
           <button class="tag-btn" type="button" data-cat="research">Research</button>
           <button class="tag-btn" type="button" data-cat="interface">Interface</button>
@@ -1600,15 +1646,14 @@ python3 bin/atlas.py mcp-config                     <span class="c"># prints a p
   }
 
   /* ---- bootstrap copy --------------------------------------------------- */
-  const copyBtns = [$('#copyBootstrap'), $('#copyBootstrapHero')].filter(Boolean);
-  copyBtns.forEach((copyBtn) => {
+  document.querySelectorAll('.copy-bootstrap').forEach((copyBtn) => {
     copyBtn.addEventListener('click', async () => {
       const text = ($('#bootstrapText') || {}).textContent || '';
       const status = $('#copyStatus');
       try {
         await navigator.clipboard.writeText(text.trim());
         if (status) status.textContent = 'Copied — paste it into your agent.';
-        const old = copyBtn.textContent; copyBtn.textContent = 'Copiado ✓'; setTimeout(() => { copyBtn.textContent = old; }, 2200);
+        copyBtn.textContent = 'Copiado ✓';
       } catch (err) {
         if (status) status.textContent = 'Copy failed; select the text above manually.';
       }
