@@ -9,20 +9,20 @@
 <meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#12100d" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316140f'/%3E%3Cpath d='M16 6 7.5 26h3.9l1.7-4h5.8l1.7 4h3.9L16 6zm0 8.4 1.9 4.3h-3.8L16 14.4z' fill='%23d9a441'/%3E%3C/svg%3E">
-<link rel="canonical" href="https://atlas-chi-azure.vercel.app/">
+<link rel="canonical" href="https://atlas-lg.vercel.app/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ATLAS">
-<meta property="og:url" content="https://atlas-chi-azure.vercel.app/">
+<meta property="og:url" content="https://atlas-lg.vercel.app/">
 <meta property="og:title" content="ATLAS — a map for the agent you already use">
 <meta property="og:description" content="A local-first knowledge pack for AI agents: route to trustworthy sources, judge evidence, and verify work. No account, no server, no telemetry.">
-<meta property="og:image" content="https://atlas-chi-azure.vercel.app/assets/social-preview.png">
+<meta property="og:image" content="https://atlas-lg.vercel.app/assets/social-preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="ATLAS — a map for the agent you already use">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ATLAS — a map for the agent you already use">
 <meta name="twitter:description" content="A local-first knowledge pack for AI agents: route to trustworthy sources, judge evidence, verify work.">
-<meta name="twitter:image" content="https://atlas-chi-azure.vercel.app/assets/social-preview.png">
+<meta name="twitter:image" content="https://atlas-lg.vercel.app/assets/social-preview.png">
 <style>
 /* ==========================================================================
    ATLAS — cartographic editorial system
@@ -903,7 +903,8 @@ td strong { color: var(--text-primary); font-weight: 600; }
             work. It runs where the agent runs — no account, no API key, no telemetry.
           </p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#start">Point your agent here</a>
+            <button class="btn btn-primary" type="button" id="copyBootstrapHero">Copiar prompt · Copy prompt</button>
+            <a class="btn btn-ghost" href="#start">Point your agent here</a>
             <a class="btn btn-ghost" href="https://github.com/lucasgabrieldevgg/atlas/archive/refs/heads/main.zip">Download repo (.zip)</a>
           </div>
           <p class="hero-note">Python 3.8+ · stdlib only · read-only</p>
@@ -1599,19 +1600,20 @@ python3 bin/atlas.py mcp-config                     <span class="c"># prints a p
   }
 
   /* ---- bootstrap copy --------------------------------------------------- */
-  const copyBtn = $('#copyBootstrap');
-  if (copyBtn) {
+  const copyBtns = [$('#copyBootstrap'), $('#copyBootstrapHero')].filter(Boolean);
+  copyBtns.forEach((copyBtn) => {
     copyBtn.addEventListener('click', async () => {
       const text = ($('#bootstrapText') || {}).textContent || '';
       const status = $('#copyStatus');
       try {
         await navigator.clipboard.writeText(text.trim());
         if (status) status.textContent = 'Copied — paste it into your agent.';
+        const old = copyBtn.textContent; copyBtn.textContent = 'Copiado ✓'; setTimeout(() => { copyBtn.textContent = old; }, 2200);
       } catch (err) {
         if (status) status.textContent = 'Copy failed; select the text above manually.';
       }
     });
-  }
+  });
 
   /* ---- catalog ---------------------------------------------------------- */
   if (typeof CATALOG_ITEMS !== 'undefined' && Array.isArray(CATALOG_ITEMS)) {

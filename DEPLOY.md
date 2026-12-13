@@ -9,7 +9,7 @@ build step for the site itself.
 | | |
 |---|---|
 | Repository | https://github.com/lucasgabrieldevgg/atlas |
-| Live site | https://atlas-chi-azure.vercel.app |
+| Live site | https://atlas-lg.vercel.app |
 
 Both were created without the Vercel Git integration being available, so this
 deployment is **not** wired for auto-deploy on push. Redeploying means
@@ -60,8 +60,8 @@ Do **not** publish `.git/`, `legacy/`, `scripts/`, or `PLANO-DESENVOLVIMENTO.md`
 Already configured for the current deployment:
 
 ```html
-<link rel="canonical" href="https://atlas-chi-azure.vercel.app/">
-<meta property="og:image" content="https://atlas-chi-azure.vercel.app/assets/social-preview.png">
+<link rel="canonical" href="https://atlas-lg.vercel.app/">
+<meta property="og:image" content="https://atlas-lg.vercel.app/assets/social-preview.png">
 ```
 
 `assets/social-preview.png` is 1200×630, the size social crawlers expect.

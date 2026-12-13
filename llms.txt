@@ -5,6 +5,8 @@
 > for any agent Lucas Gabriel points here. Start with AGENTS.md; load only
 > what the task needs. Host integrations are DEMO until tested and recorded.
 
+Site (short link): https://atlas-lg.vercel.app
+
 ## Start here
 
 - [AGENTS.md](https://raw.githubusercontent.com/lucasgabrieldevgg/atlas/main/AGENTS.md): canonical bootstrap — entry order, non-negotiable laws, reading index. Read first.

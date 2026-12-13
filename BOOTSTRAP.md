@@ -2,7 +2,7 @@
 
 One entry, every host. ATLAS pack **0.5.0** (snapshot 2026-12-05, experimental).
 Canonical entry file: `AGENTS.md` in this repository. Machine index: `llms.txt`.
-Site: https://atlas-chi-azure.vercel.app · Repo: https://github.com/lucasgabrieldevgg/atlas
+Site: https://atlas-lg.vercel.app · Repo: https://github.com/lucasgabrieldevgg/atlas
 
 ## The copy-paste phrase (any agent with web access)
 
@@ -60,7 +60,7 @@ Search accepts Portuguese and English. Optional local MCP (stdio, read-only):
 
 ### Web agent, no shell
 Use the copy-paste phrase above, or point it at
-https://atlas-chi-azure.vercel.app/llms.txt and let it fetch only what the
+https://atlas-lg.vercel.app/llms.txt and let it fetch only what the
 task needs. It cannot reach a local MCP server through stdio — that boundary
 is real, not a configuration problem.
 

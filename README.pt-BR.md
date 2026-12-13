@@ -13,7 +13,7 @@ MCP local opcional que ajudam um agente a decidir o que consultar, em quem
 confiar e como verificar o próprio trabalho. O agente que você já usa
 continua no controle.
 
-**Veja:** https://atlas-chi-azure.vercel.app (ou abra `index.html` direto).
+**Veja:** https://atlas-lg.vercel.app (ou abra `index.html` direto).
 **Como funciona:** [HOW-IT-WORKS.md](HOW-IT-WORKS.md) — o mecanismo e seus
 pontos fracos.
 **Aponte um agente para cá:** copie a frase de [`BOOTSTRAP.md`](BOOTSTRAP.md)

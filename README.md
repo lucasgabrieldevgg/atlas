@@ -4,7 +4,7 @@
 
 [Português](README.pt-BR.md)
 
-<a href="https://atlas-chi-azure.vercel.app/">
+<a href="https://atlas-lg.vercel.app/">
   <img src="assets/social-preview.png" alt="ATLAS — a knowledge guide for AI agents" width="100%">
 </a>
 
@@ -16,7 +16,7 @@ Markdown files, a read-only Python CLI, and an optional local MCP server that
 help an agent decide what to look up, where to trust, and how to verify its own
 work. The agent you already use stays in control.
 
-**See it:** https://atlas-chi-azure.vercel.app (or open `index.html` directly).
+**See it:** https://atlas-lg.vercel.app (or open `index.html` directly).
 **How it works:** [HOW-IT-WORKS.md](HOW-IT-WORKS.md) — the mechanism, and its weak points.
 **Point an agent here:** copy the phrase in [`BOOTSTRAP.md`](BOOTSTRAP.md) — one entry (`AGENTS.md`) for Claude Code, Codex, Gemini, a custom harness, or a web agent via [`llms.txt`](llms.txt).
 **Get the pack:** download the repository archive from GitHub (Code → Download ZIP) or clone it; the pack is the `agent-pack/` folder. No account, no build.
