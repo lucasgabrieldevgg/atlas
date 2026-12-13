@@ -95,7 +95,7 @@ bash scripts/check_all.sh             # must end with "All checks passed"
 ```
 
 Nine steps: pack structure, runtime self-check, index freshness, zip fidelity,
-21 runtime tests, 19 site checks, skill mirror, eval fixture, and — when
+37 runtime test methods, 19 site checks, skill mirror, eval fixture, and — when
 WebKitGTK is available — 26 checks in a real layout engine (including the live
 search demo and the no-JavaScript path).
 
