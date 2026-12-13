@@ -1,19 +1,13 @@
-# ATLAS — contexto
+@AGENTS.md
 
-Knowledge pack / CLI de orientação para agentes + landing gerada. As regras
-completas do repo estão em `AGENTS.md` — leia antes de mexer; este arquivo só
-resume e adiciona as regras de design da landing.
+# Claude Code notes (thin pointer — the rules live in AGENTS.md)
 
-- `agent-pack/` é a fonte normativa do pacote distribuível; o site resume e
-  linka para ele. Não altere `agent-pack/` nem o site gerado sem seguir o
-  `AGENTS.md` (rebuild + checks).
-- `index.html` é gerado por `scripts/build_site.py` — nunca edite à mão.
-- Licença: material original sob CC BY 4.0 (`LICENSE`); escopo e avisos de
-  terceiros/`NOT VERIFIED` em `NOTICE.md`.
-
-# Regras de design
-- Nada de gradiente roxo/azul genérico; use cores sólidas com contraste de verdade.
-- Nada de fonte padrão sem graça; escolha uma fonte com personalidade pros títulos.
-- Nada de hero centralizado com título genérico; layout assimétrico, texto à esquerda.
-- Nada de emoji como ícone; use formas, linhas ou SVG simples.
-- Nada de cards todos iguais em fileira; varie tamanhos e espaçamentos.
+- Entry, laws, reading order and maintainer rules: `AGENTS.md` (imported above).
+- Design rules for the landing, in addition to AGENTS.md:
+  - No generic purple/blue gradients; solid colors with real contrast.
+  - No default bland font for headings; pick one with personality.
+  - No centered generic hero; asymmetric layout, text on the left.
+  - No emoji as icons; shapes, lines or simple SVG.
+  - No rows of identical cards; vary sizes and spacing.
+- License: original material CC BY 4.0 (`LICENSE`); third-party and
+  `NOT VERIFIED` scope in `NOTICE.md`.

@@ -4,6 +4,26 @@
 
 Define how to know the deliverable works before declaring it complete. Use objective checks where possible and human judgment for aspects that are inherently subjective. A plausible explanation is not evidence that code ran or a claim was verified.
 
+## The evidence gate (law, not advice)
+
+No claim of done/passing/fixed/verified without evidence produced in this
+session and actually read. Identify the command or inspection that proves
+the claim, run it fresh and in full, read the output, then claim — in that
+order.
+
+| Claim | Evidence required | Does NOT count |
+|---|---|---|
+| "Tests pass" | test command run now, output + exit code read | "should pass", an old run, a subagent's report |
+| "Bug fixed" | original failure reproduced, then passing after the fix | code changed, failure never re-run |
+| "Site works / looks right" | rendered at real viewport(s), interacted, console checked | screenshot alone, static HTML reading |
+| "Source says X" | source fetched/read this session, dated | memory of the source, search snippet alone |
+| "Published / deployed" | live URL fetched, new version marker seen | push succeeded, deploy started |
+| "Accessible" | keyboard path + labels/contrast checked; state scope | automated check presented as full compliance |
+| "Nothing else broke" | relevant suite/diff reviewed | the one happy path still works |
+
+If evidence cannot be produced (no shell, no web, blocked check), the honest
+claim is "unverified because …" — never upgrade it silently.
+
 ## Match checks to deliverable
 
 | Deliverable | Useful checks (select relevant ones) |

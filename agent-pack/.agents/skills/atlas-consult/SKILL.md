@@ -1,10 +1,10 @@
 ---
 name: atlas-consult
-description: Use this skill when a task needs deliberate planning, relevant knowledge retrieval, source research, external skill discovery, project context mapping, risk-sensitive actions, or a documented verification pass. Do not invoke it for simple, self-contained questions or edits that need no specialized context.
+description: "Triage and route a non-trivial task through ATLAS: classify the request, check the catalog before acting, load only the relevant protocol, and verify with evidence. Use when a task needs planning, research, skill discovery, context mapping, risk-sensitive actions or a verification pass — tarefa complexa, planejamento, pesquisa, qual skill usar. Do not use for simple self-contained questions or small edits that need no specialized context — não use para pergunta simples."
 license: CC-BY-4.0
 metadata:
   author: ATLAS
-  version: "0.2.1"
+  version: "0.5.0"
 compatibility: Requires access to the ATLAS agent-pack files; web, shell, and file tools are optional and must not be assumed.
 ---
 
@@ -14,6 +14,7 @@ Use the ATLAS pack as an **orientation and retrieval system**, not as an answer 
 
 ## Workflow
 
+0. **Inventory yourself** (`../../../protocols/agent-awareness.md`): tools, web, write access, budget, stop conditions. Unknown capability counts as absent.
 1. **Classify the request** using `references/request-triage.md`: answer directly, inspect workspace, research, discover a skill, plan/execute, or ask a blocker question.
 2. **Set a proportionate brief:** desired outcome, deliverable, constraints, acceptance checks, risk/reversibility. Do not invent scope. If clear and low-risk, proceed without asking.
 3. **Choose knowledge routes** from `../../../knowledge/index.md`. Prefer workspace context for project-specific tasks; use external research for current or specialized claims.

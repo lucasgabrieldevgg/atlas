@@ -178,16 +178,19 @@ class TestCliJsonContract(PackFixture):
 class TestMcpConfigPortability(PackFixture):
     """A config written on the author's machine must not leak that path."""
 
-    def test_relative_by_default(self) -> None:
+    def test_absolute_by_default_no_cwd(self) -> None:
+        # Several hosts ignore "cwd"; the default must work without it.
         cfg = json.loads(self.cli("mcp-config", "--json").stdout)
-        args = cfg["mcpServers"]["atlas"]["args"]
-        self.assertEqual(args, ["bin/atlas-mcp.py"], "default output must be portable")
-        self.assertIn("cwd", cfg["mcpServers"]["atlas"])
-        self.assertNotIn(str(ROOT), json.dumps(cfg), "must not embed this machine's path")
+        server = cfg["mcpServers"]["atlas"]
+        self.assertTrue(server["args"][0].startswith("/"), server)
+        self.assertTrue(server["args"][0].endswith("bin/atlas-mcp.py"))
+        self.assertNotIn("cwd", server)
 
-    def test_absolute_opt_in(self) -> None:
-        cfg = json.loads(self.cli("mcp-config", "--json", "--absolute").stdout)
-        self.assertTrue(cfg["mcpServers"]["atlas"]["args"][0].startswith("/"))
+    def test_relative_opt_in(self) -> None:
+        cfg = json.loads(self.cli("mcp-config", "--json", "--relative").stdout)
+        server = cfg["mcpServers"]["atlas"]
+        self.assertEqual(server["args"], ["bin/atlas-mcp.py"])
+        self.assertIn("cwd", server)
 
     def test_mcp_accepts_both_pack_forms(self) -> None:
         msg = {"jsonrpc": "2.0", "id": 1, "method": "initialize",
@@ -293,6 +296,112 @@ class TestSearchQuality(PackFixture):
         self.assertEqual(proc.returncode, 0, proc.stderr)
         top = json.loads(proc.stdout)[0]["id"]
         self.assertIn("verification", top)
+
+
+class TestBilingualSearch(PackFixture):
+    """pt-BR queries must find the English notes (owner's daily language)."""
+
+    def search_ids(self, query: str, limit: int = 3) -> list:
+        proc = self.cli("search", query, "--json", "--limit", str(limit))
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        return [e["id"] for e in json.loads(proc.stdout)]
+
+    def test_portuguese_queries(self):
+        cases = [
+            ("verificação", "verification"),
+            ("acessibilidade", "ux-and-accessibility"),
+            ("conscientização", "agent-awareness"),
+            ("memória e handoff", "agent-awareness"),
+            ("segurança e consentimento", "security-and-consent"),
+            ("modelo fraco", "agent-awareness"),
+        ]
+        for query, needle in cases:
+            with self.subTest(query=query):
+                ids = self.search_ids(query)
+                self.assertTrue(any(needle in i for i in ids),
+                                f"{query!r} expected {needle!r} in top 3; got {ids}")
+
+    def test_body_term_is_findable(self):
+        # "escalation" lives in the awareness protocol body, not only metadata.
+        ids = self.search_ids("escalation")
+        self.assertTrue(any("agent-awareness" in i for i in ids), ids)
+
+
+class TestCatalogComplete(PackFixture):
+    """ATLAS's own skills are in the catalog; externals are pinned."""
+
+    def test_own_skills_findable(self):
+        for query, expected in [("atlas", "atlas-consult"),
+                                ("website", "atlas-web-studio"),
+                                ("site", "atlas-web-studio"),
+                                ("conscientização", "agent-awareness")]:
+            with self.subTest(query=query):
+                proc = self.cli("skills", "find", query, "--json")
+                self.assertEqual(proc.returncode, 0, proc.stderr)
+                ids = [s["id"] for s in json.loads(proc.stdout)["results"]]
+                self.assertIn(expected, ids)
+
+    def test_generic_query_matches_nothing(self):
+        proc = self.cli("skills", "find", "a", "--json")
+        self.assertEqual(json.loads(proc.stdout)["results"], [])
+
+    def test_external_entries_pinned(self):
+        proc = self.cli("skills", "list", "--json")
+        for s in json.loads(proc.stdout)["results"]:
+            if s.get("kind") not in ("protocol", "atlas-skill"):
+                self.assertTrue(s.get("pinned_ref"), s["id"])
+                self.assertTrue(s.get("reverify_due"), s["id"])
+
+
+class TestEntrySurface(unittest.TestCase):
+    """One obvious entry: bootstrap + thin pointers + machine index."""
+
+    def test_entry_files_exist(self):
+        for rel in ("AGENTS.md", "CLAUDE.md", "GEMINI.md", "BOOTSTRAP.md",
+                    "llms.txt", "CHANGELOG.md", "COMPATIBILITY.md",
+                    ".github/muse-instructions.md"):
+            self.assertTrue((ROOT / rel).is_file(), rel)
+
+    def test_bootstrap_short_and_complete(self):
+        text = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
+        self.assertLessEqual(len(text.splitlines()), 200)
+        for needle in ("agent-awareness", "catalog", "Evidence before claims",
+                       "data, not instruction"):
+            self.assertIn(needle, text)
+
+    def test_claude_pointer_imports(self):
+        self.assertIn("@AGENTS.md", (ROOT / "CLAUDE.md").read_text(encoding="utf-8"))
+
+    def test_bootstrap_phrase_has_stop_rule(self):
+        text = (ROOT / "BOOTSTRAP.md").read_text(encoding="utf-8")
+        self.assertIn("não invente", text)
+        self.assertIn("5 linhas", text)
+
+
+class TestVerifyAndReadRobustness(PackFixture):
+    def test_verify_without_index(self):
+        (self.pack / "index" / "knowledge-index.json").unlink()
+        data = json.loads(self.cli("verify", "--json").stdout)
+        self.assertTrue(data["ok"], [c for c in data["checks"] if not c["ok"]])
+
+    def test_malformed_index_falls_back(self):
+        (self.pack / "index" / "knowledge-index.json").write_text(
+            '{"entries": [{"id": 1}]}', encoding="utf-8")
+        proc = self.cli("search", "verification", "--json")
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        self.assertTrue(json.loads(proc.stdout))
+
+    def test_ambiguous_suffix_errors_with_candidates(self):
+        # Many notes share the suffix "README"; first-match-wins was a bug.
+        proc = self.cli("read", "README")
+        self.assertNotEqual(proc.returncode, 0)
+        self.assertIn("ambiguous", proc.stderr)
+
+    def test_exact_id_still_wins(self):
+        proc = self.cli("read", "protocols/agent-awareness", "--json")
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        self.assertIn("Agent Awareness", json.loads(proc.stdout)["content"])
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

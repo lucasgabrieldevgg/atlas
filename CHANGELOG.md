@@ -1,0 +1,71 @@
+# ATLAS Changelog
+
+Pack contract versions. Version source of truth: `agent-pack/version.json`.
+Each entry says what changed and what an agent/human should do differently.
+Deprecated rules are announced here one version before removal.
+
+## 0.5.0 — 2026-12-12
+
+The reference-home release: one obvious entry for every agent, awareness
+protocol, complete catalog, bilingual search. Knowledge snapshot unchanged
+(2026-12-05; sources were not re-reviewed in this release).
+
+### Added
+- **Single entry:** root `AGENTS.md` is now the visiting-agent bootstrap
+  (≤200 lines: entry order, laws, reading index, trust boundary), with the
+  maintainer rules kept in a compact final section. Thin pointers:
+  `CLAUDE.md` (`@AGENTS.md`), `GEMINI.md`, `.github/muse-instructions.md`.
+- `BOOTSTRAP.md`: copy-paste phrase (pt-BR + EN) with raw link, version
+  check, ≤5-line comprehension summary, stop-without-access rule, per-host
+  snippets, no-web minimal block, and the pack update path.
+- `llms.txt` at repo/site root and inside the pack: prioritized index for
+  agents pointed at a link.
+- **Awareness protocol** `agent-pack/protocols/agent-awareness.md`:
+  capability inventory, state/handoff, budget, stop/escalation — with
+  fill-in templates in `agent-pack/templates/`.
+- `COMPATIBILITY.md`: dated per-harness matrix. Every host remains **DEMO**
+  (no reproducible host test recorded yet) — now stated in one place.
+- This changelog; release procedure updated in `RELEASE.md`.
+
+### Changed
+- **Catalog is complete:** ATLAS's own skills (`atlas-consult`,
+  `atlas-web-studio`) and the awareness protocol are catalog entries.
+  External entries carry `pinned_ref` (upstream commit observed 2026-12-12),
+  `license_verified` and `reverify_due` dates. Pinning records what was
+  looked at; it does not re-verify a license.
+- **Search understands Portuguese and the note body:** Unicode/accent-folded
+  tokenization, pt-BR stopwords, curated pt↔en synonyms
+  (verificação→verification, acessibilidade→accessibility,
+  conscientização→awareness, …), and body terms indexed as
+  `body_keywords`. CLI, live-scan fallback and site demo share the rules.
+  Skill search uses the same normalization (no more substring noise).
+- Skill descriptions rewritten as what/when/when-not with pt-BR triggers;
+  frontmatter versions aligned to the pack version.
+- Evidence gate is now a stated law in the bootstrap, with a
+  claim→evidence table in the verification protocol.
+- `mcp-config` emits an absolute server path by default (hosts that ignore
+  `cwd` work); `--relative` opts into the portable form.
+- Site: landing serves the entry (bootstrap section with copyable phrase,
+  llms.txt link), honest status seal, eight CLI commands listed as eight,
+  version/snapshot injected from `version.json` instead of typed by hand.
+
+### Fixed
+- `verify` no longer requires the generated index (live-scan fallback is
+  the documented behavior); malformed index data falls back to scanning
+  instead of crashing.
+- `read` by suffix: exact id/path wins; ambiguous suffixes error with the
+  candidate list instead of silently reading the first match.
+- Index freshness check no longer rewrites the index in place
+  (`build_knowledge_index.py --check`).
+- Historical root documents carry an archive banner; they are not rules.
+
+### Do differently
+- Point agents at `AGENTS.md`/`BOOTSTRAP.md`, not at the site or pack folder.
+- If you copied the pack into a project: replace the pack folder, re-merge
+  `AGENTS.md` guidance, run `python3 agent-pack/bin/atlas.py verify`.
+
+## 0.4.0 — 2026-12-05
+
+Local read-only runtime + optional stdio MCP + modular Web Studio skill and
+knowledge. Snapshot 2026-12-05. (Pre-changelog release; summarized from
+`agent-pack/README.md`.)

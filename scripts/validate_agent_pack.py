@@ -11,9 +11,10 @@ ROOT = Path(__file__).resolve().parents[1]
 PACK = ROOT / "agent-pack"
 errors: list[str] = []
 
-# Keep this list identical to REQUIRED in agent-pack/bin/atlas.py. The two
-# verifiers must agree, otherwise `atlas.py verify` can pass a pack that this
-# script rejects (or vice versa).
+# Mirrors REQUIRED in agent-pack/bin/atlas.py, plus the generated index:
+# the repo validator requires the committed index, while `atlas.py verify`
+# deliberately tolerates its absence (live-scan fallback). That is the only
+# intended difference between the two lists.
 required = [
     "AGENTS.md",
     "README.md",
@@ -33,6 +34,12 @@ required = [
     "protocols/context-management.md",
     "protocols/security-and-consent.md",
     "protocols/verification-and-evals.md",
+    "protocols/agent-awareness.md",
+    "templates/capability-inventory.md",
+    "templates/handoff.md",
+    "templates/verification-report.md",
+    "CHANGELOG.md",
+    "llms.txt",
     "sources/registry.md",
     "evals/manager-cases.json",
 ]
@@ -112,13 +119,19 @@ if catalog_path.exists():
             if kinds and skill.get("kind") not in kinds:
                 errors.append(f"catalog/skills.json: unknown kind {skill.get('kind')!r} for {sid}")
             # Local (ATLAS original) entries must resolve to a real pack note.
-            if skill.get("kind") == "protocol":
+            if skill.get("kind") in ("protocol", "atlas-skill"):
                 rel = skill.get("pack_path", "")
                 if not rel or not (PACK / rel).is_file():
                     errors.append(f"catalog/skills.json: local entry path does not resolve: {sid} -> {rel!r}")
             else:
                 if not str(skill.get("source_url", "")).startswith("http"):
                     errors.append(f"catalog/skills.json: third-party entry needs an https source_url: {sid}")
+                # External references must be pinned to what was actually
+                # looked at, with a re-verification date. A moving target
+                # with a stale license claim is how catalogs rot.
+                for key in ("pinned_ref", "license_verified", "reverify_due"):
+                    if not skill.get(key):
+                        errors.append(f"catalog/skills.json: external entry missing {key}: {sid}")
     except json.JSONDecodeError as exc:
         errors.append(f"catalog/skills.json is not valid JSON: {exc}")
 
@@ -141,6 +154,10 @@ for skill in sorted(skills_root.glob("*/SKILL.md")) if skills_root.is_dir() else
         errors.append(f"{dirname}/SKILL.md: description is missing")
     elif len(desc.group(1).replace("\n  ", " ")) > 1024:
         errors.append(f"{dirname}/SKILL.md: description exceeds 1024 characters")
+    # Description is the trigger: it must say when NOT to use the skill,
+    # or a weak model fires it everywhere (or nowhere).
+    if desc and not re.search(r"do not|não use|nao use", desc.group(1), re.I):
+        errors.append(f"{dirname}/SKILL.md: description must state when not to use it")
     for rel in re.findall(r"`((?:\.\.?/)[^`]+\.md)`", text):
         target = (skill.parent / rel).resolve()
         if not target.is_file():
@@ -177,6 +194,19 @@ for path in PACK.rglob("*.json"):
             errors.append(
                 f"{path.relative_to(PACK)} {key} {data[key]!r} != version.json {version_data.get('version')!r}"
             )
+
+# The single entry surface: bootstrap + thin pointers + machine index.
+for rel in ("AGENTS.md", "CLAUDE.md", "GEMINI.md", "BOOTSTRAP.md",
+            "llms.txt", "CHANGELOG.md", "COMPATIBILITY.md",
+            ".github/muse-instructions.md"):
+    if not (ROOT / rel).is_file():
+        errors.append(f"Missing entry file: {rel}")
+agents_md = ROOT / "AGENTS.md"
+if agents_md.is_file() and len(agents_md.read_text(encoding="utf-8").splitlines()) > 200:
+    errors.append("AGENTS.md bootstrap exceeds 200 lines (load-on-demand is the point)")
+claude_md = ROOT / "CLAUDE.md"
+if claude_md.is_file() and "@AGENTS.md" not in claude_md.read_text(encoding="utf-8"):
+    errors.append("CLAUDE.md must import AGENTS.md (@AGENTS.md), not copy it")
 
 # Check explicit relative Markdown links; ignore anchor-only links and external URLs.
 for path in PACK.rglob("*.md"):

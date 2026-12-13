@@ -1,3 +1,5 @@
+> **ARCHIVE — historical document, not current rules.** The canonical entry is `AGENTS.md`; version history is `CHANGELOG.md`. Kept for provenance.
+
 # Purpose audit — does the site deliver what it promises?
 
 Run on 2026-12-06 against the redesigned site. Every claim below was checked

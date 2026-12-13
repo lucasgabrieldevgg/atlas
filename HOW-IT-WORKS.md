@@ -106,8 +106,9 @@ in a static repository.
 
 ### 2. The search is lexical, and it shows
 
-- It cannot match synonyms: "check my work" will not find "verification"
-  unless the words overlap.
+- Synonyms are a small curated pt-BR↔English map ("verificação" finds
+  "verification"), not understanding: "check my work" still will not find
+  "verification" unless the words overlap.
 - A typo kills a query ("verifcation" finds nothing).
 - Scores are hand-assigned weights with no tuning data behind them.
 

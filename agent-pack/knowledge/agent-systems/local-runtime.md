@@ -1,7 +1,7 @@
 # Running ATLAS locally: pack, CLI, and optional local MCP
 
 > Scope: how an agent consumes the ATLAS pack at runtime on the user's machine or inside the agent's own sandbox. Local-first by design: no hosted service, account, or network is required for core use.  
-> Status: researched synthesis + shipped implementation (pack v0.4.0)  
+> Status: researched synthesis + shipped implementation (pack v0.5.0)  
 > Last researched: 2026-12-05  
 > Review trigger: changes to the MCP stdio transport, the Agent Skills spec, or a host's local-command/MCP support
 

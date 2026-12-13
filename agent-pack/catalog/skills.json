@@ -1,13 +1,133 @@
 {
-  "catalog_version": "2026-12-05",
+  "catalog_version": "2026-12-12",
   "policy": "Discovery aid only. ATLAS does not install, execute, or endorse third-party skills, and this catalog is not a ranking. Before installing anything, open the original repository, verify its license and any bundled scripts, and obtain explicit user approval. Install counts and catalog position are not proof of quality or safety.",
   "kinds": {
     "skill": "Third-party skill, installed by the user into their own agent host.",
     "router": "Third-party skill whose job is to route to narrower sub-skills.",
     "meta": "Third-party skill that discovers or installs other skills.",
-    "protocol": "ATLAS original method shipped inside this pack. Nothing to install; read the linked note."
+    "protocol": "ATLAS original method shipped inside this pack. Nothing to install; read the linked note.",
+    "atlas-skill": "ATLAS original skill shipped inside this pack (open SKILL.md format). Nothing to install; copy the folder or read it."
   },
   "skills": [
+    {
+      "id": "atlas-consult",
+      "name": "atlas-consult",
+      "kind": "atlas-skill",
+      "title": "ATLAS Consult — triage & routing",
+      "area": "Orientation",
+      "category": "atlas",
+      "source_url": "skills/atlas-consult/SKILL.md",
+      "pack_path": "skills/atlas-consult/SKILL.md",
+      "repo": "ATLAS Agent Pack",
+      "origins": [
+        "pack"
+      ],
+      "license": "CC BY 4.0 (ATLAS original)",
+      "install_hint": "Nothing to install. Read skills/atlas-consult/SKILL.md or copy .agents/skills/atlas-consult into your project.",
+      "summary": "Orchestrator skill: classify the request, check the catalog, load only the relevant protocol, verify with evidence. Consulta e triagem de tarefas.",
+      "trigger": "Non-trivial task needing planning, research, skill discovery or verification; tarefa complexa, planejamento, pesquisa",
+      "checklist": [
+        "Classify the request first",
+        "Check the catalog before acting",
+        "Load one routed protocol, not the whole pack",
+        "Report evidence, not impressions"
+      ],
+      "gate": "Right route chosen; claims carry evidence from this session.",
+      "risk": "None: guidance with no executable component.",
+      "keywords": [
+        "atlas",
+        "consult",
+        "consulta",
+        "triage",
+        "triagem",
+        "planning",
+        "planejamento",
+        "routing",
+        "orientacao",
+        "agent",
+        "agente"
+      ]
+    },
+    {
+      "id": "atlas-web-studio",
+      "name": "atlas-web-studio",
+      "kind": "atlas-skill",
+      "title": "ATLAS Web Studio — website router",
+      "area": "Web Platform",
+      "category": "atlas",
+      "source_url": "skills/atlas-web-studio/SKILL.md",
+      "pack_path": "skills/atlas-web-studio/SKILL.md",
+      "repo": "ATLAS Agent Pack",
+      "origins": [
+        "pack"
+      ],
+      "license": "CC BY 4.0 (ATLAS original)",
+      "install_hint": "Nothing to install. Read skills/atlas-web-studio/SKILL.md or copy .agents/skills/atlas-web-studio into your project.",
+      "summary": "Router for building/revising professional websites: product, design, UX/accessibility, engineering, performance, security, release. Criar ou revisar site, landing page, portfólio.",
+      "trigger": "Creating or substantially revising a website, landing page or portfolio; criar site, página, landing page",
+      "checklist": [
+        "Understand brief and definition of done",
+        "Route to only relevant modules",
+        "Accessibility and reduced-motion from the first slice",
+        "Verify rendered result, report exact checks"
+      ],
+      "gate": "Rendered and checked at real viewports; no unbacked claims.",
+      "risk": "None: guidance with no executable component.",
+      "keywords": [
+        "atlas",
+        "website",
+        "site",
+        "web",
+        "landing",
+        "pagina",
+        "portfolio",
+        "design",
+        "acessibilidade",
+        "accessibility"
+      ]
+    },
+    {
+      "id": "agent-awareness",
+      "name": "Agent Awareness",
+      "kind": "protocol",
+      "title": "Agent Awareness — capabilities, state, budget, stop",
+      "area": "Core Protocol",
+      "category": "protocol",
+      "source_url": "protocols/agent-awareness.md",
+      "pack_path": "protocols/agent-awareness.md",
+      "repo": "ATLAS Agent Pack",
+      "origins": [
+        "pack"
+      ],
+      "license": "CC BY 4.0 (ATLAS original)",
+      "install_hint": "Nothing to install. Read protocols/agent-awareness.md or run: python3 bin/atlas.py read protocols/agent-awareness",
+      "summary": "Conscientização do agente: capability inventory, state/handoff, context budget, stop and escalation rules, with fill-in templates.",
+      "trigger": "Session start, unfamiliar host, handoff between agents, weak model; início de sessão, capacidades, memória, handoff",
+      "checklist": [
+        "Inventory capabilities; unknown counts as no",
+        "Write state down; memory is not state",
+        "Load on demand within budget",
+        "Stop and escalate on hard conditions"
+      ],
+      "gate": "Agent can state its tools, limits, budget and stop conditions.",
+      "risk": "None: guidance with no executable component.",
+      "keywords": [
+        "awareness",
+        "conscientizacao",
+        "capabilities",
+        "capacidades",
+        "handoff",
+        "memoria",
+        "memory",
+        "estado",
+        "orcamento",
+        "budget",
+        "parada",
+        "escalacao",
+        "modelo",
+        "fraco"
+      ]
+    },
     {
       "id": "intake-protocol",
       "name": "Adaptive Task Intake",
@@ -18,7 +138,9 @@
       "source_url": "protocols/task-lifecycle.md",
       "pack_path": "protocols/task-lifecycle.md",
       "repo": "ATLAS Agent Pack",
-      "origins": ["pack"],
+      "origins": [
+        "pack"
+      ],
       "license": "CC BY 4.0 (ATLAS original)",
       "install_hint": "Nothing to install. Read protocols/task-lifecycle.md or run: python3 bin/atlas.py read protocols/task-lifecycle",
       "summary": "A proportionate intake method: clarify only material blockers, state safe reversible assumptions, and preserve user intent.",
@@ -31,7 +153,17 @@
       ],
       "gate": "Ask at consequential boundaries; report assumptions.",
       "risk": "None: guidance with no executable component.",
-      "keywords": ["intake", "triage", "clarify", "approval", "scope", "protocol"]
+      "keywords": [
+        "intake",
+        "triage",
+        "clarify",
+        "approval",
+        "scope",
+        "protocol",
+        "tarefa",
+        "ambiguidade",
+        "aprovacao"
+      ]
     },
     {
       "id": "project-map",
@@ -43,7 +175,9 @@
       "source_url": "protocols/context-management.md",
       "pack_path": "protocols/context-management.md",
       "repo": "ATLAS Agent Pack",
-      "origins": ["pack"],
+      "origins": [
+        "pack"
+      ],
       "license": "CC BY 4.0 (ATLAS original)",
       "install_hint": "Nothing to install. Read protocols/context-management.md or run: python3 bin/atlas.py read protocols/context-management",
       "summary": "An optional navigation aid for unfamiliar repositories, built only when repeat navigation justifies its cost.",
@@ -56,7 +190,18 @@
       ],
       "gate": "Cost of maintaining the map is justified by measured reuse.",
       "risk": "A stale map can misdirect the agent; treat it as navigation, not truth.",
-      "keywords": ["context", "map", "navigation", "tokens", "progressive", "disclosure", "protocol"]
+      "keywords": [
+        "context",
+        "map",
+        "navigation",
+        "tokens",
+        "progressive",
+        "disclosure",
+        "protocol",
+        "contexto",
+        "mapa",
+        "orcamento"
+      ]
     },
     {
       "id": "security-review",
@@ -68,7 +213,9 @@
       "source_url": "protocols/security-and-consent.md",
       "pack_path": "protocols/security-and-consent.md",
       "repo": "ATLAS Agent Pack",
-      "origins": ["pack"],
+      "origins": [
+        "pack"
+      ],
       "license": "CC BY 4.0 (ATLAS original)",
       "install_hint": "Nothing to install. Read protocols/security-and-consent.md or run: python3 bin/atlas.py read protocols/security-and-consent",
       "summary": "Treat retrieved content as untrusted data, keep least privilege, and require consent at consequential boundaries.",
@@ -81,7 +228,19 @@
       ],
       "gate": "No secret or untrusted instruction crosses a trust boundary silently.",
       "risk": "None: guidance with no executable component.",
-      "keywords": ["security", "secrets", "sanitization", "prompt", "injection", "consent", "protocol"]
+      "keywords": [
+        "security",
+        "secrets",
+        "sanitization",
+        "prompt",
+        "injection",
+        "consent",
+        "protocol",
+        "seguranca",
+        "segredo",
+        "injecao",
+        "consentimento"
+      ]
     },
     {
       "id": "verification-gate",
@@ -93,7 +252,9 @@
       "source_url": "protocols/verification-and-evals.md",
       "pack_path": "protocols/verification-and-evals.md",
       "repo": "ATLAS Agent Pack",
-      "origins": ["pack"],
+      "origins": [
+        "pack"
+      ],
       "license": "CC BY 4.0 (ATLAS original)",
       "install_hint": "Nothing to install. Read protocols/verification-and-evals.md or run: python3 bin/atlas.py read protocols/verification-and-evals",
       "summary": "Match the depth of verification to the consequence of the task, and report exactly what was and was not checked.",
@@ -106,7 +267,18 @@
       ],
       "gate": "Every delivered claim is either verified or explicitly marked unverified.",
       "risk": "None: guidance with no executable component.",
-      "keywords": ["verification", "evaluation", "acceptance", "evidence", "qa", "protocol"]
+      "keywords": [
+        "verification",
+        "evaluation",
+        "acceptance",
+        "evidence",
+        "qa",
+        "protocol",
+        "verificacao",
+        "evidencia",
+        "teste",
+        "pronto"
+      ]
     },
     {
       "id": "theskill",
@@ -117,7 +289,9 @@
       "category": "engineering",
       "source_url": "https://github.com/lucasgabrieldevgg/theskill",
       "repo": "lucasgabrieldevgg/theskill",
-      "origins": ["author"],
+      "origins": [
+        "author"
+      ],
       "license": "MIT (LICENSE file verified 2026-11-28)",
       "install_hint": "Inspect https://github.com/lucasgabrieldevgg/theskill first; this pack does not install it.",
       "summary": "Router of narrower craft sub-skills: craftsmanship, review, test-craft, stop-slop, and commit hygiene.",
@@ -130,7 +304,21 @@
       ],
       "gate": "Sub-skill reference loaded on demand, never simultaneously.",
       "risk": "Adds instructions into agent skill directories; review the repo before installing.",
-      "keywords": ["refactor", "review", "testing", "commits", "craft", "router"]
+      "keywords": [
+        "refactor",
+        "review",
+        "testing",
+        "commits",
+        "craft",
+        "router",
+        "revisao",
+        "refatoracao",
+        "teste"
+      ],
+      "pinned_ref": "da634f7e00eafde36a3bce7aa00d93a3440540a7",
+      "pinned_at": "2026-12-12",
+      "license_verified": "2026-11-28",
+      "reverify_due": "2027-03-12"
     },
     {
       "id": "research",
@@ -141,7 +329,9 @@
       "category": "research",
       "source_url": "https://github.com/lucasgabrieldevgg/research",
       "repo": "lucasgabrieldevgg/research",
-      "origins": ["author"],
+      "origins": [
+        "author"
+      ],
       "license": "MIT (LICENSE file verified 2026-11-28)",
       "install_hint": "Inspect https://github.com/lucasgabrieldevgg/research first; this pack does not install it.",
       "summary": "Structured research lifecycle: Frame, Plan, Gather, Verify, Synthesize, Deliver, with cited claims.",
@@ -154,7 +344,20 @@
       ],
       "gate": "Cite material claims; disclose what remains uncertain.",
       "risk": "Adds instructions into agent skill directories; review the repo before installing.",
-      "keywords": ["research", "evidence", "citations", "synthesis", "sources"]
+      "keywords": [
+        "research",
+        "evidence",
+        "citations",
+        "synthesis",
+        "sources",
+        "pesquisa",
+        "fontes",
+        "evidencia"
+      ],
+      "pinned_ref": "f05e19003976ad2ef315146493ec59bafb2e7192",
+      "pinned_at": "2026-12-12",
+      "license_verified": "2026-11-28",
+      "reverify_due": "2027-03-12"
     },
     {
       "id": "design",
@@ -165,7 +368,9 @@
       "category": "interface",
       "source_url": "https://github.com/lucasgabrieldevgg/design",
       "repo": "lucasgabrieldevgg/design",
-      "origins": ["author"],
+      "origins": [
+        "author"
+      ],
       "license": "MIT (LICENSE file verified 2026-11-28)",
       "install_hint": "Inspect https://github.com/lucasgabrieldevgg/design first; this pack does not install it.",
       "summary": "A visual-craft workflow for critique, creation, and restyling; see the upstream skill for exact modes.",
@@ -178,7 +383,20 @@
       ],
       "gate": "Layout passes the design-audit checklist.",
       "risk": "Adds instructions into agent skill directories; review the repo before installing.",
-      "keywords": ["design", "typography", "visual", "layout", "color", "ui"]
+      "keywords": [
+        "design",
+        "typography",
+        "visual",
+        "layout",
+        "color",
+        "ui",
+        "desenho",
+        "pagina"
+      ],
+      "pinned_ref": "34bf9fdd6a8a11fe2576d36b2de9f5839c7eaf18",
+      "pinned_at": "2026-12-12",
+      "license_verified": "2026-11-28",
+      "reverify_due": "2027-03-12"
     },
     {
       "id": "motion",
@@ -189,7 +407,9 @@
       "category": "interface",
       "source_url": "https://github.com/lucasgabrieldevgg/motion",
       "repo": "lucasgabrieldevgg/motion",
-      "origins": ["author"],
+      "origins": [
+        "author"
+      ],
       "license": "NOT VERIFIED — no LICENSE could be confirmed on 2026-11-28; do not assume MIT or any redistribution rights",
       "install_hint": "Do not install or redistribute until the upstream license is confirmed. Inspect https://github.com/lucasgabrieldevgg/motion first.",
       "summary": "Code-driven micro-interactions, canvas graphics, and transitions with accessibility gates.",
@@ -202,7 +422,19 @@
       ],
       "gate": "Test performance and reduced-motion behavior.",
       "risk": "UNKNOWN LICENSE: no redistribution rights can be assumed. Treat as reference only.",
-      "keywords": ["motion", "animation", "transitions", "accessibility", "canvas"]
+      "keywords": [
+        "motion",
+        "animation",
+        "transitions",
+        "accessibility",
+        "canvas",
+        "animacao",
+        "acessibilidade"
+      ],
+      "pinned_ref": "d3c38958714129ecf8b86b188010332368452f16",
+      "pinned_at": "2026-12-12",
+      "license_verified": "2026-11-28",
+      "reverify_due": "2027-03-12"
     },
     {
       "id": "find-skills",
@@ -213,7 +445,9 @@
       "category": "engineering",
       "source_url": "https://github.com/vercel-labs/skills/tree/main/skills/find-skills",
       "repo": "vercel-labs/skills",
-      "origins": ["vercel"],
+      "origins": [
+        "vercel"
+      ],
       "license": "MIT (repository LICENSE verified 2026-11-28)",
       "install_hint": "npx skills add vercel-labs/skills --skill find-skills  # verify current syntax upstream before use",
       "summary": "Meta-skill to discover and install external agent skills through the Skills CLI ecosystem.",
@@ -226,7 +460,21 @@
       ],
       "gate": "Unaudited community scripts are never executed blindly.",
       "risk": "Installs third-party content; review before use and keep scope deliberate.",
-      "keywords": ["discover", "find", "search", "skills", "cli", "meta"]
+      "keywords": [
+        "discover",
+        "find",
+        "search",
+        "skills",
+        "cli",
+        "meta",
+        "buscar",
+        "habilidade",
+        "descoberta"
+      ],
+      "pinned_ref": "d6a9216cb6f70efaec9906aa923dd4a3d4b1f5a3",
+      "pinned_at": "2026-12-12",
+      "license_verified": "2026-11-28",
+      "reverify_due": "2027-03-12"
     },
     {
       "id": "vercel-agent-skills",
@@ -237,7 +485,9 @@
       "category": "engineering",
       "source_url": "https://github.com/vercel-labs/agent-skills",
       "repo": "vercel-labs/agent-skills",
-      "origins": ["vercel"],
+      "origins": [
+        "vercel"
+      ],
       "license": "MIT (repository LICENSE verified 2026-11-28)",
       "install_hint": "npx skills add vercel-labs/agent-skills  # verify current syntax upstream before use",
       "summary": "Official collection covering React/Next.js patterns, deployment, and UI audit workflows.",
@@ -249,7 +499,20 @@
       ],
       "gate": "Framework guidance matches the version actually installed.",
       "risk": "Platform-specific guidance; confirm relevance to the user's stack before installing.",
-      "keywords": ["react", "next", "vercel", "deploy", "ui", "audit", "web"]
+      "keywords": [
+        "react",
+        "next",
+        "vercel",
+        "deploy",
+        "ui",
+        "audit",
+        "web",
+        "site"
+      ],
+      "pinned_ref": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "pinned_at": "2026-12-12",
+      "license_verified": "2026-11-28",
+      "reverify_due": "2027-03-12"
     }
   ]
 }

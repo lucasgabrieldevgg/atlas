@@ -5,10 +5,12 @@ The generated index is what bin/atlas.py searches. If the index is missing,
 bin/atlas.py falls back to scanning the Markdown files directly, so a fresh
 extraction of the zip still works.
 """
+from collections import Counter
 from pathlib import Path
 import json
 import re
 import sys
+import unicodedata
 
 ROOT = Path(__file__).resolve().parents[1]
 PACK = ROOT / "agent-pack"
@@ -29,6 +31,28 @@ def _version_metadata() -> tuple:
 
 PACK_NAME, VERSION, SNAPSHOT = _version_metadata()
 WORD_RE = re.compile(r"[a-z0-9]+")
+
+# Keep tokenization identical to agent-pack/bin/atlas.py: accent-folded,
+# pt-BR + English stopwords, body terms indexed. The index, the live-scan
+# fallback and the site demo must rank the same way.
+STOPWORDS = frozenset("""
+a an and are as at be been but by can do does for from had has have how i if in
+into is it its me my no not of on or our so than that the their them then there
+these they this to up us was we were what when where which who why will with you
+your o e de do da dos das em no na nos nas um uma uns umas para por pelo pela
+pelos pelas com sem que se como quando onde qual quais quem meu minha seu sua
+isso isto esse essa este esta ao aos ser sao foi mais muito ja tambem ou mas
+lhe lhes me te eu voce ele ela eles elas nosso nossa
+""".split())
+
+
+def normalize(text: str) -> str:
+    folded = unicodedata.normalize("NFKD", text or "")
+    return folded.encode("ascii", "ignore").decode("ascii").lower()
+
+
+def tokenize(text: str) -> list:
+    return WORD_RE.findall(normalize(text))
 URL_RE = re.compile(r"https?://[^\s)\]`]+")
 
 
@@ -42,6 +66,8 @@ def area_of(rel: str) -> str:
         return "skill"
     if rel.startswith("sources/"):
         return "sources"
+    if rel.startswith("templates/"):
+        return "template"
     return "orientation"
 
 
@@ -88,8 +114,10 @@ def entry_from_file(path: Path) -> dict:
     rel = path.relative_to(PACK).as_posix()
     text = path.read_text(encoding="utf-8", errors="replace")
     headings = md_headings(text)
-    kw = WORD_RE.findall((md_title(text) + " " + " ".join(headings) + " " + path.stem.replace("-", " ").replace("_", " ")).lower())
+    kw = tokenize(md_title(text) + " " + " ".join(headings) + " " + path.stem.replace("-", " ").replace("_", " "))
     kw = [k for k in dict.fromkeys(kw) if len(k) > 3]
+    body_counts = Counter(t for t in tokenize(text) if len(t) > 3 and t not in STOPWORDS)
+    body_kw = [w for w, _ in sorted(body_counts.items(), key=lambda kv: (-kv[1], kv[0]))[:40]]
     return {
         "id": rel[:-3] if rel.endswith(".md") else rel,
         "title": md_title(text) or rel,
@@ -97,6 +125,7 @@ def entry_from_file(path: Path) -> dict:
         "path": rel,
         "summary": md_summary(text),
         "keywords": kw,
+        "body_keywords": body_kw,
         "headings": headings[:8],
         "sources": [u.rstrip(".,;)") for u in URL_RE.findall(text)][:8],
         "license": md_license(text),
@@ -127,7 +156,7 @@ def registry_sources() -> list:
     return out
 
 
-def main() -> int:
+def build_index() -> dict:
     # `skills/` is a generated web-safe mirror of `.agents/skills/`, kept only
     # because static hosts skip dot-directories. Indexing both would duplicate
     # every skill entry.
@@ -140,7 +169,7 @@ def main() -> int:
     skills = []
     if catalog.is_file():
         skills = json.loads(catalog.read_text(encoding="utf-8")).get("skills", [])
-    index = {
+    return {
         "pack": PACK_NAME,
         "version": VERSION,
         "generated": SNAPSHOT,
@@ -149,9 +178,23 @@ def main() -> int:
         "skills": skills,
         "sources": registry_sources(),
     }
+
+
+def main() -> int:
+    index = build_index()
+    rendered = json.dumps(index, indent=2, ensure_ascii=False) + "\n"
+    if "--check" in sys.argv:
+        # Freshness check must not mutate the tree it is checking.
+        current = OUT.read_text(encoding="utf-8") if OUT.is_file() else ""
+        if current != rendered:
+            print("knowledge-index.json is OUT OF DATE (run: python3 scripts/build_knowledge_index.py)")
+            return 1
+        print(f"knowledge-index.json is current ({len(index['entries'])} entries, "
+              f"{len(index['skills'])} catalog skills, {len(index['sources'])} sources)")
+        return 0
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps(index, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"Built {OUT.relative_to(ROOT)}: {len(entries)} entries, {len(skills)} catalog skills, {len(index['sources'])} sources.")
+    OUT.write_text(rendered, encoding="utf-8")
+    print(f"Built {OUT.relative_to(ROOT)}: {len(index['entries'])} entries, {len(index['skills'])} catalog skills, {len(index['sources'])} sources.")
     return 0
 
 

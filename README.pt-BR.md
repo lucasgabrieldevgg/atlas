@@ -16,8 +16,12 @@ continua no controle.
 **Veja:** https://atlas-chi-azure.vercel.app (ou abra `index.html` direto).
 **Como funciona:** [HOW-IT-WORKS.md](HOW-IT-WORKS.md) — o mecanismo e seus
 pontos fracos.
-**Baixe o pacote:** [`agent-pack.zip`](agent-pack.zip) — sem conta, sem rede,
-sem build.
+**Aponte um agente para cá:** copie a frase de [`BOOTSTRAP.md`](BOOTSTRAP.md)
+— uma entrada única (`AGENTS.md`) para Claude Code, Codex, Gemini, harness
+próprio ou agente web via [`llms.txt`](llms.txt). A busca entende português:
+`python3 agent-pack/bin/atlas.py search "verificação"`.
+**Baixe o pacote:** archive do repositório no GitHub (Code → Download ZIP)
+ou clone; o pacote é a pasta `agent-pack/`. Sem conta, sem build.
 
 ## Usando o pacote
 
@@ -63,4 +67,6 @@ confirmada; não as redistribua.
 
 ## Status
 
-Pacote `0.4.0`, snapshot de conhecimento `2026-12-05`. Experimental.
+Pacote `0.5.0`, snapshot de conhecimento `2026-12-05`. Experimental. Ver
+[`CHANGELOG.md`](CHANGELOG.md) e [`COMPATIBILITY.md`](COMPATIBILITY.md)
+(toda integração de host é DEMO até existir teste reproduzível registrado).

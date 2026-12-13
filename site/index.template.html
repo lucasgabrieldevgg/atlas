@@ -857,6 +857,7 @@ td strong { color: var(--text-primary); font-weight: 600; }
 
       <nav class="nav-links" id="site-nav" aria-label="Sections">
         <a href="#demo">Live search</a>
+        <a href="#start">Start</a>
         <a href="#layers">Architecture</a>
         <a href="#protocols">Method</a>
         <a href="#catalog">Catalog</a>
@@ -876,8 +877,8 @@ td strong { color: var(--text-primary); font-weight: 600; }
       </button>
 
       <div class="nav-actions">
-        <a class="btn btn-primary" href="agent-pack.zip" download>
-          <span class="btn-download-label">Download pack</span>
+        <a class="btn btn-primary" href="#start">
+          <span class="btn-download-label">Start here</span>
           <span aria-hidden="true">↓</span>
         </a>
       </div>
@@ -902,16 +903,16 @@ td strong { color: var(--text-primary); font-weight: 600; }
             work. It runs where the agent runs — no account, no API key, no telemetry.
           </p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="agent-pack.zip" download>Download the pack ↓</a>
-            <a class="btn btn-ghost" href="#demo">Try the search</a>
+            <a class="btn btn-primary" href="#start">Point your agent here</a>
+            <a class="btn btn-ghost" href="https://github.com/lucasgabrieldevgg/atlas/archive/refs/heads/main.zip">Download repo (.zip)</a>
           </div>
           <p class="hero-note">Python 3.8+ · stdlib only · read-only</p>
         </div>
 
         <div class="spec">
           <div class="spec-head">
-            <span>pack.v0.4.0</span>
-            <span id="spec-status">verified</span>
+            <span>pack.v{{PACK_VERSION}}</span>
+            <span id="spec-status">experimental · hosts DEMO</span>
           </div>
           <div class="spec-body">
             <div class="spec-row"><span class="spec-key">knowledge notes</span><span class="spec-val">{{COUNT_NOTES}}</span></div>
@@ -934,6 +935,48 @@ td strong { color: var(--text-primary); font-weight: 600; }
         <span><b>Route</b> to sources</span><span><b>Verify</b> the work</span><span><b>Cite</b> the evidence</span><span><b>Compare</b> before choosing</span><span>Local-first</span><span>No telemetry</span><span>Read-only</span><span>Stdlib only</span>
         <span><b>Route</b> to sources</span><span><b>Verify</b> the work</span><span><b>Cite</b> the evidence</span><span><b>Compare</b> before choosing</span><span>Local-first</span><span>No telemetry</span><span>Read-only</span><span>Stdlib only</span>
       </div></div>
+    </div>
+  </section>
+
+  <!-- ============ START HERE (the entry) ============ -->
+  <section class="section reveal" id="start">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Start here · comece aqui</p>
+          <h2 class="section-title">One entry, every agent.</h2>
+        </div>
+        <div>
+          <p class="section-lede">
+            Paste this phrase into any agent — Claude Code, Codex, Gemini, a custom
+            harness, or a web chat. It reads the bootstrap, confirms the pack
+            version, inventories its own capabilities, checks the catalog first,
+            and summarizes in at most 5 lines before acting. If it cannot access
+            the link, it must stop and say so — never invent the protocol.
+          </p>
+        </div>
+      </div>
+
+      <pre id="bootstrapText">Você vai trabalhar seguindo o Atlas, meu protocolo de referência (pack {{PACK_VERSION}}).
+1. Leia o bootstrap em https://raw.githubusercontent.com/lucasgabrieldevgg/atlas/main/AGENTS.md
+   Se não conseguir acessar, diga isso e pare — não invente o conteúdo.
+2. Confira a versão em agent-pack/version.json; se não for {{PACK_VERSION}}, avise antes de agir.
+3. Siga as leis e o índice dele: inventarie suas capacidades
+   (agent-pack/protocols/agent-awareness.md), cheque o catálogo antes de agir
+   e carregue só a skill/protocolo que a tarefa pedir.
+4. Antes de agir, resuma em até 5 linhas: o que entendeu, qual skill/protocolo
+   vai usar e como vai verificar. Espere meu ok se algo for irreversível.
+Tarefa: &lt;descreva a tarefa&gt;</pre>
+      <p style="margin-block-start:1rem">
+        <button class="btn btn-primary" type="button" id="copyBootstrap">Copy bootstrap phrase</button>
+        <span id="copyStatus" role="status" aria-live="polite"></span>
+      </p>
+      <p class="hero-note" style="margin-block-start:1rem">
+        Machine index for agents: <a href="llms.txt">llms.txt</a> ·
+        Per-host snippets and the no-web fallback: <a href="BOOTSTRAP.md">BOOTSTRAP.md</a> ·
+        Honest per-host status: <a href="COMPATIBILITY.md">COMPATIBILITY.md</a> (all DEMO until tested) ·
+        Changes: <a href="CHANGELOG.md">CHANGELOG.md</a>
+      </p>
     </div>
   </section>
 
@@ -966,7 +1009,7 @@ td strong { color: var(--text-primary); font-weight: 600; }
             </svg>
             <label class="visually-hidden" for="skillSearch">Search the ATLAS knowledge index</label>
             <input class="search-input" type="search" id="skillSearch"
-                   placeholder="Try: skill discovery, security, context map…"
+                   placeholder="Try: verificação, conscientização, skill discovery, security…"
                    autocomplete="off" spellcheck="false">
           </div>
 
@@ -976,6 +1019,8 @@ td strong { color: var(--text-primary); font-weight: 600; }
             <button class="chip" type="button" data-query="security consent">security consent</button>
             <button class="chip" type="button" data-query="verification">verification</button>
             <button class="chip" type="button" data-query="platform support">platform support</button>
+            <button class="chip" type="button" data-query="verificação">verificação</button>
+            <button class="chip" type="button" data-query="conscientização">conscientização</button>
           </div>
 
           <div class="results" id="searchResults" aria-live="polite">
@@ -1041,13 +1086,19 @@ td strong { color: var(--text-primary); font-weight: 600; }
         </div>
         <div>
           <p class="section-lede">
-            Six short procedures the agent applies during a task. Each one exists to stop a
+            Seven short procedures the agent applies during a task. Each one exists to stop a
             specific failure mode — not to add ceremony.
           </p>
         </div>
       </div>
 
       <div class="grid" data-stagger>
+        <article class="card">
+          <span class="card-index">00</span>
+          <h3>Agent awareness</h3>
+          <p>Know what you are before you act: capability inventory, state and handoff,
+             context budget, and hard stop/escalation conditions.</p>
+        </article>
         <article class="card">
           <span class="card-index">01</span>
           <h3>Adaptive intake</h3>
@@ -1098,9 +1149,10 @@ td strong { color: var(--text-primary); font-weight: 600; }
         </div>
         <div>
           <p class="section-lede">
-            Four ATLAS procedures plus six third-party skills, each with its license status
-            shown. Discovery only: nothing here is installed by ATLAS, and an unverified
-            license is labelled as such.
+            ATLAS's own skills and protocols plus vetted third-party skills, each with its
+            license status shown and external references pinned to the commit that was
+            reviewed. Discovery only: nothing here is installed by ATLAS, and an
+            unverified license is labelled as such.
           </p>
         </div>
       </div>
@@ -1108,6 +1160,7 @@ td strong { color: var(--text-primary); font-weight: 600; }
       <div class="filter-bar">
         <div class="filter-tags" id="filterTags" role="group" aria-label="Filter catalog by category">
           <button class="tag-btn active" type="button" data-cat="all">All</button>
+          <button class="tag-btn" type="button" data-cat="atlas">ATLAS skills</button>
           <button class="tag-btn" type="button" data-cat="protocol">Protocols</button>
           <button class="tag-btn" type="button" data-cat="engineering">Engineering</button>
           <button class="tag-btn" type="button" data-cat="research">Research</button>
@@ -1177,7 +1230,7 @@ td strong { color: var(--text-primary); font-weight: 600; }
       <div class="section-head">
         <div>
           <p class="eyebrow">Runtime</p>
-          <h2 class="section-title">Six commands, no magic.</h2>
+          <h2 class="section-title">Eight commands, no magic.</h2>
         </div>
         <div>
           <p class="section-lede">
@@ -1194,13 +1247,15 @@ python3 bin/atlas.py list --area protocol
 python3 bin/atlas.py skills find <span class="s">"accessibility"</span>  <span class="c"># discovery only</span>
 python3 bin/atlas.py sources                        <span class="c"># provenance + licenses</span>
 python3 bin/atlas.py verify                         <span class="c"># structural self-check</span>
+python3 bin/atlas.py version                        <span class="c"># pack version + snapshot</span>
 
 <span class="c"># Optional: local stdio MCP server for MCP-capable hosts</span>
 python3 bin/atlas.py mcp-config                     <span class="c"># prints a portable config</span></pre>
 
       <p class="hero-note" style="margin-block-start:1rem">
-        Every command accepts <code>--json</code>. The index is a snapshot reviewed
-        2026-12-05; for volatile facts, verify against the live sources it lists.
+        Every command accepts <code>--json</code>, and search understands Portuguese
+        (<code>search "verificação"</code>). The index is a snapshot reviewed
+        {{SNAPSHOT}}; for volatile facts, verify against the live sources it lists.
       </p>
     </div>
   </section>
@@ -1346,8 +1401,8 @@ python3 bin/atlas.py mcp-config                     <span class="c"># prints a p
            deliberately modest about what it can prove.</p>
       </div>
       <div class="footer-meta">
-        <div><a href="agent-pack.zip" download>agent-pack.zip</a> · v0.4.0</div>
-        <div>snapshot 2026-12-05</div>
+        <div><a href="https://github.com/lucasgabrieldevgg/atlas/archive/refs/heads/main.zip">Download repo (.zip)</a> · pack v{{PACK_VERSION}}</div>
+        <div>snapshot {{SNAPSHOT}} · <a href="llms.txt">llms.txt</a></div>
         <div><a href="agent-pack/README.md">Pack README</a> · <a href="agent-pack/sources/registry.md">Sources</a></div>
         <div>Content CC BY 4.0</div>
       </div>
@@ -1383,20 +1438,59 @@ python3 bin/atlas.py mcp-config                     <span class="c"># prints a p
   const STOPWORDS = new Set(`a an and are as at be been but by can do does for from had has
     have how i if in into is it its me my no not of on or our so than that the their them
     then there these they this to up us was we were what when where which who why will with
-    you your`.split(/\s+/));
+    you your o e de do da dos das em no na nos nas um uma uns umas para por pelo pela
+    pelos pelas com sem que se como quando onde qual quais quem meu minha seu sua
+    isso isto esse essa este esta ao aos ser sao foi mais muito ja tambem ou mas
+    lhe lhes me te eu voce ele ela eles elas nosso nossa`.split(/\s+/));
 
-  const SUFFIXES = ["ications","ication","ations","ation","ements","ement","ings","ing",
+  // Curated pt-BR <-> English synonyms; identical map to atlas.py.
+  const SYNONYMS = {
+    verificacao: ["verification", "verify"], verificar: ["verify", "verification"],
+    verification: ["verificacao"], acessibilidade: ["accessibility"],
+    accessibility: ["acessibilidade"], conscientizacao: ["awareness", "capabilities"],
+    awareness: ["conscientizacao"], capacidades: ["capabilities", "capability"],
+    memoria: ["memory", "state", "handoff"], memory: ["memoria"],
+    estado: ["state"], orcamento: ["budget", "context"],
+    parada: ["stop", "escalation"], escalacao: ["escalation"],
+    seguranca: ["security"], security: ["seguranca"],
+    consentimento: ["consent"], pesquisa: ["research"], research: ["pesquisa"],
+    busca: ["search", "discovery"], habilidade: ["skill"], habilidades: ["skills"],
+    site: ["website", "web"], pagina: ["page", "website"], desenho: ["design"],
+    depurar: ["debug", "debugging"], teste: ["test", "testing"],
+    testes: ["tests", "testing"], erro: ["error"], modelo: ["model"],
+    fraco: ["weak"], agente: ["agent"], agentes: ["agents"],
+    catalogo: ["catalog"], catalog: ["catalogo"], indice: ["index"],
+    fonte: ["source"], fontes: ["sources"], licenca: ["license"],
+    contexto: ["context"], tarefa: ["task"], planejamento: ["planning", "plan"],
+    revisao: ["review"], desempenho: ["performance"],
+    velocidade: ["performance", "speed"], privacidade: ["privacy"],
+    segredo: ["secret", "secrets"], injecao: ["injection"],
+    aprovacao: ["approval", "consent"], atualizacao: ["update", "upgrade"],
+    versao: ["version"], instalacao: ["install"], instalar: ["install"],
+    conhecimento: ["knowledge"], orientacao: ["orientation", "guide"],
+    comecar: ["start", "bootstrap"], inicio: ["start", "bootstrap"],
+    entrada: ["entry", "bootstrap", "start"]
+  };
+
+  const SUFFIXES = ["ificacoes","ificacao","ications","ication","acoes","acao",
+                    "amentos","amento","idades","idade","mente","ando","endo","indo",
+                    "ados","adas","ado","ada","ations","ation","ements","ement","ings","ing",
                     "ities","ity","ives","ive","ions","ion","ers","er","ied","ies","es",
                     "ed","ly","al","ic","s"];
   const IRREGULAR = { verify: "verif", applies: "appli", apply: "appli",
-                      satisfy: "satis", specify: "specif", qualify: "qualif" };
+                      satisfy: "satis", specify: "specif", qualify: "qualif",
+                      escalate: "escal", escalation: "escal" };
+
+  function normalize(text) {
+    return String(text || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  }
 
   function tokenize(text) {
-    return (String(text || "").toLowerCase().match(/[a-z0-9]+/g) || []);
+    return (normalize(text).match(/[a-z0-9]+/g) || []);
   }
 
   function stem(word) {
-    const w = String(word || "").toLowerCase();
+    const w = normalize(word);
     if (IRREGULAR[w]) return IRREGULAR[w];
     if (w.length <= 3) return w;
     for (const suffix of SUFFIXES) {
@@ -1408,7 +1502,14 @@ python3 bin/atlas.py mcp-config                     <span class="c"># prints a p
   }
 
   function queryTokens(text) {
-    return tokenize(text).filter((t) => !STOPWORDS.has(t));
+    const out = [];
+    for (const t of tokenize(text)) {
+      if (STOPWORDS.has(t)) continue;
+      for (const expanded of [t, ...(SYNONYMS[t] || [])]) {
+        if (!out.includes(expanded)) out.push(expanded);
+      }
+    }
+    return out;
   }
 
   function scoreEntry(entry, tokens) {
@@ -1418,6 +1519,7 @@ python3 bin/atlas.py mcp-config                     <span class="c"># prints a p
       [(entry.area || ""), 2],
       [((entry.headings || []).join(" ")), 2],
       [(entry.summary || ""), 2],
+      [((entry.body_keywords || []).join(" ")), 1],
     ].map(([text, weight]) => {
       const words = new Set(tokenize(text));
       const roots = new Set([...words].map(stem));
@@ -1496,6 +1598,21 @@ python3 bin/atlas.py mcp-config                     <span class="c"># prints a p
     });
   }
 
+  /* ---- bootstrap copy --------------------------------------------------- */
+  const copyBtn = $('#copyBootstrap');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', async () => {
+      const text = ($('#bootstrapText') || {}).textContent || '';
+      const status = $('#copyStatus');
+      try {
+        await navigator.clipboard.writeText(text.trim());
+        if (status) status.textContent = 'Copied — paste it into your agent.';
+      } catch (err) {
+        if (status) status.textContent = 'Copy failed; select the text above manually.';
+      }
+    });
+  }
+
   /* ---- catalog ---------------------------------------------------------- */
   if (typeof CATALOG_ITEMS !== 'undefined' && Array.isArray(CATALOG_ITEMS)) {
     const grid = $('#registryGrid');
@@ -1524,7 +1641,7 @@ python3 bin/atlas.py mcp-config                     <span class="c"># prints a p
           <span>${esc(String(item.category).toUpperCase())}</span>
           ${item.url
             ? `<a href="${esc(item.url)}" target="_blank" rel="noopener">Upstream repo</a>`
-            : `<a href="agent-pack/${esc(item.localPath)}">Read the protocol</a>`}
+            : `<a href="agent-pack/${esc(item.localPath)}">${item.kind === 'atlas-skill' ? 'Read the skill' : 'Read the protocol'}</a>`}
         </div>
         <p class="card-license${item.licenseBadge === 'unverified' ? ' is-unverified' : ''}">
           <b>${item.licenseBadge === 'unverified' ? 'License not verified:' : 'License:'}</b>

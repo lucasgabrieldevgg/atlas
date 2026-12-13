@@ -25,6 +25,8 @@ import argparse
 import json
 import re
 import sys
+import unicodedata
+from collections import Counter
 from pathlib import Path
 
 PACK_ROOT = Path(__file__).resolve().parents[1]
@@ -71,15 +73,27 @@ REQUIRED = [
     "protocols/context-management.md",
     "protocols/security-and-consent.md",
     "protocols/verification-and-evals.md",
+    "protocols/agent-awareness.md",
     "sources/registry.md",
     "catalog/skills.json",
-    "index/knowledge-index.json",
+    "CHANGELOG.md",
+    "llms.txt",
     "bin/atlas.py",
     "bin/atlas-mcp.py",
     "evals/manager-cases.json",
 ]
 
 WORD_RE = re.compile(r"[a-z0-9]+")
+
+
+def normalize(text: str) -> str:
+    """Lowercase and fold accents: "Verificação" -> "verificacao".
+
+    Queries arrive in Portuguese as often as in English; ASCII-only
+    tokenization silently dropped every accented word.
+    """
+    folded = unicodedata.normalize("NFKD", text or "")
+    return folded.encode("ascii", "ignore").decode("ascii").lower()
 URL_RE = re.compile(r"https?://[^\s)\]`]+")
 
 
@@ -161,7 +175,10 @@ def scan_pack(pack: Path) -> dict:
 # browser demo. It only strips endings that never change the meaning of the root.
 _SUFFIXES = (
     # Longest first: "verification" must lose "ation" whole, not just "ion".
-    "ications", "ication", "ations", "ation", "ements", "ement",
+    # Portuguese endings included so "verificacoes"/"testando" share a root.
+    "ificacoes", "ificacao", "ications", "ication", "acoes", "acao",
+    "amentos", "amento", "idades", "idade", "mente", "ando", "endo", "indo",
+    "ados", "adas", "ado", "ada", "ations", "ation", "ements", "ement",
     "ings", "ing", "ities", "ity", "ives", "ive", "ions", "ion",
     "ers", "er", "ied", "ies", "es", "ed", "ly", "al", "ic", "s",
 )
@@ -170,12 +187,13 @@ _SUFFIXES = (
 # recovers: "verify" -> "verification", "apply" -> "application". Folding these
 # by hand is honest and bounded; a real stemmer would be a new dependency.
 _IRREGULAR = {"verify": "verif", "applies": "appli", "apply": "appli",
-              "satisfy": "satis", "specify": "specif", "qualify": "qualif"}
+              "satisfy": "satis", "specify": "specif", "qualify": "qualif",
+              "escalate": "escal", "escalation": "escal"}
 
 
 def stem(word: str) -> str:
     """Reduce a word to a comparable root, conservatively."""
-    w = (word or "").lower()
+    w = normalize(word)
     if w in _IRREGULAR:
         return _IRREGULAR[w]
     if len(w) <= 3:
@@ -187,7 +205,7 @@ def stem(word: str) -> str:
 
 
 def tokenize(text: str) -> list:
-    return WORD_RE.findall((text or "").lower())
+    return WORD_RE.findall(normalize(text))
 
 
 # Substring matching makes short function words catastrophic: the token "i"
@@ -198,12 +216,59 @@ a an and are as at be been but by can do does for from had has have how i if in
 into is it its me my no not of on or our so than that the their them then there
 these they this to up us was we were what when where which who why will with you
 your
+o e de do da dos das em no na nos nas um uma uns umas para por pelo pela
+pelos pelas com sem que se como quando onde qual quais quem meu minha seu
+sua isso isto esse essa este esta ao aos ser sao foi mais muito ja tambem
+ou mas lhe lhes me te eu voce ele ela eles elas nosso nossa
 """.split())
+# Curated pt-BR <-> English synonyms. The owner and his agents work in
+# Portuguese; the pack is written mostly in English. Without this map a query
+# like "verificação" finds nothing, which is a daily-use failure, not a detail.
+# Keys and values are accent-folded. Keep this map identical in
+# scripts/build_knowledge_index.py (indexing) and site/index.template.html
+# (browser demo): the three searches must agree.
+SYNONYMS = {
+    "verificacao": ["verification", "verify"], "verificar": ["verify", "verification"],
+    "verification": ["verificacao"], "acessibilidade": ["accessibility"],
+    "accessibility": ["acessibilidade"], "conscientizacao": ["awareness", "capabilities"],
+    "awareness": ["conscientizacao"], "capacidades": ["capabilities", "capability"],
+    "memoria": ["memory", "state", "handoff"], "memory": ["memoria"],
+    "estado": ["state"], "orcamento": ["budget", "context"],
+    "parada": ["stop", "escalation"], "escalacao": ["escalation"],
+    "seguranca": ["security"], "security": ["seguranca"],
+    "consentimento": ["consent"], "pesquisa": ["research"],
+    "research": ["pesquisa"], "busca": ["search", "discovery"],
+    "habilidade": ["skill"], "habilidades": ["skills"],
+    "site": ["website", "web"], "pagina": ["page", "website"],
+    "desenho": ["design"], "depurar": ["debug", "debugging"],
+    "teste": ["test", "testing"], "testes": ["tests", "testing"],
+    "erro": ["error"], "modelo": ["model"], "fraco": ["weak"],
+    "agente": ["agent"], "agentes": ["agents"], "catalogo": ["catalog"],
+    "catalog": ["catalogo"], "indice": ["index"], "fonte": ["source"],
+    "fontes": ["sources"], "licenca": ["license"], "contexto": ["context"],
+    "tarefa": ["task"], "planejamento": ["planning", "plan"],
+    "revisao": ["review"], "desempenho": ["performance"],
+    "velocidade": ["performance", "speed"], "privacidade": ["privacy"],
+    "segredo": ["secret", "secrets"], "injecao": ["injection"],
+    "aprovacao": ["approval", "consent"], "atualizacao": ["update", "upgrade"],
+    "versao": ["version"], "instalacao": ["install"], "instalar": ["install"],
+    "conhecimento": ["knowledge"], "orientacao": ["orientation", "guide"],
+    "comecar": ["start", "bootstrap"], "inicio": ["start", "bootstrap"],
+    "entrada": ["entry", "bootstrap", "start"], "orcamento-contexto": ["budget"],
+}
+
 
 
 def query_tokens(text: str) -> list:
-    """Tokens from a user query, with noise removed."""
-    return [t for t in tokenize(text) if t not in _STOPWORDS]
+    """Tokens from a user query, noise removed, synonyms expanded."""
+    out = []
+    for t in tokenize(text):
+        if t in _STOPWORDS:
+            continue
+        for expanded in [t] + SYNONYMS.get(t, []):
+            if expanded not in out:
+                out.append(expanded)
+    return out
 
 
 def tokenize_stemmed(text: str) -> list:
@@ -220,6 +285,8 @@ def area_of(rel: str) -> str:
         return "skill"
     if rel.startswith("sources/"):
         return "sources"
+    if rel.startswith("templates/"):
+        return "template"
     return "orientation"
 
 
@@ -268,6 +335,13 @@ def entry_from_file(pack: Path, path: Path) -> dict:
     headings = md_headings(text)
     kw = tokenize(md_title(text) + " " + " ".join(headings) + " " + path.stem.replace("-", " ").replace("_", " "))
     kw = [k for k in dict.fromkeys(kw) if len(k) > 3]
+    # Body terms: title/heading metadata alone missed most of each note.
+    # The 40 most frequent meaningful body words are indexed at low weight,
+    # so a term that only appears mid-note is still findable.
+    body_counts = Counter(
+        t for t in tokenize(text) if len(t) > 3 and t not in _STOPWORDS
+    )
+    body_kw = [w for w, _ in sorted(body_counts.items(), key=lambda kv: (-kv[1], kv[0]))[:40]]
     return {
         "id": rel[:-3] if rel.endswith(".md") else rel,
         "title": md_title(text) or rel,
@@ -275,6 +349,7 @@ def entry_from_file(pack: Path, path: Path) -> dict:
         "path": rel,
         "summary": md_summary(text),
         "keywords": kw,
+        "body_keywords": body_kw,
         "headings": headings[:8],
         "sources": [u.rstrip(".,;)") for u in URL_RE.findall(text)][:8],
         "license": md_license(text),
@@ -309,9 +384,11 @@ def load_catalog(pack: Path) -> list:
     cat = pack / "catalog" / "skills.json"
     if cat.is_file():
         try:
-            return json.loads(cat.read_text(encoding="utf-8")).get("skills", [])
-        except (json.JSONDecodeError, OSError):
+            skills = json.loads(cat.read_text(encoding="utf-8")).get("skills", [])
+        except (json.JSONDecodeError, OSError, AttributeError):
             return []
+        if isinstance(skills, list):
+            return [s for s in skills if isinstance(s, dict) and s.get("id")]
     return []
 
 
@@ -320,9 +397,23 @@ def load_index(pack: Path) -> dict:
     if idx.is_file():
         try:
             data = json.loads(idx.read_text(encoding="utf-8"))
-            if isinstance(data.get("entries"), list) and data["entries"]:
-                data.setdefault("skills", load_catalog(pack))
-                data.setdefault("sources", parse_registry_sources(pack))
+            entries = data.get("entries") if isinstance(data, dict) else None
+            # Validate the schema we rely on: a malformed or hand-edited
+            # index must fall back to scanning, never crash a command.
+            if (
+                isinstance(entries, list)
+                and entries
+                and all(
+                    isinstance(e, dict)
+                    and isinstance(e.get("id"), str)
+                    and isinstance(e.get("path"), str)
+                    for e in entries
+                )
+            ):
+                if not isinstance(data.get("skills"), list):
+                    data["skills"] = load_catalog(pack)
+                if not isinstance(data.get("sources"), list):
+                    data["sources"] = parse_registry_sources(pack)
                 return data
         except (json.JSONDecodeError, OSError):
             pass
@@ -351,10 +442,11 @@ def score_entry(entry: dict, tokens: list) -> int:
         "area": (entry.get("area", ""), 2),
         "headings": (" ".join(entry.get("headings", [])), 2),
         "summary": (entry.get("summary", ""), 2),
+        "body": (" ".join(entry.get("body_keywords", [])), 1),
     }
     prepared = {}
     for name, (text, weight) in fields.items():
-        low = text.lower()
+        low = normalize(text)
         prepared[name] = (
             set(tokenize(low)),
             set(tokenize_stemmed(low)),
@@ -393,9 +485,20 @@ def api_search(pack: Path, query: str, limit: int = 8, area: str = None) -> list
 
 def api_read(pack: Path, ref: str) -> dict:
     index = load_index(pack)
-    norm = ref.strip().lstrip("./")
-    for e in index["entries"]:
-        if norm in (e["id"], e["path"]) or e["path"].endswith("/" + norm) or e["id"].endswith("/" + norm):
+    norm = ref.strip()
+    while norm.startswith("./"):
+        norm = norm[2:]
+    # Exact id/path wins. Suffix matches are collected, never first-wins:
+    # a weak model reading the wrong note silently is worse than an error.
+    exact = [e for e in index["entries"] if norm in (e["id"], e["path"])]
+    suffix = [
+        e for e in index["entries"]
+        if e not in exact and (e["path"].endswith("/" + norm) or e["id"].endswith("/" + norm))
+    ]
+    if not exact and len(suffix) > 1:
+        candidates = ", ".join(sorted(e["id"] for e in suffix))
+        raise ValueError(f"ambiguous ref '{ref}' matches: {candidates}. Use a full id.")
+    for e in exact + suffix:
             # Guard the indexed path itself: an index built elsewhere (or a
             # stale/hand-edited one) must not be able to point outside the pack.
             safe = safe_pack_file(pack, e["path"])
@@ -431,12 +534,19 @@ SKILLS_POLICY = (
 
 
 def api_find_skills(pack: Path, query: str) -> dict:
-    tokens = tokenize(query)
+    # Same normalization/stopwords/synonyms as note search. The old substring
+    # match made a generic query ("a") match the whole catalog.
+    tokens = query_tokens(query)
     skills = load_index(pack).get("skills", [])
     scored = []
     for s in skills:
-        hay = " ".join([s.get("name", ""), s.get("title", ""), " ".join(s.get("keywords", []))]).lower()
-        score = sum(4 if t in s.get("name", "").lower() else 2 if t in hay else 0 for t in tokens)
+        name_words = set(tokenize(s.get("name", "") + " " + s.get("id", "")))
+        hay_words = set(tokenize(" ".join([
+            s.get("name", ""), s.get("title", ""), s.get("summary", ""),
+            s.get("trigger", ""), s.get("area", ""),
+            " ".join(s.get("keywords", [])),
+        ])))
+        score = sum(4 if t in name_words else 2 if t in hay_words else 0 for t in tokens)
         if score > 0:
             scored.append(dict(s, score=score))
     scored.sort(key=lambda s: (-s["score"], s["id"]))
@@ -459,6 +569,12 @@ def api_verify(pack: Path) -> dict:
 
     for rel in REQUIRED:
         add(f"file:{rel}", (pack / rel).is_file())
+    # The generated index is optional: without it the CLI scans the Markdown
+    # directly (documented behavior). Verify reports which mode is in use
+    # instead of failing a pack that works.
+    has_index = (pack / "index" / "knowledge-index.json").is_file()
+    add("index:present-or-scan-fallback", True,
+        "generated index" if has_index else "no index; live-scan fallback")
     index = load_index(pack)
     entries = index.get("entries", [])
     add("index:entries-nonempty", len(entries) > 0, f"{len(entries)} entries")
@@ -516,7 +632,7 @@ def print_search(results: list, query: str, index: dict):
 def print_skills(payload: dict):
     print(payload["policy"] + "\n")
     for s in payload["results"]:
-        local = s.get("kind") == "protocol"
+        local = s.get("kind") in ("protocol", "atlas-skill")
         heading = s.get("title") if local else f"{s.get('name')} — {s.get('title')}"
         print(f"- {heading}{'  [ATLAS original]' if local else ''}")
         print(f"    source:  {s.get('source_url')}")
@@ -569,7 +685,8 @@ def build_parser() -> argparse.ArgumentParser:
     sp = base("sources")
     sp = base("verify")
     sp = base("mcp-config")
-    sp.add_argument("--absolute", action="store_true", help="emit this machine's absolute server path instead of a relative one")
+    sp.add_argument("--absolute", action="store_true", help="emit this machine's absolute server path (the default; kept for compatibility)")
+    sp.add_argument("--relative", action="store_true", help="emit a relative server path plus cwd, for hosts that honor cwd")
     sp = base("version")
 
     sp = sub.add_parser("skills")
@@ -617,6 +734,9 @@ def main(argv=None) -> int:
     if args.command == "read":
         try:
             entry = api_read(pack, args.ref)
+        except ValueError as exc:
+            print(f"error: {exc}", file=sys.stderr)
+            return 2
         except KeyError:
             print(f"error: no pack entry matches '{args.ref}'. Try: python3 bin/atlas.py list", file=sys.stderr)
             return 2
@@ -653,28 +773,30 @@ def main(argv=None) -> int:
         return print_verify(result)
 
     if args.command == "mcp-config":
-        # Portable by default: a relative path resolved against the host's
-        # configured working directory. An absolute path from *this* machine
-        # would be useless on the reader's machine, which is what the previous
-        # version emitted. --absolute opts into the real path when the host
-        # does not support a working directory.
-        server_path = str(pack / "bin" / "atlas-mcp.py") if args.absolute else "bin/atlas-mcp.py"
-        server = {"command": "python3", "args": [server_path]}
-        if not args.absolute:
-            server["cwd"] = "<absolute path to your extracted agent-pack>"
+        # Absolute path by default: several hosts ignore a "cwd" field, and a
+        # config that silently points nowhere is worse than a machine-specific
+        # one the user can see and edit. --relative opts into the portable
+        # form for hosts known to honor cwd.
+        if args.relative:
+            server = {"command": "python3", "args": ["bin/atlas-mcp.py"],
+                      "cwd": "<absolute path to your extracted agent-pack>"}
+        else:
+            server = {"command": "python3", "args": [str(pack / "bin" / "atlas-mcp.py")]}
         cfg = {"mcpServers": {"atlas": server}}
         if args.json:
             emit(cfg, True)
         else:
-            print("# Paste into your MCP-capable host's config (e.g. .cursor/mcp.json, ~/.codex/mcp.json):")
+            print("# For hosts that read an mcpServers JSON block (check your host's docs;")
+            print("# some hosts use TOML or a settings UI instead — command/args are the same):")
             print(json.dumps(cfg, indent=2))
-            if args.absolute:
-                print(f"\n# Absolute path resolved on this machine ({pack}).")
-                print("# Portability note: this path only works where the pack is unpacked exactly here.")
+            if args.relative:
+                print("\n# Replace <absolute path to your extracted agent-pack> with the folder")
+                print("# that contains bin/, knowledge/, protocols/. Only for hosts honoring cwd.")
             else:
-                print("\n# Replace <absolute path to your extracted agent-pack> with the folder that contains bin/, knowledge/, protocols/.")
-                print("# Run `python3 bin/atlas.py mcp-config --absolute` if your host cannot set a working directory.")
-            print("# Read-only local server over stdio. If the host does not support MCP, use bin/atlas.py or the Markdown files directly.")
+                print(f"\n# Absolute path resolved on this machine ({pack}).")
+                print("# Re-run on the machine where the pack lives if you move it.")
+            print("# Read-only local server over stdio. If the host does not support MCP,")
+            print("# use bin/atlas.py or the Markdown files directly.")
         return 0
 
     if args.command == "version":

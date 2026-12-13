@@ -18,7 +18,8 @@ work. The agent you already use stays in control.
 
 **See it:** https://atlas-chi-azure.vercel.app (or open `index.html` directly).
 **How it works:** [HOW-IT-WORKS.md](HOW-IT-WORKS.md) — the mechanism, and its weak points.
-**Get the pack:** [`agent-pack.zip`](agent-pack.zip) — no account, no network, no build.
+**Point an agent here:** copy the phrase in [`BOOTSTRAP.md`](BOOTSTRAP.md) — one entry (`AGENTS.md`) for Claude Code, Codex, Gemini, a custom harness, or a web agent via [`llms.txt`](llms.txt).
+**Get the pack:** download the repository archive from GitHub (Code → Download ZIP) or clone it; the pack is the `agent-pack/` folder. No account, no build.
 
 ## What is in here
 
@@ -28,7 +29,8 @@ work. The agent you already use stays in control.
 | `index.html` | Generated from the template + pack data by `scripts/build_site.py`. Do not edit. |
 | `assets/social-preview.png` | 1200×630 link-preview card. |
 | `agent-pack/` | The normative source of truth: guidance, protocols, catalog, runtime. |
-| `agent-pack.zip` | The same pack, packaged for download. |
+| `AGENTS.md` / `BOOTSTRAP.md` / `llms.txt` | The single entry: bootstrap, copy-paste phrase per host, machine index. |
+| `CHANGELOG.md` / `COMPATIBILITY.md` | Version history; dated per-host status (all DEMO until tested). |
 | `scripts/` | Verification. See [Verifying](#verifying). |
 | `legacy/` | An earlier PT-BR catalog. Nothing links to it; kept for provenance. |
 
@@ -45,16 +47,17 @@ python3 agent-pack/bin/atlas.py verify          # structural self-check
 python3 agent-pack/bin/atlas.py mcp-config
 ```
 
-That prints a ready-to-paste config for an MCP-capable host
-(e.g. `.cursor/mcp.json`, `~/.codex/mcp.json`):
+That prints a ready-to-paste config for hosts that read an `mcpServers`
+JSON block (check your host's docs — some use TOML or a settings UI; the
+command/args are the same). The server path is absolute by default because
+several hosts ignore a `cwd` field; `--relative` opts into the portable form:
 
 ```json
 {
   "mcpServers": {
     "atlas": {
       "command": "python3",
-      "args": ["bin/atlas-mcp.py"],
-      "cwd": "<absolute path to your extracted agent-pack>"
+      "args": ["/absolute/path/to/agent-pack/bin/atlas-mcp.py"]
     }
   }
 }
@@ -109,11 +112,15 @@ claim exists. `agent-pack/evals/manager-cases.json` specifies behavioral tests;
 
 ## Licenses
 
-Original ATLAS material is CC BY 4.0. Third-party skills and standards remain
+Original ATLAS material — text and code — is CC BY 4.0 (a deliberate,
+explicit choice for now; a dual license for code is an owner decision, not
+assumed here). Third-party skills and standards remain
 under their own licenses and are not relicensed here — see [`LICENSE`](LICENSE).
 Catalog entries marked **NOT VERIFIED** have no confirmed license; do not
 redistribute them.
 
 ## Status
 
-Pack `0.4.0`, knowledge snapshot `2026-12-05`. Experimental.
+Pack `0.5.0`, knowledge snapshot `2026-12-05`. Experimental. See
+[`CHANGELOG.md`](CHANGELOG.md) and [`COMPATIBILITY.md`](COMPATIBILITY.md)
+(every host integration is DEMO until a reproducible test is recorded).

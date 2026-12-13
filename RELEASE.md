@@ -8,7 +8,7 @@ the snapshot date, the generated index and the zip all agree.
 **One place:** `agent-pack/version.json`.
 
 ```json
-{ "version": "0.4.0", "snapshot": "2026-12-05" }
+{ "version": "0.5.0", "snapshot": "2026-12-05" }
 ```
 
 Everything else is derived or verified:
@@ -19,7 +19,9 @@ Everything else is derived or verified:
 | `bin/atlas.py` (`version`, `verify`, banner) | read at import from `version.json` |
 | `agent-pack/README.md` | must be edited by hand; **not enforced** |
 | `agent-pack/evals/manager-cases.json` | must be edited by hand; **enforced** by the validator |
-| `agent-pack.zip` | rebuilt from the folder |
+| `agent-pack.zip` | local build artifact only — **not committed** (binary, unreviewable, drifts); distribution is the repo archive/clone, pack = `agent-pack/` |
+| `CHANGELOG.md` (root + pack copy) | edited by hand every release; what changed + what to do differently |
+| Site version/snapshot | injected by `build_site.py` from `version.json` (`{{PACK_VERSION}}`/`{{SNAPSHOT}}`) |
 
 ## What changes which number
 
@@ -50,6 +52,8 @@ Editing prose does not move the snapshot.
 #    agent-pack/README.md  -> "Pack version" and "Last source review"
 #    agent-pack/knowledge/agent-systems/local-runtime.md -> status line
 #    agent-pack/evals/manager-cases.json -> pack_version
+#    AGENTS.md / BOOTSTRAP.md / llms.txt (root + pack) -> version in prose
+#    CHANGELOG.md (root + pack copy) -> new entry; COMPATIBILITY.md date
 # 3. Regenerate everything
 python3 scripts/build_agent_pack.py
 python3 scripts/build_site.py          # index.html <- template + pack data
@@ -57,7 +61,7 @@ python3 scripts/build_site.py          # index.html <- template + pack data
 bash scripts/check_all.sh              # must print "All checks passed"
 # 5. Commit
 git add -A && git commit -m "release: 0.4.1"
-git tag -a v0.4.1 -m "ATLAS pack 0.4.1"
+git tag -a v0.5.0 -m "ATLAS pack 0.5.0"   # bootstrap phrases pin by version until tags exist
 ```
 
 CI repeats steps 3–4 on every push and fails if the regenerated artifacts do
@@ -69,7 +73,8 @@ Enforced:
 - `version.json` has `pack`, `version`, `snapshot`.
 - `knowledge-index.json` version and snapshot equal `version.json`.
 - Any JSON file declaring `pack_version` matches `version.json`.
-- `agent-pack.zip` is byte-identical to `agent-pack/`.
+- If a local `agent-pack.zip` exists, it is byte-identical to `agent-pack/`
+  (absence is fine; it is gitignored).
 - The site catalog matches `catalog/skills.json` (JS block *and* static cards).
 
 **Not** enforced:

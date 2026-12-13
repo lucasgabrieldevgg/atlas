@@ -1,7 +1,11 @@
 ---
 name: atlas-web-studio
-description: Plan, design, implement, and verify a professional website using the ATLAS Web Studio knowledge modules. Use when creating or substantially revising websites, landing pages, portfolios, product pages, or web applications. Route to only the relevant modules; do not load everything by default.
-license: CC BY 4.0 (ATLAS original synthesis)
+description: "Plan, design, implement and verify a professional website with the ATLAS Web Studio modules, loading only the relevant ones. Use when creating or substantially revising a website, landing page, portfolio or web app — criar site, landing page, portfólio, revisar página. Do not use for non-web deliverables, tiny copy tweaks, or backend-only work — não use fora da web."
+license: CC-BY-4.0
+metadata:
+  author: ATLAS
+  version: "0.5.0"
+compatibility: Requires access to the ATLAS agent-pack files; browser/shell tools optional and must not be assumed.
 ---
 
 # ATLAS Web Studio

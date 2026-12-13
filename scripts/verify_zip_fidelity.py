@@ -10,7 +10,7 @@ from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 PACK = ROOT / "agent-pack"
-ZIP = ROOT / "agent-pack.zip"
+ZIP = ROOT / "agent-pack.zip"  # local build artifact; not committed (see RELEASE.md)
 
 EXCLUDE_PARTS = {"__pycache__", ".DS_Store"}
 
@@ -26,8 +26,11 @@ def folder_files() -> dict:
 
 def main() -> int:
     if not ZIP.is_file():
-        print(f"error: missing {ZIP.name} (run scripts/build_agent_pack.py)")
-        return 1
+        # The zip is a local build artifact, not a committed file: binary
+        # artifacts cannot be reviewed in a diff and drift silently. Absence
+        # is fine; a present-but-stale zip is not.
+        print("agent-pack.zip not present (local artifact; build_agent_pack.py creates it)")
+        return 0
 
     folder = folder_files()
     with ZipFile(ZIP) as archive:

@@ -1,3 +1,5 @@
+> **ARCHIVE — historical document, not current rules.** The canonical entry is `AGENTS.md`; version history is `CHANGELOG.md`. Kept for provenance.
+
 # ATLAS — Relatório de entrega
 
 > Executado em 2026-12-05. Complementa `PLANO-DESENVOLVIMENTO.md`, que descreveu

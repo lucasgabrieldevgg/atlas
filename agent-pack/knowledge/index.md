@@ -13,6 +13,7 @@ This is a router, not a document to dump into every prompt. Read the route match
 
 | User need / task signal | Start with | Then consult | Prefer external sources |
 |---|---|---|---|
+| Session start, unknown host/tools, handoff, budget, when to stop | `../protocols/agent-awareness.md` | `../templates/` (inventory, handoff, report) | Host docs for actual capabilities |
 | Vague request, unclear deliverable, multiple plausible outcomes | `../protocols/task-lifecycle.md` | Request triage reference in the skill | Ask user for blockers; don't search to guess their intent |
 | Choosing between instructions, knowledge, Skills, and integrations | `agent-systems/knowledge-vs-skills.md` | Agent systems knowledge area | Official format/specification docs for the exact host or protocol |
 | How the agent runs or queries ATLAS locally (CLI, local MCP) | `agent-systems/local-runtime.md` | `bin/atlas.py` usage and `catalog/skills.json` | Host docs for stdio MCP support and local command execution |

@@ -10,7 +10,6 @@ build step for the site itself.
 |---|---|
 | Repository | https://github.com/lucasgabrieldevgg/atlas |
 | Live site | https://atlas-chi-azure.vercel.app |
-| Vercel project | `atlas` (`prj_SoEfua5b8PnCoMBP0HoVC9ou71lG`) |
 
 Both were created without the Vercel Git integration being available, so this
 deployment is **not** wired for auto-deploy on push. Redeploying means

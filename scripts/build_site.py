@@ -37,10 +37,11 @@ STATIC_END = "<!-- static:catalog:end -->"
 # `headings` is included because the CLI scores it (weight 2): dropping it from
 # the payload made the demo rank equal-score entries in a different order than
 # the command line. The payload is only ~2 KB larger.
-SEARCH_FIELDS = ("id", "title", "area", "summary", "keywords", "headings",
-                 "path", "sources", "license")
+SEARCH_FIELDS = ("id", "title", "area", "summary", "keywords", "body_keywords",
+                 "headings", "path", "sources", "license")
 
 CATEGORY_LABELS = {
+    "atlas": "ATLAS skills",
     "engineering": "Engineering",
     "research": "Research",
     "interface": "Interface & Motion",
@@ -72,7 +73,7 @@ def build_search_payload() -> str:
 def site_entry(skill: dict) -> dict:
     origins = skill.get("origins") or ["pack"]
     kind = skill.get("kind", "skill")
-    is_local = kind == "protocol"
+    is_local = kind in ("protocol", "atlas-skill")
     license_text = skill.get("license", "")
     return {
         "id": skill["id"],
@@ -114,7 +115,8 @@ def render_static_cards(entries: list) -> str:
         if entry["url"]:
             link = f'<a href="{h(entry["url"])}" target="_blank" rel="noopener">Upstream repo</a>'
         else:
-            link = f'<a href="agent-pack/{h(entry["localPath"])}">Read the protocol</a>'
+            label = "Read the skill" if entry["kind"] == "atlas-skill" else "Read the protocol"
+            link = f'<a href="agent-pack/{h(entry["localPath"])}">{label}</a>'
         lic_class = ' class="card-license is-unverified"' if entry["licenseBadge"] == "unverified" else ' class="card-license"'
         label = "License not verified:" if entry["licenseBadge"] == "unverified" else "License:"
         checklist = "".join(f"<li>{h(s)}</li>" for s in entry["checklist"])
@@ -142,6 +144,8 @@ COUNT_TOKENS = {
     "{{COUNT_NOTES}}": None,   # filled at build time
     "{{COUNT_SKILLS}}": None,
     "{{COUNT_SOURCES}}": None,
+    "{{PACK_VERSION}}": None,  # from agent-pack/version.json, never typed
+    "{{SNAPSHOT}}": None,
 }
 
 
@@ -159,10 +163,13 @@ def build() -> str:
 
     knowledge = json.loads(KNOWLEDGE_INDEX.read_text(encoding="utf-8"))
     catalog_data = json.loads(CATALOG.read_text(encoding="utf-8"))
+    version_data = json.loads((PACK / "version.json").read_text(encoding="utf-8"))
     counts = {
         "{{COUNT_NOTES}}": str(len(knowledge["entries"])),
         "{{COUNT_SKILLS}}": str(len(catalog_data["skills"])),
         "{{COUNT_SOURCES}}": str(len(knowledge.get("sources", []))),
+        "{{PACK_VERSION}}": str(version_data["version"]),
+        "{{SNAPSHOT}}": str(version_data["snapshot"]),
     }
     for token, value in counts.items():
         html = html.replace(token, value)

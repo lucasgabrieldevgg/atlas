@@ -1,0 +1,41 @@
+# ATLAS
+
+> Reference home for AI agents (pack 0.5.0, knowledge snapshot 2026-12-05,
+> experimental). Guidance, protocols, skills catalog and verification rules
+> for any agent Lucas Gabriel points here. Start with AGENTS.md; load only
+> what the task needs. Host integrations are DEMO until tested and recorded.
+
+## Start here
+
+- [AGENTS.md](https://raw.githubusercontent.com/lucasgabrieldevgg/atlas/main/AGENTS.md): canonical bootstrap — entry order, non-negotiable laws, reading index. Read first.
+- [BOOTSTRAP.md](https://raw.githubusercontent.com/lucasgabrieldevgg/atlas/main/BOOTSTRAP.md): copy-paste phrase per host, no-web fallback, update path.
+- [agent-pack/version.json](https://raw.githubusercontent.com/lucasgabrieldevgg/atlas/main/agent-pack/version.json): single source of truth for pack version; verify before acting.
+- [CHANGELOG.md](https://raw.githubusercontent.com/lucasgabrieldevgg/atlas/main/CHANGELOG.md): what changed per version and what to do differently.
+- [COMPATIBILITY.md](https://raw.githubusercontent.com/lucasgabrieldevgg/atlas/main/COMPATIBILITY.md): dated per-host status; DEMO means not yet tested.
+
+## Protocols (load one, on demand)
+
+- [agent-awareness](https://raw.githubusercontent.com/lucasgabrieldevgg/atlas/main/agent-pack/protocols/agent-awareness.md): capability inventory, state/handoff, budget, stop and escalation. Read at session start.
+- [task-lifecycle](https://raw.githubusercontent.com/lucasgabrieldevgg/atlas/main/agent-pack/protocols/task-lifecycle.md): intake, ambiguity, approval boundaries.
+- [verification-and-evals](https://raw.githubusercontent.com/lucasgabrieldevgg/atlas/main/agent-pack/protocols/verification-and-evals.md): evidence gate — claim to required evidence.
+- [security-and-consent](https://raw.githubusercontent.com/lucasgabrieldevgg/atlas/main/agent-pack/protocols/security-and-consent.md): trust boundary, secrets, consent.
+- [research-routing](https://raw.githubusercontent.com/lucasgabrieldevgg/atlas/main/agent-pack/protocols/research-routing.md): source choice and research depth.
+- [skill-discovery](https://raw.githubusercontent.com/lucasgabrieldevgg/atlas/main/agent-pack/protocols/skill-discovery.md): finding and vetting skills before installing.
+- [context-management](https://raw.githubusercontent.com/lucasgabrieldevgg/atlas/main/agent-pack/protocols/context-management.md): context budget and project maps.
+
+## Skills (check the catalog before acting)
+
+- [catalog/skills.json](https://raw.githubusercontent.com/lucasgabrieldevgg/atlas/main/agent-pack/catalog/skills.json): full catalog — ATLAS skills, protocols and vetted externals with license, risk and pinned refs.
+- [atlas-consult](https://raw.githubusercontent.com/lucasgabrieldevgg/atlas/main/agent-pack/skills/atlas-consult/SKILL.md): triage/orchestration skill for non-trivial tasks.
+- [atlas-web-studio](https://raw.githubusercontent.com/lucasgabrieldevgg/atlas/main/agent-pack/skills/atlas-web-studio/SKILL.md): website building/revision router.
+
+## Knowledge
+
+- [knowledge/index.md](https://raw.githubusercontent.com/lucasgabrieldevgg/atlas/main/agent-pack/knowledge/index.md): routing map by intent; read the routed note only.
+- [sources/registry.md](https://raw.githubusercontent.com/lucasgabrieldevgg/atlas/main/agent-pack/sources/registry.md): provenance, licenses, review dates.
+
+## Optional
+
+- [HOW-IT-WORKS.md](https://raw.githubusercontent.com/lucasgabrieldevgg/atlas/main/HOW-IT-WORKS.md): mechanism and known weak points.
+- [RELEASE.md](https://raw.githubusercontent.com/lucasgabrieldevgg/atlas/main/RELEASE.md): versioning policy for maintainers.
+- [README.pt-BR.md](https://raw.githubusercontent.com/lucasgabrieldevgg/atlas/main/README.pt-BR.md): resumo em português.

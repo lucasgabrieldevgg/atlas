@@ -1,3 +1,5 @@
+> **ARCHIVE — historical document, not current rules.** The canonical entry is `AGENTS.md`; version history is `CHANGELOG.md`. Kept for provenance.
+
 # ATLAS — Plano de desenvolvimento para correção e estruturação
 
 > Base: auditoria executada em 2026-12-05 sobre o pacote recebido (`workspace-01a223d9…zip`).
