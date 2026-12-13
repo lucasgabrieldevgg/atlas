@@ -52,6 +52,6 @@ Markdown files are the source of truth and can be served statically from GitHub/
 
 ## Version and review
 
-Pack version: `0.6.0` (single entry/bootstrap, awareness protocol, complete catalog, bilingual search; see `CHANGELOG.md`)
+Pack version: `0.7.0` (token-economy map-first protocol + optional Atlas Compact notation; see `CHANGELOG.md`)
 Last source review: `2026-12-12`
 Status: experimental; not a claim of measured performance improvement.

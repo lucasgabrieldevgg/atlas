@@ -4,6 +4,47 @@ Pack contract versions. Version source of truth: `agent-pack/version.json`.
 Each entry says what changed and what an agent/human should do differently.
 Deprecated rules are announced here one version before removal.
 
+## 0.7.0 — 2026-12-12
+
+The token-economy release: how an agent locates itself without reading
+everything, and what compact agent-to-agent wording can and cannot do.
+Knowledge snapshot stays 2026-12-12 — the new sources (registry S30–S44)
+were reviewed that same date. Catalog grows 26 → 28 entries.
+
+### Added
+- **Token-economy protocol** `agent-pack/protocols/token-economy.md`
+  (atlas-mapa-primeiro): map first, layer budgets (L0 map ≤1,500 tok,
+  L1 index line ≤40, L2 protocol body ≤5,000, L3 references 0 until
+  opened, handoff ≤2,000, exploration ≤6 searches + 3 excerpt reads),
+  12 numbered rules, project-map format, layered summaries, excerpt vs
+  whole file, compact handoff format, claim→evidence checklist,
+  cache-stable prefix. Budgets are ATLAS design anchored in cited sources
+  (Anthropic context engineering, Chroma context rot, Aider repo map,
+  Agent Skills progressive disclosure, llms.txt), not measured savings.
+- **Atlas Compact** `agent-pack/protocols/atlas-compact.md`: optional
+  compact notation — telegraphic English + lean Markdown, fixed handoff
+  fields, dictionary of ≤20 stable abbreviations, compressed tabular data
+  (CSV/Markdown-table; JSON+schema intact for machines), AC-Lite profile
+  for weak models, use/never-use rules. Honest verdict included: there is
+  no magic agent language; invented symbols do not help and break weak
+  models. Never with the owner — final answers stay normal Portuguese.
+  Adoption per host/model only after A/B on total realized cost
+  (≥15% saving, no success drop, 10–20 real tasks); until then DEMO.
+- Catalog: 2 new `protocol` entries (`token-economy`, `atlas-compact`);
+  bilingual search synonyms for economia/compacta/língua/notação/mapa
+  (CLI and site demo); AGENTS.md, pack AGENTS.md, knowledge index,
+  BOOTSTRAP.md and llms.txt (root + pack) route to both; site Method
+  section now shows nine procedures; handoff template carries the budget
+  and compact-field pointer; source registry S30–S44.
+
+### What to do differently
+- Arriving cold anywhere: read the map, pick one protocol by trigger,
+  search before reading, excerpt before whole file — and report instead
+  of exploring past the budget.
+- Agent-to-agent text may go compact only under the Atlas Compact rules;
+  anything to Lucas stays normal Portuguese, and no host claims compact
+  savings without the A/B measurement.
+
 ## 0.6.0 — 2026-12-12
 
 The professions release: ATLAS is now trained in every category. Knowledge

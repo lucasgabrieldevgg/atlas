@@ -74,6 +74,8 @@ REQUIRED = [
     "protocols/security-and-consent.md",
     "protocols/verification-and-evals.md",
     "protocols/agent-awareness.md",
+    "protocols/token-economy.md",
+    "protocols/atlas-compact.md",
     "sources/registry.md",
     "catalog/skills.json",
     "CHANGELOG.md",
@@ -255,6 +257,14 @@ SYNONYMS = {
     "conhecimento": ["knowledge"], "orientacao": ["orientation", "guide"],
     "comecar": ["start", "bootstrap"], "inicio": ["start", "bootstrap"],
     "entrada": ["entry", "bootstrap", "start"], "orcamento-contexto": ["budget"],
+    "economia": ["economy", "tokens", "budget"], "economy": ["economia"],
+    "compacta": ["compact"], "compacto": ["compact"], "compact": ["compacta"],
+    "lingua": ["language", "compact", "notation"],
+    "linguagem": ["language", "notation", "compact"],
+    "language": ["lingua", "linguagem"], "notacao": ["notation", "compact"],
+    "notation": ["notacao"], "telegrafico": ["telegraphic", "compact"],
+    "mapa": ["map"], "localizar": ["locate", "map", "search"],
+    "siglas": ["abbreviations"], "cache": ["cache"],
 }
 
 

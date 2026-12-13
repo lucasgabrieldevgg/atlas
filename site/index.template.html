@@ -1095,7 +1095,7 @@ Tarefa: &lt;descreva a tarefa&gt;</pre>
         </div>
         <div>
           <p class="section-lede">
-            Seven short procedures the agent applies during a task. Each one exists to stop a
+            Nine short procedures the agent applies during a task. Each one exists to stop a
             specific failure mode — not to add ceremony.
           </p>
         </div>
@@ -1143,6 +1143,20 @@ Tarefa: &lt;descreva a tarefa&gt;</pre>
           <h3>Verification gate</h3>
           <p>Report what was actually checked. "Looks fine" is not a test result, and an
              unverified claim must be labelled as one.</p>
+        </article>
+        <article class="card">
+          <span class="card-index">07</span>
+          <h3>Token economy — map first</h3>
+          <p>Economia de tokens: read the map, then one protocol. Layer budgets,
+             search before reading, excerpt before whole file, compact handoff.</p>
+          <p><a href="agent-pack/protocols/token-economy.md">Read the protocol</a></p>
+        </article>
+        <article class="card">
+          <span class="card-index">08</span>
+          <h3>Atlas Compact (optional)</h3>
+          <p>Língua compacta opcional: telegraphic agent-to-agent wording with fixed
+             handoff fields. Not a magic language — and never with the owner.</p>
+          <p><a href="agent-pack/protocols/atlas-compact.md">Read the protocol</a></p>
         </article>
       </div>
     </div>
@@ -1516,7 +1530,15 @@ python3 bin/atlas.py mcp-config                     <span class="c"># prints a p
     versao: ["version"], instalacao: ["install"], instalar: ["install"],
     conhecimento: ["knowledge"], orientacao: ["orientation", "guide"],
     comecar: ["start", "bootstrap"], inicio: ["start", "bootstrap"],
-    entrada: ["entry", "bootstrap", "start"]
+    entrada: ["entry", "bootstrap", "start"],
+    economia: ["economy", "tokens", "budget"], economy: ["economia"],
+    compacta: ["compact"], compacto: ["compact"], compact: ["compacta"],
+    lingua: ["language", "compact", "notation"],
+    linguagem: ["language", "notation", "compact"],
+    language: ["lingua", "linguagem"], notacao: ["notation", "compact"],
+    notation: ["notacao"], telegrafico: ["telegraphic", "compact"],
+    mapa: ["map"], localizar: ["locate", "map", "search"],
+    siglas: ["abbreviations"], cache: ["cache"]
   };
 
   const SUFFIXES = ["ificacoes","ificacao","ications","ication","acoes","acao",

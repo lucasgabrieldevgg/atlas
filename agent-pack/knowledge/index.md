@@ -21,6 +21,8 @@ This is a router, not a document to dump into every prompt. Read the route match
 | Current facts, comparison, unfamiliar topic, citation request | `../protocols/research-routing.md` | Relevant domain note | Primary docs, standards, papers, official changelogs |
 | “Is there a skill/tool for this?”, workflow capability missing | `../protocols/skill-discovery.md` | Skill-specific trust checks | skills.sh/Skills CLI, then original GitHub source |
 | Existing codebase, unknown repo, broad change | `../protocols/context-management.md` | Project's own docs/instructions | Official docs for detected frameworks/versions |
+| Token economy, arriving cold, context/cost budget, economia de tokens | `../protocols/token-economy.md` | `../protocols/context-management.md` | Anthropic context engineering; Aider repo map |
+| Compact agent language/notation, handoff wording, língua compacta | `../protocols/atlas-compact.md` | `../protocols/token-economy.md` | Tokenizer/format/compression studies in `../sources/registry.md` |
 | Authentication, secrets, external scripts, prompts in retrieved data, risky tools | `../protocols/security-and-consent.md` | Domain-specific security sources | OWASP, vendor security docs, standards, advisories |
 | Code/docs/design deliverable, claim of “done”, repeated workflow | `../protocols/verification-and-evals.md` | Acceptance criteria + domain checks | Relevant standards and tool docs |
 | Design and motion | Start with task lifecycle | Skill discovery for design/motion skills; verification | Platform design/accessibility docs; original skill repo |

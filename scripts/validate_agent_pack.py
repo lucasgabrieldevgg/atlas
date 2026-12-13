@@ -35,6 +35,8 @@ required = [
     "protocols/security-and-consent.md",
     "protocols/verification-and-evals.md",
     "protocols/agent-awareness.md",
+    "protocols/token-economy.md",
+    "protocols/atlas-compact.md",
     "templates/capability-inventory.md",
     "templates/handoff.md",
     "templates/verification-report.md",

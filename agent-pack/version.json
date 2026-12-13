@@ -1,6 +1,6 @@
 {
   "pack": "atlas-agent-pack",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "snapshot": "2026-12-12",
   "previous_snapshot": "2026-12-05",
   "status": "experimental",

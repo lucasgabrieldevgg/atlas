@@ -56,6 +56,8 @@
 - `protocols/research-routing.md` — how to choose sources and research depth.
 - `protocols/skill-discovery.md` — Find Skills / Skills CLI discovery and trust checks.
 - `protocols/context-management.md` — project mapping and progressive context loading.
+- `protocols/token-economy.md` — map first (atlas-mapa-primeiro): layer budgets, search before reading, compact handoff, cache-stable prefix.
+- `protocols/atlas-compact.md` — optional compact agent-to-agent notation (not a magic language; never with the owner).
 - `protocols/security-and-consent.md` — untrusted content, tools, permissions, and approval boundaries.
 - `protocols/verification-and-evals.md` — verification gates and evaluation loop.
 - `sources/registry.md` — primary references, attribution, and review metadata.
