@@ -303,7 +303,7 @@ and licenses change — verify at point of use.
 | GSAP (via 2026 integration research) | https://github.com/notedit/happy-skills/blob/HEAD/docs/gsap-video-pipeline-research.md | unknown here (reported fully free post-Webflow acquisition; verify) | Paused-timeline seeked by Remotion frame; easing vocabulary |
 | W3C — WCAG 2.2 | https://www.w3.org/TR/WCAG22/ | W3C Document License (reference) | Captions, flashing, pause/stop media criteria |
 | web.dev — Web Vitals | https://web.dev/articles/vitals | unknown (reference) | CLS ≤ 0.1 constraint for embeds/posters |
-| Lucas Gabriel — motion skill | https://github.com/lucasgabrieldevgg/motion | unknown — NOT VERIFIED in catalog; do not assume redistribution rights | Code-driven motion with accessibility gates (concept only) |
+| Lucas Gabriel — motion skill | https://github.com/lucsdevgg/motion | unknown — NOT VERIFIED in catalog; do not assume redistribution rights | Code-driven motion with accessibility gates (concept only) |
 | Local skill — scroll-experience (`~/workspace/skills-externas/scroll-experience/SKILL.md`) | local file; metadata says vibeship-spawner-skills | Apache-2.0 (per file metadata; upstream URL not recorded) | Cinematic scroll narrative, parallax/sticky patterns |
 | Local skill — premium-web-design (`~/workspace/skills-externas/premium-web-design/SKILL.md`) | local file, upstream not recorded | unknown | Anti-slop blacklist applied to titles/graphics/thumbnails |
 | ATLAS web-studio modules | `knowledge/web-studio/` (02 visual, 05 performance) | CC BY 4.0 (ATLAS original) | Image treatment, performance budgets for media on pages |

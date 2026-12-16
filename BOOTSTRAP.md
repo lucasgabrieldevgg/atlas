@@ -2,13 +2,13 @@
 
 One entry, every host. ATLAS pack **0.7.1** (snapshot 2026-12-13, experimental).
 Canonical entry file: `AGENTS.md` in this repository. Machine index: `llms.txt`.
-Site: https://atlas-lg.vercel.app · Repo: https://github.com/lucasgabrieldevgg/atlas
+Site: https://atlas-lg.vercel.app · Repo: https://github.com/lucsdevgg/atlas
 
 ## The copy-paste phrase (any agent with web access)
 
 ```text
 Você vai trabalhar seguindo o Atlas, meu protocolo de referência (pack 0.7.1).
-1. Leia o bootstrap em https://raw.githubusercontent.com/lucasgabrieldevgg/atlas/main/AGENTS.md
+1. Leia o bootstrap em https://raw.githubusercontent.com/lucsdevgg/atlas/main/AGENTS.md
    Se não conseguir acessar, diga isso e pare — não invente o conteúdo.
 2. Confira a versão em agent-pack/version.json; se não for 0.7.1, avise antes de agir.
 3. Siga as leis e o índice dele: inventarie suas capacidades

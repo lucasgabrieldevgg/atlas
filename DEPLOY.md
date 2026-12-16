@@ -8,7 +8,7 @@ build step for the site itself.
 
 | | |
 |---|---|
-| Repository | https://github.com/lucasgabrieldevgg/atlas |
+| Repository | https://github.com/lucsdevgg/atlas |
 | Live site | https://atlas-lg.vercel.app |
 
 Both were created without the Vercel Git integration being available, so this

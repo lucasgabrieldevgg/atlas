@@ -9,53 +9,53 @@ Site (short link): https://atlas-lg.vercel.app
 
 ## Start here
 
-- [AGENTS.md](https://raw.githubusercontent.com/lucasgabrieldevgg/atlas/main/AGENTS.md): canonical bootstrap — entry order, non-negotiable laws, reading index. Read first.
-- [BOOTSTRAP.md](https://raw.githubusercontent.com/lucasgabrieldevgg/atlas/main/BOOTSTRAP.md): copy-paste phrase per host, no-web fallback, update path.
-- [agent-pack/version.json](https://raw.githubusercontent.com/lucasgabrieldevgg/atlas/main/agent-pack/version.json): single source of truth for pack version; verify before acting.
-- [CHANGELOG.md](https://raw.githubusercontent.com/lucasgabrieldevgg/atlas/main/CHANGELOG.md): what changed per version and what to do differently.
-- [COMPATIBILITY.md](https://raw.githubusercontent.com/lucasgabrieldevgg/atlas/main/COMPATIBILITY.md): dated per-host status; DEMO means not yet tested.
+- [AGENTS.md](https://raw.githubusercontent.com/lucsdevgg/atlas/main/AGENTS.md): canonical bootstrap — entry order, non-negotiable laws, reading index. Read first.
+- [BOOTSTRAP.md](https://raw.githubusercontent.com/lucsdevgg/atlas/main/BOOTSTRAP.md): copy-paste phrase per host, no-web fallback, update path.
+- [agent-pack/version.json](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/version.json): single source of truth for pack version; verify before acting.
+- [CHANGELOG.md](https://raw.githubusercontent.com/lucsdevgg/atlas/main/CHANGELOG.md): what changed per version and what to do differently.
+- [COMPATIBILITY.md](https://raw.githubusercontent.com/lucsdevgg/atlas/main/COMPATIBILITY.md): dated per-host status; DEMO means not yet tested.
 
 ## Protocols (load one, on demand)
 
-- [agent-awareness](https://raw.githubusercontent.com/lucasgabrieldevgg/atlas/main/agent-pack/protocols/agent-awareness.md): capability inventory, state/handoff, budget, stop and escalation. Read at session start.
-- [task-lifecycle](https://raw.githubusercontent.com/lucasgabrieldevgg/atlas/main/agent-pack/protocols/task-lifecycle.md): intake, ambiguity, approval boundaries.
-- [verification-and-evals](https://raw.githubusercontent.com/lucasgabrieldevgg/atlas/main/agent-pack/protocols/verification-and-evals.md): evidence gate — claim to required evidence.
-- [security-and-consent](https://raw.githubusercontent.com/lucasgabrieldevgg/atlas/main/agent-pack/protocols/security-and-consent.md): trust boundary, secrets, consent.
-- [research-routing](https://raw.githubusercontent.com/lucasgabrieldevgg/atlas/main/agent-pack/protocols/research-routing.md): source choice and research depth.
-- [skill-discovery](https://raw.githubusercontent.com/lucasgabrieldevgg/atlas/main/agent-pack/protocols/skill-discovery.md): finding and vetting skills before installing.
-- [context-management](https://raw.githubusercontent.com/lucasgabrieldevgg/atlas/main/agent-pack/protocols/context-management.md): context budget and project maps.
-- [token-economy](https://raw.githubusercontent.com/lucasgabrieldevgg/atlas/main/agent-pack/protocols/token-economy.md): economia de tokens — map first (atlas-mapa-primeiro), layer budgets L0-L3, search before reading, excerpt vs whole file, compact handoff, stable prefix for cache. Read when arriving cold or token cost matters.
-- [atlas-compact](https://raw.githubusercontent.com/lucasgabrieldevgg/atlas/main/agent-pack/protocols/atlas-compact.md): língua compacta opcional — telegraphic English agent-to-agent, fixed handoff fields, ≤20 abbreviations, AC-Lite for weak models. Not a magic language; never with the owner.
+- [agent-awareness](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/protocols/agent-awareness.md): capability inventory, state/handoff, budget, stop and escalation. Read at session start.
+- [task-lifecycle](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/protocols/task-lifecycle.md): intake, ambiguity, approval boundaries.
+- [verification-and-evals](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/protocols/verification-and-evals.md): evidence gate — claim to required evidence.
+- [security-and-consent](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/protocols/security-and-consent.md): trust boundary, secrets, consent.
+- [research-routing](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/protocols/research-routing.md): source choice and research depth.
+- [skill-discovery](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/protocols/skill-discovery.md): finding and vetting skills before installing.
+- [context-management](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/protocols/context-management.md): context budget and project maps.
+- [token-economy](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/protocols/token-economy.md): economia de tokens — map first (atlas-mapa-primeiro), layer budgets L0-L3, search before reading, excerpt vs whole file, compact handoff, stable prefix for cache. Read when arriving cold or token cost matters.
+- [atlas-compact](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/protocols/atlas-compact.md): língua compacta opcional — telegraphic English agent-to-agent, fixed handoff fields, ≤20 abbreviations, AC-Lite for weak models. Not a magic language; never with the owner.
 
 ## Skills (check the catalog before acting)
 
-- [catalog/skills.json](https://raw.githubusercontent.com/lucasgabrieldevgg/atlas/main/agent-pack/catalog/skills.json): full catalog — ATLAS skills, protocols and vetted externals with license, risk and pinned refs.
-- [atlas-consult](https://raw.githubusercontent.com/lucasgabrieldevgg/atlas/main/agent-pack/skills/atlas-consult/SKILL.md): triage/orchestration skill for non-trivial tasks.
-- [atlas-web-studio](https://raw.githubusercontent.com/lucasgabrieldevgg/atlas/main/agent-pack/skills/atlas-web-studio/SKILL.md): website building/revision router.
+- [catalog/skills.json](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/catalog/skills.json): full catalog — ATLAS skills, protocols and vetted externals with license, risk and pinned refs.
+- [atlas-consult](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/skills/atlas-consult/SKILL.md): triage/orchestration skill for non-trivial tasks.
+- [atlas-web-studio](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/skills/atlas-web-studio/SKILL.md): website building/revision router.
 
 ## Professions (professional formation, load one category)
 
-- [Design & UX](https://raw.githubusercontent.com/lucasgabrieldevgg/atlas/main/agent-pack/professions/design-ux.md): visual design, UX, UI, design systems, typography, color, layout, interface motion. Formação: Design e UX.
-- [Code & Engineering](https://raw.githubusercontent.com/lucasgabrieldevgg/atlas/main/agent-pack/professions/code-engineering.md): architecture, clean code, refactoring, APIs, debugging, code review. Formação: Código e Engenharia.
-- [Projects & Product](https://raw.githubusercontent.com/lucasgabrieldevgg/atlas/main/agent-pack/professions/projects-product.md): specs, planning, roadmap, prioritization, delivery, product. Formação: Projetos e Produto.
-- [Research](https://raw.githubusercontent.com/lucasgabrieldevgg/atlas/main/agent-pack/professions/research.md): primary sources, fact verification, synthesis, citation, comparison. Formação: Pesquisa.
-- [Writing & Communication](https://raw.githubusercontent.com/lucasgabrieldevgg/atlas/main/agent-pack/professions/writing-communication.md): documentation, README, reports, messages, copy, tone. Formação: Escrita e Comunicação.
-- [Data](https://raw.githubusercontent.com/lucasgabrieldevgg/atlas/main/agent-pack/professions/data.md): modeling, SQL, spreadsheets, analysis, visualization, pipelines, privacy. Formação: Dados.
-- [Security](https://raw.githubusercontent.com/lucasgabrieldevgg/atlas/main/agent-pack/professions/security.md): app security, secrets, auth, OWASP, prompt injection, consent. Formação: Segurança.
-- [Testing & QA](https://raw.githubusercontent.com/lucasgabrieldevgg/atlas/main/agent-pack/professions/testing-qa.md): unit, integration, E2E, TDD, regression, quality gates. Formação: Testes e QA.
-- [DevOps & Deploy](https://raw.githubusercontent.com/lucasgabrieldevgg/atlas/main/agent-pack/professions/devops-deploy.md): CI/CD, hosting, domains, observability, rollback, cost. Formação: DevOps e Deploy.
-- [AI & Agents](https://raw.githubusercontent.com/lucasgabrieldevgg/atlas/main/agent-pack/professions/ai-agents.md): agent design, skills, prompts, MCP, memory, evals, harness. Formação: IA e Agentes.
-- [Business & Marketing](https://raw.githubusercontent.com/lucasgabrieldevgg/atlas/main/agent-pack/professions/business-marketing.md): positioning, landing, conversion, SEO, metrics, pricing, brand. Formação: Negócios e Marketing.
-- [Media, Video & 3D](https://raw.githubusercontent.com/lucasgabrieldevgg/atlas/main/agent-pack/professions/media-video-3d.md): video editing, Shorts, motion graphics, 3D, audio, image. Formação: Mídia, Vídeo e 3D.
-- [Accessibility & Performance](https://raw.githubusercontent.com/lucasgabrieldevgg/atlas/main/agent-pack/professions/accessibility-performance.md): WCAG, keyboard, screen reader, Core Web Vitals, weak devices. Formação: Acessibilidade e Performance.
+- [Design & UX](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/professions/design-ux.md): visual design, UX, UI, design systems, typography, color, layout, interface motion. Formação: Design e UX.
+- [Code & Engineering](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/professions/code-engineering.md): architecture, clean code, refactoring, APIs, debugging, code review. Formação: Código e Engenharia.
+- [Projects & Product](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/professions/projects-product.md): specs, planning, roadmap, prioritization, delivery, product. Formação: Projetos e Produto.
+- [Research](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/professions/research.md): primary sources, fact verification, synthesis, citation, comparison. Formação: Pesquisa.
+- [Writing & Communication](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/professions/writing-communication.md): documentation, README, reports, messages, copy, tone. Formação: Escrita e Comunicação.
+- [Data](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/professions/data.md): modeling, SQL, spreadsheets, analysis, visualization, pipelines, privacy. Formação: Dados.
+- [Security](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/professions/security.md): app security, secrets, auth, OWASP, prompt injection, consent. Formação: Segurança.
+- [Testing & QA](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/professions/testing-qa.md): unit, integration, E2E, TDD, regression, quality gates. Formação: Testes e QA.
+- [DevOps & Deploy](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/professions/devops-deploy.md): CI/CD, hosting, domains, observability, rollback, cost. Formação: DevOps e Deploy.
+- [AI & Agents](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/professions/ai-agents.md): agent design, skills, prompts, MCP, memory, evals, harness. Formação: IA e Agentes.
+- [Business & Marketing](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/professions/business-marketing.md): positioning, landing, conversion, SEO, metrics, pricing, brand. Formação: Negócios e Marketing.
+- [Media, Video & 3D](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/professions/media-video-3d.md): video editing, Shorts, motion graphics, 3D, audio, image. Formação: Mídia, Vídeo e 3D.
+- [Accessibility & Performance](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/professions/accessibility-performance.md): WCAG, keyboard, screen reader, Core Web Vitals, weak devices. Formação: Acessibilidade e Performance.
 
 ## Knowledge
 
-- [knowledge/index.md](https://raw.githubusercontent.com/lucasgabrieldevgg/atlas/main/agent-pack/knowledge/index.md): routing map by intent; read the routed note only.
-- [sources/registry.md](https://raw.githubusercontent.com/lucasgabrieldevgg/atlas/main/agent-pack/sources/registry.md): provenance, licenses, review dates.
+- [knowledge/index.md](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/knowledge/index.md): routing map by intent; read the routed note only.
+- [sources/registry.md](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/sources/registry.md): provenance, licenses, review dates.
 
 ## Optional
 
-- [HOW-IT-WORKS.md](https://raw.githubusercontent.com/lucasgabrieldevgg/atlas/main/HOW-IT-WORKS.md): mechanism and known weak points.
-- [RELEASE.md](https://raw.githubusercontent.com/lucasgabrieldevgg/atlas/main/RELEASE.md): versioning policy for maintainers.
-- [README.pt-BR.md](https://raw.githubusercontent.com/lucasgabrieldevgg/atlas/main/README.pt-BR.md): resumo em português.
+- [HOW-IT-WORKS.md](https://raw.githubusercontent.com/lucsdevgg/atlas/main/HOW-IT-WORKS.md): mechanism and known weak points.
+- [RELEASE.md](https://raw.githubusercontent.com/lucsdevgg/atlas/main/RELEASE.md): versioning policy for maintainers.
+- [README.pt-BR.md](https://raw.githubusercontent.com/lucsdevgg/atlas/main/README.pt-BR.md): resumo em português.

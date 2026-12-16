@@ -383,13 +383,13 @@
       "title": "theskill — Craft Router",
       "area": "Software Craft",
       "category": "engineering",
-      "source_url": "https://github.com/lucasgabrieldevgg/theskill",
-      "repo": "lucasgabrieldevgg/theskill",
+      "source_url": "https://github.com/lucsdevgg/theskill",
+      "repo": "lucsdevgg/theskill",
       "origins": [
         "author"
       ],
       "license": "MIT (LICENSE file verified 2026-11-28)",
-      "install_hint": "Inspect https://github.com/lucasgabrieldevgg/theskill first; this pack does not install it.",
+      "install_hint": "Inspect https://github.com/lucsdevgg/theskill first; this pack does not install it.",
       "summary": "Router of narrower craft sub-skills: craftsmanship, review, test-craft, stop-slop, and commit hygiene.",
       "trigger": "Code refactoring, writing automated test suites, code review",
       "checklist": [
@@ -423,13 +423,13 @@
       "title": "research — Evidence Engine",
       "area": "Synthesis",
       "category": "research",
-      "source_url": "https://github.com/lucasgabrieldevgg/research",
-      "repo": "lucasgabrieldevgg/research",
+      "source_url": "https://github.com/lucsdevgg/research",
+      "repo": "lucsdevgg/research",
       "origins": [
         "author"
       ],
       "license": "MIT (LICENSE file verified 2026-11-28)",
-      "install_hint": "Inspect https://github.com/lucasgabrieldevgg/research first; this pack does not install it.",
+      "install_hint": "Inspect https://github.com/lucsdevgg/research first; this pack does not install it.",
       "summary": "Structured research lifecycle: Frame, Plan, Gather, Verify, Synthesize, Deliver, with cited claims.",
       "trigger": "Competitor reviews, benchmark data, technical architecture decisions",
       "checklist": [
@@ -462,13 +462,13 @@
       "title": "design — Visual Craft",
       "area": "UI Architecture",
       "category": "interface",
-      "source_url": "https://github.com/lucasgabrieldevgg/design",
-      "repo": "lucasgabrieldevgg/design",
+      "source_url": "https://github.com/lucsdevgg/design",
+      "repo": "lucsdevgg/design",
       "origins": [
         "author"
       ],
       "license": "MIT (LICENSE file verified 2026-11-28)",
-      "install_hint": "Inspect https://github.com/lucasgabrieldevgg/design first; this pack does not install it.",
+      "install_hint": "Inspect https://github.com/lucsdevgg/design first; this pack does not install it.",
       "summary": "A visual-craft workflow for critique, creation, and restyling; see the upstream skill for exact modes.",
       "trigger": "Landing pages, application design systems, typographic scales",
       "checklist": [
@@ -501,13 +501,13 @@
       "title": "motion — Dynamic Systems",
       "area": "Animation",
       "category": "interface",
-      "source_url": "https://github.com/lucasgabrieldevgg/motion",
-      "repo": "lucasgabrieldevgg/motion",
+      "source_url": "https://github.com/lucsdevgg/motion",
+      "repo": "lucsdevgg/motion",
       "origins": [
         "author"
       ],
       "license": "NOT VERIFIED — no LICENSE could be confirmed on 2026-11-28; do not assume MIT or any redistribution rights",
-      "install_hint": "Do not install or redistribute until the upstream license is confirmed. Inspect https://github.com/lucasgabrieldevgg/motion first.",
+      "install_hint": "Do not install or redistribute until the upstream license is confirmed. Inspect https://github.com/lucsdevgg/motion first.",
       "summary": "Code-driven micro-interactions, canvas graphics, and transitions with accessibility gates.",
       "trigger": "Interactive flourishes, canvas charts, page transitions",
       "checklist": [

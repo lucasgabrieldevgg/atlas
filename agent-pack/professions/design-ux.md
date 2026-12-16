@@ -295,8 +295,8 @@ and current version at point of use before copying or installing anything.
 | Nielsen Norman Group — 10 Usability Heuristics | https://www.nngroup.com/articles/ten-usability-heuristics/ | unknown (copyrighted articles, reference only) | Heuristic review lens, feedback timing tradition |
 | web.dev — Web Vitals | https://web.dev/articles/vitals | unknown (reference; code samples Apache-2.0 per site terms — verify) | LCP/INP/CLS thresholds as design constraints |
 | MDN Web Docs — Accessibility | https://developer.mozilla.org/en-US/docs/Web/Accessibility | CC-BY-SA 2.5 (content) | Implementation references for semantics/ARIA |
-| Lucas Gabriel — design skill | https://github.com/lucasgabrieldevgg/design | MIT (verified in ATLAS catalog 2026-11-28) | Visual-craft critique/creation/restyle workflow alignment |
-| Lucas Gabriel — motion skill | https://github.com/lucasgabrieldevgg/motion | unknown — NOT VERIFIED in catalog; do not assume redistribution rights | Code-driven micro-interactions with accessibility gates (concept only) |
+| Lucas Gabriel — design skill | https://github.com/lucsdevgg/design | MIT (verified in ATLAS catalog 2026-11-28) | Visual-craft critique/creation/restyle workflow alignment |
+| Lucas Gabriel — motion skill | https://github.com/lucsdevgg/motion | unknown — NOT VERIFIED in catalog; do not assume redistribution rights | Code-driven micro-interactions with accessibility gates (concept only) |
 | Local skill — premium-web-design (`~/workspace/skills-externas/premium-web-design/SKILL.md`) | local file, upstream not recorded | unknown | Anti-slop blacklist (type/color/layout sins), premium bar |
 | Local skill — scroll-experience (`~/workspace/skills-externas/scroll-experience/SKILL.md`) | local file; metadata says vibeship-spawner-skills | Apache-2.0 (per file metadata; upstream URL not recorded) | Scroll as narrative, parallax/sticky patterns, performance balance |
 | ATLAS web-studio modules 02–03 | `knowledge/web-studio/02-visual-design.md`, `03-ux-and-accessibility.md` | CC BY 4.0 (ATLAS original) | Design contract, interaction contract, accessibility baseline |
