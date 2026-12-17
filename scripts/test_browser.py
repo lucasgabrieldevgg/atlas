@@ -105,6 +105,10 @@ def _render_once(url: str, width: int, height: int, script: str, timeout_ms: int
         data = json.loads(out_path.read_text(encoding="utf-8"))
     except (json.JSONDecodeError, OSError):
         data = {"error": f"no result; stderr={proc.stderr[-600:]}"}
+    if "error" in data:
+        # Surface the engine's own failure text. Otherwise the summary prints an
+        # empty detail and the only evidence left is the exit code.
+        print(f"  render error ({width}x{height}): {data['error'][:400]}", file=sys.stderr)
     out_path.unlink(missing_ok=True)
     return data
 
@@ -464,7 +468,7 @@ def main() -> int:
         record("no-JS render", False, nojs["error"][:200])
     else:
         n = nojs["result"]
-        record("no-JS: catalog still renders", n["catalogCards"] > 0, f"{n['catalogCards']} cards of {d['catalogCards']}")
+        record("no-JS: catalog still renders", n["catalogCards"] > 0, f"{n['catalogCards']} cards")
         record("no-JS: details fallback present", n["detailsCount"] == n["catalogCards"], f"{n['detailsCount']} <details>")
         record("no-JS: content is readable", bool(n["firstCardTitle"]), str(n["firstCardTitle"]))
 
