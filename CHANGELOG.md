@@ -4,6 +4,23 @@ Pack contract versions. Version source of truth: `agent-pack/version.json`.
 Each entry says what changed and what an agent/human should do differently.
 Deprecated rules are announced here one version before removal.
 
+## 0.7.5 — 2026-12-17
+
+### Added
+- **Public APIs protocol** (`public-apis.md`): catalog by category with
+  key class (none / optional / required / paid-approval) and the need
+  each API serves — Brazil/public data (BrasilAPI, ViaCEP, IBGE),
+  weather, finance, media/stock, utilities, dev prototyping, knowledge.
+  No-key shortlist contributed by Micael San (garimpada pelo agente dele,
+  Kirby) from the public-apis index, re-verified live 2026-12-17;
+  key-required entries (Pixabay, Pexels, Unsplash, Freesound, KLIPY/GIPHY,
+  Europeana) with limits/licenses from the GalaxyCut stock audit.
+  Professional integration rules: no-key first, owner key only behind a
+  server proxy (never in client code), cache before quota, fair
+  per-person rate limiting with queue, named degradation, license and
+  privacy checks, live smoke before claiming. Tenor marked do-not-use
+  (closed 2026-06-30).
+
 ## 0.7.4 — 2026-12-17
 
 ### Added

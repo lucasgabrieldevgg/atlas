@@ -77,6 +77,7 @@ upstream text copied. Stars/installs are not quality proof.
 | S53 | [emilkowalski/skills](https://github.com/emilkowalski/skills) | 2f93ed7 (2026-12-16) | MIT | Motion review vocabulary: when NOT to animate, interruptibility, review-animations gate |
 | S54 | [fainir/agent-harness product-spec](https://agentlefs.com/context/fainir/agent-harness/skills/product-spec/SKILL.md) | 335f2e2 (2026-12-17) | MIT | PRODUCT.md + READINESS flow rows (happy+unhappy), press-release-first, study category leaders before flows |
 | S55 | [OWASP Agentic Skills Top 10 via dev.to coverage](https://dev.to/asostudio/scanning-skillmd-and-agentsmd-against-the-owasp-agentic-skills-top-10-in-github-actions-22p6) | coverage 2026-12-11 | unknown (secondary) | AST01–AST10 names (malicious skills, update drift, over-privilege); re-check primary OWASP text before quoting normatively |
+| S56 | [public-apis/public-apis](https://github.com/public-apis/public-apis) + Micael San no-key shortlist (`apis-uteis-sem-chave.md`, garimpada pelo agente Kirby) | verified live 2026-12-17 | index (lead only); per-API terms govern | Category/key-class catalog in protocols/public-apis.md; no-key entries re-verified 200 (Openverse anonymous 429 = optional key); limits/licenses from GalaxyCut stock audit same date |
 
 Rejected / not adopted in this sweep: engrshoaibh/owasp-security-audit-skill
 (license NOASSERTION per Skillget listing — no redistribution assumption);
