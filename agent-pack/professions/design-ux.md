@@ -306,3 +306,19 @@ summarized here, never reproduced; check the live pages for current values (both
 systems changed visually in 2025). The premium-web-design upstream and the motion
 skill license could not be confirmed from local files/catalog, so both are credited
 as unknown and only their concepts were adapted.
+
+
+## Measured accessibility proof (2026-12-17)
+
+From a real Atlas use report: documented principles are not proof.
+Before claiming an interface is accessible, record: numeric contrast
+(light + dark), keyboard-only completion of the main task, visible focus
+order, screen-reader names/states, 200% zoom/reflow, target sizes, and
+empty/loading/partial/error/cancelled/success states checked in the real
+app and exported output — not only the prototype. State the tested scope.
+
+December 2026 sources reviewed (synthesis, credited): pbakaus/impeccable
+(Apache-2.0) — design vocabulary, critique/audit, generic-layout detector;
+nextlevelbuilder/ui-ux-pro-max-skill (MIT) — product-type design rules.
+Adopt the critique habit, not the text: name what looks generic and why,
+with a measurable fix.

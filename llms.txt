@@ -1,6 +1,6 @@
 # ATLAS
 
-> Reference home for AI agents (pack 0.7.1, knowledge snapshot 2026-12-13,
+> Reference home for AI agents (pack 0.7.2, knowledge snapshot 2026-12-17,
 > experimental). Guidance, protocols, skills catalog and verification rules
 > for any agent Lucas Gabriel points here. Start with AGENTS.md; load only
 > what the task needs. Host integrations are DEMO until tested and recorded.
@@ -20,6 +20,7 @@ Site (short link): https://atlas-lg.vercel.app
 - [agent-awareness](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/protocols/agent-awareness.md): capability inventory, state/handoff, budget, stop and escalation. Read at session start.
 - [task-lifecycle](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/protocols/task-lifecycle.md): intake, ambiguity, approval boundaries.
 - [verification-and-evals](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/protocols/verification-and-evals.md): evidence gate — claim to required evidence.
+- [provenance-and-attribution](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/protocols/provenance-and-attribution.md): consultation manifest (version/hash/license), honest attribution labels, evaluation rubric, measured accessibility. Load when citing Atlas or claiming it helped.
 - [security-and-consent](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/protocols/security-and-consent.md): trust boundary, secrets, consent.
 - [research-routing](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/protocols/research-routing.md): source choice and research depth.
 - [skill-discovery](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/protocols/skill-discovery.md): finding and vetting skills before installing.

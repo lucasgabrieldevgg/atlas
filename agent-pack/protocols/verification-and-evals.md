@@ -118,3 +118,22 @@ Before publishing an update:
 - validation script/tests pass;
 - a human reviews security-sensitive or consequential guidance;
 - version/changelog records what changed and why.
+
+
+## Rubric before evaluation (2026-12-17)
+
+Before claiming Atlas (or any guidance) improved a result, register the
+rubric first: dimensions (e.g. hierarchy, comprehension, accessibility,
+trust, security, verification), pass/fail examples, and how each is
+measured. Compare equivalent revisions with/without the criteria, same
+task and comparable evaluators; report sample, method and limits. Without
+that, say "useful (qualitative)" — never a measured gain, never
+certification. See `provenance-and-attribution.md`.
+
+## Measured accessibility
+
+"Accessible" requires numbers and paths, scoped: contrast ratios measured
+in light and dark themes, full keyboard path with visible focus, screen
+reader names/states for key controls, zoom/reflow, and error/loading
+states. An automated checker or a code comment is supporting evidence,
+not compliance.

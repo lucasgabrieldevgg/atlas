@@ -4,6 +4,31 @@ Pack contract versions. Version source of truth: `agent-pack/version.json`.
 Each entry says what changed and what an agent/human should do differently.
 Deprecated rules are announced here one version before removal.
 
+## 0.7.2 — 2026-12-17
+
+Rename verification (lucsdevgg everywhere live; legacy/ keeps historical
+provenance only) + lessons from a real Atlas use report (Pesquisador
+Profissional de Produtos, 2026-12-16) + December 2026 skills research.
+
+### Added
+- **Provenance & attribution protocol**: copy-ready consultation manifest
+  (pack/formation version, canonical URL, commit/hash, date, license),
+  attribution labels (Atlas principle / owner decision / own implementation
+  / future proposal), pre-registered evaluation rubric, and measured
+  accessibility evidence rules. Atlas is guidance, never certification.
+- **December 2026 skills sources** (credited, license-checked, synthesis
+  only): obra/superpowers (MIT), addyosmani/agent-skills (MIT),
+  pbakaus/impeccable (Apache-2.0), OthmanAdi/planning-with-files (MIT),
+  anthropics/skills (per-skill license), trailofbits/skills (CC-BY-SA-4.0,
+  share-alike caution). Portable != safe: read SKILL.md and scripts first.
+
+### Changed
+- Verification protocol: rubric-before-evaluation and numeric
+  accessibility measurement added to the evidence gate.
+- Design & UX formation: measured accessibility checklist (contrast
+  numbers both themes, keyboard/focus, screen reader, zoom) — a comment
+  saying "contrast" is not proof.
+
 ## 0.7.1 — 2026-12-13
 
 Weekly-research + stillpoint cold-test release. Knowledge snapshot moves
