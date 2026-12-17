@@ -179,3 +179,20 @@ protocol, complete catalog, bilingual search. Knowledge snapshot unchanged
 Local read-only runtime + optional stdio MCP + modular Web Studio skill and
 knowledge. Snapshot 2026-12-05. (Pre-changelog release; summarized from
 `agent-pack/README.md`.)
+
+## 0.7.4 — 2026-12-17
+
+### Added
+- **Intake protocol** (`intake-optimized-question.md`): for open-ended
+  work the agent reads the relevant protocols/formation first, returns
+  ONE optimized question (bundled choices with options, recommended
+  defaults, "you decide" escape), joins the answers, selects only the
+  viable protocols and presents the plan. Simple tasks skip ceremony.
+- **Own-design rule** in Design & UX formation (0.6.1): identity/theme
+  belong to the owner and subject; Atlas is the quality bar, never the
+  look — professional, not copy. Award-level galleries (Awwwards, CSS
+  Design Awards, FWA, SiteInspire) as mechanism study only, never
+  identity/assets. Animation-in-code libraries license-checked
+  2026-12-17: GSAP (free standard license, not OSS), Motion/Anime.js/
+  Lenis/Lottie/Rive runtimes (MIT), verify at point of use.
+

@@ -67,6 +67,6 @@ confirmada; não as redistribua.
 
 ## Status
 
-Pacote `0.7.3`, snapshot de conhecimento `2026-12-17`. Experimental. Ver
+Pacote `0.7.4`, snapshot de conhecimento `2026-12-17`. Experimental. Ver
 [`CHANGELOG.md`](CHANGELOG.md) e [`COMPATIBILITY.md`](COMPATIBILITY.md)
 (toda integração de host é DEMO até existir teste reproduzível registrado).

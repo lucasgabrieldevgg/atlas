@@ -1,8 +1,8 @@
 ---
 title: Design & UX — Professional Formation
 category: design-ux
-version: 0.6.0
-updated: 2026-12-12
+version: 0.6.1
+updated: 2026-12-17
 keywords: [design, ux, ui, user experience, interface, design system, typography, color, layout, accessibility, motion, experiencia do usuario, interface, sistema de design, tipografia, cor, acessibilidade, animacao de interface]
 ---
 
@@ -322,3 +322,54 @@ December 2026 sources reviewed (synthesis, credited): pbakaus/impeccable
 nextlevelbuilder/ui-ux-pro-max-skill (MIT) — product-type design rules.
 Adopt the critique habit, not the text: name what looks generic and why,
 with a measurable fix.
+
+## Own design: identity is the owner's, Atlas is the quality bar (2026-12-17)
+
+Atlas sets professional standards — hierarchy, tokens, measured
+accessibility, verification. It does **not** set the look. The theme,
+identity and visual thesis belong to the person and the subject being
+built. An Atlas-guided site that looks like every other Atlas-guided site
+has failed: professional, yes; copy, never.
+
+- Derive the design from *this* subject (its world, materials, audience,
+  story) before reaching for any palette, font or layout habit.
+- Two projects following this formation should look different from each
+  other and each look like itself. Sameness across projects is the tell of
+  template thinking.
+- When presenting direction, offer the owner real alternatives with proof
+  (mock/screenshot), and let their taste decide — see
+  `protocols/intake-optimized-question.md`.
+
+### Award-level references: study the mechanism, never copy the identity
+
+Galleries of award-winning sites are study material for *mechanisms* —
+composition, type scale, motion rule, scroll narrative, interaction idea:
+
+- Awwwards (awwwards.com), CSS Design Awards (cssdesignawards.com),
+  The FWA (thefwa.com), SiteInspire (siteinspire.com) — reference only;
+  sites, screenshots and assets there belong to their creators.
+- For each reference, write down the mechanism worth learning in one line
+  ("oversized type as the hero image", "cursor as navigation hint") and
+  how it would change for this subject. If you cannot state the mechanism
+  without naming their brand/layout, you are copying, not learning.
+- Never reuse their logo, copy, imagery, exact layout or distinctive
+  combination. Mechanism is learnable; identity is not transferable.
+
+### Animation-in-code libraries (license-checked 2026-12-17, verify at use)
+
+Prefer native CSS/WAAPI/View Transitions first; reach for a library when
+the motion needs timelines, scroll choreography or physics:
+
+| Library | Use for | License |
+|---|---|---|
+| GSAP + ScrollTrigger/SplitText/Flip (gsap.com) | timelines, scroll storytelling, text/SVG animation | Free incl. former Club plugins since 3.13 (2025), Webflow standard "no charge" license, commercial use allowed; not open source; cannot power a competing no-code animation builder |
+| Motion, ex-Framer Motion (motion.dev) | React/Vue/vanilla UI motion, springs, layout, gestures | MIT core (Motion+ is paid, separate) |
+| Anime.js (animejs.com) | lightweight framework-free timelines, stagger, SVG | MIT |
+| Lenis (lenis.darkroom.engineering) | smooth scroll foundation under scroll-driven motion | MIT |
+| Lottie / Rive runtimes | designer-made vector animation playback | MIT runtimes; animation assets keep their own license — check per file |
+
+Rules: credit the library, keep its license notice, check the current
+license/version at point of use (licenses change — GSAP's did), respect
+`prefers-reduced-motion`, and never let animation block input or content.
+Copy-paste example code from galleries/tutorials keeps its author's
+license; when unknown, rewrite the mechanism in your own code.

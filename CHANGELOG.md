@@ -4,6 +4,22 @@ Pack contract versions. Version source of truth: `agent-pack/version.json`.
 Each entry says what changed and what an agent/human should do differently.
 Deprecated rules are announced here one version before removal.
 
+## 0.7.4 — 2026-12-17
+
+### Added
+- **Intake protocol** (`intake-optimized-question.md`): for open-ended
+  work the agent reads the relevant protocols/formation first, returns
+  ONE optimized question (bundled choices with options, recommended
+  defaults, "you decide" escape), joins the answers, selects only the
+  viable protocols and presents the plan. Simple tasks skip ceremony.
+- **Own-design rule** in Design & UX formation (0.6.1): identity/theme
+  belong to the owner and subject; Atlas is the quality bar, never the
+  look — professional, not copy. Award-level galleries (Awwwards, CSS
+  Design Awards, FWA, SiteInspire) as mechanism study only, never
+  identity/assets. Animation-in-code libraries license-checked
+  2026-12-17: GSAP (free standard license, not OSS), Motion/Anime.js/
+  Lenis/Lottie/Rive runtimes (MIT), verify at point of use.
+
 ## 0.7.3 — 2026-12-17
 
 ### Added

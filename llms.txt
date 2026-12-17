@@ -1,6 +1,6 @@
 # ATLAS
 
-> Reference home for AI agents (pack 0.7.3, knowledge snapshot 2026-12-17,
+> Reference home for AI agents (pack 0.7.4, knowledge snapshot 2026-12-17,
 > experimental). Guidance, protocols, skills catalog and verification rules
 > for any agent Lucas Gabriel points here. Start with AGENTS.md; load only
 > what the task needs. Host integrations are DEMO until tested and recorded.
@@ -19,6 +19,7 @@ Site (short link): https://atlas-lg.vercel.app
 
 - [agent-awareness](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/protocols/agent-awareness.md): capability inventory, state/handoff, budget, stop and escalation. Read at session start.
 - [task-lifecycle](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/protocols/task-lifecycle.md): intake, ambiguity, approval boundaries.
+- [intake-optimized-question](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/protocols/intake-optimized-question.md): read relevant protocols first, return one optimized question with options, join answers, select viable protocols, present plan. Load for open-ended projects.
 - [verification-and-evals](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/protocols/verification-and-evals.md): evidence gate — claim to required evidence.
 - [provenance-and-attribution](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/protocols/provenance-and-attribution.md): consultation manifest (version/hash/license), honest attribution labels, evaluation rubric, measured accessibility. Load when citing Atlas or claiming it helped.
 - [contribute-use-report](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/protocols/contribute-use-report.md): end-of-project ask + use-report template + sending channels (GitHub issue, copy-paste, project file); explicit consent, never automatic.
