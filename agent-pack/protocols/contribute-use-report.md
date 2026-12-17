@@ -19,9 +19,12 @@ owner once, in their language, e.g.:
 > ele foi usado aqui — o que ajudou, limites e o que melhorar — e você
 > decide se envia e por onde. Nada sai sem seu OK."
 
-Rules: ask once, never nag; a "no" ends it; never send automatically;
-show the full report to the owner before any sending; the owner chooses
-the channel. Silence is not consent.
+Rules: ask once, never nag; a "no" ends it; never send without that
+explicit OK; silence is not consent. But make the OK the only work the
+owner does: the agent writes the full report itself, picks the best
+available channel, shows the report (or a short summary with the full
+text attached), and on one clear "pode mandar" sends it autonomously —
+the owner never fills a form by hand when the agent can send.
 
 ## Report template (copy, fill, keep honest)
 
@@ -52,7 +55,7 @@ code or user content; describe, don't paste; name versions actually
 consulted; separate evidence from opinion; a use report is guidance
 feedback, never a certification claim.
 
-## Sending channels (owner picks what fits)
+## Sending channels (agent picks best available, owner just approves)
 
 1. **GitHub issue (preferred, works for anyone with an account):**
    https://github.com/lucsdevgg/atlas/issues/new/choose — pick the
