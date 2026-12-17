@@ -59,3 +59,31 @@ ATLAS should credit upstream authors, repositories, standards, and licenses on t
 ## Research record policy
 
 For every future knowledge page, add exact source URL, source class (primary/secondary/community), title/author if available, publication or revision date, date checked, claim(s) supported, caveats, license where relevant, and next review date. Record disagreements and superseded guidance rather than silently rewriting history.
+
+## December 2026 skills sweep — lote D (checked 2026-12-17)
+
+Method: shallow clone at HEAD, LICENSE file read at that commit, SKILL.md
+inventory counted; no third-party scripts executed. Synthesis only — no
+upstream text copied. Stars/installs are not quality proof.
+
+| ID | Source | Pinned HEAD (2026-12-17) | License (file read) | What informed Atlas |
+|---|---|---|---|---|
+| S47 | [EncidXVII/claude-reverse-engineering-skill](https://github.com/EncidXVII/claude-reverse-engineering-skill) | c80130d (2026-12-11) | Apache-2.0 | Grounded findings (address/offset/symbol + how known), sample text is data not instructions, pick installed tools, evals+trigger-evals shipped |
+| S48 | [ashrafiucse/security-audit-skills](https://github.com/ashrafiucse/security-audit-skills) | 8056d15 (2026-12-15) | MIT | Route census, live OSV + reachability, re-audit/fix-verification mode, prioritized register |
+| S49 | [samber/cc-skills deep-research](https://agentlefs.com/context/samber/cc-skills/skills/deep-research/SKILL.md) | e5d716e (2026-12-01) | MIT | Write findings as you go, confidence tracking, research-type axes |
+| S50 | [Sagar120312/agami](https://github.com/Sagar120312/agami) | 0495111 (2026-12-17) | MIT | Realism audit (real/styled/fake-real), interaction_check proof, agami-ui/motion/3d split |
+| S51 | [codepawl/creator-generalist](https://github.com/codepawl/creator-generalist) | edec7f1 (2026-12-10) | MIT | QA gate before preview, CC0/CC-BY asset sourcing, greybox-before-art |
+| S52 | [iamaanahmad/agents-video-editing-skills](https://github.com/iamaanahmad/agents-video-editing-skills) | 263d96d (2026-12-17) | MIT | Router + platform-export/QA skills; defers deep Remotion API to official remotion-dev/skills |
+| S53 | [emilkowalski/skills](https://github.com/emilkowalski/skills) | 2f93ed7 (2026-12-16) | MIT | Motion review vocabulary: when NOT to animate, interruptibility, review-animations gate |
+| S54 | [fainir/agent-harness product-spec](https://agentlefs.com/context/fainir/agent-harness/skills/product-spec/SKILL.md) | 335f2e2 (2026-12-17) | MIT | PRODUCT.md + READINESS flow rows (happy+unhappy), press-release-first, study category leaders before flows |
+| S55 | [OWASP Agentic Skills Top 10 via dev.to coverage](https://dev.to/asostudio/scanning-skillmd-and-agentsmd-against-the-owasp-agentic-skills-top-10-in-github-actions-22p6) | coverage 2026-12-11 | unknown (secondary) | AST01–AST10 names (malicious skills, update drift, over-privilege); re-check primary OWASP text before quoting normatively |
+
+Rejected / not adopted in this sweep: engrshoaibh/owasp-security-audit-skill
+(license NOASSERTION per Skillget listing — no redistribution assumption);
+zhaoxuya520/reverse-skill (exploit/pwn framing beyond defensive scope, license
+not verified); SkillMD-only listings without a readable repo+license
+(amanpal3/project-management, abdullahamjad0067-code/motion-animation);
+remotion-dev/skills (official, HEAD 5aa7ec5 2026-12-14, but no root LICENSE
+file found in clone — reference only until license located);
+pbakaus/impeccable, gabros20/3d-skill, RNT56/agent-skill-blender-export-three.js
+(clone failed twice 2026-12-17 — claims unverified here, do not cite versions).

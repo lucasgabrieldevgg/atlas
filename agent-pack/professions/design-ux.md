@@ -373,3 +373,17 @@ license/version at point of use (licenses change — GSAP's did), respect
 `prefers-reduced-motion`, and never let animation block input or content.
 Copy-paste example code from galleries/tutorials keeps its author's
 license; when unknown, rewrite the mechanism in your own code.
+
+## House i18n pattern — Lucas (2026-12-17)
+
+For Lucas's user-facing products, unless he says otherwise: **English is the
+original/default language**; on **first open** show a language selector;
+persist the choice in **`localStorage`** and apply it consistently on every
+page/session (no page silently reverting); keep the selector reachable later
+to change language; update `<html lang>` with the choice; avoid a flash of
+the wrong language on load (apply stored choice before first paint where
+feasible). Strings live in one dictionary per language — no hard-coded UI
+text scattered in components. Verify: first visit (selector appears), reload
+(choice kept, no selector), change language (all surfaces switch), new page
+(same language). Gap noted 2026-12-17: lucsdevgg/design skill does not yet
+carry this pattern; lucsdevgg/projects still defaults to PT-BR UI text.

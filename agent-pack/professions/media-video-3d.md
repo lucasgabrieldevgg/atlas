@@ -315,3 +315,19 @@ platform-normalization conventions, not an EBU/ITU standard; the standardized nu
 are EBU R128's −23 LUFS / −1 dBTP. Several tool licenses (FFmpeg build variant,
 three.js, glTF Transform, GSAP, Blender Manual) are marked unknown where this session
 did not open the license file itself — verify before redistribution.
+
+## December 2026 additions (lote D)
+
+- **Edit as text:** transcript (word timestamps) + EDL JSON with picks and
+  rationale + cue sheet timed to spoken words; ffmpeg/Remotion execute the
+  files. Every decision diffable and re-renderable; verify frames/contact
+  sheet from the exported file, not the plan (synthesis, S52 + Quillwright
+  pattern reviewed 2026-12-17).
+- **3D done-gate:** build exits 0 AND manifest/validator says passed AND a
+  human/agent actually looked at the preview render AND the GLB loads in the
+  target engine. A log reading is not an asset proof (S50/S51 synthesis).
+- **Motion budget first:** decide tooling cost (KB gz), animated properties
+  (transform/opacity), and reduced-motion behavior before writing animation
+  code; review when NOT to animate is part of the craft (S53).
+- **Realism audit:** grade every visible layer real / styled / fake-real
+  after building; fake-real (dead buttons, invented data) is a defect (S50).

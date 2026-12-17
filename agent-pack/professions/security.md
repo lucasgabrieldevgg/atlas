@@ -333,3 +333,17 @@ not a penetration-test certification, legal opinion, or guarantee. OWASP
 editions and cheat-sheet parameters change — re-check the current version
 before quoting requirements. Prompt-injection defenses reduce risk; none
 eliminates it.
+
+## December 2026 additions (lote D)
+
+- **Skill-file security:** a SKILL.md is an instruction payload, not inert
+  docs. Before installing: read it and its scripts, check invisible-Unicode /
+  pipe-to-shell / credential-exfil patterns, pin the reviewed commit, and
+  re-review on update (update drift). Names AST01–AST10 from OWASP Agentic
+  Skills Top 10 (secondary coverage, registry S55 — verify primary text).
+- **Audit register + re-audit:** findings carry severity, confidence,
+  CWE/OWASP id, `file:line`, evidence and fix; after fixing, re-run the same
+  audit mode and show the finding closed (synthesis from S48, MIT).
+- **Dependency reachability:** a CVE in a dormant dependency is not the same
+  risk as a reachable one; report used-vs-dormant and supply-chain hygiene
+  (typosquat, dependency confusion, provenance) alongside OSV results (S48).

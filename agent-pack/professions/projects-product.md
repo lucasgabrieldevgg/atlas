@@ -373,3 +373,15 @@ Limits: secondary summaries were used where the primary book/paper is
 paywalled or not freely licensed; verify against the primary source before
 quoting. Frameworks are heuristics from specific companies/contexts, not
 laws; adapt appetite, cycle length, and scales to the team in front of you.
+
+## House i18n pattern — Lucas (2026-12-17)
+
+Scaffold decision for Lucas's user-facing products, unless he says otherwise:
+English original/default, language selector on first open, choice persisted
+in `localStorage`, applied consistently across pages/sessions, selector stays
+reachable, `<html lang>` follows the choice, one string dictionary per
+language. This overrides generic "PT-BR UI by default" and "resist i18n
+scaffolding" advice for his products — the second language is a known
+requirement, not speculation. Acceptance rows: first-open selector, reload
+persistence, full-surface switch, no wrong-language flash. (Design detail:
+professions/design-ux.md, same heading.)

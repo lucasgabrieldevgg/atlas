@@ -79,3 +79,15 @@ scripts before installing — skills run with your permissions.
   mcp-builder skills; check each folder's license.
 - trailofbits/skills (CC-BY-SA-4.0): security audit workflows;
   share-alike — credit and license derivatives accordingly.
+
+## Skill intake rubric (lote D, 2026-12-17)
+
+Before a third-party skill informs a formation or enters the catalog, record:
+pinned commit + date, LICENSE file actually read at that commit (NOASSERTION /
+missing = reference only, never assume MIT), script inventory (count + what
+they execute; reading is not running), trigger description length/spec fit,
+evals shipped (cases + trigger evals), stale-claim sweep (edition years,
+package versions, "paid plugin" claims), and what was synthesized vs rejected.
+Re-verify on the catalog `reverify_due` date or when upstream HEAD moves past
+the pin. Update drift is a named risk (OWASP Agentic Skills AST07, secondary
+coverage S55): a skill reviewed once is not reviewed forever.

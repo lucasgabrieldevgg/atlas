@@ -4,6 +4,58 @@ Pack contract versions. Version source of truth: `agent-pack/version.json`.
 Each entry says what changed and what an agent/human should do differently.
 Deprecated rules are announced here one version before removal.
 
+## 0.7.4 — 2026-12-17
+
+### Added
+- **Intake protocol** (`intake-optimized-question.md`): for open-ended
+  work the agent reads the relevant protocols/formation first, returns
+  ONE optimized question (bundled choices with options, recommended
+  defaults, "you decide" escape), joins the answers, selects only the
+  viable protocols and presents the plan. Simple tasks skip ceremony.
+- **Own-design rule** in Design & UX formation (0.6.1): identity/theme
+  belong to the owner and subject; Atlas is the quality bar, never the
+  look — professional, not copy. Award-level galleries (Awwwards, CSS
+  Design Awards, FWA, SiteInspire) as mechanism study only, never
+  identity/assets. Animation-in-code libraries license-checked
+  2026-12-17: GSAP (free standard license, not OSS), Motion/Anime.js/
+  Lenis/Lottie/Rive runtimes (MIT), verify at point of use.
+
+## 0.7.3 — 2026-12-17
+
+### Added
+- **Contribute protocol** (`contribute-use-report.md`): at project end the
+  agent asks the owner once whether to contribute an Atlas use report;
+  professional template (consultation manifest, evidence, limits, what to
+  improve, honest attribution, no secrets/personal data); sending via
+  GitHub issue template (new), copy-paste block, or `ATLAS-USE-REPORT.md`
+  in the project — explicit consent before anything is sent, never
+  automatic. No public email is defined, so none is invented.
+
+## 0.7.2 — 2026-12-17
+
+Rename verification (lucsdevgg everywhere live; legacy/ keeps historical
+provenance only) + lessons from a real Atlas use report (Pesquisador
+Profissional de Produtos, 2026-12-16) + December 2026 skills research.
+
+### Added
+- **Provenance & attribution protocol**: copy-ready consultation manifest
+  (pack/formation version, canonical URL, commit/hash, date, license),
+  attribution labels (Atlas principle / owner decision / own implementation
+  / future proposal), pre-registered evaluation rubric, and measured
+  accessibility evidence rules. Atlas is guidance, never certification.
+- **December 2026 skills sources** (credited, license-checked, synthesis
+  only): obra/superpowers (MIT), addyosmani/agent-skills (MIT),
+  pbakaus/impeccable (Apache-2.0), OthmanAdi/planning-with-files (MIT),
+  anthropics/skills (per-skill license), trailofbits/skills (CC-BY-SA-4.0,
+  share-alike caution). Portable != safe: read SKILL.md and scripts first.
+
+### Changed
+- Verification protocol: rubric-before-evaluation and numeric
+  accessibility measurement added to the evidence gate.
+- Design & UX formation: measured accessibility checklist (contrast
+  numbers both themes, keyboard/focus, screen reader, zoom) — a comment
+  saying "contrast" is not proof.
+
 ## 0.7.1 — 2026-12-13
 
 Weekly-research + stillpoint cold-test release. Knowledge snapshot moves
@@ -179,20 +231,4 @@ protocol, complete catalog, bilingual search. Knowledge snapshot unchanged
 Local read-only runtime + optional stdio MCP + modular Web Studio skill and
 knowledge. Snapshot 2026-12-05. (Pre-changelog release; summarized from
 `agent-pack/README.md`.)
-
-## 0.7.4 — 2026-12-17
-
-### Added
-- **Intake protocol** (`intake-optimized-question.md`): for open-ended
-  work the agent reads the relevant protocols/formation first, returns
-  ONE optimized question (bundled choices with options, recommended
-  defaults, "you decide" escape), joins the answers, selects only the
-  viable protocols and presents the plan. Simple tasks skip ceremony.
-- **Own-design rule** in Design & UX formation (0.6.1): identity/theme
-  belong to the owner and subject; Atlas is the quality bar, never the
-  look — professional, not copy. Award-level galleries (Awwwards, CSS
-  Design Awards, FWA, SiteInspire) as mechanism study only, never
-  identity/assets. Animation-in-code libraries license-checked
-  2026-12-17: GSAP (free standard license, not OSS), Motion/Anime.js/
-  Lenis/Lottie/Rive runtimes (MIT), verify at point of use.
 

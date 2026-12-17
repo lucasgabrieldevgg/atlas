@@ -84,7 +84,7 @@ reproducible test is recorded — see
 
 ![The skill catalog section](docs/screenshots/catalog-1280.png)
 
-These are real captures from WebKitGTK, produced by `scripts/test_browser.py`
+These are real captures of the current site (pack 0.7.4), rendered in headless Chromium
 — not mockups.
 
 ## Verifying
