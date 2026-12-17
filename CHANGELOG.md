@@ -4,6 +4,24 @@ Pack contract versions. Version source of truth: `agent-pack/version.json`.
 Each entry says what changed and what an agent/human should do differently.
 Deprecated rules are announced here one version before removal.
 
+## 0.7.6 — 2026-12-17
+
+### Added
+- **Motion cinema protocol** (`motion-cinema.md`): professional motion
+  graphics for Shorts/video without AI look — one visual idea at a time,
+  nameable function, closed style system, semantic anchoring on the
+  spoken word, real material as anchor, reading hold, visual silence,
+  deterministic editable pieces. Reference mechanisms frame-by-frame
+  (Vox highlight/document/map, Kurzgesagt stagger/idle/scale travel,
+  Harris map flight, PolyMatter same-diagram compare, LEMMiNO scarcity,
+  Bass/Cooper hold≥build, EFAP impact overlap) as mechanism study only,
+  never identity. Visual proof required: storyboard pro-vs-AI,
+  frame-a-frame and a real MP4 looked at with eyes (highlight sweep
+  0→420ms settles and stops, measured 2026-12-17). Anti-slop gates:
+  invented data = zero tolerance, illegible text, face/caption
+  occlusion, functionless motion, non-editable piece, off-beat sync.
+  Companion skill lucsdevgg/motion 1.1.0 (`references/shorts-motion.md`).
+
 ## 0.7.5 — 2026-12-17
 
 ### Added

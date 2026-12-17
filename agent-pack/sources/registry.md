@@ -79,6 +79,8 @@ upstream text copied. Stars/installs are not quality proof.
 | S55 | [OWASP Agentic Skills Top 10 via dev.to coverage](https://dev.to/asostudio/scanning-skillmd-and-agentsmd-against-the-owasp-agentic-skills-top-10-in-github-actions-22p6) | coverage 2026-12-11 | unknown (secondary) | AST01–AST10 names (malicious skills, update drift, over-privilege); re-check primary OWASP text before quoting normatively |
 | S56 | [public-apis/public-apis](https://github.com/public-apis/public-apis) + Micael San no-key shortlist (`apis-uteis-sem-chave.md`, garimpada pelo agente Kirby) | verified live 2026-12-17 | index (lead only); per-API terms govern | Category/key-class catalog in protocols/public-apis.md; no-key entries re-verified 200 (Openverse anonymous 429 = optional key); limits/licenses from GalaxyCut stock audit same date |
 
+| S57 | [lucsdevgg/motion](https://github.com/lucsdevgg/motion) 1.1.0 `references/shorts-motion.md` + visual proof (storyboard pro-vs-IA, frame-a-frame highlight, MP4 1080×1920/30fps) | 2026-12-17 | own skill | Motion-cinema protocol: reference mechanisms (Vox/Kurzgesagt/Harris/PolyMatter/LEMMiNO/Bass/EFAP), 20-piece catalog, video tokens, anti-slop hard gates; tokens v0.1 starting points, not yet owner-approved in a real Short |
+
 Rejected / not adopted in this sweep: engrshoaibh/owasp-security-audit-skill
 (license NOASSERTION per Skillget listing — no redistribution assumption);
 zhaoxuya520/reverse-skill (exploit/pwn framing beyond defensive scope, license
