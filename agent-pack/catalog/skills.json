@@ -1,6 +1,6 @@
 {
   "catalog_version": "2026-12-17",
-  "policy": "Discovery aid only. ATLAS does not install, execute, or endorse third-party skills, and this catalog is not a ranking. Before installing anything, open the original repository, verify its license and any bundled scripts, and obtain explicit user approval. Install counts and catalog position are not proof of quality or safety.",
+  "policy": "Discovery aid only. ATLAS does not install, execute, or endorse third-party skills, and this catalog is not a ranking. Before installing anything, open the original repository, verify its license and any bundled scripts, and obtain explicit user approval. Install counts and catalog position are not proof of quality or safety. External entries carry pinned_ref/pinned_at/license_verified/reverify_due; a passed reverify_due means currentness unknown, not a broken skill — see protocols/skill-freshness.md.",
   "kinds": {
     "skill": "Third-party skill, installed by the user into their own agent host.",
     "router": "Third-party skill whose job is to route to narrower sub-skills.",
@@ -533,6 +533,87 @@
       "reverify_due": "2027-03-17"
     },
     {
+      "id": "impeccable",
+      "name": "impeccable",
+      "kind": "skill",
+      "title": "impeccable — design vocabulary for coding agents",
+      "area": "UI Architecture",
+      "category": "interface",
+      "source_url": "https://github.com/pbakaus/impeccable",
+      "repo": "pbakaus/impeccable",
+      "origins": [
+        "community"
+      ],
+      "license": "Apache-2.0 (LICENSE file read at pinned ref, 2026-12-17)",
+      "install_hint": "Inspect https://github.com/pbakaus/impeccable first; this pack does not install it.",
+      "summary": "A design vocabulary for agents: steer with polish and bolder, review with critique and audit, catch generic/AI-looking layouts before shipping. ATLAS adapts the critique habit, not the text.",
+      "trigger": "Design critique, generic-layout audit, 'looks AI-made', polish pass before shipping",
+      "checklist": [
+        "Name what looks generic and why",
+        "Tie each critique to one measurable fix",
+        "Check hierarchy, type, spacing and color against the subject",
+        "Improve, never restyle: the identity belongs to the owner"
+      ],
+      "gate": "Every critique names a defect and a measurable fix.",
+      "risk": "Adds instructions into agent skill directories; review the repo before installing.",
+      "keywords": [
+        "impeccable",
+        "critique",
+        "audit",
+        "polish",
+        "generic",
+        "slop",
+        "design review",
+        "critica",
+        "polimento",
+        "generico"
+      ],
+      "pinned_ref": "71fe3b32d1ecbef3dd3bc081d559de5b2d584f37",
+      "pinned_at": "2026-12-17",
+      "license_verified": "2026-12-17",
+      "reverify_due": "2027-03-17"
+    },
+    {
+      "id": "ui-ux-pro-max",
+      "name": "ui-ux-pro-max",
+      "kind": "skill",
+      "title": "ui-ux-pro-max — design intelligence by product type",
+      "area": "UI Architecture",
+      "category": "interface",
+      "source_url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "origins": [
+        "community"
+      ],
+      "license": "MIT (LICENSE file read at pinned ref, 2026-12-17)",
+      "install_hint": "Inspect https://github.com/nextlevelbuilder/ui-ux-pro-max-skill first; this pack does not install it.",
+      "summary": "A large searchable design-intelligence pack: product-type rules, style/palette/type data and numeric checks. ATLAS adapted the rule-priority order, the numeric gates and the searchable-data idea.",
+      "trigger": "Choosing a visual direction for a product type; palettes, font pairing, rule priority for UI decisions",
+      "checklist": [
+        "Pick the product-type rule set before styling",
+        "Apply contrast, target-size and CLS numbers as gates, not suggestions",
+        "Search the data instead of loading the whole pack",
+        "Use rules as constraints; keep the owner's identity"
+      ],
+      "gate": "Numeric gates pass on the real render, not on the mockup.",
+      "risk": "Bundle is large and adds instructions into agent skill directories; verify the repo and license before installing.",
+      "keywords": [
+        "ui",
+        "ux",
+        "design intelligence",
+        "product type",
+        "palette",
+        "typography",
+        "font pairing",
+        "design system",
+        "regras de design"
+      ],
+      "pinned_ref": "b8120d26abb98dd435d8fdc47f780e44475b357b",
+      "pinned_at": "2026-12-17",
+      "license_verified": "2026-12-17",
+      "reverify_due": "2027-03-17"
+    },
+    {
       "id": "find-skills",
       "name": "find-skills",
       "kind": "meta",
@@ -571,6 +652,48 @@
       "pinned_at": "2026-12-12",
       "license_verified": "2026-11-28",
       "reverify_due": "2027-03-12"
+    },
+    {
+      "id": "superpowers",
+      "name": "superpowers",
+      "kind": "skill",
+      "title": "superpowers — methodology as skills",
+      "area": "Engineering Method",
+      "category": "engineering",
+      "source_url": "https://github.com/obra/superpowers",
+      "repo": "obra/superpowers",
+      "origins": [
+        "community"
+      ],
+      "license": "MIT (LICENSE file read at pinned ref, 2026-12-17)",
+      "install_hint": "Inspect https://github.com/obra/superpowers first; this pack does not install it.",
+      "summary": "An agentic methodology pack: brainstorm before building, write plans with exact files, implement in subagent-sized tasks, red-green TDD, systematic debugging, verification before completion, isolated worktrees. ATLAS adapts the discipline, not the text.",
+      "trigger": "Multi-step feature work, TDD, debugging a failure, planning before code, isolating work in a branch",
+      "checklist": [
+        "Design and get approval before building",
+        "Plan small tasks with exact files and a verification step",
+        "Red before green: watch the test fail first",
+        "Root cause before fix",
+        "Evidence before 'done'"
+      ],
+      "gate": "Plan approved, test failed first, verification output shown.",
+      "risk": "Installs a large workflow skill set; subagent and worktree support vary by host — confirm what the host actually provides.",
+      "keywords": [
+        "superpowers",
+        "tdd",
+        "planning",
+        "debugging",
+        "verification",
+        "subagent",
+        "worktree",
+        "metodologia",
+        "planejamento",
+        "depuracao"
+      ],
+      "pinned_ref": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "pinned_at": "2026-12-17",
+      "license_verified": "2026-12-17",
+      "reverify_due": "2027-03-17"
     },
     {
       "id": "vercel-agent-skills",

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "pack_version": "0.7.4",
+  "pack_version": "0.7.7",
   "purpose": "Behavioral cases for human or automated evaluation of the ATLAS orientation pack. These are test specifications, not achieved results.",
   "cases": [
     {

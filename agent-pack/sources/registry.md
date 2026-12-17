@@ -80,6 +80,9 @@ upstream text copied. Stars/installs are not quality proof.
 | S56 | [public-apis/public-apis](https://github.com/public-apis/public-apis) + Micael San no-key shortlist (`apis-uteis-sem-chave.md`, garimpada pelo agente Kirby) | verified live 2026-12-17 | index (lead only); per-API terms govern | Category/key-class catalog in protocols/public-apis.md; no-key entries re-verified 200 (Openverse anonymous 429 = optional key); limits/licenses from GalaxyCut stock audit same date |
 
 | S57 | [lucsdevgg/motion](https://github.com/lucsdevgg/motion) 1.1.0 `references/shorts-motion.md` + visual proof (storyboard pro-vs-IA, frame-a-frame highlight, MP4 1080×1920/30fps) | 2026-12-17 | own skill | Motion-cinema protocol: reference mechanisms (Vox/Kurzgesagt/Harris/PolyMatter/LEMMiNO/Bass/EFAP), 20-piece catalog, video tokens, anti-slop hard gates; tokens v0.1 starting points, not yet owner-approved in a real Short |
+| S58 | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | Skill reference; design vocabulary, critique/audit, generic-layout detection | 2026-12-17 | Shallow clone at HEAD 71fe3b3 (2026-12-17); Apache-2.0 read from LICENSE. Critique habit adapted, no text copied. Catalog entry `impeccable`. |
+| S59 | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | Skill reference; product-type design rules, style/palette/type data, numeric gates | 2026-12-17 | Shallow clone at HEAD b8120d2 (2026-12-17); MIT read from LICENSE. Rule priority and numeric checks adapted; the data bundle is not redistributed. Catalog entry `ui-ux-pro-max`. |
+| S60 | [obra/superpowers](https://github.com/obra/superpowers) | Skill reference; methodology as skills (brainstorm, plan, TDD, debug, verify) | 2026-12-17 | Shallow clone at HEAD 522986d (release v7.1.0, 2026-12-12); MIT read from LICENSE. Discipline adapted across professions, text not copied. Catalog entry `superpowers`. |
 
 Rejected / not adopted in this sweep: engrshoaibh/owasp-security-audit-skill
 (license NOASSERTION per Skillget listing — no redistribution assumption);
@@ -88,5 +91,7 @@ not verified); SkillMD-only listings without a readable repo+license
 (amanpal3/project-management, abdullahamjad0067-code/motion-animation);
 remotion-dev/skills (official, HEAD 5aa7ec5 2026-12-14, but no root LICENSE
 file found in clone — reference only until license located);
-pbakaus/impeccable, gabros20/3d-skill, RNT56/agent-skill-blender-export-three.js
+gabros20/3d-skill, RNT56/agent-skill-blender-export-three.js
 (clone failed twice 2026-12-17 — claims unverified here, do not cite versions).
+pbakaus/impeccable left this list on 2026-12-17: the shallow clone succeeded on
+retry, so it is registered as S58 with the license read at the pinned ref.

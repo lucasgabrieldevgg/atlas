@@ -20,6 +20,7 @@ This is a router, not a document to dump into every prompt. Read the route match
 | Improving agent behavior over time | `agent-systems/improving-agent-quality.md` | Verification/evaluation protocol | Representative tests, baselines, grader evidence and human review |
 | Current facts, comparison, unfamiliar topic, citation request | `../protocols/research-routing.md` | Relevant domain note | Primary docs, standards, papers, official changelogs |
 | “Is there a skill/tool for this?”, workflow capability missing | `../protocols/skill-discovery.md` | Skill-specific trust checks | skills.sh/Skills CLI, then original GitHub source |
+| Using, installing or refreshing a cataloged external skill; a pin past `reverify_due` | `../protocols/skill-freshness.md` | `../catalog/skills.json` (`pinned_ref`, `reverify_due`) | Upstream `CHANGELOG`/releases and `LICENSE` at the pinned ref |
 | Existing codebase, unknown repo, broad change | `../protocols/context-management.md` | Project's own docs/instructions | Official docs for detected frameworks/versions |
 | Token economy, arriving cold, context/cost budget, economia de tokens | `../protocols/token-economy.md` | `../protocols/context-management.md` | Anthropic context engineering; Aider repo map |
 | Compact agent language/notation, handoff wording, língua compacta | `../protocols/atlas-compact.md` | `../protocols/token-economy.md` | Tokenizer/format/compression studies in `../sources/registry.md` |

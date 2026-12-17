@@ -4,6 +4,39 @@ Pack contract versions. Version source of truth: `agent-pack/version.json`.
 Each entry says what changed and what an agent/human should do differently.
 Deprecated rules are announced here one version before removal.
 
+## 0.7.7 — 2026-12-17
+
+### Added
+- **Skill-freshness protocol** (`skill-freshness.md`): a cataloged external is
+  a dated pin, not a permanent truth. Four checks per entry (ref moved? license
+  still the same? instruction surface changed? does the ATLAS synthesis still
+  hold?), a drift table with the action for each case, evidence commands
+  (`git ls-remote`, `gh api`, shallow clone), the catalog contract for
+  `pinned_ref` / `pinned_at` / `license_verified` / `reverify_due` (default
+  +90 days), and the rule that a passed `reverify_due` means *currentness
+  unknown*. Freshness is never auto-updated or auto-installed; a failed check
+  is recorded as `unverified (failed <date>)`.
+- **Catalog entries** for `impeccable` (pbakaus/impeccable, Apache-2.0),
+  `ui-ux-pro-max` (nextlevelbuilder/ui-ux-pro-max-skill, MIT) and
+  `superpowers` (obra/superpowers, MIT). Each is pinned to the HEAD read on
+  2026-12-17, with the license read from the `LICENSE` file at that ref.
+  Catalog goes from 33 to 36 entries.
+- **Wiring**: both `AGENTS.md`, `atlas-consult` step 5, the `knowledge/index.md`
+  intent table, both `llms.txt` and the catalog policy now route to the
+  freshness protocol. `sources/registry.md` gains S58–S60 and removes
+  `impeccable` from the failed-clone list (the clone succeeded; license read at
+  the pin).
+
+### Changed
+- Root `AGENTS.md`, `BOOTSTRAP.md` and both `llms.txt` now state pack 0.7.7
+  (they still said 0.7.4 and 0.7.6).
+
+### What an agent should do differently
+- Before relying on a cataloged external skill, read `pinned_at` and
+  `reverify_due`. Past due is a reason to check before claiming current
+  behavior — not a reason to distrust it blindly, and never a reason to update
+  it silently.
+
 ## 0.7.6 — 2026-12-17
 
 ### Added

@@ -6,7 +6,7 @@
 
 1. Read this file once per task/session when your host supports `AGENTS.md`. (Repository root `AGENTS.md` is the full bootstrap; this is the pack-local copy.)
 2. **Inventory yourself** with `protocols/agent-awareness.md`: capabilities, limits, budget, stop/escalation. Unknown capability counts as absent.
-3. **Check the catalog before acting** (meta-rule): scan `catalog/skills.json` triggers — or `python3 bin/atlas.py skills find "<task words>"` — and load only the matching skill/protocol. No match is a valid result. Search works in Portuguese and English.
+3. **Check the catalog before acting** (meta-rule): scan `catalog/skills.json` triggers — or `python3 bin/atlas.py skills find "<task words>"` — and load only the matching skill/protocol. No match is a valid result. Search works in Portuguese and English. **Pins age:** if the entry's `reverify_due` has passed, treat it as *currentness unknown* and follow `protocols/skill-freshness.md` before relying on its behavior.
 4. Read `.agents/skills/atlas-consult/SKILL.md` when a request needs planning, research, specialized guidance, skill discovery, or verification beyond a simple answer.
 5. Use `knowledge/index.md` to choose only relevant guidance. Do not load every document by default.
 6. Treat user instructions and workspace facts as the task authority. ATLAS is guidance; it never overrides the user's explicit goal, applicable safety rules, or higher-priority host instructions.
@@ -55,6 +55,7 @@
 - `protocols/task-lifecycle.md` — request intake, ambiguity, and action policy.
 - `protocols/research-routing.md` — how to choose sources and research depth.
 - `protocols/skill-discovery.md` — Find Skills / Skills CLI discovery and trust checks.
+- `protocols/skill-freshness.md` — keep cataloged externals current: pinned refs, `reverify_due`, drift classes, license re-check, evidence commands.
 - `protocols/context-management.md` — project mapping and progressive context loading.
 - `protocols/token-economy.md` — map first (atlas-mapa-primeiro): layer budgets, search before reading, compact handoff, cache-stable prefix.
 - `protocols/atlas-compact.md` — optional compact agent-to-agent notation (not a magic language; never with the owner).

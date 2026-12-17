@@ -1,6 +1,6 @@
 # ATLAS
 
-> Reference home for AI agents (pack 0.7.6, knowledge snapshot 2026-12-17,
+> Reference home for AI agents (pack 0.7.7, knowledge snapshot 2026-12-17,
 > experimental). Guidance, protocols, skills catalog and verification rules
 > for any agent Lucas Gabriel points here. Start with AGENTS.md; load only
 > what the task needs. Host integrations are DEMO until tested and recorded.
@@ -28,6 +28,7 @@ Site (short link): https://atlas-lg.vercel.app
 - [security-and-consent](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/protocols/security-and-consent.md): trust boundary, secrets, consent.
 - [research-routing](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/protocols/research-routing.md): source choice and research depth.
 - [skill-discovery](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/protocols/skill-discovery.md): finding and vetting skills before installing.
+- [skill-freshness](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/protocols/skill-freshness.md): keeping cataloged external skills current — pinned refs, `reverify_due`, drift classes, license re-check, evidence commands; never auto-update or auto-install. Load when relying on a cataloged skill or when its pin is past due.
 - [context-management](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/protocols/context-management.md): context budget and project maps.
 - [token-economy](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/protocols/token-economy.md): economia de tokens — map first (atlas-mapa-primeiro), layer budgets L0-L3, search before reading, excerpt vs whole file, compact handoff, stable prefix for cache. Read when arriving cold or token cost matters.
 - [atlas-compact](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/protocols/atlas-compact.md): língua compacta opcional — telegraphic English agent-to-agent, fixed handoff fields, ≤20 abbreviations, AC-Lite for weak models. Not a magic language; never with the owner.
