@@ -390,6 +390,7 @@ def main() -> int:
 
     # --- desktop -----------------------------------------------------------
     desktop = render(url, 1280, 900, PROBE)
+    d = desktop.get("result", {})
     if "error" in desktop:
         record("desktop render", False, desktop["error"][:200])
     else:
@@ -418,6 +419,7 @@ def main() -> int:
 
     # --- mobile ------------------------------------------------------------
     mobile = render(url, 360, 780, PROBE)
+    m = mobile.get("result", {})
     if "error" in mobile:
         record("mobile render", False, mobile["error"][:200])
     else:
@@ -430,6 +432,7 @@ def main() -> int:
 
     # --- nav toggle behaviour on mobile ------------------------------------
     click = render(url, 360, 780, CLICK_PROBE)
+    c = click.get("result", {})
     if "error" in click:
         record("mobile nav toggle", False, click["error"][:200])
     else:
@@ -441,6 +444,7 @@ def main() -> int:
 
     # --- focus -------------------------------------------------------------
     focus = render(url, 1280, 900, FOCUS_PROBE)
+    f = focus.get("result", {})
     if "error" in focus:
         record("focus probe", False, focus["error"][:200])
     else:
@@ -464,10 +468,10 @@ def main() -> int:
         nojs = render(nojs_file.as_uri(), 1280, 900, PROBE_NOJS, timeout_ms=6000)
     finally:
         nojs_file.unlink(missing_ok=True)
+    n = nojs.get("result", {})
     if "error" in nojs:
         record("no-JS render", False, nojs["error"][:200])
     else:
-        n = nojs["result"]
         record("no-JS: catalog still renders", n["catalogCards"] > 0, f"{n['catalogCards']} cards")
         record("no-JS: details fallback present", n["detailsCount"] == n["catalogCards"], f"{n['detailsCount']} <details>")
         record("no-JS: content is readable", bool(n["firstCardTitle"]), str(n["firstCardTitle"]))
