@@ -4,6 +4,17 @@ Pack contract versions. Version source of truth: `agent-pack/version.json`.
 Each entry says what changed and what an agent/human should do differently.
 Deprecated rules are announced here one version before removal.
 
+## 0.7.3 — 2026-12-17
+
+### Added
+- **Contribute protocol** (`contribute-use-report.md`): at project end the
+  agent asks the owner once whether to contribute an Atlas use report;
+  professional template (consultation manifest, evidence, limits, what to
+  improve, honest attribution, no secrets/personal data); sending via
+  GitHub issue template (new), copy-paste block, or `ATLAS-USE-REPORT.md`
+  in the project — explicit consent before anything is sent, never
+  automatic. No public email is defined, so none is invented.
+
 ## 0.7.2 — 2026-12-17
 
 Rename verification (lucsdevgg everywhere live; legacy/ keeps historical

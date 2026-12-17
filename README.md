@@ -121,6 +121,6 @@ redistribute them.
 
 ## Status
 
-Pack `0.7.2`, knowledge snapshot `2026-12-17`. Experimental. See
+Pack `0.7.3`, knowledge snapshot `2026-12-17`. Experimental. See
 [`CHANGELOG.md`](CHANGELOG.md) and [`COMPATIBILITY.md`](COMPATIBILITY.md)
 (every host integration is DEMO until a reproducible test is recorded).

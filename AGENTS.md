@@ -1,6 +1,6 @@
 # ATLAS — Start Here (agent bootstrap)
 
-> Pack version: **0.7.2** · Knowledge snapshot: **2026-12-17** · Status: experimental
+> Pack version: **0.7.3** · Knowledge snapshot: **2026-12-17** · Status: experimental
 > Single source of truth for the version: `agent-pack/version.json`.
 > ATLAS is Lucas Gabriel's reference home for every agent he points here —
 > Claude Code, Codex, Gemini, his own harness, weak or strong models.
@@ -11,7 +11,7 @@
 1. **Confirm you can actually read this.** If you cannot access the link/files
    you were given, say so and stop. Never invent ATLAS content from memory.
 2. **Check the version.** Read `agent-pack/version.json`. If it is not the
-   version your human named (or 0.7.2 when none was named), report the
+   version your human named (or 0.7.3 when none was named), report the
    mismatch before acting.
 3. **Inventory yourself** before touching the task: follow
    `agent-pack/protocols/agent-awareness.md` (capabilities, limits, budget,
@@ -42,6 +42,7 @@
 | Token economy, map first, budgets, search before reading | `agent-pack/protocols/token-economy.md` |
 | Compact agent-to-agent notation (optional, never with the owner) | `agent-pack/protocols/atlas-compact.md` |
 | Secrets, untrusted content, consent | `agent-pack/protocols/security-and-consent.md` |
+| End of project: ask owner about contributing a use report | `agent-pack/protocols/contribute-use-report.md` |
 | Proving "done" (evidence gate) | `agent-pack/protocols/verification-and-evals.md` |
 | Professional formation by category (13 files) | `agent-pack/professions/README.md` — load the one category the task needs |
 | Domain knowledge routing | `agent-pack/knowledge/index.md` |
