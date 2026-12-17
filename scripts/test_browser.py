@@ -490,6 +490,10 @@ def main() -> int:
     for name, ok, detail in results:
         mark = "ok  " if ok else "FAIL"
         line = f"  {mark} {name}"
+        if not ok and not detail:
+            # Never print a bare FAIL: CI truncates and reorders this output,
+            # and a nameless failure reads as the first ok-line above it.
+            detail = "(no detail recorded)"
         if detail and (not ok or os.environ.get("VERBOSE")):
             line += f"  ({detail})"
         print(line)
