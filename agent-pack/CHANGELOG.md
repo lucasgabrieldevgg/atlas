@@ -13,7 +13,10 @@ Deprecated rules are announced here one version before removal.
   (`javascript:`/`data:`/protocol-relative targets render as plain text),
   and the pt-BR README reader page is served as `lang="pt-BR"` with
   translated navigation. `check_site.py` now fails when a reader link
-  resolves in the repo but would not be published.
+  resolves in the repo but would not be published. The README logo also
+  keeps its declared 72px size on reader pages instead of filling the
+  column (declared numeric image sizes are preserved; logo images without
+  one are capped at 96px, screenshots stay full-width).
 - **Site provenance can no longer diverge**: catalog cards and the credits
   table are both generated from `agent-pack/catalog/skills.json` by
   `scripts/build_site.py`. The credits table previously said the `motion`

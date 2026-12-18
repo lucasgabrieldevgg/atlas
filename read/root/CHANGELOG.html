@@ -25,7 +25,9 @@ padding:1rem;overflow-x:auto}pre code{font-size:.8125rem}
 blockquote{border-left:3px solid var(--rule);margin-left:0;padding-left:1rem;color:var(--muted)}
 .table-wrap{overflow-x:auto}table{border-collapse:collapse;font-size:.875rem}
 th,td{border-bottom:1px solid var(--rule);padding:.5rem .75rem;text-align:left;vertical-align:top}
-img{max-width:100%}hr{border:0;border-top:1px solid var(--rule);margin:2rem 0}
+img{max-width:100%;height:auto}
+img[src*="logo"]:not([width]){width:96px}
+hr{border:0;border-top:1px solid var(--rule);margin:2rem 0}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}</style>
 </head>
 <body>
@@ -45,7 +47,10 @@ img{max-width:100%}hr{border:0;border-top:1px solid var(--rule);margin:2rem 0}
  (<code>javascript:</code>/<code>data:</code>/protocol-relative targets render as plain text),
  and the pt-BR README reader page is served as <code>lang=&quot;pt-BR&quot;</code> with
  translated navigation. <code>check_site.py</code> now fails when a reader link
- resolves in the repo but would not be published.
+ resolves in the repo but would not be published. The README logo also
+ keeps its declared 72px size on reader pages instead of filling the
+ column (declared numeric image sizes are preserved; logo images without
+ one are capped at 96px, screenshots stay full-width).
 </li><li><strong>Site provenance can no longer diverge</strong>: catalog cards and the credits
  table are both generated from <code>agent-pack/catalog/skills.json</code> by
  <code>scripts/build_site.py</code>. The credits table previously said the <code>motion</code>

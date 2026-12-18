@@ -316,7 +316,9 @@ padding:1rem;overflow-x:auto}pre code{font-size:.8125rem}
 blockquote{border-left:3px solid var(--rule);margin-left:0;padding-left:1rem;color:var(--muted)}
 .table-wrap{overflow-x:auto}table{border-collapse:collapse;font-size:.875rem}
 th,td{border-bottom:1px solid var(--rule);padding:.5rem .75rem;text-align:left;vertical-align:top}
-img{max-width:100%}hr{border:0;border-top:1px solid var(--rule);margin:2rem 0}
+img{max-width:100%;height:auto}
+img[src*="logo"]:not([width]){width:96px}
+hr{border:0;border-top:1px solid var(--rule);margin:2rem 0}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 """.strip()
 

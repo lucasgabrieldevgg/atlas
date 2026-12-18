@@ -127,13 +127,21 @@ def render_markdown(source: str, resolve) -> str:
 
         # A lone raw <img> (the README logo/social card) is rendered as an
         # image with a resolved src; every other raw tag stays escaped text.
-        img = re.fullmatch(r'(?:<p>)?<img src="([^"]+)" alt="([^"]*)"[^>]*>(?:</p>)?', stripped)
+        # A declared numeric size (the README logo's width="72") is kept, so
+        # a logo stays logo-sized instead of filling the reader column;
+        # percentage widths are dropped (CSS max-width already caps them).
+        img = re.fullmatch(r'(?:<p>)?<img src="([^"]+)" alt="([^"]*)"([^>]*)>(?:</p>)?', stripped)
         if img:
             flush_paragraph(); close_lists(); flush_table()
             if safe_url(img.group(1)):
-                out.append('<p><img src="%s" alt="%s"></p>'
+                size = ""
+                for attr in ("width", "height"):
+                    declared = re.search(r'\b%s="(\d{1,4})"' % attr, img.group(3))
+                    if declared and int(declared.group(1)) <= 1024:
+                        size += ' %s="%s"' % (attr, declared.group(1))
+                out.append('<p><img src="%s" alt="%s"%s></p>'
                            % (html.escape(resolve(img.group(1)), quote=True),
-                              html.escape(img.group(2), quote=True)))
+                              html.escape(img.group(2), quote=True), size))
             else:
                 out.append("<p>%s</p>" % html.escape(img.group(2)))
             continue

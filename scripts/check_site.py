@@ -531,7 +531,8 @@ try:
         "[a](javascript:alert(1)) [b](data:text/html;base64,PHNjcmlwdD4=) "
         "[c](//evil.example/x) [d](vbscript:msgbox) "
         "[e](https://example.com) [f](other.md) [g](#anchor) "
-        "![h](data:image/svg+xml;base64,PHN2Zz4=)",
+        "![h](data:image/svg+xml;base64,PHN2Zz4=)\n\n"
+        '<p><img src="assets/logo.svg" alt="logo" width="72" height="72"></p>',
         lambda href: href)
     if "<script>" in probe or 'href="javascript:' in probe or \
             'href="data:' in probe or 'href="//' in probe or \
@@ -540,6 +541,8 @@ try:
     elif 'href="https://example.com"' not in probe or \
             'href="other.md"' not in probe or 'href="#anchor"' not in probe:
         fail("reader: renderer blocked a safe link")
+    elif 'src="assets/logo.svg" alt="logo" width="72" height="72"' not in probe:
+        fail("reader: renderer dropped a declared logo size")
     else:
         ok("reader: renderer allowlist blocks javascript:/data:// schemes, keeps safe links")
 except Exception as exc:  # noqa: BLE001 - report, do not crash the suite
