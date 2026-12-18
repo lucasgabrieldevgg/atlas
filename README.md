@@ -84,9 +84,8 @@ reproducible test is recorded — see
 
 ![The skill catalog section](docs/screenshots/catalog-1280.png)
 
-These are real captures of the site, rendered in headless Chromium — not mockups.
-They were captured at pack 0.7.4, so the catalog cards and counts in the images
-predate the later catalog sweeps (0.7.7 adds the external skills).
+These are real captures of the current site (pack 0.7.7), rendered in headless
+Chromium — not mockups.
 
 ## Verifying
 
