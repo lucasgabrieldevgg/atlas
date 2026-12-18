@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<title>DevOps &amp; Deploy — ATLAS reader</title>
+<meta name="description" content="Human-readable rendering of agent-pack/professions/devops-deploy.md from the ATLAS pack v0.7.8. The raw Markdown stays the normative source for agents.">
+<link rel="canonical" href="https://atlas-lg.vercel.app/read/agent-pack/professions/devops-deploy.html">
+<style>:root{color-scheme:light dark;--bg:#f6f3ec;--surface:#fffdf8;--ink:#16140f;
+--muted:#4b463b;--accent:#7d4c0d;--rule:#cfc5b0}
+@media (prefers-color-scheme:dark){:root{--bg:#12100d;--surface:#1a1713;
+--ink:#f4efe4;--muted:#c5bcab;--accent:#d9a441;--rule:#453d31}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);
+font:1rem/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:46rem;margin:0 auto;padding:1.5rem 1.25rem 4rem}
+.reader-nav{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;
+border-bottom:1px solid var(--rule);padding-bottom:1rem;margin-bottom:2rem;
+font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.75rem}
+a{color:var(--accent)}h1,h2,h3{font-family:Georgia,Palatino,serif;font-weight:400;
+line-height:1.2}h1{font-size:2.25rem}h2{margin-top:2.25rem}h3{margin-top:1.75rem}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.875em}
+pre{background:var(--surface);border:1px solid var(--rule);border-radius:.625rem;
+padding:1rem;overflow-x:auto}pre code{font-size:.8125rem}
+blockquote{border-left:3px solid var(--rule);margin-left:0;padding-left:1rem;color:var(--muted)}
+.table-wrap{overflow-x:auto}table{border-collapse:collapse;font-size:.875rem}
+th,td{border-bottom:1px solid var(--rule);padding:.5rem .75rem;text-align:left;vertical-align:top}
+img{max-width:100%;height:auto}
+img[src*="logo"]:not([width]){width:96px}
+hr{border:0;border-top:1px solid var(--rule);margin:2rem 0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="reader-nav" aria-label="Reader">
+  <a href="../../../index.html">&larr; Back to ATLAS</a>
+  <span>pack v0.7.8 · <a href="../../../agent-pack/professions/devops-deploy.md">raw Markdown</a></span>
+</nav>
+<main>
+<h1 id="devops-deploy">DevOps &amp; Deploy</h1>
+<blockquote><p><strong>Resumo pt-BR:</strong> Publicar não é apertar um botão: é entregar um artefato</p></blockquote>
+<blockquote><p>imutável, testado em preview, com rollback conhecido antes do deploy,</p></blockquote>
+<blockquote><p>segredos fora do código e prova na URL viva. Este guia cobre CI/CD,</p></blockquote>
+<blockquote><p>hospedagem, domínios, ambientes, observabilidade e custo — com foco em</p></blockquote>
+<blockquote><p>projetos pequenos (Vercel/GitHub) sem fingir que são infraestrutura de</p></blockquote>
+<blockquote><p>empresa grande. Regra de ouro: se você não sabe voltar, ainda não sabe ir.</p></blockquote>
+<h2 id="when-to-load">When to load</h2>
+<ul><li>Publishing or republishing a site/app (first deploy, new version, hotfix).
+</li><li>Choosing hosting, a domain, DNS records, or a CI/CD pipeline.
+</li><li>A deploy failed, production looks wrong, or a rollback is being considered.
+</li><li>Environment variables, secrets, preview vs production confusion.
+</li><li>Cost questions: free-tier limits, bandwidth, build minutes, function time.
+</li><li>Adding health checks, logs, uptime monitoring, or error tracking.
+</li></ul>
+<h2 id="when-not-to-load">When NOT to load</h2>
+<ul><li>Pure feature/UI work with no release, hosting, or environment change.
+</li><li>Deep cloud architecture (Kubernetes, multi-region, IaC at scale): this file
+ is a professional baseline for small/medium projects, not a platform manual.
+</li><li>Buying a domain or paying for a plan without explicit human approval —
+ load this file to prepare the decision, never to spend silently.
+</li></ul>
+<h2 id="principles">Principles</h2>
+<ol><li><strong>Immutable artifacts.</strong> A deployment is a frozen snapshot with its own
+ URL/id. Production is a pointer to one snapshot; rollback moves the
+ pointer, it does not rebuild. Prefer hosts that work this way.
+</li><li><strong>Rollback before release.</strong> Before shipping, name: the last known-good
+ deployment, the exact rollback action, and who may trigger it. If any of
+ the three is unknown, the release is not ready.
+</li><li><strong>Preview is the rehearsal, production is the show.</strong> Every change gets a
+ preview URL built the same way as production. Review the preview, not a
+ screenshot of localhost.
+</li><li><strong>Promote what you tested.</strong> Where the platform allows, promote the tested
+ artifact instead of rebuilding from source; a rebuild is a new, untested
+ artifact (different dependency resolution, timestamps, env values).
+</li><li><strong>Environments are data boundaries, not just names.</strong> Preview must not
+ silently share production database, payment keys, email sender, or
+ webhooks. Separate variables per environment; audit &quot;all environments&quot;
+ values one by one.
+</li><li><strong>Secrets never live in code, chat, or logs.</strong> Environment variables /
+ secret stores only; <code>.env</code> files out of git; rotate anything that was
+ ever pasted publicly — deleting it from current code does not erase
+ history.
+</li><li><strong>One deploy at a time per target.</strong> Serialize production deploys with a
+ concurrency group so an older run cannot finish last and overwrite a
+ newer release. Cancel-in-progress is for build/test jobs, not deploys.
+</li><li><strong>Gates proportional to risk.</strong> A static portfolio needs a green build and
+ a live-URL check. Payments, auth, or user data need required reviewers,
+ branch restrictions, and a staged/canary step.
+</li><li><strong>Observe or it did not happen.</strong> Logs, an error signal, and an uptime
+ check on the real domain are part of the deploy, not a later phase.
+</li><li><strong>Cost is a design constraint.</strong> Know the plan&#x27;s limits (bandwidth, build
+ minutes, function duration, seats) before traffic or a runaway loop
+ discovers them for you. Set spend alerts where available.
+</li><li><strong>DNS is slow, plan it.</strong> Record changes propagate over minutes to hours
+ depending on TTL. Lower TTL (e.g. to 300s) a day before a planned
+ migration; verify with a resolver query, not by refreshing the browser.
+</li><li><strong>Evidence before claims (ATLAS law).</strong> &quot;Deployed&quot; means the live URL was
+ fetched and the new version marker/content was seen — not &quot;push
+ succeeded&quot; or &quot;deploy started&quot;.
+</li></ol>
+<h2 id="standards-patterns">Standards &amp; patterns</h2>
+<h3 id="environments-minimum-viable-set">Environments (minimum viable set)</h3>
+<div class="table-wrap"><table><thead><tr>
+<th scope="col">Environment</th>
+<th scope="col">Purpose</th>
+<th scope="col">Data</th>
+<th scope="col">Who can trigger</th>
+</tr></thead><tbody>
+<tr><td>Local</td><td>development</td><td>fictional/seed</td><td>developer</td></tr>
+<tr><td>Preview</td><td>per-branch/PR rehearsal, shareable URL</td><td>test/sandbox only</td><td>any push to non-production branch</td></tr>
+<tr><td>Production</td><td>real users, real domain</td><td>real</td><td>merge to production branch, promotion, or approved manual run</td></tr>
+</tbody></table></div>
+<p>Add <code>staging</code> only when preview cannot represent production (long-lived integration, third-party sandbox callbacks, migration rehearsal). Each extra environment is config that can drift; justify it.</p>
+<h3 id="ci-pipeline-shape">CI pipeline shape</h3>
+<pre><code class="language-text">push/PR ─▶ install (locked deps) ─▶ lint/typecheck ─▶ tests ─▶ build
+        ─▶ preview deploy ─▶ smoke check on preview URL ─▶ human review
+merge to main ─▶ production deploy (serialized) ─▶ smoke check on domain
+        ─▶ watch logs/errors ─▶ announce or roll back</code></pre>
+<ul><li>Pin/lock dependencies (<code>package-lock.json</code>, <code>pnpm-lock.yaml</code>, etc.) and
+ install from the lockfile in CI (<code>npm ci</code>, <code>pnpm install --frozen-lockfile</code>).
+</li><li>Cache dependencies keyed by the lockfile hash; never cache build output
+ across different env values.
+</li><li>Fail fast: cheapest checks first (lint/typecheck), expensive suites after.
+</li><li>Keep CI under ~10 minutes for small projects; a slow pipeline trains
+ people to bypass it. Split or parallelize before adding ceremony.
+</li><li>Pin third-party actions/images by version (tag at minimum, digest for
+ high-risk). A floating <code>@main</code> action is unreviewed code with your secrets.
+</li></ul>
+<h3 id="github-actions-deployment-controls">GitHub Actions deployment controls</h3>
+<ul><li><strong>Environments</strong> (<code>environment: production</code>) carry protection rules,
+ environment secrets, and deployment history. A job referencing an
+ environment waits until its rules pass and only then can read its secrets.
+</li><li><strong>Protection rules:</strong> required reviewers, wait timer, allowed
+ branches/tags, custom rules via GitHub Apps. Availability depends on repo
+ visibility and plan — verify on the actual account before promising them.
+</li><li><strong>Concurrency:</strong> `concurrency: { group: deploy-production,
+ cancel-in-progress: false }` serializes deploys to the same target.
+</li><li><strong>OIDC over long-lived cloud keys:</strong> where the cloud supports it, exchange
+ a short-lived GitHub OIDC token instead of storing a permanent access key.
+</li><li><strong>Least privilege:</strong> default <code>permissions: contents: read</code> at workflow
+ level; grant write scopes per job, only where needed.
+</li></ul>
+<h3 id="vercel-style-hosting-pattern">Vercel-style hosting pattern</h3>
+<ul><li>Push to a non-production branch or open a PR → preview deployment with a
+ unique URL; merge to the production branch (usually <code>main</code>) → production.
+</li><li>The first deployment of a new project is production even from another
+ branch/CLI without <code>--prod</code> — expect this instead of being surprised.
+</li><li>Environment variables are scoped (Development/Preview/Production) and are
+ captured at build/deploy time: changing a variable does nothing until the
+ next deployment. Redeploy after changing one, then verify.
+</li><li>Instant Rollback repoints production domains to a previous production
+ deployment without rebuilding. After a rollback, automatic assignment of
+ new pushes to production may pause until you promote/undo — check the
+ dashboard state before assuming the next push will ship.
+</li><li>Preview URLs are not secret by obscurity: enable deployment protection if
+ previews contain anything non-public, and remember previews share whatever
+ backend their variables point at.
+</li><li>Plan limits (function duration, bandwidth, build time, rollback depth)
+ differ by plan and change over time: read the live pricing/limits page at
+ decision time; never quote limits from memory.
+</li></ul>
+<h3 id="domains-dns">Domains &amp; DNS</h3>
+<ul><li>Apex (<code>example.com</code>) and <code>www</code> are separate records; decide the canonical
+ host and redirect the other with a permanent (308/301) redirect.
+</li><li>Typical records: <code>A</code>/<code>AAAA</code> or provider alias for apex, <code>CNAME</code> for
+ subdomains, <code>TXT</code> for ownership verification and email auth (SPF/DKIM/DMARC).
+</li><li>HTTPS is mandatory; let the host provision/renew certificates (ACME) and
+ verify the certificate covers apex + www + any custom subdomain in use.
+</li><li>After changing DNS, verify from outside: <code>dig +short example.com</code>,
+ <code>curl -I https://example.com</code>, and a fetch of the real page content.
+</li><li>Domain registration is an asset: registrar account protected with MFA,
+ auto-renew on, expiry date recorded where the owner will see it.
+</li></ul>
+<h3 id="database-migration-safety">Database &amp; migration safety</h3>
+<ul><li>Migrations must be backward-compatible with the previous release
+ (expand → migrate → contract): add nullable columns/new tables first,
+ remove old ones in a later release. This is what makes instant rollback
+ safe; a destructive migration makes rollback a data-loss event.
+</li><li>Never edit a migration that already ran; write a new forward migration.
+</li><li>Preview/staging must never run production migrations. Gate migration steps
+ to the production environment explicitly.
+</li><li>Backups are only real if a restore was tested. Record: backup schedule,
+ retention, and the date of the last restore test.
+</li></ul>
+<h3 id="observability-minimum">Observability minimum</h3>
+<div class="table-wrap"><table><thead><tr>
+<th scope="col">Signal</th>
+<th scope="col">Minimum</th>
+<th scope="col">Why</th>
+</tr></thead><tbody>
+<tr><td>Build/deploy logs</td><td>retained, linked from the release note</td><td>first place to look when a deploy breaks</td></tr>
+<tr><td>Runtime logs</td><td>searchable, no secrets/PII</td><td>diagnose 5xx and slow functions</td></tr>
+<tr><td>Error tracking</td><td>one tool, alert on new errors</td><td>users should not be your monitoring</td></tr>
+<tr><td>Uptime check</td><td>external ping of the real domain, 1–5 min interval</td><td>catches DNS/cert/host failures CI cannot</td></tr>
+<tr><td>Version marker</td><td>commit SHA or version visible (footer, <code>/health</code>, header)</td><td>proves which artifact is live</td></tr>
+<tr><td>Health endpoint</td><td>cheap, no auth, checks critical deps shallowly</td><td>smoke tests and uptime tools need a target</td></tr>
+</tbody></table></div>
+<p>Alert on symptoms users feel (error rate, latency, downtime), not on every internal metric. Every alert needs an owner and a first action; an alert nobody acts on gets muted and then missed.</p>
+<h3 id="cost-control">Cost control</h3>
+<ul><li>List the metered resources before launch: bandwidth, build minutes,
+ function invocations/duration, image optimization, log retention, seats.
+</li><li>Set budget/spend alerts at 50%/80%/100% of the acceptable monthly amount.
+</li><li>Static-first architecture is the cheapest scaling strategy: prerender what
+ does not need a server; cache versioned assets aggressively.
+</li><li>Beware cost traps: unoptimized images, polling loops, preview deployments
+ triggering paid third-party calls, log verbosity in production.
+</li><li>Free tiers are for validation, not a business plan: know the exact limit
+ that will force an upgrade and what the next tier costs (checked live).
+</li></ul>
+<h3 id="release-note-one-per-production-deploy">Release note (one per production deploy)</h3>
+<pre><code class="language-text">Version/commit: &lt;sha&gt;  Deployed: &lt;date/time + timezone&gt;  By: &lt;who/agent&gt;
+What changed: &lt;1-3 lines&gt;  Preview tested: &lt;url&gt;
+Rollback target: &lt;previous deployment id/url&gt;  Rollback action: &lt;exact step&gt;
+Migrations: none | &lt;name, backward-compatible? yes/no&gt;
+Verified live: &lt;url fetched, marker seen, smoke result&gt;
+Watch: &lt;dashboard/log link&gt; for &lt;duration&gt;</code></pre>
+<h2 id="anti-patterns">Anti-patterns</h2>
+<ul><li><strong>Deploy without rollback.</strong> &quot;We will fix forward&quot; is not a plan when the
+ fix is unknown and users are down. Name the rollback target first.
+</li><li><strong>Editing production directly</strong> (FTP, dashboard file edits, hot-patching a
+ server): the next deploy silently overwrites it and nobody knows what is
+ live. All changes go through git → CI → deploy.
+</li><li><strong>Preview pointing at production data.</strong> One test form submission or seed
+ script can corrupt real records or send real email/charges.
+</li><li>**Secrets in the repo, in <code>NEXT_PUBLIC_*</code>/client-exposed variables, or in
+ screenshots/logs.** Client-exposed means public; treat it that way.
+</li><li><strong>Rebuilding instead of promoting</strong>, then discovering the production build
+ resolved different dependencies than the tested preview.
+</li><li><strong>Two production deploys racing</strong> (no concurrency control): the older,
+ slower run finishes last and production silently goes backwards.
+</li><li><strong>&quot;Deploy started&quot; reported as &quot;deployed&quot;.</strong> No live-URL fetch, no version
+ marker, no claim.
+</li><li><strong>Destructive migration in the same release as the code that needs it</strong>,
+ making rollback impossible exactly when it is needed.
+</li><li><strong>DNS changes on launch day with a 24h TTL</strong> and no verification plan.
+</li><li><strong>Monitoring that only exists in the host dashboard</strong> nobody opens; no
+ alert reaches a human.
+</li><li><strong>Free-tier surprise:</strong> launch shared widely, bandwidth/function limits hit,
+ site down or bill unexpected. Know limits before announcing.
+</li><li><strong>Deleting the old deployment/project immediately after migrating</strong> —
+ keep the previous known-good artifact until the new one survives real use.
+</li></ul>
+<h2 id="workflow">Workflow</h2>
+<ol><li><strong>Inventory.</strong> Repo, host, production branch, domain, environments,
+ variables (names only, never values in chat), last known-good deployment.
+ Unknown = absent; verify, do not assume.
+</li><li><strong>State the release.</strong> What changes, risk level, migration yes/no,
+ rollback target and action, who approves. Get explicit approval for
+ publishing, spending, DNS, or deleting anything.
+</li><li><strong>Branch and push.</strong> Change on a branch; CI runs lint/typecheck/tests/build
+ from the lockfile. Fix red CI on the branch, never by weakening checks.
+</li><li><strong>Preview.</strong> Open the preview URL; run the smoke path (home, key flow,
+ form, auth if any) on a real phone viewport; check console errors.
+</li><li><strong>Review.</strong> Human reviews preview + diff. Confirm preview variables point
+ at test data, not production.
+</li><li><strong>Merge/promote.</strong> Merge to the production branch or promote the tested
+ artifact. Production deploys are serialized; wait for completion.
+</li><li><strong>Verify live.</strong> Fetch the production domain; confirm status 200, new
+ version marker/content, HTTPS valid, canonical redirect correct.
+</li><li><strong>Watch.</strong> Check logs/error tracker/uptime for an agreed window
+ (15–60 min for risky changes). Any regression → rollback first, debug
+ after, on preview.
+</li><li><strong>Record.</strong> Write the release note (template above); update runbook if
+ anything surprised you.
+</li><li><strong>Clean up deliberately.</strong> Old previews/branches may be pruned; keep the
+ previous production deployment available for rollback.
+</li></ol>
+<h3 id="incident-rollback-workflow">Incident / rollback workflow</h3>
+<ol><li>Confirm the symptom on the real domain (fetch it; check uptime/error tool).
+</li><li>Roll back to the named known-good deployment. Verify the domain serves it.
+</li><li>Announce: what happened, current state, next step. No speculation as fact.
+</li><li>Reproduce on preview, fix, re-run the full workflow. Never debug by
+ pushing hopeful commits straight to production.
+</li><li>Post-incident note: cause, detection time, rollback time, prevention.
+</li></ol>
+<h2 id="verification-checklist">Verification checklist</h2>
+<p>Claim → evidence. No evidence produced in this session = &quot;unverified&quot;.</p>
+<div class="table-wrap"><table><thead><tr>
+<th scope="col">Claim</th>
+<th scope="col">Evidence required</th>
+<th scope="col">Does NOT count</th>
+</tr></thead><tbody>
+<tr><td>&quot;CI passes&quot;</td><td>workflow run id/URL, green jobs read</td><td>local test run only</td></tr>
+<tr><td>&quot;Preview works&quot;</td><td>preview URL fetched, key flow exercised, console checked</td><td>build succeeded</td></tr>
+<tr><td>&quot;Deployed to production&quot;</td><td>production domain fetched, new marker/content seen</td><td>push succeeded, deploy started</td></tr>
+<tr><td>&quot;Rollback works&quot;</td><td>rollback target id + action named; ideally rehearsed on preview/staging</td><td>&quot;the host has a rollback button&quot;</td></tr>
+<tr><td>&quot;Env vars are correct&quot;</td><td>variable names + scopes listed; app behavior confirms values</td><td>values pasted in chat (never)</td></tr>
+<tr><td>&quot;Domain/DNS is correct&quot;</td><td><code>dig</code> output + <code>curl -I</code> + page fetch from outside</td><td>dashboard shows green</td></tr>
+<tr><td>&quot;HTTPS is fine&quot;</td><td>certificate valid for apex+www, no mixed content</td><td>padlock on one subdomain</td></tr>
+<tr><td>&quot;It is monitored&quot;</td><td>uptime check + error alert test received by a human</td><td>tool installed, never tested</td></tr>
+<tr><td>&quot;Cost is under control&quot;</td><td>current usage vs plan limits read live, alerts set</td><td>&quot;we are on the free plan&quot;</td></tr>
+<tr><td>&quot;Migration is safe&quot;</td><td>backward-compatibility stated, backup + restore test dated</td><td>migration ran without error once</td></tr>
+</tbody></table></div>
+<h2 id="sources-credits">Sources &amp; credits</h2>
+<p>Original synthesis in the author&#x27;s words; no source text copied. Verify platform limits/pricing live before acting — they change.</p>
+<div class="table-wrap"><table><thead><tr>
+<th scope="col">Source</th>
+<th scope="col">URL</th>
+<th scope="col">License</th>
+<th scope="col">What was adapted</th>
+</tr></thead><tbody>
+<tr><td>GitHub Docs — Deploying with GitHub Actions</td><td>https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/control-deployments</td><td>unknown (docs; no license verified)</td><td>environments, protection rules, concurrency groups</td></tr>
+<tr><td>Vercel Docs — Environments (via search extract)</td><td>https://vercel.com/academy/vercel-foundations/vercel-account-setup</td><td>unknown (docs; no license verified)</td><td>preview vs production model, env scoping; verify exact docs page live</td></tr>
+<tr><td>ATLAS protocols — agent-awareness, verification-and-evals</td><td><code>protocols/agent-awareness.md</code>, <code>protocols/verification-and-evals.md</code> (in pack)</td><td>CC BY 4.0 (ATLAS original)</td><td>inventory, stop/escalate, claim→evidence gate</td></tr>
+<tr><td>ATLAS knowledge — web-studio 08 testing &amp; release (routing)</td><td><code>knowledge/web-studio/</code> (in pack)</td><td>CC BY 4.0 (ATLAS original)</td><td>release QA framing</td></tr>
+<tr><td>ATLAS catalog</td><td><code>catalog/skills.json</code> (in pack)</td><td>CC BY 4.0 (ATLAS original)</td><td>check catalog before acting; provenance discipline</td></tr>
+</tbody></table></div>
+<p>Honest limits: Vercel/GitHub specifics were confirmed via official-docs search extracts on 2026-12-12, not by operating a live account in this session; plan limits, pricing, and feature availability must be re-checked on the live docs/account. Rollback depth and protection-rule availability vary by plan.</p>
+</main>
+</div>
+</body>
+</html>

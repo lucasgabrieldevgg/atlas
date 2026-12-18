@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<title>Data — ATLAS reader</title>
+<meta name="description" content="Human-readable rendering of agent-pack/professions/data.md from the ATLAS pack v0.7.8. The raw Markdown stays the normative source for agents.">
+<link rel="canonical" href="https://atlas-lg.vercel.app/read/agent-pack/professions/data.html">
+<style>:root{color-scheme:light dark;--bg:#f6f3ec;--surface:#fffdf8;--ink:#16140f;
+--muted:#4b463b;--accent:#7d4c0d;--rule:#cfc5b0}
+@media (prefers-color-scheme:dark){:root{--bg:#12100d;--surface:#1a1713;
+--ink:#f4efe4;--muted:#c5bcab;--accent:#d9a441;--rule:#453d31}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);
+font:1rem/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:46rem;margin:0 auto;padding:1.5rem 1.25rem 4rem}
+.reader-nav{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;
+border-bottom:1px solid var(--rule);padding-bottom:1rem;margin-bottom:2rem;
+font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.75rem}
+a{color:var(--accent)}h1,h2,h3{font-family:Georgia,Palatino,serif;font-weight:400;
+line-height:1.2}h1{font-size:2.25rem}h2{margin-top:2.25rem}h3{margin-top:1.75rem}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.875em}
+pre{background:var(--surface);border:1px solid var(--rule);border-radius:.625rem;
+padding:1rem;overflow-x:auto}pre code{font-size:.8125rem}
+blockquote{border-left:3px solid var(--rule);margin-left:0;padding-left:1rem;color:var(--muted)}
+.table-wrap{overflow-x:auto}table{border-collapse:collapse;font-size:.875rem}
+th,td{border-bottom:1px solid var(--rule);padding:.5rem .75rem;text-align:left;vertical-align:top}
+img{max-width:100%;height:auto}
+img[src*="logo"]:not([width]){width:96px}
+hr{border:0;border-top:1px solid var(--rule);margin:2rem 0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="reader-nav" aria-label="Reader">
+  <a href="../../../index.html">&larr; Back to ATLAS</a>
+  <span>pack v0.7.8 · <a href="../../../agent-pack/professions/data.md">raw Markdown</a></span>
+</nav>
+<main>
+<h1 id="data">Data</h1>
+<blockquote><p><strong>Resumo pt-BR:</strong> Guia profissional para trabalhar com dados sem perder,</p></blockquote>
+<blockquote><p>vazar ou distorcer informação: modelagem com tipos e constraints, SQL</p></blockquote>
+<blockquote><p>parametrizado, planilhas auditáveis, análise reproduzível, gráficos honestos,</p></blockquote>
+<blockquote><p>pipelines idempotentes, qualidade de dados e privacidade/LGPD básica.</p></blockquote>
+<blockquote><p>Regra central: o dado bruto é sagrado, toda transformação é registrada e</p></blockquote>
+<blockquote><p>todo número publicado precisa de evidência (fonte, período, definição).</p></blockquote>
+<h2 id="when-to-load">When to load</h2>
+<p>Load this file when the task involves any of:</p>
+<ul><li>Designing or changing a schema, table, collection, or spreadsheet layout.
+</li><li>Writing, reviewing, or optimizing SQL or queries in any database.
+</li><li>Importing, cleaning, joining, deduplicating, or migrating data.
+</li><li>Building a report, dashboard, chart, or statistical summary.
+</li><li>Building or debugging a pipeline (ETL/ELT, sync, export/import, backup).
+</li><li>Handling personal data (names, emails, documents, location, health, minors).
+</li><li>Deciding retention, deletion, anonymization, or who may access a dataset.
+</li></ul>
+<h2 id="when-not-to-load">When NOT to load</h2>
+<ul><li>Pure UI/layout work with no data shape, query, or metric involved.
+</li><li>Copywriting or translation with no numbers or records.
+</li><li>Infrastructure work where data is neither read, moved, nor stored.
+</li><li>Legal advice about LGPD/GDPR: this file gives engineering hygiene, not a
+ legal opinion; escalate to a qualified professional for compliance claims.
+</li></ul>
+<h2 id="principles">Principles</h2>
+<ol><li><strong>Raw data is sacred.</strong> Keep an untouched copy of what arrived (file,
+ dump, API payload) before cleaning. Transformations produce new artifacts;
+ they never overwrite the only copy of the source.
+</li><li><strong>Personal data is a responsibility, not an asset.</strong> Collect the minimum,
+ for a stated purpose, keep it only as long as needed, and be able to
+ delete or export it on request. This mirrors the LGPD principles of
+ purpose (<em>finalidade</em>), adequacy, necessity, transparency, security, and
+ accountability.
+</li><li><strong>Let the database enforce the truth.</strong> Types, <code>NOT NULL</code>, <code>UNIQUE</code>,
+ <code>CHECK</code>, and foreign keys reject bad data at write time, when fixing is
+ cheap. Application validation is a complement, never a substitute.
+</li><li><strong>One fact, one place.</strong> Normalize operational data so each fact is stored
+ once and referenced by key; denormalize only deliberately, for reads, with
+ a documented refresh path.
+</li><li><strong>Every number has a definition.</strong> A metric without numerator, denominator,
+ period, timezone, and source is an opinion. Write the definition next to
+ the number.
+</li><li><strong>Reproducibility beats cleverness.</strong> A script/notebook/query that a second
+ person can re-run and get the same result beats a manual spreadsheet edit
+ nobody can audit.
+</li><li><strong>Least privilege for data too.</strong> Read-only accounts for analysis, scoped
+ credentials per service, no production dump on a laptop without need and
+ protection.
+</li><li><strong>Backups are restores you have tested.</strong> An untested backup is a hope.
+ Schedule restores into a scratch environment and record the result.
+</li><li><strong>Honest visualization.</strong> A chart is an argument; truncated axes, cherry-
+ picked ranges, and dual axes that fake correlation are deception, even
+ when unintentional.
+</li><li><strong>Idempotency by default.</strong> Re-running an import or pipeline must not
+ duplicate rows or double-count. Design for the retry, because it will
+ happen.
+</li></ol>
+<h2 id="standards-patterns">Standards &amp; patterns</h2>
+<h3 id="modeling">Modeling</h3>
+<ul><li>Name tables/columns in one language, <code>snake_case</code>, plural tables or
+ singular — pick one convention per project and write it down.
+</li><li>Every table gets a primary key. Prefer surrogate keys (<code>bigint</code> identity
+ or UUID) for entities; keep natural keys (email, document) as <code>UNIQUE</code>
+ constraints, not as the only identity, because natural keys change.
+</li><li>Model relationships explicitly: foreign keys with deliberate
+ <code>ON DELETE</code> behavior (<code>RESTRICT</code> by default; <code>CASCADE</code> only when the child
+ is meaningless without the parent; <code>SET NULL</code> only when null is a real
+ state).
+</li><li>Timestamps: store instants in UTC (<code>timestamptz</code> in PostgreSQL), display in
+ the user&#x27;s timezone. Store dates that are truly dates (birthdate, due date)
+ as <code>date</code>, not midnight timestamps.
+</li><li>Money: integer minor units (cents) or <code>numeric(precision, scale)</code>; never
+ binary float. Currency is a separate column, never implied.
+</li><li>Status/enums: <code>CHECK (status IN (...))</code> or a lookup table when the set
+ grows or needs metadata. Avoid magic integers without a legend.
+</li><li>Soft delete (<code>deleted_at</code>) only when recovery/audit is a real requirement;
+ it complicates every query and uniqueness rule. Otherwise delete, with
+ backups and audit logs covering mistakes.
+</li><li>JSON/JSONB for genuinely schemaless payloads (webhook bodies, settings),
+ with the fields you query promoted to real columns or indexed expressions.
+ A whole domain model inside one JSON column is a schema you refused to
+ design.
+</li><li>Migrations are versioned, ordered, and reviewed like code. Prefer
+ expand → migrate → contract for changes that must not break running code
+ (add column, backfill, switch reads, drop old).
+</li></ul>
+<h3 id="types-and-constraints-concrete">Types and constraints (concrete)</h3>
+<ul><li>Choose the most specific type that models the value: <code>boolean</code> not
+ <code>&#x27;yes&#x27;/&#x27;no&#x27;</code> text, <code>date</code>/<code>timestamptz</code> not formatted strings, <code>numeric</code>
+ for money, <code>text</code> with a <code>CHECK</code> for bounded formats when needed.
+</li><li><code>NOT NULL</code> is the default; a nullable column needs a reason (&quot;unknown yet&quot;
+ is a state — say so in a comment).
+</li><li><code>UNIQUE</code> on every natural identifier the business treats as unique
+ (email per tenant, slug, external ID per provider).
+</li><li><code>CHECK</code> for invariants the row itself can prove: <code>price &gt;= 0</code>,
+ <code>ends_at &gt; starts_at</code>, <code>quantity &gt; 0</code>. Cross-row invariants need unique
+ indexes, exclusion constraints, triggers, or transactions — say which.
+</li><li>Indexes follow queries: index foreign keys and the columns in <code>WHERE</code> /
+ <code>JOIN</code> / <code>ORDER BY</code> of real, measured queries. Do not index everything;
+ each index taxes writes.
+</li><li>SQLite specifics: foreign keys are parsed but <strong>not enforced</strong> unless
+ <code>PRAGMA foreign_keys = ON</code> runs on every connection; WAL mode improves
+ concurrent reads; back up with the backup API / <code>.backup</code>, never by copying
+ a live database file.
+</li><li>PostgreSQL specifics: constraints and types are enforced by the server;
+ use <code>pg_dump</code>/<code>pg_restore</code> (or managed equivalents) and test restores;
+ check the current documentation version, not an old release&#x27;s pages.
+</li></ul>
+<h3 id="sql-and-queries">SQL and queries</h3>
+<ul><li><strong>Always parameterize.</strong> Values go through bind parameters / prepared
+ statements, never string concatenation or f-string interpolation — in SQL,
+ and equally in shell, LDAP, and template queries. Identifiers (table/column
+ names) cannot be bound; allow-list them from a fixed set.
+</li><li><code>SELECT</code> explicit columns in application code; <code>SELECT *</code> is for
+ exploration, and it breaks silently when schemas change.
+</li><li><code>UPDATE</code>/<code>DELETE</code> discipline: write the <code>WHERE</code> first, run the matching
+ <code>SELECT</code> with the same predicate, check the row count, then mutate —
+ inside a transaction when the change is not trivially reversible.
+</li><li>Aggregates: state the grain (&quot;one row per order&quot; vs &quot;per order item&quot;)
+ before <code>GROUP BY</code>; joins multiply rows, so count distinct keys when the
+ question is about entities, and verify totals against a known control sum.
+</li><li><code>NULL</code> is not zero and not empty string: <code>COUNT(col)</code> skips nulls,
+ comparisons with <code>NULL</code> are unknown, <code>NOT IN</code> with a null in the list
+ returns no rows. Handle nulls explicitly (<code>COALESCE</code>, <code>IS NULL</code>) and say
+ what missing means in the report.
+</li><li>Pagination: keyset/cursor pagination for large or changing sets; <code>OFFSET</code>
+ drifts and slows down. Always paginate with a deterministic <code>ORDER BY</code>
+ including a unique tiebreaker.
+</li><li>Performance claims need <code>EXPLAIN (ANALYZE)</code> output on representative data,
+ not intuition. Fix the query/index before reaching for a cache.
+</li></ul>
+<h3 id="spreadsheets">Spreadsheets</h3>
+<ul><li>One header row, one record per row, one variable per column (tidy shape);
+ no merged cells, no blank separator rows, no totals mixed into the data
+ block. Presentation sheets link to data sheets, never the reverse.
+</li><li>Raw import tab stays untouched; cleaning happens in formulas/queries on
+ other tabs so the path from source to result is auditable.
+</li><li>Dates and numbers stored as typed values, not text; IDs that look numeric
+ (leading zeros) stored as text on purpose and labeled.
+</li><li>Formulas over hard-coded results; a pasted value where a formula belongs
+ must carry a comment saying why and when.
+</li><li>Data validation lists for categorical columns; protect formula ranges when
+ other people edit the file; keep a change note (who, when, what) for
+ shared operational sheets.
+</li><li>A spreadsheet holding personal data follows the same rules as a database:
+ minimum fields, restricted sharing, no public link, defined deletion.
+</li></ul>
+<h3 id="analysis">Analysis</h3>
+<ul><li>Start from the question and the decision it informs; write both down before
+ querying. Exploratory analysis is labeled exploratory.
+</li><li>Profile first: row counts, date range, missingness per column, duplicate
+ keys, value distributions, outliers. Surprises here invalidate everything
+ downstream.
+</li><li>Define cohorts, windows, and exclusions explicitly; report the denominator
+ and the sample size next to every rate or average.
+</li><li>Averages hide distributions: show median/spread or the distribution when
+ the mean could mislead; segment before concluding (Simpson&#x27;s paradox is
+ real in product and school data alike).
+</li><li>Correlation is not causation; before/after without a control is a story,
+ not proof. State the limitation in the same breath as the finding.
+</li><li>Keep the analysis reproducible: versioned query/script, pinned input
+ snapshot or extraction date, and output that regenerates end to end.
+</li></ul>
+<h3 id="visualization">Visualization</h3>
+<ul><li>Match chart to question: bars for category comparison, lines for time,
+ scatter for relationship, histogram/box for distribution. Pie only for a
+ few parts of one whole, and rarely.
+</li><li>Bar charts start at zero — bar length is the encoding. Line charts may zoom,
+ but the axis range must be visible and the choice justified.
+</li><li>No dual y-axes to imply correlation; use two panels or normalize with the
+ method stated.
+</li><li>Color encodes meaning, never decoration: colorblind-safe palettes
+ (e.g. Okabe–Ito for categories, viridis for continuous), never red/green as
+ the only distinction, and never color alone — pair with labels or shapes.
+</li><li>Title states the finding or the measure; subtitle/notes state source,
+ period, n, and definition. Direct labels beat legends when feasible.
+</li><li>Show uncertainty or raw points when a mean of few observations is plotted.
+</li><li>Provide the data table (or alt text with the key values) alongside the
+ chart; a chart nobody can read with a screen reader is unfinished.
+</li></ul>
+<h3 id="pipelines-and-data-quality">Pipelines and data quality</h3>
+<ul><li>Pipeline stages: land raw → validate → transform → publish. Each stage is
+ restartable; a failed run leaves the previous published version intact.
+</li><li>Contracts at boundaries: expected columns, types, key uniqueness, freshness
+ (max age), and volume sanity (row count within an agreed band). Violations
+ fail loudly or quarantine rows with reasons — never silently coerce.
+</li><li>Idempotent loads: upsert on natural key, or delete-and-reload a partition;
+ record load id, source, and timestamp on every batch.
+</li><li>Deduplication rule is explicit (which key, which record wins, what happens
+ to the loser) and its effect is counted in the run log.
+</li><li>Schema changes upstream are detected (new/missing/renamed column) and
+ alerted, not absorbed by <code>SELECT *</code> until something breaks downstream.
+</li><li>Quality checks run where the data lives and report counts, not vibes:
+ null rate, duplicate rate, orphan foreign keys, out-of-range values,
+ late-arriving data.
+</li><li>Lineage: for any published table/report, a person can answer &quot;which source,
+ which code version, which run produced this?&quot; without archaeology.
+</li></ul>
+<h3 id="privacy-and-lgpd-basics-engineering-hygiene">Privacy and LGPD basics (engineering hygiene)</h3>
+<ul><li>Map personal data: what fields, whose, why (purpose/legal basis), where
+ stored, who accesses, how long kept, how deleted. If you cannot fill this
+ table, you are not ready to collect the field.
+</li><li>Minimize: do not collect document numbers, exact location, or sensitive
+ data (health, biometrics, beliefs, etc.) unless the purpose truly requires
+ it; sensitive data gets stricter handling and explicit justification.
+</li><li>Pseudonymize/anonymize for analysis and sharing: replace identifiers with
+ tokens, aggregate small groups (a group of one is a person), and remember
+ that removing the name column is not anonymization when other fields
+ re-identify.
+</li><li>Access control and audit: named accounts, least privilege, logs of who read
+ or exported personal data; exports are events, not conveniences.
+</li><li>Retention and deletion are implemented, not promised: a job or procedure
+ that actually deletes/anonymizes after the period, including backups&#x27;
+ expiry, and a tested path for a data-subject request (access, correction,
+ deletion).
+</li><li>Never put personal data in logs, URLs, error messages, analytics events,
+ prompts to external services, or test fixtures copied from production.
+ Synthetic data for tests and demos.
+</li><li>Children/adolescents&#x27; data and school data deserve extra care and consent
+ handling; when in doubt, collect less and ask.
+</li><li>Incidents: if personal data may have leaked, stop, preserve evidence,
+ inform the responsible human immediately; do not quietly &quot;fix and forget&quot;.
+</li></ul>
+<h3 id="backup-export-and-recovery">Backup, export, and recovery</h3>
+<ul><li>3-2-1 as a floor for anything irreplaceable: three copies, two media, one
+ off-site/off-account. Encrypt backups that contain personal or secret data.
+</li><li>Exports for users are a feature: documented format (CSV/JSON), complete,
+ and generated without exposing other people&#x27;s records.
+</li><li>Restore drills on a schedule, into an isolated environment, with row-count
+ and checksum verification; record date, duration, and result.
+</li><li>Destructive operations (drop, truncate, mass delete, overwrite import)
+ require: named target, row count before, backup/snapshot confirmed,
+ explicit human approval, and a written rollback or &quot;no rollback&quot; statement.
+</li></ul>
+<h2 id="anti-patterns">Anti-patterns</h2>
+<ul><li><strong>SQL built by concatenation</strong> with user input — injection, however
+ &quot;internal&quot; the tool claims to be.
+</li><li><strong>Money or quantities in float</strong>, dates as <code>DD/MM/YYYY</code> text, booleans as
+ <code>&#x27;S&#x27;/&#x27;N&#x27;</code> without a constraint: sorting, math, and validation all break.
+</li><li><strong>The god table / god spreadsheet</strong>: one wide structure holding several
+ entities, repeated groups (<code>phone1</code>, <code>phone2</code>, <code>phone3</code>), and meaning
+ encoded in column names or cell colors.
+</li><li><strong>Editing the only copy</strong>: cleaning data in place, manual fixes in
+ production, &quot;just updating this one row&quot; without a record.
+</li><li><strong>Silent coercion</strong>: parsers that turn invalid dates into null, truncate
+ long text, or drop rows on join without counting them.
+</li><li><strong>Join fan-out</strong>: totals inflated because a one-to-many join multiplied
+ rows before aggregation; nobody reconciled against the source total.
+</li><li><strong>The lying chart</strong>: truncated bar axis, cherry-picked date range, dual
+ axes, 3D bars, rainbow scale, mean without n or spread.
+</li><li><strong>Average of averages</strong>, percentages without denominators, growth rates on
+ tiny bases presented as trends.
+</li><li><strong>Production data in dev/test/prompts/screenshots</strong>, including &quot;just for
+ debugging&quot; dumps shared in chat.
+</li><li><strong>Public link sharing</strong> of a sheet/dump containing personal data; access
+ &quot;anyone with the link&quot; is publication.
+</li><li><strong>Backup never restored</strong>, backup stored only next to the original, backup
+ containing secrets in plain text.
+</li><li><strong>Pipeline that only works once</strong>: appends duplicates on retry, depends on
+ manual steps, or overwrites published data before validation passes.
+</li><li><strong>Collecting &quot;just in case&quot;</strong>: fields with no purpose, indefinite retention,
+ tracking identifiers nobody uses — liability without value.
+</li><li><strong><code>eval</code>/formula injection from data</strong>: spreadsheet cells or imported text
+ beginning with <code>=</code>, <code>+</code>, <code>-</code>, <code>@</code> executed as formulas on open; sanitize
+ exports accordingly.
+</li></ul>
+<h2 id="workflow">Workflow</h2>
+<ol><li><strong>Frame.</strong> Write the question/decision, the entities involved, and what
+ &quot;done&quot; looks like. Identify personal data and its purpose up front.
+</li><li><strong>Inventory.</strong> Locate sources, owners, formats, volumes, update cadence,
+ and existing definitions. Check the ATLAS catalog/protocols before
+ inventing a method.
+</li><li><strong>Profile.</strong> Counts, ranges, missingness, duplicates, key integrity.
+ Record surprises; confirm grain and keys with evidence, not assumption.
+</li><li><strong>Model/design.</strong> Schema or tidy layout, types, constraints, keys,
+ retention, access. Review destructive or irreversible parts with the
+ human before building.
+</li><li><strong>Build in layers.</strong> Raw landing untouched → validated staging →
+ modeled/published. Parameterized queries; versioned migrations/scripts.
+</li><li><strong>Validate.</strong> Quality checks with counts; reconcile totals to source;
+ test constraints by attempting a bad insert and watching it fail.
+</li><li><strong>Analyze/visualize.</strong> Definitions next to numbers; honest charts with
+ source, period, n; limitations stated with findings.
+</li><li><strong>Protect.</strong> Least-privilege access, secrets out of code/chat, personal
+ data minimized, exports controlled. Run the security review in
+ <code>professions/security.md</code> when data is personal or exposed.
+</li><li><strong>Back up and prove restore.</strong> Snapshot before destructive steps; restore
+ drill for anything irreplaceable; record the evidence.
+</li><li><strong>Document and hand off.</strong> Data dictionary (field, meaning, source,
+ owner), run instructions, known limitations, next review date.
+</li></ol>
+<h2 id="verification-checklist">Verification checklist</h2>
+<div class="table-wrap"><table><thead><tr>
+<th scope="col">Claim</th>
+<th scope="col">Evidence required</th>
+</tr></thead><tbody>
+<tr><td>&quot;Schema enforces the rules&quot;</td><td>Constraint list from the database itself plus a rejected bad-insert test</td></tr>
+<tr><td>&quot;Import is complete&quot;</td><td>Source row count vs loaded row count, rejected/quarantined count with reasons</td></tr>
+<tr><td>&quot;No duplicates&quot;</td><td>Duplicate-key query result (zero rows) on the published table</td></tr>
+<tr><td>&quot;Totals are right&quot;</td><td>Reconciliation against an independent control total from the source</td></tr>
+<tr><td>&quot;Query is safe from injection&quot;</td><td>Code inspection showing bind parameters; no concatenated values</td></tr>
+<tr><td>&quot;Chart is honest&quot;</td><td>Axis ranges, source, period, n, and definition visible on the artifact</td></tr>
+<tr><td>&quot;Pipeline is idempotent&quot;</td><td>Second run output: same row counts, no duplicates</td></tr>
+<tr><td>&quot;Backup works&quot;</td><td>Dated restore drill into scratch environment with counts/checksums</td></tr>
+<tr><td>&quot;Personal data is minimized&quot;</td><td>Field-by-field map: purpose, retention, access, deletion path</td></tr>
+<tr><td>&quot;Deletion actually happens&quot;</td><td>Post-deletion query showing absence, including export/backup expiry note</td></tr>
+<tr><td>&quot;Metric means what we say&quot;</td><td>Written definition: numerator, denominator, window, timezone, source</td></tr>
+<tr><td>&quot;Access is least-privilege&quot;</td><td>Account/role list with permissions, reviewed against need</td></tr>
+</tbody></table></div>
+<h2 id="sources-credits">Sources &amp; credits</h2>
+<p>Synthesis in ATLAS&#x27;s own words; no source text is reproduced. Verify current editions before relying on normative details.</p>
+<div class="table-wrap"><table><thead><tr>
+<th scope="col">Source</th>
+<th scope="col">URL</th>
+<th scope="col">License</th>
+<th scope="col">What was adapted</th>
+</tr></thead><tbody>
+<tr><td>PostgreSQL documentation (constraints, backup/restore)</td><td>https://www.postgresql.org/docs/8.4/ddl-constraints.html and https://www.postgresql.org/docs/current/app-pgrestore.html</td><td>PostgreSQL License (permissive, BSD/MIT-like)</td><td>Types/constraints as server-enforced truth; dump/restore discipline. Note: the 8.4 page is an old release — prefer current docs.</td></tr>
+<tr><td>SQLite documentation (foreign keys, WAL, backup API)</td><td>https://www.sqlite.org/docs.html , https://www.sqlite.org/wal.html , https://www.sqlite.org/backup.html</td><td>Public domain (code and documentation)</td><td><code>PRAGMA foreign_keys = ON</code> per connection; WAL concurrency; backup API instead of copying live files.</td></tr>
+<tr><td>Wickham, &quot;Tidy Data&quot;, Journal of Statistical Software 59(10), 2014</td><td>http://vita.had.co.nz/papers/tidy-data.pdf</td><td>unknown</td><td>One variable per column, one observation per row, one observational unit per table; spreadsheet/data layout rules.</td></tr>
+<tr><td>LGPD principles (gov.br, Ministério do Desenvolvimento e Assistência Social)</td><td>https://www.gov.br/mds/pt-br/acesso-a-informacao/lgpd/principios-da-lgpd</td><td>unknown</td><td>Purpose, adequacy, necessity, transparency, security, accountability translated into engineering hygiene.</td></tr>
+<tr><td>OWASP Cheat Sheet Series — Secure Application Development</td><td>https://cheatsheetseries.owasp.org/cheatsheets/Secure_Application_Development_Cheat_Sheet.html</td><td>CC BY-SA 4.0</td><td>Parameterization, input validation, secrets and privacy boundaries at data interfaces.</td></tr>
+<tr><td>Principles of Data Visualization (IDEEEP)</td><td>http://id3es.com/programming/data-visualization-principles.html</td><td>unknown</td><td>Honest axes, perceptual encoding order, colorblind-safe palettes, uncertainty display (secondary source; cross-checked against common practice).</td></tr>
+<tr><td>ATLAS protocol: security-and-consent</td><td><code>protocols/security-and-consent.md</code> (in this pack)</td><td>CC BY 4.0 (ATLAS original)</td><td>Consent at consequential boundaries, data minimization, untrusted-content handling.</td></tr>
+<tr><td>ATLAS knowledge: web-studio/07-security</td><td><code>knowledge/web-studio/07-security.md</code> (in this pack)</td><td>CC BY 4.0 (ATLAS original)</td><td>Minimum design questions for data collection, access, retention.</td></tr>
+</tbody></table></div>
+<p>Honest limits: LGPD content here is basic engineering hygiene, not legal advice; chart guidance summarizes widely taught practice rather than a single normative standard; database specifics must be re-checked against the current vendor documentation for the version in use.</p>
+</main>
+</div>
+</body>
+</html>

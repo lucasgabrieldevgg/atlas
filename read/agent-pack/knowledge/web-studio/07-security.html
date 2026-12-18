@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<title>7. Security and privacy — ATLAS reader</title>
+<meta name="description" content="Human-readable rendering of agent-pack/knowledge/web-studio/07-security.md from the ATLAS pack v0.7.8. The raw Markdown stays the normative source for agents.">
+<link rel="canonical" href="https://atlas-lg.vercel.app/read/agent-pack/knowledge/web-studio/07-security.html">
+<style>:root{color-scheme:light dark;--bg:#f6f3ec;--surface:#fffdf8;--ink:#16140f;
+--muted:#4b463b;--accent:#7d4c0d;--rule:#cfc5b0}
+@media (prefers-color-scheme:dark){:root{--bg:#12100d;--surface:#1a1713;
+--ink:#f4efe4;--muted:#c5bcab;--accent:#d9a441;--rule:#453d31}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);
+font:1rem/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:46rem;margin:0 auto;padding:1.5rem 1.25rem 4rem}
+.reader-nav{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;
+border-bottom:1px solid var(--rule);padding-bottom:1rem;margin-bottom:2rem;
+font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.75rem}
+a{color:var(--accent)}h1,h2,h3{font-family:Georgia,Palatino,serif;font-weight:400;
+line-height:1.2}h1{font-size:2.25rem}h2{margin-top:2.25rem}h3{margin-top:1.75rem}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.875em}
+pre{background:var(--surface);border:1px solid var(--rule);border-radius:.625rem;
+padding:1rem;overflow-x:auto}pre code{font-size:.8125rem}
+blockquote{border-left:3px solid var(--rule);margin-left:0;padding-left:1rem;color:var(--muted)}
+.table-wrap{overflow-x:auto}table{border-collapse:collapse;font-size:.875rem}
+th,td{border-bottom:1px solid var(--rule);padding:.5rem .75rem;text-align:left;vertical-align:top}
+img{max-width:100%;height:auto}
+img[src*="logo"]:not([width]){width:96px}
+hr{border:0;border-top:1px solid var(--rule);margin:2rem 0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="reader-nav" aria-label="Reader">
+  <a href="../../../../index.html">&larr; Back to ATLAS</a>
+  <span>pack v0.7.8 · <a href="../../../../agent-pack/knowledge/web-studio/07-security.md">raw Markdown</a></span>
+</nav>
+<main>
+<h1 id="7-security-and-privacy">7. Security and privacy</h1>
+<p>Security requirements depend on data, users, integrations and deployment. Start with the threat model and trust boundaries; use the framework&#x27;s current official security guidance and OWASP material as references, not as a substitute for an application-specific review.</p>
+<h2 id="minimum-design-questions">Minimum design questions</h2>
+<ul><li>What data is collected, where does it go, who can access it, and how long is it retained?
+</li><li>Which inputs, URLs, files, API responses, CMS entries and user-generated text are untrusted?
+</li><li>What changes state or causes side effects? What confirmation, authorization, audit and recovery is needed?
+</li><li>Which secrets, identity providers, third-party scripts and dependencies are involved?
+</li><li>What is the impact if an endpoint, account, package or deployment credential is compromised?
+</li></ul>
+<h2 id="web-implementation-checks">Web implementation checks</h2>
+<ul><li>Validate and encode data by context; avoid unsafe HTML injection and unsafe URL handling.
+</li><li>Enforce authorization on the server for each protected action/resource; hiding a button is not access control.
+</li><li>Use secure session/cookie settings and current CSRF protections where relevant; protect authentication and recovery flows.
+</li><li>Restrict CORS to actual origins, set security headers appropriately, and use HTTPS in deployment.
+</li><li>Keep secrets out of client bundles, logs, URLs, source maps and error messages. Rotate exposed credentials.
+</li><li>Minimize third-party scripts and permissions; pin/review dependencies and lockfiles; monitor advisories.
+</li><li>Protect file upload, redirect, query and API boundaries against abuse; rate-limit where appropriate.
+</li><li>For agent/tool integrations, apply least privilege, explicit user consent and auditability. Prompt instructions do not constitute a security boundary.
+</li></ul>
+<h2 id="if-using-ponte-local">If using Ponte Local</h2>
+<p>Ponte Local is a third-party remote-PC execution bridge, not part of ATLAS and not required to build the site. A web agent without its own local shell may still reach the user&#x27;s PC through an already configured bridge, but that crosses a significant trust boundary. Only consider it when the user explicitly asks for PC operation. Read the current upstream instructions and code, explain the data flow and enabled actions, never run the user&#x27;s local <code>start</code> command on the agent host, do not enable unrestricted command modes by default, and require explicit approval for consequential actions. The website-building workflow should work without it.</p>
+<h2 id="sources">Sources</h2>
+<ul><li>OWASP, <a href="https://owasp.org/www-project-top-ten/">Top 10 (2025)</a> — awareness categories, not a complete checklist.
+</li><li>OWASP, <a href="https://owasp.org/www-project-application-security-verification-standard/">ASVS</a> — security verification requirements to tailor to risk.
+</li><li>OWASP, <a href="https://cheatsheetseries.owasp.org/">Cheat Sheet Series</a> — focused implementation references.
+</li><li>Ponte Local, <a href="https://github.com/micsxnn/ponte-local">upstream repository</a> and <a href="https://github.com/micsxnn/ponte-local/blob/main/SKILL.md">SKILL.md</a> — third-party system; read current source/terms before use. No upstream code is included here.
+</li></ul>
+</main>
+</div>
+</body>
+</html>

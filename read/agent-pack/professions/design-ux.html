@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<title>Design &amp; UX — Professional Formation — ATLAS reader</title>
+<meta name="description" content="Human-readable rendering of agent-pack/professions/design-ux.md from the ATLAS pack v0.7.8. The raw Markdown stays the normative source for agents.">
+<link rel="canonical" href="https://atlas-lg.vercel.app/read/agent-pack/professions/design-ux.html">
+<style>:root{color-scheme:light dark;--bg:#f6f3ec;--surface:#fffdf8;--ink:#16140f;
+--muted:#4b463b;--accent:#7d4c0d;--rule:#cfc5b0}
+@media (prefers-color-scheme:dark){:root{--bg:#12100d;--surface:#1a1713;
+--ink:#f4efe4;--muted:#c5bcab;--accent:#d9a441;--rule:#453d31}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);
+font:1rem/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:46rem;margin:0 auto;padding:1.5rem 1.25rem 4rem}
+.reader-nav{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;
+border-bottom:1px solid var(--rule);padding-bottom:1rem;margin-bottom:2rem;
+font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.75rem}
+a{color:var(--accent)}h1,h2,h3{font-family:Georgia,Palatino,serif;font-weight:400;
+line-height:1.2}h1{font-size:2.25rem}h2{margin-top:2.25rem}h3{margin-top:1.75rem}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.875em}
+pre{background:var(--surface);border:1px solid var(--rule);border-radius:.625rem;
+padding:1rem;overflow-x:auto}pre code{font-size:.8125rem}
+blockquote{border-left:3px solid var(--rule);margin-left:0;padding-left:1rem;color:var(--muted)}
+.table-wrap{overflow-x:auto}table{border-collapse:collapse;font-size:.875rem}
+th,td{border-bottom:1px solid var(--rule);padding:.5rem .75rem;text-align:left;vertical-align:top}
+img{max-width:100%;height:auto}
+img[src*="logo"]:not([width]){width:96px}
+hr{border:0;border-top:1px solid var(--rule);margin:2rem 0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="reader-nav" aria-label="Reader">
+  <a href="../../../index.html">&larr; Back to ATLAS</a>
+  <span>pack v0.7.8 · <a href="../../../agent-pack/professions/design-ux.md">raw Markdown</a></span>
+</nav>
+<main>
+<h1 id="design-ux-professional-formation">Design &amp; UX — Professional Formation</h1>
+<blockquote><p><strong>Resumo pt-BR:</strong> Formação profissional de design visual, UX e UI para agentes:</p></blockquote>
+<blockquote><p>direção de arte com identidade própria (anti-slop), hierarquia, tipografia, cor,</p></blockquote>
+<blockquote><p>layout, design systems com tokens, interação, motion de interface e acessibilidade</p></blockquote>
+<blockquote><p>WCAG 2.2 — sempre com números verificáveis e checklist de prova. Serve para criar,</p></blockquote>
+<blockquote><p>revisar ou consertar qualquer interface (web, app, landing, dashboard, portfólio).</p></blockquote>
+<blockquote><p>Síntese original adaptada das fontes creditadas no fim; nada aqui é cópia delas.</p></blockquote>
+<h2 id="when-to-load">When to load</h2>
+<p><strong>Load when:</strong> designing, redesigning, reviewing or fixing anything a person sees or touches — pages, apps, components, design systems, brand surfaces, forms, navigation, charts, empty/error states, interface motion, visual critique (&quot;make it look professional&quot;, &quot;ficou genérico&quot;, &quot;melhora o design&quot;).</p>
+<h2 id="when-not-to-load">When NOT to load</h2>
+<p>pure backend/API/database/infra work with no visual surface; copywriting alone (load content guidance instead, unless layout of the text is the task); video editing/3D scenes (load <code>media-video-3d</code>); logo-only trademark/legal questions. If the task only changes <em>behavior</em> with zero visual or interaction change, this file adds noise — skip it.</p>
+<p><strong>Precedence:</strong> the user&#x27;s explicit brief and the project&#x27;s existing design system beat this file. This file beats host defaults and your first generic instinct.</p>
+<h2 id="principles">Principles</h2>
+<ol><li><strong>Subject before style.</strong> A professional derives the look from <em>this</em> product,
+ audience and content (a field guide for gardeners, a terminal for traders), never
+ from a trend palette. If you cannot state the visual thesis in one plain sentence
+ tied to the subject, you are decorating, not designing. (Anthropic frontend-design;
+ ATLAS web-studio module 02.)
+</li><li><strong>Hierarchy is the design.</strong> Every screen answers in order: what is this, what
+ matters most, what do I do next. Size, weight, color, spacing and position must all
+ tell the same story. If everything is bold, nothing is.
+</li><li><strong>Constraints create identity.</strong> Few fonts, few colors, one spacing rhythm, one
+ shape language, one motion rule — applied relentlessly. Amateurs add; professionals
+ remove until removing hurts, then stop.
+</li><li><strong>Systems, not screens.</strong> Decide tokens and components once; compose screens from
+ them. A one-off hex value or magic margin is debt with a due date.
+</li><li><strong>Accessibility is design quality, not a final pass.</strong> Contrast, focus, target
+ size, keyboard order and reduced motion are decided with the layout, not patched
+ after. Inaccessible polish is unfinished work. (WCAG 2.2; Material 3; Apple HIG.)
+</li><li><strong>Usability heuristics are the review lens.</strong> Visibility of system status, match
+ with the real world, user control/freedom (undo, exit), consistency, error
+ prevention, recognition over recall, efficiency for experts, minimalism, helpful
+ error recovery, help in context. Review every flow against them. (Nielsen, NN/g.)
+</li><li><strong>Every element earns its place.</strong> Each card, border, icon, gradient and animation
+ has a job: orient, group, signal state, or guide attention. Decoration that
+ competes with content gets deleted.
+</li><li><strong>Real content, real states.</strong> Design with real-length copy (and longer: German/
+ Portuguese expansion, 200% zoom), real data extremes, and all states — empty,
+ loading, partial, error, offline, success, permission-denied. Lorem ipsum hides
+ every hard problem.
+</li><li><strong>Motion communicates, never performs.</strong> Interface motion shows where things came
+ from, what changed, and what happens next. If removing the animation loses no
+ information, it was decoration — cut or shorten it.
+</li><li><strong>Critique against the brief, not taste.</strong> &quot;I like it&quot; is not evidence. Judge by:
+ does it fit the subject, is hierarchy instant, can a stranger complete the task,
+ does it hold at 360px and at 200% zoom, does it still look intentional in
+ grayscale and with motion off?
+</li></ol>
+<h2 id="standards-patterns">Standards &amp; patterns</h2>
+<h3 id="accessibility-floor-wcag-2-2-aa-non-negotiable">Accessibility floor — WCAG 2.2 AA (non-negotiable)</h3>
+<div class="table-wrap"><table><thead><tr>
+<th scope="col">Rule</th>
+<th scope="col">Number</th>
+<th scope="col">Notes</th>
+</tr></thead><tbody>
+<tr><td>Normal text contrast</td><td><strong>≥ 4.5:1</strong></td><td>No rounding: 4.49:1 fails</td></tr>
+<tr><td>Large text contrast</td><td><strong>≥ 3:1</strong></td><td>Large = ≥ 24px regular or ≥ ~18.5px bold</td></tr>
+<tr><td>UI components / icons / focus indicator</td><td><strong>≥ 3:1</strong></td><td>Borders, states, meaningful graphics</td></tr>
+<tr><td>Target size (AA minimum)</td><td><strong>≥ 24×24 CSS px</strong></td><td>Or spacing exception; design to 44–48 anyway</td></tr>
+<tr><td>Target size (professional default)</td><td><strong>44×44 pt iOS / 48×48 dp Android</strong></td><td>Apple HIG default; Material touch minimum, ≥ 8dp between targets</td></tr>
+<tr><td>Text resize / reflow</td><td><strong>200% zoom, 320px width</strong></td><td>No loss of content or function, no 2D scroll for reading</td></tr>
+<tr><td>Focus</td><td>Always visible, logical order</td><td>Never <code>outline: none</code> without a stronger replacement</td></tr>
+<tr><td>Color alone</td><td>Never the only signal</td><td>Pair with icon, label, pattern or position</td></tr>
+<tr><td>Motion</td><td>Honor <code>prefers-reduced-motion</code></td><td>Provide a non-animated equivalent path</td></tr>
+</tbody></table></div>
+<p>Keyboard: everything operable, no traps, dialogs trap focus while open and return it to the opener on close. Native HTML first (<code>button</code>, <code>a</code>, <code>input</code>, <code>dialog</code>, <code>details</code>); ARIA only where native semantics cannot express the widget, following the WAI-ARIA Authoring Practices pattern for that widget — a copied ARIA snippet is not proof it works.</p>
+<h3 id="typography">Typography</h3>
+<ul><li><strong>Base size 16px</strong> for body on web (never below 12px for real content; iOS default
+ body 17pt, minimum 11pt; Material Body Large 16sp). Small gray text is where
+ amateur designs hide.
+</li><li><strong>Line-height 1.4–1.6</strong> for body, 1.05–1.25 for large display headings.
+</li><li><strong>Measure 45–75 characters</strong> per line for reading text; wider hurts, narrower
+ fragments. Left-align multi-line text (centered paragraphs are an anti-pattern).
+</li><li><strong>One scale, real ratios:</strong> pick a modular ratio (1.2 minor third, 1.25 major
+ third, 1.333 perfect fourth) and derive sizes; do not hand-pick 64/32/18/14 by
+ habit. Fluid display sizes with <code>clamp()</code> are fine — verify the smallest rendered
+ size still meets contrast class.
+</li><li><strong>≤ 2 families</strong> (display + text, or one family with real weight contrast). Choose
+ type with character that fits the subject; a default-looking sans everywhere reads
+ as &quot;no decision was made&quot;. Tune letter-spacing: slightly negative on large
+ headings, slightly positive on small caps/labels.
+</li><li>Hierarchy by <strong>size + weight + spacing together</strong>, not size alone. Labels, captions
+ and metadata get a deliberate style, not just &quot;smaller and grayer&quot;.
+</li></ul>
+<h3 id="color">Color</h3>
+<ul><li><strong>Semantic tokens, never raw hex in components:</strong> <code>surface</code>, <code>surface-raised</code>,
+ <code>text-primary</code>, <code>text-muted</code>, <code>accent</code>, <code>accent-on</code>, <code>border</code>, `success/warning/
+ danger/info` (+ their on-colors). Dark mode = remap tokens, not invert and pray;
+ re-check every contrast pair in both themes.
+</li><li><strong>60-30-10 discipline:</strong> dominant neutral, secondary support, ~10% accent. Accent
+ everywhere = accent nowhere.
+</li><li>Derive palettes in a perceptual space (OKLCH) so steps look evenly spaced; verify
+ with the WCAG ratio formula, not by eye. Test in grayscale and with color-vision
+ simulation (deuteranopia/protanopia/tritanopia) for charts and status colors.
+</li><li>One accent hue family per product unless the subject demands more; status colors
+ stay reserved for status (don&#x27;t brand with your error red).
+</li></ul>
+<h3 id="layout-spacing">Layout &amp; spacing</h3>
+<ul><li><strong>8pt grid</strong> (4pt for small/dense adjustments): margins, padding, gaps and
+ component heights are multiples of 8 (4 allowed). Random 13px/27px values are the
+ fingerprint of eyeballing.
+</li><li><strong>Proximity = grouping:</strong> space <em>between</em> groups ≥ 2× space <em>within</em> a group.
+ Alignment edges are sacred: shared left edges, consistent gutters, optical
+ alignment for icons next to text.
+</li><li>Content max-width for reading ~65–75ch; app shells may go wider but keep line
+ length controlled inside. Breakpoints follow content breaking, not device names;
+ Material window classes are a sane reference (compact &lt;600, medium 600–839,
+ expanded ≥840dp). No horizontal scroll at 360px, ever.
+</li><li>Whitespace is a material, not leftover: generous, consistent, and larger around
+ more important things. Cramped = cheap, regardless of colors.
+</li></ul>
+<h3 id="components-design-systems">Components &amp; design systems</h3>
+<ul><li>Every component ships <strong>all states</strong>: default, hover, focus-visible, active,
+ disabled, loading, error, selected — plus dark mode and reduced motion.
+</li><li>Tokens in three layers: primitive (raw values) → semantic (roles) → component
+ (button-bg). Change primitives rarely, semantics deliberately, components freely.
+</li><li>One primary action per view/section; secondary actions visually quieter; destructive
+ actions distinct and confirmed or undoable. Button labels are verbs with objects
+ (&quot;Save draft&quot;), never &quot;OK/Submit/Click here&quot;.
+</li><li>Forms: persistent visible labels (placeholder is not a label), required/optional
+ marked, errors inline next to the field in plain language with the fix, input
+ preserved on error, correct <code>autocomplete</code>/<code>inputmode</code>, validation timing that
+ never scolds before the user has typed.
+</li><li>Navigation: predictable back behavior, current location always indicated, bottom
+ nav ≤ 5 items on mobile, deep-linkable states, no hover-only essential actions.
+</li><li>Charts: direct labels over legends when possible, accessible palette, never color
+ alone, data table or text alternative for screen readers, honest axes (bar charts
+ start at zero).
+</li></ul>
+<h3 id="interface-motion">Interface motion</h3>
+<ul><li><strong>Durations:</strong> micro-feedback 100–200ms; small transitions (fade, toggle) 150–250ms;
+ medium (panel, page element) 250–400ms; large/complex ≤ 500ms. Nothing that blocks
+ input waits for an animation to finish.
+</li><li><strong>Easing:</strong> ease-out for entrances (fast start, gentle land), ease-in for exits,
+ ease-in-out for moves between states; linear only for continuous/mechanical motion
+ (spinners, progress). Springs for playful/physical products — tuned, not bouncy by
+ default.
+</li><li>Animate <code>transform</code> and <code>opacity</code> (compositor-friendly); animating width/height/
+ top/left causes layout thrash and jank. Stagger groups by 30–80ms per item.
+</li><li>Scroll-driven storytelling (parallax, sticky scenes, progress) is a narrative tool
+ for editorial/product pages — with a reduced-motion fallback, no scroll-jacking,
+ and performance budget respected. (scroll-experience skill, local copy.)
+</li><li>Feedback timing: &lt;100ms feels instant; 100ms–1s show state change; &gt;1s show
+ progress; &gt;10s show progress + estimate + cancel. (NN/g response-time guidance,
+ via heuristics tradition.)
+</li></ul>
+<h3 id="performance-as-design-web">Performance as design (web)</h3>
+<p>Core Web Vitals targets at p75: <strong>LCP ≤ 2.5s, INP ≤ 200ms, CLS ≤ 0.1</strong> (web.dev). Design decisions that protect them: reserve space for images/embeds (width/height or aspect-ratio), AVIF/WebP with responsive sizes, lazy-load below the fold, font strategy that avoids invisible/reflowing text, no late-injected banners above content. A beautiful page that shifts and stutters is not professional.</p>
+<h3 id="modern-platform-first">Modern platform first</h3>
+<p>Prefer platform capabilities over libraries: container queries, <code>:has()</code>, view transitions, popover/dialog, scroll-driven animations, OKLCH/<code>color-mix</code>, native form validation styling (<code>:user-invalid</code>). Check current browser support and provide a lightweight fallback instead of a heavy polyfill. (GoogleChrome modern-web-guidance.)</p>
+<h2 id="anti-patterns">Anti-patterns</h2>
+<p><strong>Lucas&#x27;s anti-slop list (hard rules for his projects):</strong></p>
+<ul><li>No generic <strong>purple/blue gradient</strong> (the single biggest AI-design cliché), and no
+ indigo/violet primary with no subject reason.
+</li><li>No <strong>default, characterless font</strong> as the whole identity; no one-family-everything
+ with default spacing/line-height.
+</li><li>No <strong>generic centered hero</strong> (centered headline + subtext + two buttons) as the
+ automatic opening move; earn the composition from the subject.
+</li><li>No <strong>emoji as icons</strong>. Use a real icon set (SVG), consistent stroke/fill, sized and
+ aligned optically, with accessible names when icon-only.
+</li><li>No <strong>rows of identical cards</strong> (hero → 3-column feature grid → testimonials → CTA →
+ footer) as the default page skeleton. Vary rhythm, scale and layout by content.
+</li></ul>
+<p><strong>General professional anti-patterns:</strong></p>
+<ul><li>Gradients/glass/neon/shadows applied as decoration with no hierarchy job; dark mode
+ that is just &quot;black background + neon accent&quot;.
+</li><li>Gray-on-gray text, text under 12px, placeholder-only labels, errors only in a toast
+ or only at the top of the form.
+</li><li>Removing focus rings; hover-only menus/actions; targets under 24px; disabling zoom.
+</li><li>Modal for everything; confirmation dialogs for reversible actions (use undo);
+ destructive action styled as the primary button.
+</li><li>Carousel as a content landfill; autoplay motion/sound with no control; infinite
+ scroll where pagination/search is the task.
+</li><li>Mixing visual languages randomly (flat + skeuomorphic + brutalist in one product);
+ copying a reference&#x27;s identity instead of learning its mechanism.
+</li><li>Designing only the happy path and the desktop width; shipping states you never saw.
+</li><li>Claiming &quot;accessible&quot; from an automated scan alone, or &quot;premium&quot; from a screenshot
+ at one viewport.
+</li></ul>
+<h2 id="workflow">Workflow</h2>
+<ol><li><strong>Brief &amp; contract.</strong> Restate: audience, job-to-be-done, subject, constraints,
+ existing brand/system, definition of done. Write the one-sentence visual thesis
+ and the anti-patterns to avoid <em>for this brief</em>. Bundle open questions; state
+ reversible assumptions instead of stalling.
+</li><li><strong>References as evidence.</strong> Collect 3–6 references; for each, name the <em>mechanism</em>
+ worth learning (hierarchy trick, type pairing, motion rule) — never copy identity,
+ layout wholesale, or assets. Note licenses of anything you might reuse.
+</li><li><strong>System before screens.</strong> Tokens (color roles, type scale, spacing, radius,
+ elevation, motion durations/easings), then core components with all states. If a
+ system exists, extend it; do not fork it silently.
+</li><li><strong>Structure first, style second.</strong> Wireframe the hierarchy with real copy lengths:
+ what is first/second/next, primary action, navigation model, empty/error states.
+ Test the skeleton in grayscale — if hierarchy dies without color, fix structure.
+</li><li><strong>Build the smallest real slice.</strong> One complete flow end-to-end (including error
+ and empty states) at mobile width first, then expand. Real content, real data
+ extremes (long names, zero items, 10,000 items).
+</li><li><strong>Motion pass.</strong> Add motion only where it explains state/space; set durations and
+ easings from tokens; implement reduced-motion path in the same pass.
+</li><li><strong>Accessibility pass (built-in, verified now).</strong> Keyboard walk, focus order and
+ visibility, contrast measurements, target sizes, labels/names, zoom/reflow,
+ screen-reader sampling of the main flow.
+</li><li><strong>Critique loop.</strong> Screenshot at 360 / 768 / 1280px (+ dark mode), compare against
+ the thesis and heuristics, list defects by severity, fix, re-shoot. On the user&#x27;s
+ real device when perception matters (animation, touch) — emulation is not proof.
+</li><li><strong>Handoff/report.</strong> State what was decided and why, tokens/components added,
+ checks actually run with results, known limits. Evidence, not adjectives.
+</li></ol>
+<p>Weak-model shortcut: if you can only do five things, do these — (1) write the thesis sentence, (2) 8pt spacing + one type scale, (3) semantic color tokens with measured contrast, (4) all states for the main flow, (5) screenshot at 360px and fix what breaks. That alone beats most generated UI.</p>
+<h2 id="verification-checklist">Verification checklist</h2>
+<div class="table-wrap"><table><thead><tr>
+<th scope="col">Claim</th>
+<th scope="col">Evidence required</th>
+</tr></thead><tbody>
+<tr><td>&quot;Hierarchy is clear&quot;</td><td>Grayscale screenshot; a stranger names purpose + primary action in ≤5s</td></tr>
+<tr><td>&quot;Contrast passes&quot;</td><td>Measured ratios per text/UI pair (tool output), both themes</td></tr>
+<tr><td>&quot;Accessible&quot;</td><td>Keyboard-only completion of main flow + visible focus + labels/names checked + 200% zoom/reflow screenshot; scan alone insufficient</td></tr>
+<tr><td>&quot;Responsive&quot;</td><td>Rendered screenshots at 360/768/1280px, no horizontal scroll, targets ≥44px on touch layouts</td></tr>
+<tr><td>&quot;Consistent system&quot;</td><td>Token/component list; grep shows no raw hex/magic spacing outside tokens</td></tr>
+<tr><td>&quot;Motion is professional&quot;</td><td>Durations/easings from tokens; reduced-motion path demonstrated; no input blocked</td></tr>
+<tr><td>&quot;Fast enough&quot;</td><td>LCP/INP/CLS numbers (lab or field, say which) vs 2.5s/200ms/0.1</td></tr>
+<tr><td>&quot;Not generic / anti-slop&quot;</td><td>Thesis sentence + explicit check: no purple-blue gradient, no emoji icons, no identical-card rows, type has character, composition fits subject</td></tr>
+<tr><td>&quot;States handled&quot;</td><td>Screenshots/recordings of empty, loading, error, success for the main flow</td></tr>
+<tr><td>&quot;Works on the real device&quot;</td><td>User-device confirmation or device-browser check when animation/touch perception is the claim</td></tr>
+</tbody></table></div>
+<p>Never report &quot;done/polished/accessible&quot; without the matching evidence produced in this session. Name what you did not check.</p>
+<h2 id="sources-credits">Sources &amp; credits</h2>
+<p>Original synthesis in ATLAS&#x27;s own words. Sources informed principles, numbers and checklists; no source text is reproduced beyond short standard terms. Verify license and current version at point of use before copying or installing anything.</p>
+<div class="table-wrap"><table><thead><tr>
+<th scope="col">Source</th>
+<th scope="col">URL</th>
+<th scope="col">License</th>
+<th scope="col">What was adapted</th>
+</tr></thead><tbody>
+<tr><td>Anthropic — frontend-design skill</td><td>https://github.com/anthropics/skills/tree/main/skills/frontend-design</td><td>Apache-2.0 (folder LICENSE.txt)</td><td>Subject-fit art direction, anti-template critique, restraint</td></tr>
+<tr><td>Next Level Builder — ui-ux-pro-max skill (+ Lucas&#x27;s local copy <code>~/workspace/skills-externas/ui-ux-pro-max/</code>)</td><td>https://github.com/nextlevelbuilder/ui-ux-pro-max-skill</td><td>MIT</td><td>Priority order of rule categories, numeric checks (contrast, targets, CLS), searchable style/palette/type data idea</td></tr>
+<tr><td>GoogleChrome — modern-web-guidance</td><td>https://developer.chrome.com/docs/modern-web-guidance</td><td>Apache-2.0 (per skill listings; verify in repo)</td><td>Modern platform APIs first, responsible fallbacks, token-efficient guidance</td></tr>
+<tr><td>W3C — WCAG 2.2</td><td>https://www.w3.org/TR/WCAG22/</td><td>W3C Document License (reference)</td><td>Contrast ratios, target size, reflow, focus criteria</td></tr>
+<tr><td>W3C — ARIA Authoring Practices Guide</td><td>https://www.w3.org/WAI/ARIA/apg/</td><td>W3C Document License (reference)</td><td>Widget patterns; native HTML first</td></tr>
+<tr><td>Google — Material Design 3</td><td>https://m3.material.io/foundations/overview/principles</td><td>unknown (proprietary guidelines, reference only)</td><td>48dp targets, 8dp grid, color roles, window size classes, accessibility-by-default</td></tr>
+<tr><td>Apple — Human Interface Guidelines</td><td>https://developer.apple.com/design/human-interface-guidelines/accessibility</td><td>unknown (proprietary guidelines, reference only)</td><td>44pt default controls, type defaults/minimums, design principles</td></tr>
+<tr><td>Nielsen Norman Group — 10 Usability Heuristics</td><td>https://www.nngroup.com/articles/ten-usability-heuristics/</td><td>unknown (copyrighted articles, reference only)</td><td>Heuristic review lens, feedback timing tradition</td></tr>
+<tr><td>web.dev — Web Vitals</td><td>https://web.dev/articles/vitals</td><td>unknown (reference; code samples Apache-2.0 per site terms — verify)</td><td>LCP/INP/CLS thresholds as design constraints</td></tr>
+<tr><td>MDN Web Docs — Accessibility</td><td>https://developer.mozilla.org/en-US/docs/Web/Accessibility</td><td>CC-BY-SA 2.5 (content)</td><td>Implementation references for semantics/ARIA</td></tr>
+<tr><td>Lucas Gabriel — design skill</td><td>https://github.com/lucsdevgg/design</td><td>MIT (verified in ATLAS catalog 2026-11-28)</td><td>Visual-craft critique/creation/restyle workflow alignment</td></tr>
+<tr><td>Lucas Gabriel — motion skill</td><td>https://github.com/lucsdevgg/motion</td><td>unknown — NOT VERIFIED in catalog; do not assume redistribution rights</td><td>Code-driven micro-interactions with accessibility gates (concept only)</td></tr>
+<tr><td>Local skill — premium-web-design (<code>~/workspace/skills-externas/premium-web-design/SKILL.md</code>)</td><td>local file, upstream not recorded</td><td>unknown</td><td>Anti-slop blacklist (type/color/layout sins), premium bar</td></tr>
+<tr><td>Local skill — scroll-experience (<code>~/workspace/skills-externas/scroll-experience/SKILL.md</code>)</td><td>local file; metadata says vibeship-spawner-skills</td><td>Apache-2.0 (per file metadata; upstream URL not recorded)</td><td>Scroll as narrative, parallax/sticky patterns, performance balance</td></tr>
+<tr><td>ATLAS web-studio modules 02–03</td><td><code>knowledge/web-studio/02-visual-design.md</code>, <code>03-ux-and-accessibility.md</code></td><td>CC BY 4.0 (ATLAS original)</td><td>Design contract, interaction contract, accessibility baseline</td></tr>
+</tbody></table></div>
+<p>Honest limits: Material/Apple/NN/g guidance is proprietary reference material — summarized here, never reproduced; check the live pages for current values (both systems changed visually in 2025). The premium-web-design upstream and the motion skill license could not be confirmed from local files/catalog, so both are credited as unknown and only their concepts were adapted.</p>
+<h2 id="measured-accessibility-proof-2026-12-17">Measured accessibility proof (2026-12-17)</h2>
+<p>From a real Atlas use report: documented principles are not proof. Before claiming an interface is accessible, record: numeric contrast (light + dark), keyboard-only completion of the main task, visible focus order, screen-reader names/states, 200% zoom/reflow, target sizes, and empty/loading/partial/error/cancelled/success states checked in the real app and exported output — not only the prototype. State the tested scope.</p>
+<p>December 2026 sources reviewed (synthesis, credited): pbakaus/impeccable (Apache-2.0) — design vocabulary, critique/audit, generic-layout detector; nextlevelbuilder/ui-ux-pro-max-skill (MIT) — product-type design rules. Adopt the critique habit, not the text: name what looks generic and why, with a measurable fix.</p>
+<h2 id="own-design-identity-is-the-owner-s-atlas-is-the-quality-bar-2026-12-17">Own design: identity is the owner&#x27;s, Atlas is the quality bar (2026-12-17)</h2>
+<p>Atlas sets professional standards — hierarchy, tokens, measured accessibility, verification. It does <strong>not</strong> set the look. The theme, identity and visual thesis belong to the person and the subject being built. An Atlas-guided site that looks like every other Atlas-guided site has failed: professional, yes; copy, never.</p>
+<ul><li>Derive the design from <em>this</em> subject (its world, materials, audience,
+ story) before reaching for any palette, font or layout habit.
+</li><li>Two projects following this formation should look different from each
+ other and each look like itself. Sameness across projects is the tell of
+ template thinking.
+</li><li>When presenting direction, offer the owner real alternatives with proof
+ (mock/screenshot), and let their taste decide — see
+ <code>protocols/intake-optimized-question.md</code>.
+</li></ul>
+<h3 id="award-level-references-study-the-mechanism-never-copy-the-identity">Award-level references: study the mechanism, never copy the identity</h3>
+<p>Galleries of award-winning sites are study material for <em>mechanisms</em> — composition, type scale, motion rule, scroll narrative, interaction idea:</p>
+<ul><li>Awwwards (awwwards.com), CSS Design Awards (cssdesignawards.com),
+ The FWA (thefwa.com), SiteInspire (siteinspire.com) — reference only;
+ sites, screenshots and assets there belong to their creators.
+</li><li>For each reference, write down the mechanism worth learning in one line
+ (&quot;oversized type as the hero image&quot;, &quot;cursor as navigation hint&quot;) and
+ how it would change for this subject. If you cannot state the mechanism
+ without naming their brand/layout, you are copying, not learning.
+</li><li>Never reuse their logo, copy, imagery, exact layout or distinctive
+ combination. Mechanism is learnable; identity is not transferable.
+</li></ul>
+<h3 id="animation-in-code-libraries-license-checked-2026-12-17-verify-at-use">Animation-in-code libraries (license-checked 2026-12-17, verify at use)</h3>
+<p>Prefer native CSS/WAAPI/View Transitions first; reach for a library when the motion needs timelines, scroll choreography or physics:</p>
+<div class="table-wrap"><table><thead><tr>
+<th scope="col">Library</th>
+<th scope="col">Use for</th>
+<th scope="col">License</th>
+</tr></thead><tbody>
+<tr><td>GSAP + ScrollTrigger/SplitText/Flip (gsap.com)</td><td>timelines, scroll storytelling, text/SVG animation</td><td>Free incl. former Club plugins since 3.13 (2025), Webflow standard &quot;no charge&quot; license, commercial use allowed; not open source; cannot power a competing no-code animation builder</td></tr>
+<tr><td>Motion, ex-Framer Motion (motion.dev)</td><td>React/Vue/vanilla UI motion, springs, layout, gestures</td><td>MIT core (Motion+ is paid, separate)</td></tr>
+<tr><td>Anime.js (animejs.com)</td><td>lightweight framework-free timelines, stagger, SVG</td><td>MIT</td></tr>
+<tr><td>Lenis (lenis.darkroom.engineering)</td><td>smooth scroll foundation under scroll-driven motion</td><td>MIT</td></tr>
+<tr><td>Lottie / Rive runtimes</td><td>designer-made vector animation playback</td><td>MIT runtimes; animation assets keep their own license — check per file</td></tr>
+</tbody></table></div>
+<p>Rules: credit the library, keep its license notice, check the current license/version at point of use (licenses change — GSAP&#x27;s did), respect <code>prefers-reduced-motion</code>, and never let animation block input or content. Copy-paste example code from galleries/tutorials keeps its author&#x27;s license; when unknown, rewrite the mechanism in your own code.</p>
+<h2 id="house-i18n-pattern-lucas-2026-12-17">House i18n pattern — Lucas (2026-12-17)</h2>
+<p>For Lucas&#x27;s user-facing products, unless he says otherwise: <strong>English is the original/default language</strong>; on <strong>first open</strong> show a language selector; persist the choice in <strong><code>localStorage</code></strong> and apply it consistently on every page/session (no page silently reverting); keep the selector reachable later to change language; update <code>&lt;html lang&gt;</code> with the choice; avoid a flash of the wrong language on load (apply stored choice before first paint where feasible). Strings live in one dictionary per language — no hard-coded UI text scattered in components. Verify: first visit (selector appears), reload (choice kept, no selector), change language (all surfaces switch), new page (same language). Gap noted 2026-12-17: lucsdevgg/design skill does not yet carry this pattern; lucsdevgg/projects still defaults to PT-BR UI text.</p>
+</main>
+</div>
+</body>
+</html>

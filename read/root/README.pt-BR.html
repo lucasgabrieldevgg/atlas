@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<title>ATLAS — ATLAS reader</title>
+<meta name="description" content="Human-readable rendering of README.pt-BR.md from the ATLAS pack v0.7.8. The raw Markdown stays the normative source for agents.">
+<link rel="canonical" href="https://atlas-lg.vercel.app/read/root/README.pt-BR.html">
+<style>:root{color-scheme:light dark;--bg:#f6f3ec;--surface:#fffdf8;--ink:#16140f;
+--muted:#4b463b;--accent:#7d4c0d;--rule:#cfc5b0}
+@media (prefers-color-scheme:dark){:root{--bg:#12100d;--surface:#1a1713;
+--ink:#f4efe4;--muted:#c5bcab;--accent:#d9a441;--rule:#453d31}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);
+font:1rem/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:46rem;margin:0 auto;padding:1.5rem 1.25rem 4rem}
+.reader-nav{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;
+border-bottom:1px solid var(--rule);padding-bottom:1rem;margin-bottom:2rem;
+font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.75rem}
+a{color:var(--accent)}h1,h2,h3{font-family:Georgia,Palatino,serif;font-weight:400;
+line-height:1.2}h1{font-size:2.25rem}h2{margin-top:2.25rem}h3{margin-top:1.75rem}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.875em}
+pre{background:var(--surface);border:1px solid var(--rule);border-radius:.625rem;
+padding:1rem;overflow-x:auto}pre code{font-size:.8125rem}
+blockquote{border-left:3px solid var(--rule);margin-left:0;padding-left:1rem;color:var(--muted)}
+.table-wrap{overflow-x:auto}table{border-collapse:collapse;font-size:.875rem}
+th,td{border-bottom:1px solid var(--rule);padding:.5rem .75rem;text-align:left;vertical-align:top}
+img{max-width:100%;height:auto}
+img[src*="logo"]:not([width]){width:96px}
+hr{border:0;border-top:1px solid var(--rule);margin:2rem 0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="reader-nav" aria-label="Leitor">
+  <a href="../../index.html">&larr; Voltar ao ATLAS</a>
+  <span>pack v0.7.8 · <a href="../../README.pt-BR.md">Markdown original</a></span>
+</nav>
+<main>
+<h1 id="atlas">ATLAS</h1>
+<p><img src="../../assets/logo.svg" alt="Logo do ATLAS" width="72" height="72"></p>
+<p><a href="README.html">English</a></p>
+<p><img src="../../assets/social-preview.png" alt="ATLAS — um guia de conhecimento para agentes de IA"></p>
+<p>Uma camada local de orientação para agentes de IA: um pacote de conhecimento portátil mais um site estático que o explica.</p>
+<p>O ATLAS <strong>não</strong> é um chatbot, não é um modelo e não é um serviço. É um conjunto de arquivos Markdown, uma CLI Python somente-leitura e um servidor MCP local opcional que ajudam um agente a decidir o que consultar, em quem confiar e como verificar o próprio trabalho. O agente que você já usa continua no controle.</p>
+<p><strong>Veja:</strong> https://atlas-lg.vercel.app (ou abra <code>index.html</code> direto). <strong>Como funciona:</strong> <a href="HOW-IT-WORKS.html">HOW-IT-WORKS.md</a> — o mecanismo e seus pontos fracos. <strong>Aponte um agente para cá:</strong> copie a frase de <a href="BOOTSTRAP.html"><code>BOOTSTRAP.md</code></a> — uma entrada única (<code>AGENTS.md</code>) para Claude Code, Codex, Gemini, harness próprio ou agente web via <a href="../../llms.txt"><code>llms.txt</code></a>. A busca entende português: <code>python3 agent-pack/bin/atlas.py search &quot;verificação&quot;</code>. <strong>Baixe o pacote:</strong> archive do repositório no GitHub (Code → Download ZIP) ou clone; o pacote é a pasta <code>agent-pack/</code>. Sem conta, sem build.</p>
+<h2 id="o-que-tem-aqui">O que tem aqui</h2>
+<div class="table-wrap"><table><thead><tr>
+<th scope="col">Caminho</th>
+<th scope="col">O que é</th>
+</tr></thead><tbody>
+<tr><td><code>site/index.template.html</code></td><td>A fonte do site: marcação, CSS e script.</td></tr>
+<tr><td><code>index.html</code></td><td>Gerado do template mais os dados do pacote por <code>scripts/build_site.py</code>. Não edite.</td></tr>
+<tr><td><code>read/</code></td><td>Páginas legíveis para humanos geradas dos documentos Markdown. Não edite; o build regenera.</td></tr>
+<tr><td><code>assets/social-preview.png</code></td><td>Card de preview de link, 1200×630.</td></tr>
+<tr><td><code>agent-pack/</code></td><td>A fonte normativa da verdade: orientação, protocolos, catálogo e runtime.</td></tr>
+<tr><td><code>AGENTS.md</code> / <code>BOOTSTRAP.md</code> / <code>llms.txt</code></td><td>A entrada única: bootstrap, frase pronta por host e índice para máquinas.</td></tr>
+<tr><td><code>CHANGELOG.md</code> / <code>COMPATIBILITY.md</code></td><td>Histórico de versões; status datado por host (DEMO até existir teste reproduzível registrado).</td></tr>
+<tr><td><code>scripts/</code></td><td>Verificação. Ver <a href="#verificando">Verificando</a>.</td></tr>
+<tr><td><code>docs/archive/</code></td><td>Documentos históricos e o catálogo pt-BR anterior (<code>docs/archive/legacy/</code>). Guardados por proveniência, não são regras atuais.</td></tr>
+</tbody></table></div>
+<h2 id="usando-o-pacote">Usando o pacote</h2>
+<pre><code class="language-bash"># Leia com qualquer editor, ou consulte localmente:
+python3 agent-pack/bin/atlas.py list
+python3 agent-pack/bin/atlas.py search &quot;skill discovery&quot;
+python3 agent-pack/bin/atlas.py read protocols/security-and-consent
+python3 agent-pack/bin/atlas.py verify          # checagem estrutural
+
+# Servidor MCP local opcional (stdio, somente-leitura):
+python3 agent-pack/bin/atlas.py mcp-config</code></pre>
+<p>Isso imprime uma configuração pronta para colar nos hosts que leem um bloco JSON <code>mcpServers</code> (confira a documentação do seu host — alguns usam TOML ou uma tela de configurações; o comando e os argumentos são os mesmos). O caminho do servidor é absoluto por padrão porque vários hosts ignoram um campo <code>cwd</code>; <code>--relative</code> escolhe a forma portátil:</p>
+<pre><code class="language-json">{
+  &quot;mcpServers&quot;: {
+    &quot;atlas&quot;: {
+      &quot;command&quot;: &quot;python3&quot;,
+      &quot;args&quot;: [&quot;/absolute/path/to/agent-pack/bin/atlas-mcp.py&quot;]
+    }
+  }
+}</code></pre>
+<p>Todo comando aceita <code>--json</code>. Python 3.8+, só biblioteca padrão, somente-leitura. Nunca instala nada, nunca executa código de terceiros, nunca escreve no seu workspace e nunca envia dados para lugar nenhum.</p>
+<h2 id="suporte-de-plataforma-demo">Suporte de plataforma é DEMO</h2>
+<p>Agentes locais de desktop/CLI conseguem iniciar o servidor stdio. Agentes web rodando na nuvem de um provedor <strong>não</strong> alcançam seu PC via stdio; precisam de um endpoint remoto seguro ou de uma cópia explícita do pacote no próprio sandbox. Nada disso está implementado. Toda entrada de plataforma continua rotulada <code>DEMO</code> até existir um teste reproduzível registrado — ver <a href="../agent-pack/knowledge/agent-systems/platform-support-demo.html"><code>agent-pack/knowledge/agent-systems/platform-support-demo.md</code></a>.</p>
+<h2 id="como-ele-se-parece">Como ele se parece</h2>
+<div class="table-wrap"><table><thead><tr>
+<th scope="col">Desktop</th>
+<th scope="col">Mobile</th>
+</tr></thead><tbody>
+<tr><td><img src="../../docs/screenshots/desktop-1280.png" alt="O site do ATLAS em 1280px"></td><td><img src="../../docs/screenshots/mobile-390.png" alt="O site do ATLAS em 390px"></td></tr>
+</tbody></table></div>
+<p><img src="../../docs/screenshots/catalog-1280.png" alt="A seção do catálogo de skills"></p>
+<p>São capturas reais do site atual (pacote 0.7.8), renderizadas em Chromium headless — não são montagens.</p>
+<h2 id="verificando">Verificando</h2>
+<pre><code class="language-bash">python3 scripts/build_agent_pack.py   # regenera índice + zip
+bash scripts/check_all.sh             # deve terminar com &quot;All checks passed&quot;</code></pre>
+<p>Nove etapas: estrutura do pacote, autochecagem do runtime, frescor do índice, fidelidade do zip, testes de runtime, checks do site, espelho de skills, fixture de evals e — quando o WebKitGTK está disponível — checks de navegador num motor de layout real (incluindo a busca ao vivo, a busca e os filtros do catálogo e o caminho sem JavaScript).</p>
+<p><code>scripts/check_site.py</code> é análise estática; <code>scripts/test_browser.py</code> renderiza no WebKitGTK. Nenhum dos dois é teste com leitor de tela. Não leia &quot;checks passed&quot; como &quot;acessível e verificado em todo lugar&quot;.</p>
+<h2 id="pol-tica-de-afirma-es">Política de afirmações</h2>
+<p>Este repositório não afirma que o ATLAS elimina alucinações, garante segurança ou melhora a precisão em qualquer porcentagem. Nenhuma avaliação que sustente isso existe aqui. <code>agent-pack/evals/manager-cases.json</code> especifica testes de comportamento; <code>scripts/run_evals.py</code> valida uma gravação deles. Ele não chama nenhum modelo.</p>
+<h2 id="licen-as">Licenças</h2>
+<p>O material original do ATLAS — texto e código — é CC BY 4.0 (uma escolha deliberada e explícita por enquanto; uma licença dupla para o código é decisão do dono, não algo presumido aqui). Skills e padrões de terceiros continuam sob suas próprias licenças e não são relicenciados aqui — ver <a href="../../LICENSE"><code>LICENSE</code></a> e <a href="NOTICE.html"><code>NOTICE.md</code></a>. Entradas marcadas <strong>NOT VERIFIED</strong> não têm licença confirmada; não as redistribua.</p>
+<h2 id="status">Status</h2>
+<p>Pacote <code>0.7.8</code>, snapshot de conhecimento <code>2026-12-17</code>. Experimental. Ver <a href="CHANGELOG.html"><code>CHANGELOG.md</code></a> e <a href="COMPATIBILITY.html"><code>COMPATIBILITY.md</code></a> (as integrações de host continuam DEMO até um teste reproduzível ser registrado lá).</p>
+</main>
+</div>
+</body>
+</html>

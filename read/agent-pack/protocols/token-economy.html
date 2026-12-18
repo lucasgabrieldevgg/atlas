@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<title>Token Economy — map first (atlas-mapa-primeiro) — ATLAS reader</title>
+<meta name="description" content="Human-readable rendering of agent-pack/protocols/token-economy.md from the ATLAS pack v0.7.8. The raw Markdown stays the normative source for agents.">
+<link rel="canonical" href="https://atlas-lg.vercel.app/read/agent-pack/protocols/token-economy.html">
+<style>:root{color-scheme:light dark;--bg:#f6f3ec;--surface:#fffdf8;--ink:#16140f;
+--muted:#4b463b;--accent:#7d4c0d;--rule:#cfc5b0}
+@media (prefers-color-scheme:dark){:root{--bg:#12100d;--surface:#1a1713;
+--ink:#f4efe4;--muted:#c5bcab;--accent:#d9a441;--rule:#453d31}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);
+font:1rem/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:46rem;margin:0 auto;padding:1.5rem 1.25rem 4rem}
+.reader-nav{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;
+border-bottom:1px solid var(--rule);padding-bottom:1rem;margin-bottom:2rem;
+font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.75rem}
+a{color:var(--accent)}h1,h2,h3{font-family:Georgia,Palatino,serif;font-weight:400;
+line-height:1.2}h1{font-size:2.25rem}h2{margin-top:2.25rem}h3{margin-top:1.75rem}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.875em}
+pre{background:var(--surface);border:1px solid var(--rule);border-radius:.625rem;
+padding:1rem;overflow-x:auto}pre code{font-size:.8125rem}
+blockquote{border-left:3px solid var(--rule);margin-left:0;padding-left:1rem;color:var(--muted)}
+.table-wrap{overflow-x:auto}table{border-collapse:collapse;font-size:.875rem}
+th,td{border-bottom:1px solid var(--rule);padding:.5rem .75rem;text-align:left;vertical-align:top}
+img{max-width:100%;height:auto}
+img[src*="logo"]:not([width]){width:96px}
+hr{border:0;border-top:1px solid var(--rule);margin:2rem 0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="reader-nav" aria-label="Reader">
+  <a href="../../../index.html">&larr; Back to ATLAS</a>
+  <span>pack v0.7.8 · <a href="../../../agent-pack/protocols/token-economy.md">raw Markdown</a></span>
+</nav>
+<main>
+<h1 id="token-economy-map-first-atlas-mapa-primeiro">Token Economy — map first (atlas-mapa-primeiro)</h1>
+<blockquote><p>Economia de tokens e localização: mapa primeiro, leitura depois — e só a</p></blockquote>
+<blockquote><p>leitura que a tarefa pede. Orçamentos por camada, busca antes de leitura,</p></blockquote>
+<blockquote><p>trecho antes de arquivo inteiro, handoff compacto, prefixo estável para</p></blockquote>
+<blockquote><p>cache. Ler menos não é só mais barato: é mais preciso.</p></blockquote>
+<p>Load this protocol when arriving cold at a pack, repository or project, when context/cost is a concern, or before exploring anything unfamiliar. It is the budgeted, measured companion to <code>context-management.md</code> (which decides whether a map is worth maintaining at all) and to the budget section of <code>agent-awareness.md</code>. For the wording of agent-to-agent messages themselves, see <code>atlas-compact.md</code> — optional, and never a substitute for this protocol.</p>
+<h2 id="why-context-is-an-attention-budget-not-a-warehouse">Why: context is an attention budget, not a warehouse</h2>
+<ul><li>Every token loaded depletes a finite attention budget; the guiding rule is
+ the smallest set of high-signal tokens that maximizes the chance of the
+ desired outcome. Performance degrades as a gradient, not only at the
+ window limit (Anthropic, context engineering, 2025-09-29).
+</li><li>Measured &quot;context rot&quot;: across 18 models, one distractor document already
+ degraded performance, four degraded it more, and focused ~300-token context
+ beat ~113k tokens of full context containing the same answer (Chroma,
+ 2025-07-14). Dumping a whole pack/repo &quot;because it fits&quot; costs money and
+ accuracy at the same time.
+</li><li>Therefore: carry light identifiers (map, paths, signatures, one-line
+ summaries) and fetch heavy content just-in-time, only when the task asks.
+</li></ul>
+<p>Numbers below marked <strong>[design]</strong> are ATLAS project decisions anchored in the cited sources, not measurements of this pack. Validate them by measuring the real pack with a token counter script before quoting them as savings.</p>
+<h2 id="budgets-per-layer-design">Budgets per layer [design]</h2>
+<div class="table-wrap"><table><thead><tr>
+<th scope="col">Layer</th>
+<th scope="col">Artifact</th>
+<th scope="col">Budget</th>
+<th scope="col">Anchor</th>
+</tr></thead><tbody>
+<tr><td>L0</td><td>Entry link / <code>llms.txt</code> map</td><td>≤ 1,500 tokens (target 1,000)</td><td>Aider repo map default 1k</td></tr>
+<tr><td>L1</td><td>One index line per protocol/skill (name + trigger)</td><td>≤ 40 tokens/item</td><td>Skill metadata ~100, here leaner</td></tr>
+<tr><td>L2</td><td>Body of the one activated protocol</td><td>≤ 5,000 tokens (target 2,000–3,000)</td><td>Skill body &lt; 5k recommended</td></tr>
+<tr><td>L3</td><td>Reference / example / long checklist</td><td>no cap, <strong>0 until opened</strong>; open one at a time</td><td>Skill resources load on access</td></tr>
+<tr><td>—</td><td>Handoff between sessions/agents</td><td>≤ 2,000 tokens (target 800–1,200)</td><td>Subagent distilled return 1–2k</td></tr>
+<tr><td>—</td><td>Exploration before reporting a blocker</td><td>≤ 6 searches + 3 excerpt reads</td><td>Anti-dead-end heuristic</td></tr>
+</tbody></table></div>
+<p>Overflow rule: if L0 passes 1,500 tokens, move items to <code>## Optional</code> or shorten descriptions — never &quot;accept it because it fits the window&quot;.</p>
+<h2 id="the-12-rules">The 12 rules</h2>
+<ol><li><strong>Map first.</strong> Arriving cold (link, new repo, new session), read only the
+ map (L0). Reading the whole pack/repo &quot;for context&quot; is prohibited.
+</li><li><strong>One protocol at a time.</strong> Choose by the index-line trigger; read only
+ its body (L2). A second protocol only if the first routes to it or the
+ task changes nature.
+</li><li><strong>Search before reading.</strong> To find code/text: <code>glob</code> (structure) →
+ <code>grep</code> (exact identifier, error message, config key) → only then read.
+ Conceptual question with unknown vocabulary: try 2–3 synonyms in grep
+ before concluding it does not exist.
+</li><li><strong>Excerpt before file.</strong> Read the passage around the hit (function/
+ section ± context). Whole file only under the conditions below.
+</li><li><strong>Signature before body.</strong> To <em>use</em> a module/protocol, signature + one
+ paragraph suffice. Body only to <em>change</em> or debug that module.
+</li><li><strong>Exploration budget.</strong> At most 6 searches + 3 excerpt reads without
+ progress → stop and report what you searched, found and still lack,
+ instead of burning context in dead ends.
+</li><li><strong>Scripts execute, text orients.</strong> Validation, token counting, map
+ generation and repeatable checks are scripts; the agent reads only the
+ output. Code that never enters context is the cheapest knowledge.
+</li><li><strong>Stable prefix.</strong> Instructions and the versioned map first, with no
+ timestamp on top; task/state/date last. Do not reorder the top between
+ sessions — prompt cache is prefix-based, and breaking it can cost more
+ than the tokens &quot;saved&quot; (cache reads are ~90% cheaper at major
+ providers; re-check current pricing before budgeting).
+</li><li><strong>Handoff is an artifact, not memory.</strong> Ending a long session/task,
+ write a handoff (≤ 2,000 tokens, format below) to a file. A fact that
+ lives only in the window is lost to compaction, which is lossy by design.
+</li><li><strong>Compaction: recall first.</strong> When summarizing history, preserve
+ decisions + why, open bugs, exact identifiers (paths, commands, numbers,
+ URLs); discard raw tool output already processed. Clearing old tool
+ results is the safest, lightest compaction.
+</li><li><strong>Map generated, never hand-maintained.</strong> Map and index lines are born
+ from each file&#x27;s title/trigger via script; a map↔file divergence is a
+ generator bug, fixed at the source. Date/commit go in the footer, not
+ the top (rule 8).
+</li><li><strong>Claims require evidence.</strong> No claim about the project from the map or
+ a summary alone: verify in the file/excerpt first (checklist below).
+</li></ol>
+<h2 id="project-map-format-l0">Project map format (L0)</h2>
+<p>One Markdown file, <code>llms.txt</code>-compatible, generated from each protocol&#x27;s title + trigger (never edited by hand — rule 11):</p>
+<pre><code class="language-markdown"># &lt;Project&gt; — &lt;one-line purpose&gt;
+&gt; Pack &lt;version&gt;. Cold agent: read only this map, pick 1 protocol by its
+&gt; trigger, read only it. Do not read the whole pack. References only if the
+&gt; protocol says so. Budget: map ≤1,500 tok; protocol ≤5,000 tok.
+
+## Protocols
+- token-economy (protocols/token-economy.md): locate yourself without
+  reading everything. Use when arriving cold at a repo/pack.
+- &lt;name&gt; (protocols/&lt;name&gt;.md): &lt;verb + object, ≤12 words&gt;. Use when &lt;trigger&gt;.
+
+## Optional
+- llms-full (llms-full.txt): whole pack concatenated. Only if total
+  ingestion is explicitly requested.
+
+&lt;!-- generated by scripts/&lt;generator&gt; · commit &lt;hash&gt; · &lt;date&gt; --&gt;</code></pre>
+<p><code>llms.txt</code> is a proposal, not a ratified standard, and most such files get no automatic AI traffic — its good case is exactly this one: the owner points an agent at it. Do not promise automatic discovery. A concatenated full corpus (<code>llms-full.txt</code>) is not part of the spec and defeats the purpose; offer it, at most, under <code>## Optional</code>, never as the default entry.</p>
+<p>For code, the equivalent map is a ranked signature map (files + important classes/functions with types, no bodies), as in Aider&#x27;s repo map: tree-sitter extracts definitions/references, a graph ranking selects what fits the token budget (default 1k). The agent then knows which files to ask for. For docs/ protocols, the &quot;symbol&quot; is: title + one-line purpose + trigger + anchors.</p>
+<h2 id="layered-summaries-per-file-protocol">Layered summaries (per file/protocol)</h2>
+<ul><li><strong>1 line (≤ 40 tokens):</strong> name + purpose + trigger. For locating. Never
+ execute from it — a one-line summary drops exceptions and exact numbers.
+</li><li><strong>1 paragraph (≤ 120 tokens):</strong> top of the protocol body — when to use,
+ input, output, main prohibition. Reading only it tells you whether you
+ opened the right file.
+</li><li><strong>Body (≤ 5,000 tokens):</strong> numbered rules, few diverse canonical examples
+ (not edge-case lists), checklist.
+</li><li><strong>Reference (L3):</strong> detail, history, long examples. Linked from the body
+ with its opening condition (&quot;open if X&quot;).
+</li></ul>
+<p>The trigger description decides activation: verb + object + &quot;use when…&quot; (and &quot;do not use when…&quot; if a confusable neighbor exists). A vague trigger means the right protocol never opens — economy that becomes absence. Metadata is not free at scale either (dozens of always-loaded descriptions cost thousands of tokens per session), so keep index lines short and the pack lean; one map can replace dozens of loose descriptions for a cold agent.</p>
+<h2 id="excerpt-vs-whole-file">Excerpt vs whole file</h2>
+<p><strong>Read an excerpt (default)</strong> when: you already know the symbol/section; you will use, not change, the module; the file is over ~300 lines [design]; you only need to confirm one fact.</p>
+<p><strong>Read the whole file</strong> when: you will edit it (needs full local context); it is ≤ ~300 lines and is the task target; the excerpt contradicts the map/ summary (staleness signal — read whole and fix the map); it is an activated L2 protocol body (designed to fit the budget); it is the project&#x27;s instruction file (<code>AGENTS.md</code>/<code>CLAUDE.md</code>, designed short — guidance aims under 200 lines, because bloated instruction files reduce adherence).</p>
+<p><strong>Never read whole:</strong> lockfiles, bundles/minified output, <code>llms-full.txt</code>, long history/changelog, raw log output — grep inside them.</p>
+<p>Search strategy, honestly: no retrieval method wins everywhere. Grep is exact, always fresh and free to index; semantic/embedding search helps conceptual questions with unknown vocabulary, at the price of an index that can go stale against the working tree. For projects of the owner&#x27;s size (personal repos, dozens of files to a few thousand lines), grep + map are enough; an embedding index is infrastructure without return. Vendor numbers for semantic gains are internal benchmarks — treat with discount.</p>
+<h2 id="compact-handoff-2-000-tokens">Compact handoff (≤ 2,000 tokens)</h2>
+<pre><code class="language-markdown"># Handoff — &lt;task&gt; · &lt;date&gt;
+## Goal
+&lt;1–2 lines, owner&#x27;s wording&gt;
+## Decided (do not reopen without new reason)
+- &lt;decision&gt; — because &lt;short reason&gt;
+## State
+- Done: &lt;files/commits/tests, exact paths, evidence&gt;
+- Open: &lt;bug/blocker, exact error&gt;
+## Next step
+&lt;1 concrete action + exact command, if any&gt;
+## Do not
+- &lt;prohibition/trap discovered&gt;
+## Pointers
+- &lt;path/URL&gt; — &lt;what is there, 1 line&gt;</code></pre>
+<p>Fill-in template: <code>templates/handoff.md</code>. A good handoff is a structured artifact (goal, decisions + why, state, next steps, exact identifiers), not free-prose summary of a transcript. Subagents follow the same shape: explore in a clean window, return a distilled 1,000–2,000-token summary.</p>
+<p>The end-of-project Atlas use report follows the same economy: it reuses notes already produced, targets ~300–600 output tokens, and is presented at the start of non-trivial work in one line, together with this protocol — see <code>contribute-use-report.md</code>. Cheap is the claim, never free.</p>
+<h2 id="claim-evidence-checklist">Claim → evidence checklist</h2>
+<p>Before claiming anything about the pack/project to the owner or another agent:</p>
+<ul><li>[ ] The claim came from reading the file/excerpt, not only the map,
+ summary or handoff? If from the map, open the source.
+</li><li>[ ] Path + line/section cited and checked against the current version
+ (map commit/date match the repo)?
+</li><li>[ ] Every number (tokens, price, %, limit) has a source, or is marked as
+ estimate/design?
+</li><li>[ ] Every command cited was run, or copied verbatim from the instruction
+ file?
+</li><li>[ ] If the source is a third-party index/summary (semantic search,
+ compaction), was it confirmed by grep/reading?
+</li><li>[ ] What was <strong>not</strong> verified is declared as not verified, not omitted?
+</li></ul>
+<h2 id="risks-and-when-not-to-apply">Risks and when not to apply</h2>
+<ul><li><strong>Stale map</strong> points at a renamed file/removed protocol → wasted turns or,
+ worse, confident obedience to an old rule. Mitigation: generated map,
+ footer date/commit, cheap verification before claiming (rule 12).
+</li><li><strong>Summary loses the critical detail</strong>: exception, exact number, stop
+ condition vanish in one line. Mitigation: one line locates, never
+ executes; un-summarizable fields (commands, limits, prohibitions) stay
+ verbatim in map/handoff.
+</li><li><strong>Distractors</strong>: related-but-irrelevant material degrades more than random
+ material. The map lists only what exists and matters; &quot;maybe useful&quot; goes
+ to <code>## Optional</code>.
+</li><li><strong>Tiny/one-off task:</strong> no map, no ceremony. Proportionality wins — a
+ one-file edit does not need L0–L3 (see <code>context-management.md</code>).
+</li></ul>
+<h2 id="credits-and-sources-reviewed-2026-12-12">Credits and sources (reviewed 2026-12-12)</h2>
+<p>Original ATLAS synthesis (CC BY 4.0) of the sources below; registry entries S30–S36 in <code>sources/registry.md</code>. Secondary/vendor numbers are marked as such in the research record and must be re-checked before budgeting.</p>
+<ul><li>Anthropic — Effective context engineering for AI agents (2025-09-29):
+ attention budget, just-in-time identifiers, compaction, subagent returns.
+ https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents
+</li><li>Chroma — Context Rot (2025-07-14): degradation with input length,
+ distractors, focused vs full context.
+ https://upsolve.ai/blog/context-rot
+</li><li>Aider — Building a better repository map with tree sitter (2023-10-22):
+ ranked signature map, 1k-token default budget.
+ https://aider.chat/2023/10/22/repomap.html
+</li><li>Anthropic — Agent Skills overview: progressive disclosure layers and
+ their costs (~100-token metadata, &lt;5k body, resources on access).
+ https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview
+</li><li>Jeremy Howard — The /llms.txt file (2024-09-03, rev. 2026-08-10): H1 +
+ blockquote summary + linked index + <code>## Optional</code>.
+ https://llmsx.org/reference/spec/
+</li><li>Prompt caching mechanics and agent-workload savings (secondary
+ compilations of provider pricing; verify current prices):
+ http://bartlomiejkrupa.dev/articles/llm-cost-optimization/
+</li><li>Grep vs semantic retrieval comparisons (secondary): no method wins
+ everywhere; grep exact/fresh, embeddings help unknown vocabulary.
+ https://cms.llms.blog/how-your-coding-agent-reads-your-codebase-four-strategies-compared/
+</li></ul>
+</main>
+</div>
+</body>
+</html>

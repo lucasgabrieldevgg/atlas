@@ -69,7 +69,7 @@ def validate() -> list:
 
     # A publish must never carry secrets or the raw planning notes.
     ignore = (ROOT / ".vercelignore").read_text(encoding="utf-8")
-    for must_ignore in ("legacy/", "scripts/", ".git/"):
+    for must_ignore in ("docs/", "scripts/", ".git/"):
         if must_ignore not in ignore:
             problems.append(f".vercelignore does not exclude {must_ignore}")
 

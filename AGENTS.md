@@ -129,6 +129,7 @@ bash scripts/check_all.sh             # must end with "All checks passed"
 
 - Version bumps follow `RELEASE.md`; every release updates `CHANGELOG.md`
   and the hand-maintained version mentions listed there.
-- Historical documents (`PLANO-DESENVOLVIMENTO.md`, `RELATORIO-ENTREGA.md`,
-  `PURPOSE-AUDIT.md`, `ATLAS-conversa-e-visao-do-produto.txt`) are archives,
-  not current rules. This file wins over them.
+- Historical documents live in `docs/archive/` (development plan, delivery
+  report, purpose audit, product conversation, and the earlier PT-BR catalog
+  in `docs/archive/legacy/`). They are archives, not current rules. This
+  file wins over them.

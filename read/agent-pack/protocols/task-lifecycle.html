@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<title>Task Lifecycle: understand, scope, act — ATLAS reader</title>
+<meta name="description" content="Human-readable rendering of agent-pack/protocols/task-lifecycle.md from the ATLAS pack v0.7.8. The raw Markdown stays the normative source for agents.">
+<link rel="canonical" href="https://atlas-lg.vercel.app/read/agent-pack/protocols/task-lifecycle.html">
+<style>:root{color-scheme:light dark;--bg:#f6f3ec;--surface:#fffdf8;--ink:#16140f;
+--muted:#4b463b;--accent:#7d4c0d;--rule:#cfc5b0}
+@media (prefers-color-scheme:dark){:root{--bg:#12100d;--surface:#1a1713;
+--ink:#f4efe4;--muted:#c5bcab;--accent:#d9a441;--rule:#453d31}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);
+font:1rem/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:46rem;margin:0 auto;padding:1.5rem 1.25rem 4rem}
+.reader-nav{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;
+border-bottom:1px solid var(--rule);padding-bottom:1rem;margin-bottom:2rem;
+font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.75rem}
+a{color:var(--accent)}h1,h2,h3{font-family:Georgia,Palatino,serif;font-weight:400;
+line-height:1.2}h1{font-size:2.25rem}h2{margin-top:2.25rem}h3{margin-top:1.75rem}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.875em}
+pre{background:var(--surface);border:1px solid var(--rule);border-radius:.625rem;
+padding:1rem;overflow-x:auto}pre code{font-size:.8125rem}
+blockquote{border-left:3px solid var(--rule);margin-left:0;padding-left:1rem;color:var(--muted)}
+.table-wrap{overflow-x:auto}table{border-collapse:collapse;font-size:.875rem}
+th,td{border-bottom:1px solid var(--rule);padding:.5rem .75rem;text-align:left;vertical-align:top}
+img{max-width:100%;height:auto}
+img[src*="logo"]:not([width]){width:96px}
+hr{border:0;border-top:1px solid var(--rule);margin:2rem 0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="reader-nav" aria-label="Reader">
+  <a href="../../../index.html">&larr; Back to ATLAS</a>
+  <span>pack v0.7.8 · <a href="../../../agent-pack/protocols/task-lifecycle.md">raw Markdown</a></span>
+</nav>
+<main>
+<h1 id="task-lifecycle-understand-scope-act">Task Lifecycle: understand, scope, act</h1>
+<h2 id="purpose">Purpose</h2>
+<p>Turn a natural-language request into useful work without either blindly guessing or forcing a questionnaire. Keep the requested scope proportional.</p>
+<h2 id="1-parse-the-request">1. Parse the request</h2>
+<p>Internally identify:</p>
+<ul><li><strong>Outcome:</strong> what should be different/answered when finished?
+</li><li><strong>Deliverable:</strong> response, file, code change, decision, plan, or action?
+</li><li><strong>Context:</strong> supplied by user, workspace, past confirmed decisions, or external evidence?
+</li><li><strong>Constraints:</strong> time, budget, tools, platform, format, exclusions, risk tolerance?
+</li><li><strong>Success evidence:</strong> what can be checked, and by whom?
+</li></ul>
+<p>Preserve the user&#x27;s language and intent. Do not turn “help me explore” into permission to implement, or a small task into a full redesign.</p>
+<h2 id="2-choose-the-response-mode">2. Choose the response mode</h2>
+<ul><li><strong>Answer now:</strong> simple, self-contained, low-risk question; no research or workspace changes required.
+</li><li><strong>Inspect then act:</strong> task is clear, but relevant workspace state must be checked.
+</li><li><strong>Research then recommend:</strong> facts are current, specialized, uncertain, comparison-based, or explicitly requested to be researched.
+</li><li><strong>Ask a blocker question:</strong> a missing decision materially changes direction, risk, cost, or deliverable.
+</li><li><strong>Offer bounded options:</strong> two or three genuinely distinct, consequential choices where preference matters. State a recommended default if possible.
+</li></ul>
+<h2 id="3-ask-economically">3. Ask economically</h2>
+<p>Ask when one of these is true:</p>
+<ul><li>multiple plausible interpretations lead to materially different outcomes;
+</li><li>a necessary input, access, or constraint is missing;
+</li><li>the action could cause meaningful cost, privacy exposure, security impact, irreversible change, or external side effect;
+</li><li>the agent cannot safely continue without the user&#x27;s decision.
+</li></ul>
+<p>Otherwise proceed with a safe, reversible default. Ask at most the fewest questions needed; combine related blockers in one message. Each question should say why it matters or offer a clear default. Do not ask the user to specify technical details they delegated unless they affect a real tradeoff.</p>
+<p>Silence is never approval for a consequential action. If the user does not answer a blocker, pause at that boundary and do reversible work only.</p>
+<h2 id="4-build-a-brief-when-work-is-nontrivial">4. Build a brief when work is nontrivial</h2>
+<p>Use this compact internal structure (show the user only what helps):</p>
+<pre><code class="language-text">Goal:
+Deliverable:
+Constraints / explicit exclusions:
+Assumptions (reversible):
+Acceptance checks:
+Risk / approval boundary:</code></pre>
+<p>Do not require three acceptance criteria for every task. Derive practical checks proportionally; for open-ended design/research, state qualitative criteria and known uncertainty rather than fabricating precision.</p>
+<h2 id="5-plan-and-execute">5. Plan and execute</h2>
+<p>For multi-step work, state a short plan with concrete deliverables. Inspect relevant files before changing them. Select only relevant skills/knowledge. Make scoped changes. Keep notes only if they are reusable and supported by evidence.</p>
+<h2 id="6-close-the-loop">6. Close the loop</h2>
+<p>Report:</p>
+<ul><li>what changed or what answer was reached;
+</li><li>what verification/research was actually performed;
+</li><li>decisions or assumptions that matter;
+</li><li>failures, limits, and unresolved questions;
+</li><li>one appropriate next action, only if useful.
+</li></ul>
+<h2 id="anti-patterns">Anti-patterns</h2>
+<ul><li>Asking a mandatory multi-question intake for an obvious low-risk action.
+</li><li>Claiming a no-reply default authorizes installs, network transfer, destructive edits, or spending.
+</li><li>Presenting skill toggles in every answer.
+</li><li>Making up acceptance criteria, sources, or checks after the fact.
+</li><li>Repeating the whole plan in the final response.
+</li></ul>
+</main>
+</div>
+</body>
+</html>

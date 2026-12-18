@@ -348,6 +348,206 @@ try:
 except Exception as exc:  # noqa: BLE001
     fail(f"catalog: could not run build check: {exc}")
 
+# Catalog controls: text search, pressed state, counts and an announced
+# result total. These regressed once as visual-only state; keep them honest.
+catalog = json.loads((PACK / "catalog" / "skills.json").read_text(encoding="utf-8"))
+if 'id="catalogSearch"' not in source:
+    fail("catalog: no text search input for the catalog")
+elif 'id="catalogStatus"' not in source or 'aria-live="polite"' not in source:
+    fail("catalog: result count is not announced (aria-live status missing)")
+else:
+    ok("catalog: text search with announced result count")
+
+filter_buttons = re.findall(r'<button class="tag-btn[^"]*"[^>]*data-cat="([^"]+)"[^>]*>([^<]+)</button>', source)
+expected_counts = {"all": len(catalog["skills"])}
+for skill in catalog["skills"]:
+    expected_counts[skill["category"]] = expected_counts.get(skill["category"], 0) + 1
+filter_problems = []
+for category, label in filter_buttons:
+    button = re.search(r'<button class="tag-btn[^"]*"[^>]*data-cat="' + category + r'"[^>]*>', source)
+    if not button or "aria-pressed=" not in button.group(0):
+        filter_problems.append(f"{category}: missing aria-pressed")
+    count = re.search(r"\((\d+)\)", label)
+    if not count or int(count.group(1)) != expected_counts.get(category):
+        filter_problems.append(f"{category}: label count {label!r} != catalog {expected_counts.get(category)}")
+if filter_problems:
+    fail("catalog filters: " + "; ".join(filter_problems))
+else:
+    ok(f"catalog filters: aria-pressed and counts agree with the catalog ({len(filter_buttons)} buttons)")
+
+# Credits rows for cataloged externals are generated from the same catalog
+# as the cards. Assert agreement directly so the motion-license divergence
+# (verified on the card, unverified in the credits) cannot come back.
+if "static:credits:start" not in source:
+    fail("credits: generated credits block is missing")
+else:
+    credits_block = source[source.find("static:credits:start"):source.find("static:credits:end")]
+    credit_rows = re.findall(r"<tr>.*?</tr>", credits_block, re.S)
+    missing = []
+    for skill in catalog["skills"]:
+        repo = skill.get("repo") or ""
+        if not repo or repo == "ATLAS Agent Pack":
+            continue
+        # The license must sit in the same row as the skill, not merely
+        # somewhere in the block ("MIT" alone would pass a wrong row).
+        name = skill.get("name") or skill["id"]
+        row = next((r for r in credit_rows
+                    if f"<strong>{name}</strong>" in r), "")
+        if not row or skill.get("license", "") not in row:
+            missing.append(skill["id"])
+    if missing:
+        fail(f"credits: license text diverges from catalog for {missing}")
+    else:
+        ok("credits: every external license matches the catalog")
+
+# Minimum label size: provenance metadata is the product, so it does not get
+# set in 10px/11px type.
+small_fonts = []
+for value, unit in re.findall(r"font-size:\s*([0-9.]+)(rem|px)", css_text):
+    px = float(value) * 16 if unit == "rem" else float(value)
+    if px < 12:
+        small_fonts.append(f"{value}{unit}")
+if small_fonts:
+    fail(f"a11y: font sizes below 12px remain: {sorted(set(small_fonts))}")
+else:
+    ok("a11y: no font size below 12px")
+
+# SEO files and structured data must exist and agree with the pack version.
+version = json.loads((PACK / "version.json").read_text(encoding="utf-8"))["version"]
+robots = ROOT / "robots.txt"
+sitemap = ROOT / "sitemap.xml"
+if not robots.is_file() or "Sitemap:" not in robots.read_text(encoding="utf-8"):
+    fail("seo: robots.txt missing or does not declare the sitemap")
+elif not sitemap.is_file() or "atlas-lg.vercel.app/" not in sitemap.read_text(encoding="utf-8"):
+    fail("seo: sitemap.xml missing or does not list the site")
+else:
+    ok("seo: robots.txt and sitemap.xml present")
+json_ld = re.search(r'<script type="application/ld\+json">(.*?)</script>', source, re.S)
+if not json_ld:
+    fail("seo: no JSON-LD structured data")
+else:
+    try:
+        structured = json.loads(json_ld.group(1))
+        if structured.get("softwareVersion") != version:
+            fail(f"seo: JSON-LD softwareVersion {structured.get('softwareVersion')!r} != pack {version!r}")
+        else:
+            ok("seo: JSON-LD version matches version.json")
+    except json.JSONDecodeError as exc:
+        fail(f"seo: JSON-LD is not valid JSON: {exc}")
+
+# Reader pages: every document the search demo can link to must have a
+# human-readable page with a way back and a raw-Markdown link.
+knowledge = json.loads((PACK / "index" / "knowledge-index.json").read_text(encoding="utf-8"))
+reader_missing = []
+for entry in knowledge["entries"]:
+    rel = "read/agent-pack/" + (entry["path"][:-3] if entry["path"].endswith(".md") else entry["path"]) + ".html"
+    if not (ROOT / rel).is_file():
+        reader_missing.append(rel)
+if reader_missing:
+    fail(f"reader: missing pages for search results: {reader_missing[:3]}")
+else:
+    sample = (ROOT / "read/agent-pack/protocols/skill-discovery.html").read_text(encoding="utf-8")
+    if "Back to ATLAS" not in sample or "raw Markdown" not in sample:
+        fail("reader: sample page lacks back link or raw Markdown link")
+    else:
+        import posixpath
+
+        def _ignore_regex(pattern):
+            out, i = [], 0
+            while i < len(pattern):
+                if pattern.startswith("**", i):
+                    out.append(".*"); i += 2
+                elif pattern[i] == "*":
+                    out.append("[^/]*"); i += 1
+                else:
+                    out.append(re.escape(pattern[i])); i += 1
+            return re.compile("^" + "".join(out) + "$")
+
+        def published(rel):
+            """True when .vercelignore lets the deploy serve this path.
+
+            Gitignore semantics, including ! negation: the last matching
+            pattern decides. A reader link to a file that exists in the
+            repo but is not published is a 404 for every visitor (the
+            README screenshots under docs/ were exactly that).
+            """
+            ignored = False
+            for line in (ROOT / ".vercelignore").read_text(
+                    encoding="utf-8").splitlines():
+                line = line.strip()
+                if not line or line.startswith("#"):
+                    continue
+                negated = line.startswith("!")
+                pattern = line[1:] if negated else line
+                if pattern.endswith("/"):
+                    pattern = pattern[:-1]
+                regex = _ignore_regex(pattern)
+                parts = rel.split("/")
+                candidates = ["/".join(parts[:n])
+                              for n in range(1, len(parts) + 1)]
+                if any(regex.match(c) for c in candidates):
+                    ignored = not negated
+            return not ignored
+
+        broken_reader = []
+        for page in sorted((ROOT / "read").rglob("*.html")):
+            page_text = page.read_text(encoding="utf-8")
+            for href in re.findall(r'(?:href|src)="([^"]+)"', page_text):
+                if href.startswith(("http://", "https://", "mailto:", "#")):
+                    continue
+                if re.match(r"^[a-zA-Z][a-zA-Z0-9+.-]*:", href) or \
+                        href.startswith("//"):
+                    broken_reader.append(
+                        f"{page.relative_to(ROOT)} -> unsafe scheme {href}")
+                    continue
+                target = posixpath.normpath(posixpath.join(
+                    page.parent.relative_to(ROOT).as_posix(),
+                    href.split("#")[0]))
+                if not (ROOT / target).exists():
+                    broken_reader.append(f"{page.relative_to(ROOT)} -> {href}")
+                elif not published(target):
+                    broken_reader.append(
+                        f"{page.relative_to(ROOT)} -> {href} "
+                        f"(exists but .vercelignore keeps it unpublished)")
+        pt_page = ROOT / "read/root/README.pt-BR.html"
+        if pt_page.is_file():
+            pt_text = pt_page.read_text(encoding="utf-8")
+            if '<html lang="pt-BR">' not in pt_text or \
+                    "Voltar ao ATLAS" not in pt_text:
+                broken_reader.append(
+                    "read/root/README.pt-BR.html is not served as pt-BR")
+        if broken_reader:
+            fail(f"reader: broken local links: {broken_reader[:3]}")
+        else:
+            ok(f"reader: {len(knowledge['entries'])} search documents have readable pages, all links resolve and are published")
+
+# Renderer allowlist: dangerous schemes must never become clickable in a
+# reader page, however they arrive in a future contributed document.
+try:
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from markdown_reader import render_markdown
+    probe = render_markdown(
+        "<script>alert(1)</script>\n\n"
+        "[a](javascript:alert(1)) [b](data:text/html;base64,PHNjcmlwdD4=) "
+        "[c](//evil.example/x) [d](vbscript:msgbox) "
+        "[e](https://example.com) [f](other.md) [g](#anchor) "
+        "![h](data:image/svg+xml;base64,PHN2Zz4=)\n\n"
+        '<p><img src="assets/logo.svg" alt="logo" width="72" height="72"></p>',
+        lambda href: href)
+    if "<script>" in probe or 'href="javascript:' in probe or \
+            'href="data:' in probe or 'href="//' in probe or \
+            'href="vbscript:' in probe or 'src="data:' in probe:
+        fail("reader: renderer let a dangerous scheme through")
+    elif 'href="https://example.com"' not in probe or \
+            'href="other.md"' not in probe or 'href="#anchor"' not in probe:
+        fail("reader: renderer blocked a safe link")
+    elif 'src="assets/logo.svg" alt="logo" width="72" height="72"' not in probe:
+        fail("reader: renderer dropped a declared logo size")
+    else:
+        ok("reader: renderer allowlist blocks javascript:/data:// schemes, keeps safe links")
+except Exception as exc:  # noqa: BLE001 - report, do not crash the suite
+    fail(f"reader: could not probe renderer allowlist: {exc}")
+
 # Deployment config must be valid and must point at files that actually exist;
 # a rotted redirect is only discovered by a visitor hitting a 404.
 vercel = ROOT / "vercel.json"

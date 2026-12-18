@@ -4,6 +4,52 @@ Pack contract versions. Version source of truth: `agent-pack/version.json`.
 Each entry says what changed and what an agent/human should do differently.
 Deprecated rules are announced here one version before removal.
 
+## Unreleased
+
+### Fixed
+- **Reader-page review fixes**: the README screenshots embedded by the
+  `read/` pages are published again (`.vercelignore` re-includes only
+  `docs/screenshots/`), the Markdown renderer now allowlists link schemes
+  (`javascript:`/`data:`/protocol-relative targets render as plain text),
+  and the pt-BR README reader page is served as `lang="pt-BR"` with
+  translated navigation. `check_site.py` now fails when a reader link
+  resolves in the repo but would not be published. The README logo also
+  keeps its declared 72px size on reader pages instead of filling the
+  column (declared numeric image sizes are preserved; logo images without
+  one are capped at 96px, screenshots stay full-width).
+- **Site provenance can no longer diverge**: catalog cards and the credits
+  table are both generated from `agent-pack/catalog/skills.json` by
+  `scripts/build_site.py`. The credits table previously said the `motion`
+  license was not verified while its card said MIT verified 2026-12-17.
+- **Catalog findability**: text search over the catalog (combinable with the
+  category filter), result count announced via `aria-live`, filter buttons
+  expose `aria-pressed` and carry generated entry counts. The knowledge-note
+  search now says plainly that it searches notes, not the catalog.
+- **Readable documents**: `scripts/build_site.py` generates human-readable
+  pages under `read/` for the Markdown documents the site links to, each
+  with a back link and a raw-Markdown link. Agents keep using the raw files.
+- **SEO basics**: `robots.txt`, `sitemap.xml` and JSON-LD structured data
+  whose `softwareVersion` is injected from `agent-pack/version.json`.
+- **Minimum label size**: no site font size below 12px; provenance metadata
+  was set in 10px/11px type.
+- **Repository root**: historical documents and the earlier PT-BR catalog
+  moved to `docs/archive/` (old root paths no longer resolve). References,
+  `.vercelignore`, `DEPLOY.md` and `scripts/publish.py` updated.
+- **README parity**: `README.pt-BR.md` now carries the same sections as
+  `README.md`.
+- **First recorded host test**: a Muse agent (Meta) on Linux read the
+  bootstrap and catalog from a local clone, ran the CLI and the full check
+  suite on pack 0.7.8. Recorded in `COMPATIBILITY.md`; MCP and every other
+  host stay DEMO.
+- **Cache headers** in `vercel.json`: HTML revalidates, generated reader
+  pages cache briefly with stale-while-revalidate, static assets cache for
+  a day with stale-while-revalidate.
+
+### What an agent should do differently
+- Link humans to the `read/` pages and agents to the raw Markdown. Treat
+  `docs/archive/` as provenance only. Nothing in the pack contract changed,
+  so no version bump: this entry ships with the next release.
+
 ## 0.7.8 — 2026-12-18
 
 ### Changed

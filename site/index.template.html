@@ -23,6 +23,20 @@
 <meta name="twitter:title" content="ATLAS — a map for the agent you already use">
 <meta name="twitter:description" content="A local-first knowledge pack for AI agents: route to trustworthy sources, judge evidence, verify work.">
 <meta name="twitter:image" content="https://atlas-lg.vercel.app/assets/social-preview.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "ATLAS",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any (Python 3.8+ for the local CLI)",
+  "softwareVersion": "{{PACK_VERSION}}",
+  "url": "https://atlas-lg.vercel.app/",
+  "description": "A local-first knowledge pack for AI agents: route to trustworthy sources, judge evidence, and verify work. No account, no server, no telemetry.",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
 <style>
 /* ==========================================================================
    ATLAS — cartographic editorial system
@@ -162,7 +176,7 @@ p a:hover, li a:hover { color: var(--text-primary); }
 
 .eyebrow {
   font-family: var(--font-mono);
-  font-size: .6875rem;
+  font-size: .75rem;
   letter-spacing: .16em;
   text-transform: uppercase;
   color: var(--text-muted);
@@ -361,7 +375,7 @@ p a:hover, li a:hover { color: var(--text-primary); }
   padding: .75rem 1rem;
   border-block-end: 1px solid var(--rule);
   background: var(--bg-subtle);
-  font-family: var(--font-mono); font-size: .6875rem;
+  font-family: var(--font-mono); font-size: .75rem;
   letter-spacing: .1em; text-transform: uppercase; color: var(--text-muted);
 }
 .spec-body { padding: 1rem; font-family: var(--font-mono); font-size: .8125rem; line-height: 1.8; }
@@ -384,7 +398,7 @@ p a:hover, li a:hover { color: var(--text-primary); }
 }
 .stat-label {
   display: block; margin-block-start: .5rem;
-  font-family: var(--font-mono); font-size: .6875rem;
+  font-family: var(--font-mono); font-size: .75rem;
   letter-spacing: .1em; text-transform: uppercase; color: var(--text-muted);
 }
 
@@ -403,7 +417,7 @@ p a:hover, li a:hover { color: var(--text-primary); }
   background: var(--bg-subtle);
 }
 .demo-badge {
-  font-family: var(--font-mono); font-size: .625rem; letter-spacing: .1em;
+  font-family: var(--font-mono); font-size: .75rem; letter-spacing: .1em;
   text-transform: uppercase; color: var(--accent-secondary);
   border: 1px solid currentColor; border-radius: .25rem;
   padding: .125rem .375rem;
@@ -440,7 +454,7 @@ p a:hover, li a:hover { color: var(--text-primary); }
 
 .results { margin-block-start: 1.25rem; display: grid; gap: .5rem; }
 .result-meta {
-  font-family: var(--font-mono); font-size: .6875rem;
+  font-family: var(--font-mono); font-size: .75rem;
   letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted);
   margin-block-end: .5rem;
 }
@@ -461,7 +475,7 @@ p a:hover, li a:hover { color: var(--text-primary); }
 }
 .result-title { font-size: .9375rem; font-weight: 600; line-height: 1.35; }
 .result-path {
-  font-family: var(--font-mono); font-size: .6875rem; color: var(--accent-primary);
+  font-family: var(--font-mono); font-size: .75rem; color: var(--accent-primary);
   overflow-wrap: anywhere;
 }
 .result-summary { font-size: .8125rem; color: var(--text-secondary); line-height: 1.5; }
@@ -484,7 +498,7 @@ p a:hover, li a:hover { color: var(--text-primary); }
 }
 .card:hover { border-color: var(--border-default); }
 .card-index {
-  font-family: var(--font-mono); font-size: .6875rem;
+  font-family: var(--font-mono); font-size: .75rem;
   color: var(--text-muted); letter-spacing: .1em;
 }
 .card h3 {
@@ -501,7 +515,7 @@ p a:hover, li a:hover { color: var(--text-primary); }
 @media (min-width: 48rem) { .layers { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .layer { background: var(--bg-surface); padding: 1.25rem; }
 .layer-id {
-  font-family: var(--font-mono); font-size: .6875rem; letter-spacing: .1em;
+  font-family: var(--font-mono); font-size: .75rem; letter-spacing: .1em;
   text-transform: uppercase; color: var(--accent-primary);
 }
 .layer h3 { font-size: 1rem; font-weight: 600; margin-block: .25rem .375rem; }
@@ -513,6 +527,9 @@ p a:hover, li a:hover { color: var(--text-primary); }
   margin-block-end: 1.5rem;
 }
 .filter-tags { display: flex; flex-wrap: wrap; gap: .375rem; }
+.catalog-search { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; flex: 1 1 18rem; }
+.catalog-search .search-field { flex: 1 1 16rem; }
+.catalog-status { font-family: var(--font-mono); font-size: .75rem; color: var(--text-muted); }
 .tag-btn {
   font-family: var(--font-mono); font-size: .75rem;
   padding: .375rem .75rem; border-radius: 999px;
@@ -537,11 +554,11 @@ p a:hover, li a:hover { color: var(--text-primary); }
 .registry-card:hover { border-color: var(--border-default); }
 .card-top { display: flex; align-items: center; justify-content: space-between; gap: .5rem; flex-wrap: wrap; }
 .card-domain {
-  font-family: var(--font-mono); font-size: .625rem; letter-spacing: .1em;
+  font-family: var(--font-mono); font-size: .75rem; letter-spacing: .1em;
   text-transform: uppercase; color: var(--text-muted);
 }
 .badge-provenance {
-  font-family: var(--font-mono); font-size: .625rem; font-weight: 600;
+  font-family: var(--font-mono); font-size: .75rem; font-weight: 600;
   letter-spacing: .04em; padding: .125rem .4375rem; border-radius: .25rem;
   max-inline-size: 100%; white-space: normal; overflow-wrap: anywhere;
 }
@@ -576,11 +593,11 @@ p a:hover, li a:hover { color: var(--text-primary); }
   display: flex; align-items: center; justify-content: space-between; gap: .75rem;
   margin-block-start: auto; padding-block-start: .75rem;
   border-block-start: 1px solid var(--rule);
-  font-family: var(--font-mono); font-size: .6875rem; color: var(--text-muted);
+  font-family: var(--font-mono); font-size: .75rem; color: var(--text-muted);
 }
 .card-meta a { color: var(--accent-primary); }
 .card-license {
-  font-size: .6875rem; line-height: 1.5; color: var(--text-muted);
+  font-size: .75rem; line-height: 1.5; color: var(--text-muted);
   overflow-wrap: anywhere;
 }
 .card-license b { color: var(--text-secondary); font-weight: 600; }
@@ -620,7 +637,7 @@ caption {
   border-block-end: 1px solid var(--rule);
 }
 th {
-  text-align: start; font-family: var(--font-mono); font-size: .6875rem;
+  text-align: start; font-family: var(--font-mono); font-size: .75rem;
   letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted);
   padding: .625rem 1rem; border-block-end: 1px solid var(--border-default);
   white-space: nowrap; font-weight: 600;
@@ -651,7 +668,7 @@ td strong { color: var(--text-primary); font-weight: 600; }
   letter-spacing: .14em; text-transform: uppercase; color: var(--text-primary);
 }
 .footer-brand p { margin-block-start: .5rem; max-inline-size: 34ch; line-height: 1.6; }
-.footer-meta { font-family: var(--font-mono); font-size: .6875rem; line-height: 2; text-align: end; }
+.footer-meta { font-family: var(--font-mono); font-size: .75rem; line-height: 2; text-align: end; }
 .footer-meta a { color: var(--text-secondary); }
 @media (max-width: 40rem) { .footer-meta { text-align: start; } }
 
@@ -766,7 +783,7 @@ td strong { color: var(--text-primary); font-weight: 600; }
 .marquee { margin-block-start: clamp(2.5rem, 5vw, 3.5rem); border-block: 1px solid var(--rule); overflow: hidden; padding-block: .7rem; -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent); }
 .marquee-track { display: flex; inline-size: max-content; animation: atlas-marquee 30s linear infinite; }
 @media (hover:hover){ .marquee:hover .marquee-track { animation-play-state: paused; } }
-.marquee-track span { font-family: var(--font-mono); font-size: .6875rem; letter-spacing: .22em; text-transform: uppercase; color: var(--text-muted); padding-inline-end: 2.75rem; white-space: nowrap; }
+.marquee-track span { font-family: var(--font-mono); font-size: .75rem; letter-spacing: .22em; text-transform: uppercase; color: var(--text-muted); padding-inline-end: 2.75rem; white-space: nowrap; }
 .marquee-track b { color: var(--accent-primary); font-weight: 600; }
 
 /* CTA fill sweep + magnetic-ready transform */
@@ -857,7 +874,7 @@ td strong { color: var(--text-primary); font-weight: 600; }
       </a>
 
       <nav class="nav-links" id="site-nav" aria-label="Sections">
-        <a href="#demo">Live search</a>
+        <a href="#demo">Note search</a>
         <a href="#start">Start</a>
         <a href="#layers">Architecture</a>
         <a href="#protocols">Method</a>
@@ -909,10 +926,10 @@ td strong { color: var(--text-primary); font-weight: 600; }
             <a href="https://raw.githubusercontent.com/lucsdevgg/atlas/main/AGENTS.md">AGENTS.md</a>:
             inventory yourself, check the catalog, load the one
             <a href="#professions">profession formation</a> your task needs,
-            summarize in at most 5 lines, and verify with evidence before claiming done.
-            Agente que chegou só com o link: comece pelo llms.txt e pelo AGENTS.md.</p>
+            summarize in at most 5 lines, and verify with evidence before claiming done.</p>
           <div class="hero-actions">
-            <button class="btn btn-primary copy-bootstrap" type="button">Copiar prompt · Copy prompt</button>
+            <button class="btn btn-primary copy-bootstrap" type="button">Copy pt-BR bootstrap prompt</button>
+            <a class="btn btn-ghost" href="#catalog">Browse the catalog</a>
             <a class="btn btn-ghost" href="#start">Point your agent here</a>
             <a class="btn btn-ghost" href="https://github.com/lucsdevgg/atlas/archive/refs/heads/main.zip">Download repo (.zip)</a>
           </div>
@@ -922,7 +939,7 @@ td strong { color: var(--text-primary); font-weight: 600; }
         <div class="spec">
           <div class="spec-head">
             <span>pack.v{{PACK_VERSION}}</span>
-            <span id="spec-status">experimental · hosts DEMO</span>
+            <span id="spec-status">experimental</span>
           </div>
           <div class="spec-body">
             <div class="spec-row"><span class="spec-key">knowledge notes</span><span class="spec-val">{{COUNT_NOTES}}</span></div>
@@ -953,7 +970,7 @@ td strong { color: var(--text-primary); font-weight: 600; }
     <div class="wrap">
       <div class="section-head">
         <div>
-          <p class="eyebrow">Start here · comece aqui</p>
+          <p class="eyebrow">Start here</p>
           <h2 class="section-title">One entry, every agent.</h2>
         </div>
         <div>
@@ -963,11 +980,13 @@ td strong { color: var(--text-primary); font-weight: 600; }
             version, inventories its own capabilities, checks the catalog first,
             and summarizes in at most 5 lines before acting. If it cannot access
             the link, it must stop and say so — never invent the protocol.
+            The phrase below is in pt-BR, the owners working language; the site
+            itself is in English.
           </p>
         </div>
       </div>
 
-      <pre id="bootstrapText">Você vai trabalhar seguindo o Atlas, meu protocolo de referência (pack {{PACK_VERSION}}).
+      <pre id="bootstrapText" lang="pt-BR">Você vai trabalhar seguindo o Atlas, meu protocolo de referência (pack {{PACK_VERSION}}).
 1. Leia o bootstrap em https://raw.githubusercontent.com/lucsdevgg/atlas/main/AGENTS.md
    Se não conseguir acessar, diga isso e pare — não invente o conteúdo.
 2. Confira a versão em agent-pack/version.json; se não for {{PACK_VERSION}}, avise antes de agir.
@@ -978,14 +997,14 @@ td strong { color: var(--text-primary); font-weight: 600; }
    vai usar e como vai verificar. Espere meu ok se algo for irreversível.
 Tarefa: &lt;descreva a tarefa&gt;</pre>
       <p style="margin-block-start:1rem">
-        <button class="btn btn-primary copy-bootstrap" type="button" id="copyBootstrap">Copy bootstrap phrase</button>
+        <button class="btn btn-primary copy-bootstrap" type="button" id="copyBootstrap">Copy pt-BR bootstrap phrase</button>
         <span id="copyStatus" role="status" aria-live="polite"></span>
       </p>
       <p class="hero-note" style="margin-block-start:1rem">
         Machine index for agents: <a href="llms.txt">llms.txt</a> ·
-        Per-host snippets and the no-web fallback: <a href="BOOTSTRAP.md">BOOTSTRAP.md</a> ·
-        Honest per-host status: <a href="COMPATIBILITY.md">COMPATIBILITY.md</a> (all DEMO until tested) ·
-        Changes: <a href="CHANGELOG.md">CHANGELOG.md</a>
+        Per-host snippets and the no-web fallback: <a href="read/root/BOOTSTRAP.html">BOOTSTRAP.md</a> ·
+        Honest per-host status: <a href="read/root/COMPATIBILITY.html">COMPATIBILITY.md</a> (DEMO until a reproducible test is recorded) ·
+        Changes: <a href="read/root/CHANGELOG.html">CHANGELOG.md</a>
       </p>
     </div>
   </section>
@@ -996,13 +1015,14 @@ Tarefa: &lt;descreva a tarefa&gt;</pre>
       <div class="section-head">
         <div>
           <p class="eyebrow">Try it now</p>
-          <h2 class="section-title">The search is real.</h2>
+          <h2 class="section-title">Search the knowledge notes.</h2>
         </div>
         <div>
           <p class="section-lede">
-            This box runs the same ranked keyword search as <code>atlas.py search</code>,
-            over the pack's own index — embedded in this page, so it works offline and
-            sends nothing anywhere. No install, no server.
+            This box searches the pack knowledge notes, not the catalog below. It runs
+            the same ranked keyword search as <code>atlas.py search</code>, over an index
+            embedded in this page, so it works offline and sends nothing anywhere.
+            Looking for a skill by name? Use the catalog search further down.
           </p>
         </div>
       </div>
@@ -1010,7 +1030,7 @@ Tarefa: &lt;descreva a tarefa&gt;</pre>
       <div class="demo">
         <div class="demo-head">
           <span class="demo-badge">live</span>
-          <span class="demo-title">Searching {{COUNT_NOTES}} indexed notes · all queries run in your browser</span>
+          <span class="demo-title">Knowledge-note search · {{COUNT_NOTES}} indexed notes · runs in your browser</span>
         </div>
         <div class="demo-body">
           <div class="search-field">
@@ -1019,7 +1039,7 @@ Tarefa: &lt;descreva a tarefa&gt;</pre>
             </svg>
             <label class="visually-hidden" for="skillSearch">Search the ATLAS knowledge index</label>
             <input class="search-input" type="search" id="skillSearch"
-                   placeholder="Try: verificação, conscientização, skill discovery, security…"
+                   placeholder="Search knowledge notes: verification, skill discovery, security…"
                    autocomplete="off" spellcheck="false">
           </div>
 
@@ -1147,17 +1167,17 @@ Tarefa: &lt;descreva a tarefa&gt;</pre>
         </article>
         <article class="card">
           <span class="card-index">07</span>
-          <h3>Token economy — map first</h3>
-          <p>Economia de tokens: read the map, then one protocol. Layer budgets,
+          <h3>Token economy: map first</h3>
+          <p>Read the map, then one protocol. Layer budgets,
              search before reading, excerpt before whole file, compact handoff.</p>
-          <p><a href="agent-pack/protocols/token-economy.md">Read the protocol</a></p>
+          <p><a href="read/agent-pack/protocols/token-economy.html">Read the protocol</a></p>
         </article>
         <article class="card">
           <span class="card-index">08</span>
           <h3>Atlas Compact (optional)</h3>
-          <p>Língua compacta opcional: telegraphic agent-to-agent wording with fixed
+          <p>Optional compact notation: telegraphic agent-to-agent wording with fixed
              handoff fields. Not a magic language — and never with the owner.</p>
-          <p><a href="agent-pack/protocols/atlas-compact.md">Read the protocol</a></p>
+          <p><a href="read/agent-pack/protocols/atlas-compact.html">Read the protocol</a></p>
         </article>
       </div>
     </div>
@@ -1169,7 +1189,7 @@ Tarefa: &lt;descreva a tarefa&gt;</pre>
     <div class="wrap">
       <div class="section-head">
         <div>
-          <p class="eyebrow">Professions · Formações</p>
+          <p class="eyebrow">Professions</p>
           <h2 class="section-title">Trained in every category.</h2>
         </div>
         <div>
@@ -1179,24 +1199,24 @@ Tarefa: &lt;descreva a tarefa&gt;</pre>
             adapted in ATLAS words with every source credited. An agent loads the
             one category the task needs and leaves better than it arrived:
             principles, standards with numbers, anti-patterns, workflow and a
-            verification checklist. Formação profissional por categoria, com créditos.
+            verification checklist, with every source credited.
           </p>
         </div>
       </div>
       <div class="grid" data-stagger>
-        <article class="card"><span class="card-index">Design & UX</span><h3>Design e UX</h3><p>Visual design, ux, ui, design systems, typography, color, layout, interface motion.</p><p><a href="agent-pack/professions/design-ux.md">Read the formation</a></p></article>
-        <article class="card"><span class="card-index">Code & Engineering</span><h3>Código e Engenharia</h3><p>Architecture, clean code, refactoring, apis, debugging, code review.</p><p><a href="agent-pack/professions/code-engineering.md">Read the formation</a></p></article>
-        <article class="card"><span class="card-index">Projects & Product</span><h3>Projetos e Produto</h3><p>Specs, planning, roadmap, prioritization, delivery, product.</p><p><a href="agent-pack/professions/projects-product.md">Read the formation</a></p></article>
-        <article class="card"><span class="card-index">Research</span><h3>Pesquisa</h3><p>Primary sources, fact verification, synthesis, citation, comparison.</p><p><a href="agent-pack/professions/research.md">Read the formation</a></p></article>
-        <article class="card"><span class="card-index">Writing & Communication</span><h3>Escrita e Comunicação</h3><p>Documentation, readme, reports, messages, copy, tone.</p><p><a href="agent-pack/professions/writing-communication.md">Read the formation</a></p></article>
-        <article class="card"><span class="card-index">Data</span><h3>Dados</h3><p>Modeling, sql, spreadsheets, analysis, visualization, pipelines, privacy.</p><p><a href="agent-pack/professions/data.md">Read the formation</a></p></article>
-        <article class="card"><span class="card-index">Security</span><h3>Segurança</h3><p>App security, secrets, auth, owasp, prompt injection, consent.</p><p><a href="agent-pack/professions/security.md">Read the formation</a></p></article>
-        <article class="card"><span class="card-index">Testing & QA</span><h3>Testes e QA</h3><p>Unit, integration, e2e, tdd, regression, quality gates.</p><p><a href="agent-pack/professions/testing-qa.md">Read the formation</a></p></article>
-        <article class="card"><span class="card-index">DevOps & Deploy</span><h3>DevOps e Deploy</h3><p>Ci/cd, hosting, domains, observability, rollback, cost.</p><p><a href="agent-pack/professions/devops-deploy.md">Read the formation</a></p></article>
-        <article class="card"><span class="card-index">AI & Agents</span><h3>IA e Agentes</h3><p>Agent design, skills, prompts, mcp, memory, evals, harness.</p><p><a href="agent-pack/professions/ai-agents.md">Read the formation</a></p></article>
-        <article class="card"><span class="card-index">Business & Marketing</span><h3>Negócios e Marketing</h3><p>Positioning, landing, conversion, seo, metrics, pricing, brand.</p><p><a href="agent-pack/professions/business-marketing.md">Read the formation</a></p></article>
-        <article class="card"><span class="card-index">Media, Video & 3D</span><h3>Mídia, Vídeo e 3D</h3><p>Video editing, shorts, motion graphics, 3d, audio, image.</p><p><a href="agent-pack/professions/media-video-3d.md">Read the formation</a></p></article>
-        <article class="card"><span class="card-index">Accessibility & Performance</span><h3>Acessibilidade e Performance</h3><p>Wcag, keyboard, screen reader, core web vitals, weak devices.</p><p><a href="agent-pack/professions/accessibility-performance.md">Read the formation</a></p></article>
+        <article class="card"><span class="card-index">Design & UX</span><h3>Design and UX</h3><p>Visual design, ux, ui, design systems, typography, color, layout, interface motion.</p><p><a href="read/agent-pack/professions/design-ux.html">Read the formation</a></p></article>
+        <article class="card"><span class="card-index">Code & Engineering</span><h3>Code and Engineering</h3><p>Architecture, clean code, refactoring, apis, debugging, code review.</p><p><a href="read/agent-pack/professions/code-engineering.html">Read the formation</a></p></article>
+        <article class="card"><span class="card-index">Projects & Product</span><h3>Projects and Product</h3><p>Specs, planning, roadmap, prioritization, delivery, product.</p><p><a href="read/agent-pack/professions/projects-product.html">Read the formation</a></p></article>
+        <article class="card"><span class="card-index">Research</span><h3>Research</h3><p>Primary sources, fact verification, synthesis, citation, comparison.</p><p><a href="read/agent-pack/professions/research.html">Read the formation</a></p></article>
+        <article class="card"><span class="card-index">Writing & Communication</span><h3>Writing and Communication</h3><p>Documentation, readme, reports, messages, copy, tone.</p><p><a href="read/agent-pack/professions/writing-communication.html">Read the formation</a></p></article>
+        <article class="card"><span class="card-index">Data</span><h3>Data</h3><p>Modeling, sql, spreadsheets, analysis, visualization, pipelines, privacy.</p><p><a href="read/agent-pack/professions/data.html">Read the formation</a></p></article>
+        <article class="card"><span class="card-index">Security</span><h3>Security</h3><p>App security, secrets, auth, owasp, prompt injection, consent.</p><p><a href="read/agent-pack/professions/security.html">Read the formation</a></p></article>
+        <article class="card"><span class="card-index">Testing & QA</span><h3>Testing and QA</h3><p>Unit, integration, e2e, tdd, regression, quality gates.</p><p><a href="read/agent-pack/professions/testing-qa.html">Read the formation</a></p></article>
+        <article class="card"><span class="card-index">DevOps & Deploy</span><h3>DevOps and Deploy</h3><p>Ci/cd, hosting, domains, observability, rollback, cost.</p><p><a href="read/agent-pack/professions/devops-deploy.html">Read the formation</a></p></article>
+        <article class="card"><span class="card-index">AI & Agents</span><h3>AI and Agents</h3><p>Agent design, skills, prompts, mcp, memory, evals, harness.</p><p><a href="read/agent-pack/professions/ai-agents.html">Read the formation</a></p></article>
+        <article class="card"><span class="card-index">Business & Marketing</span><h3>Business and Marketing</h3><p>Positioning, landing, conversion, seo, metrics, pricing, brand.</p><p><a href="read/agent-pack/professions/business-marketing.html">Read the formation</a></p></article>
+        <article class="card"><span class="card-index">Media, Video & 3D</span><h3>Media, Video and 3D</h3><p>Video editing, shorts, motion graphics, 3d, audio, image.</p><p><a href="read/agent-pack/professions/media-video-3d.html">Read the formation</a></p></article>
+        <article class="card"><span class="card-index">Accessibility & Performance</span><h3>Accessibility and Performance</h3><p>Wcag, keyboard, screen reader, core web vitals, weak devices.</p><p><a href="read/agent-pack/professions/accessibility-performance.html">Read the formation</a></p></article>
       </div>
     </div>
   </section>
@@ -1219,14 +1239,26 @@ Tarefa: &lt;descreva a tarefa&gt;</pre>
       </div>
 
       <div class="filter-bar">
+        <div class="catalog-search">
+          <div class="search-field">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.5" y2="16.5"></line>
+            </svg>
+            <label class="visually-hidden" for="catalogSearch">Search the catalog by text</label>
+            <input class="search-input" type="search" id="catalogSearch"
+                   placeholder="Search the catalog: motion, security, design…"
+                   autocomplete="off" spellcheck="false">
+          </div>
+          <p class="catalog-status" id="catalogStatus" role="status" aria-live="polite">{{COUNT_SKILLS}} catalog entries</p>
+        </div>
         <div class="filter-tags" id="filterTags" role="group" aria-label="Filter catalog by category">
-          <button class="tag-btn active" type="button" data-cat="all">All</button>
-          <button class="tag-btn" type="button" data-cat="atlas">ATLAS skills</button>
-          <button class="tag-btn" type="button" data-cat="protocol">Protocols</button>
-          <button class="tag-btn" type="button" data-cat="profession">Professions</button>
-          <button class="tag-btn" type="button" data-cat="engineering">Engineering</button>
-          <button class="tag-btn" type="button" data-cat="research">Research</button>
-          <button class="tag-btn" type="button" data-cat="interface">Interface</button>
+          <button class="tag-btn active" type="button" data-cat="all" aria-pressed="true">All ({{COUNT_CAT_ALL}})</button>
+          <button class="tag-btn" type="button" data-cat="atlas" aria-pressed="false">ATLAS skills ({{COUNT_CAT_ATLAS}})</button>
+          <button class="tag-btn" type="button" data-cat="protocol" aria-pressed="false">Protocols ({{COUNT_CAT_PROTOCOL}})</button>
+          <button class="tag-btn" type="button" data-cat="profession" aria-pressed="false">Professions ({{COUNT_CAT_PROFESSION}})</button>
+          <button class="tag-btn" type="button" data-cat="engineering" aria-pressed="false">Engineering ({{COUNT_CAT_ENGINEERING}})</button>
+          <button class="tag-btn" type="button" data-cat="research" aria-pressed="false">Research ({{COUNT_CAT_RESEARCH}})</button>
+          <button class="tag-btn" type="button" data-cat="interface" aria-pressed="false">Interface ({{COUNT_CAT_INTERFACE}})</button>
         </div>
       </div>
 
@@ -1251,9 +1283,10 @@ Tarefa: &lt;descreva a tarefa&gt;</pre>
         </div>
         <div>
           <p class="section-lede">
-            Every platform integration is labelled <strong>DEMO</strong> until someone records a
-            reproducible test on a named version, OS and plan. MCP is a protocol, not a way
-            around a cloud sandbox boundary.
+            Platform integrations stay labelled <strong>DEMO</strong> until someone records a
+            reproducible test on a named version, OS and plan. One file/CLI entry test is
+            recorded in COMPATIBILITY.md; MCP and the other hosts are still DEMO. MCP is a
+            protocol, not a way around a cloud sandbox boundary.
           </p>
         </div>
       </div>
@@ -1392,36 +1425,8 @@ python3 bin/atlas.py mcp-config                     <span class="c"># prints a p
             </tr>
           </thead>
           <tbody>
-            <tr>
-              <td><strong>theskill</strong></td><td>Skill router</td>
-              <td class="cell-source"><a href="https://github.com/lucsdevgg/theskill" target="_blank" rel="noopener">lucsdevgg/theskill</a></td>
-              <td>MIT (verified 2026-11-28)</td>
-              <td>Craftsmanship router: refactoring, review, tests, commit hygiene.</td>
-            </tr>
-            <tr>
-              <td><strong>research</strong></td><td>Skill</td>
-              <td class="cell-source"><a href="https://github.com/lucsdevgg/research" target="_blank" rel="noopener">lucsdevgg/research</a></td>
-              <td>MIT</td>
-              <td>Research lifecycle: frame, plan, gather, verify, synthesize.</td>
-            </tr>
-            <tr>
-              <td><strong>design</strong></td><td>Skill</td>
-              <td class="cell-source"><a href="https://github.com/lucsdevgg/design" target="_blank" rel="noopener">lucsdevgg/design</a></td>
-              <td>MIT</td>
-              <td>Visual craft: hierarchy, typography scales, anti-slop gates.</td>
-            </tr>
-            <tr>
-              <td><strong>motion</strong></td><td>Skill</td>
-              <td class="cell-source"><a href="https://github.com/lucsdevgg/motion" target="_blank" rel="noopener">lucsdevgg/motion</a></td>
-              <td>Not verified — do not assume</td>
-              <td>Interaction guidelines and reduced-motion behaviour.</td>
-            </tr>
-            <tr>
-              <td><strong>find-skills</strong></td><td>Meta-skill</td>
-              <td class="cell-source"><a href="https://github.com/vercel-labs/skills/tree/main/skills/find-skills" target="_blank" rel="noopener">vercel-labs/skills</a></td>
-              <td>MIT (repository)</td>
-              <td>Discovery workflow; installation stays user-approved.</td>
-            </tr>
+            <!-- static:credits:start (generated by scripts/build_site.py from agent-pack/catalog/skills.json) -->
+            <!-- static:credits:end -->
             <tr>
               <td><strong>Modern Web Guidance</strong></td><td>Reference</td>
               <td class="cell-source"><a href="https://github.com/GoogleChrome/modern-web-guidance" target="_blank" rel="noopener">GoogleChrome/modern-web-guidance</a></td>
@@ -1465,7 +1470,7 @@ python3 bin/atlas.py mcp-config                     <span class="c"># prints a p
       <div class="footer-meta">
         <div><a href="https://github.com/lucsdevgg/atlas/archive/refs/heads/main.zip">Download repo (.zip)</a> · pack v{{PACK_VERSION}}</div>
         <div>snapshot {{SNAPSHOT}} · <a href="llms.txt">llms.txt</a></div>
-        <div><a href="agent-pack/README.md">Pack README</a> · <a href="agent-pack/sources/registry.md">Sources</a></div>
+        <div><a href="read/agent-pack/README.html">Pack README</a> · <a href="read/agent-pack/sources/registry.html">Sources</a></div>
         <div>Content CC BY 4.0</div>
       </div>
     </div>
@@ -1641,7 +1646,7 @@ python3 bin/atlas.py mcp-config                     <span class="c"># prints a p
     }
 
     const rows = hits.map((hit, i) => `
-      <a class="result" href="agent-pack/${esc(hit.entry.path)}">
+      <a class="result" href="read/agent-pack/${esc(String(hit.entry.path).replace(/\.md$/, '.html'))}">
         <span class="result-rank" aria-hidden="true">${i + 1}</span>
         <span>
           <span class="result-title">${esc(hit.entry.title)}</span>
@@ -1682,7 +1687,7 @@ python3 bin/atlas.py mcp-config                     <span class="c"># prints a p
       try {
         await navigator.clipboard.writeText(text.trim());
         if (status) status.textContent = 'Copied — paste it into your agent.';
-        copyBtn.textContent = 'Copiado ✓';
+        copyBtn.textContent = 'Copied ✓';
       } catch (err) {
         if (status) status.textContent = 'Copy failed; select the text above manually.';
       }
@@ -1692,7 +1697,12 @@ python3 bin/atlas.py mcp-config                     <span class="c"># prints a p
   /* ---- catalog ---------------------------------------------------------- */
   if (typeof CATALOG_ITEMS !== 'undefined' && Array.isArray(CATALOG_ITEMS)) {
     const grid = $('#registryGrid');
+    const catalogInput = $('#catalogSearch');
+    const catalogStatus = $('#catalogStatus');
     let activeFilter = 'all';
+    let catalogQuery = '';
+    const fold = (value) => String(value == null ? '' : value)
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
     const card = (item, i) => `
       <article class="registry-card">
@@ -1717,7 +1727,7 @@ python3 bin/atlas.py mcp-config                     <span class="c"># prints a p
           <span>${esc(String(item.category).toUpperCase())}</span>
           ${item.url
             ? `<a href="${esc(item.url)}" target="_blank" rel="noopener">Upstream repo</a>`
-            : `<a href="agent-pack/${esc(item.localPath)}">${item.kind === 'atlas-skill' ? 'Read the skill' : 'Read the protocol'}</a>`}
+            : `<a href="read/agent-pack/${esc(String(item.localPath).replace(/\.md$/, '.html'))}">${item.kind === 'atlas-skill' ? 'Read the skill' : item.kind === 'profession' ? 'Read the formation' : 'Read the protocol'}</a>`}
         </div>
         <p class="card-license${item.licenseBadge === 'unverified' ? ' is-unverified' : ''}">
           <b>${item.licenseBadge === 'unverified' ? 'License not verified:' : 'License:'}</b>
@@ -1727,12 +1737,34 @@ python3 bin/atlas.py mcp-config                     <span class="c"># prints a p
 
     function renderCatalog() {
       if (!grid) return;
-      const list = CATALOG_ITEMS.filter(
-        (item) => activeFilter === 'all' || item.category === activeFilter
-      );
+      const terms = fold(catalogQuery).split(/\s+/).filter(Boolean);
+      const list = CATALOG_ITEMS.filter((item) => {
+        if (activeFilter !== 'all' && item.category !== activeFilter) return false;
+        if (!terms.length) return true;
+        const haystack = fold([
+          item.id, item.title, item.category, item.domain, item.provenance,
+          item.license, item.desc, item.trigger, item.gate,
+          (item.keywords || []).join(' '), (item.checklist || []).join(' ')
+        ].join(' '));
+        return terms.every((term) => haystack.includes(term));
+      });
       grid.innerHTML = list.length
         ? list.map(card).join('')
-        : '<p class="result-empty">Nothing in this category.</p>';
+        : '<p class="result-empty">No catalog entries match this search and filter.</p>';
+      if (catalogStatus) {
+        catalogStatus.textContent = list.length + ' of ' + CATALOG_ITEMS.length + ' catalog entries';
+      }
+    }
+
+    if (catalogInput) {
+      let catalogDebounce = 0;
+      catalogInput.addEventListener('input', () => {
+        clearTimeout(catalogDebounce);
+        catalogDebounce = setTimeout(() => {
+          catalogQuery = catalogInput.value;
+          renderCatalog();
+        }, 90);
+      });
     }
 
     const tags = $('#filterTags');
@@ -1740,8 +1772,12 @@ python3 bin/atlas.py mcp-config                     <span class="c"># prints a p
       tags.addEventListener('click', (event) => {
         const btn = event.target.closest('.tag-btn');
         if (!btn) return;
-        tags.querySelectorAll('.tag-btn').forEach((b) => b.classList.remove('active'));
+        tags.querySelectorAll('.tag-btn').forEach((b) => {
+          b.classList.remove('active');
+          b.setAttribute('aria-pressed', 'false');
+        });
         btn.classList.add('active');
+        btn.setAttribute('aria-pressed', 'true');
         activeFilter = btn.dataset.cat;
         renderCatalog();
       });

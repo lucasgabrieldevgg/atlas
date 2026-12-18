@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<title>ATLAS Changelog — ATLAS reader</title>
+<meta name="description" content="Human-readable rendering of CHANGELOG.md from the ATLAS pack v0.7.8. The raw Markdown stays the normative source for agents.">
+<link rel="canonical" href="https://atlas-lg.vercel.app/read/root/CHANGELOG.html">
+<style>:root{color-scheme:light dark;--bg:#f6f3ec;--surface:#fffdf8;--ink:#16140f;
+--muted:#4b463b;--accent:#7d4c0d;--rule:#cfc5b0}
+@media (prefers-color-scheme:dark){:root{--bg:#12100d;--surface:#1a1713;
+--ink:#f4efe4;--muted:#c5bcab;--accent:#d9a441;--rule:#453d31}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);
+font:1rem/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:46rem;margin:0 auto;padding:1.5rem 1.25rem 4rem}
+.reader-nav{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;
+border-bottom:1px solid var(--rule);padding-bottom:1rem;margin-bottom:2rem;
+font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.75rem}
+a{color:var(--accent)}h1,h2,h3{font-family:Georgia,Palatino,serif;font-weight:400;
+line-height:1.2}h1{font-size:2.25rem}h2{margin-top:2.25rem}h3{margin-top:1.75rem}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.875em}
+pre{background:var(--surface);border:1px solid var(--rule);border-radius:.625rem;
+padding:1rem;overflow-x:auto}pre code{font-size:.8125rem}
+blockquote{border-left:3px solid var(--rule);margin-left:0;padding-left:1rem;color:var(--muted)}
+.table-wrap{overflow-x:auto}table{border-collapse:collapse;font-size:.875rem}
+th,td{border-bottom:1px solid var(--rule);padding:.5rem .75rem;text-align:left;vertical-align:top}
+img{max-width:100%;height:auto}
+img[src*="logo"]:not([width]){width:96px}
+hr{border:0;border-top:1px solid var(--rule);margin:2rem 0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="reader-nav" aria-label="Reader">
+  <a href="../../index.html">&larr; Back to ATLAS</a>
+  <span>pack v0.7.8 · <a href="../../CHANGELOG.md">raw Markdown</a></span>
+</nav>
+<main>
+<h1 id="atlas-changelog">ATLAS Changelog</h1>
+<p>Pack contract versions. Version source of truth: <code>agent-pack/version.json</code>. Each entry says what changed and what an agent/human should do differently. Deprecated rules are announced here one version before removal.</p>
+<h2 id="unreleased">Unreleased</h2>
+<h3 id="fixed">Fixed</h3>
+<ul><li><strong>Reader-page review fixes</strong>: the README screenshots embedded by the
+ <code>read/</code> pages are published again (<code>.vercelignore</code> re-includes only
+ <code>docs/screenshots/</code>), the Markdown renderer now allowlists link schemes
+ (<code>javascript:</code>/<code>data:</code>/protocol-relative targets render as plain text),
+ and the pt-BR README reader page is served as <code>lang=&quot;pt-BR&quot;</code> with
+ translated navigation. <code>check_site.py</code> now fails when a reader link
+ resolves in the repo but would not be published. The README logo also
+ keeps its declared 72px size on reader pages instead of filling the
+ column (declared numeric image sizes are preserved; logo images without
+ one are capped at 96px, screenshots stay full-width).
+</li><li><strong>Site provenance can no longer diverge</strong>: catalog cards and the credits
+ table are both generated from <code>agent-pack/catalog/skills.json</code> by
+ <code>scripts/build_site.py</code>. The credits table previously said the <code>motion</code>
+ license was not verified while its card said MIT verified 2026-12-17.
+</li><li><strong>Catalog findability</strong>: text search over the catalog (combinable with the
+ category filter), result count announced via <code>aria-live</code>, filter buttons
+ expose <code>aria-pressed</code> and carry generated entry counts. The knowledge-note
+ search now says plainly that it searches notes, not the catalog.
+</li><li><strong>Readable documents</strong>: <code>scripts/build_site.py</code> generates human-readable
+ pages under <code>read/</code> for the Markdown documents the site links to, each
+ with a back link and a raw-Markdown link. Agents keep using the raw files.
+</li><li><strong>SEO basics</strong>: <code>robots.txt</code>, <code>sitemap.xml</code> and JSON-LD structured data
+ whose <code>softwareVersion</code> is injected from <code>agent-pack/version.json</code>.
+</li><li><strong>Minimum label size</strong>: no site font size below 12px; provenance metadata
+ was set in 10px/11px type.
+</li><li><strong>Repository root</strong>: historical documents and the earlier PT-BR catalog
+ moved to <code>docs/archive/</code> (old root paths no longer resolve). References,
+ <code>.vercelignore</code>, <code>DEPLOY.md</code> and <code>scripts/publish.py</code> updated.
+</li><li><strong>README parity</strong>: <code>README.pt-BR.md</code> now carries the same sections as
+ <code>README.md</code>.
+</li><li><strong>First recorded host test</strong>: a Muse agent (Meta) on Linux read the
+ bootstrap and catalog from a local clone, ran the CLI and the full check
+ suite on pack 0.7.8. Recorded in <code>COMPATIBILITY.md</code>; MCP and every other
+ host stay DEMO.
+</li><li><strong>Cache headers</strong> in <code>vercel.json</code>: HTML revalidates, generated reader
+ pages cache briefly with stale-while-revalidate, static assets cache for
+ a day with stale-while-revalidate.
+</li></ul>
+<h3 id="what-an-agent-should-do-differently">What an agent should do differently</h3>
+<ul><li>Link humans to the <code>read/</code> pages and agents to the raw Markdown. Treat
+ <code>docs/archive/</code> as provenance only. Nothing in the pack contract changed,
+ so no version bump: this entry ships with the next release.
+</li></ul>
+<h2 id="0-7-8-2026-12-18">0.7.8 — 2026-12-18</h2>
+<h3 id="changed">Changed</h3>
+<ul><li><strong>Contribute protocol</strong> (<code>contribute-use-report.md</code>), idea by Lucas
+ Gabriel: the use report is now presented at the <strong>start</strong> of
+ non-trivial work, in one line of the initial summary, together with the
+ token-economy practice (map first, load only what the task needs) — so
+ the owner hears early that Atlas is designed to save their tokens and
+ that an optional report may be offered at the end. Simple tasks get no
+ ceremony and no mention.
+</li><li>The end-of-project ask stays <strong>one question only</strong>, now stating the
+ report is short and cheap in tokens: it reuses notes already produced,
+ design target ~300–600 output tokens, with a 5-line micro-report when
+ the budget is tight. Cheap is the claim, never free.
+</li><li>Default report form is **anonymous about owner and project,
+ identified by the declared model**: generalized task type, declared
+ model as the platform presents it plus certainty (alta/baixa/não sei —
+ never guess), platform/host, pack version, protocols/formations used,
+ what helped, what confused or was missing, limits. Declared identity
+ is explicitly not proven identity. The owner decides separately
+ whether to send and whether to include the model name.
+</li><li>Anonymization checklist added: no names, code, paths, secrets or
+ personal data; generalize unique details; if the case stays
+ identifiable even without names, warn the owner before sending.
+</li><li>Cross-links with <code>token-economy.md</code> in both directions; index lines in
+ root <code>AGENTS.md</code>, pack <code>AGENTS.md</code> and both <code>llms.txt</code> updated.
+</li><li>Knowledge snapshot unchanged (2026-12-17): no sources were re-reviewed
+ in this release.
+</li></ul>
+<h3 id="what-an-agent-should-do-differently">What an agent should do differently</h3>
+<ul><li>On non-trivial work, spend one line of your opening summary on token
+ economy + the optional anonymous report. At delivery, ask once, offer
+ the anonymous/model-identified form, and let the owner decide sending
+ and model-name inclusion separately. Never ask twice, never guess
+ which model you are.
+</li></ul>
+<h2 id="0-7-7-2026-12-17">0.7.7 — 2026-12-17</h2>
+<h3 id="added">Added</h3>
+<ul><li><strong>Skill-freshness protocol</strong> (<code>skill-freshness.md</code>): a cataloged external is
+ a dated pin, not a permanent truth. Four checks per entry (ref moved? license
+ still the same? instruction surface changed? does the ATLAS synthesis still
+ hold?), a drift table with the action for each case, evidence commands
+ (<code>git ls-remote</code>, <code>gh api</code>, shallow clone), the catalog contract for
+ <code>pinned_ref</code> / <code>pinned_at</code> / <code>license_verified</code> / <code>reverify_due</code> (default
+ +90 days), and the rule that a passed <code>reverify_due</code> means *currentness
+ unknown*. Freshness is never auto-updated or auto-installed; a failed check
+ is recorded as <code>unverified (failed &lt;date&gt;)</code>.
+</li><li><strong>Catalog entries</strong> for <code>impeccable</code> (pbakaus/impeccable, Apache-2.0),
+ <code>ui-ux-pro-max</code> (nextlevelbuilder/ui-ux-pro-max-skill, MIT) and
+ <code>superpowers</code> (obra/superpowers, MIT). Each is pinned to the HEAD read on
+ 2026-12-17, with the license read from the <code>LICENSE</code> file at that ref.
+ Catalog goes from 33 to 36 entries.
+</li><li><strong>Apple/iOS catalog sweep (lote E)</strong>: 12 external skills pinned to the HEAD
+ read on 2026-12-17 (license read from <code>LICENSE</code>/<code>LICENSE.md</code> at that ref):
+ <code>swiftui-pro</code> (twostraws/SwiftUI-Agent-Skill), <code>swift-concurrency</code>
+ (AvdLee/Swift-Concurrency-Agent-Skill), <code>swiftdata-pro</code>
+ (twostraws/SwiftData-Agent-Skill), <code>swift-testing-pro</code>
+ (twostraws/Swift-Testing-Agent-Skill), <code>xcode-build-optimization</code>
+ (AvdLee/Xcode-Build-Optimization-Agent-Skill), <code>ios-simulator-skill</code>
+ (conorluddy/ios-simulator-skill), <code>app-store-review</code>
+ (safaiyeh/app-store-review-skill), <code>apple-hig-skills</code>
+ (CarlosZiegler/apple-hig-skills), <code>liquid-glass-skills</code>
+ (YordiLorenzo/liquid-glass-skills), <code>ios-design-skills</code>
+ (heyimjames/ios-design-skills), <code>ios-performance-skills</code>
+ (Livsy90/iOS-Performance-Agent-Skills) and <code>apple-accessibility-skills</code>
+ (rgmez/apple-accessibility-skills) — all MIT. Catalog goes from 36 to 48
+ entries.
+</li><li><strong><code>find-skills</code> refreshed</strong>: upstream HEAD moved from <code>d6a9216</code> to <code>97dc068</code>
+ (2026-12-17); its description narrowed to skip ordinary how-to questions.
+ Pin, dates, summary and trigger updated; MIT license re-read at the new ref.
+</li><li><strong>Wiring</strong>: both <code>AGENTS.md</code>, <code>atlas-consult</code> step 5, the <code>knowledge/index.md</code>
+ intent table, both <code>llms.txt</code> and the catalog policy now route to the
+ freshness protocol. <code>sources/registry.md</code> gains S58–S60 and removes
+ <code>impeccable</code> from the failed-clone list (the clone succeeded; license read at
+ the pin).
+</li></ul>
+<h3 id="changed">Changed</h3>
+<ul><li>Root <code>AGENTS.md</code>, <code>BOOTSTRAP.md</code> and both <code>llms.txt</code> now state pack 0.7.7
+ (they still said 0.7.4 and 0.7.6).
+</li><li>CI: the Python 3.8 job runs on <code>ubuntu-22.04</code> because the current
+ <code>ubuntu-latest</code> image no longer provides Python 3.8 through setup-python;
+ the 3.8 grammar/compat check stays in the matrix.
+</li></ul>
+<h3 id="what-an-agent-should-do-differently">What an agent should do differently</h3>
+<ul><li>Before relying on a cataloged external skill, read <code>pinned_at</code> and
+ <code>reverify_due</code>. Past due is a reason to check before claiming current
+ behavior — not a reason to distrust it blindly, and never a reason to update
+ it silently.
+</li><li>For Apple/iOS work, start from the matching catalog entry: <code>swiftui-pro</code>,
+ <code>swift-concurrency</code>, <code>swiftdata-pro</code>, <code>swift-testing-pro</code>,
+ <code>xcode-build-optimization</code>, <code>ios-simulator-skill</code>, <code>app-store-review</code>,
+ <code>apple-hig-skills</code>, <code>liquid-glass-skills</code>, <code>ios-design-skills</code>,
+ <code>ios-performance-skills</code> or <code>apple-accessibility-skills</code>.
+</li></ul>
+<h2 id="0-7-6-2026-12-17">0.7.6 — 2026-12-17</h2>
+<h3 id="added">Added</h3>
+<ul><li><strong>Motion cinema protocol</strong> (<code>motion-cinema.md</code>): professional motion
+ graphics for Shorts/video without AI look — one visual idea at a time,
+ nameable function, closed style system, semantic anchoring on the
+ spoken word, real material as anchor, reading hold, visual silence,
+ deterministic editable pieces. Reference mechanisms frame-by-frame
+ (Vox highlight/document/map, Kurzgesagt stagger/idle/scale travel,
+ Harris map flight, PolyMatter same-diagram compare, LEMMiNO scarcity,
+ Bass/Cooper hold≥build, EFAP impact overlap) as mechanism study only,
+ never identity. Visual proof required: storyboard pro-vs-AI,
+ frame-a-frame and a real MP4 looked at with eyes (highlight sweep
+ 0→420ms settles and stops, measured 2026-12-17). Anti-slop gates:
+ invented data = zero tolerance, illegible text, face/caption
+ occlusion, functionless motion, non-editable piece, off-beat sync.
+ Companion skill lucsdevgg/motion 1.1.0 (<code>references/shorts-motion.md</code>).
+</li></ul>
+<h2 id="0-7-5-2026-12-17">0.7.5 — 2026-12-17</h2>
+<h3 id="added">Added</h3>
+<ul><li><strong>Public APIs protocol</strong> (<code>public-apis.md</code>): catalog by category with
+ key class (none / optional / required / paid-approval) and the need
+ each API serves — Brazil/public data (BrasilAPI, ViaCEP, IBGE),
+ weather, finance, media/stock, utilities, dev prototyping, knowledge.
+ No-key shortlist contributed by Micael San (garimpada pelo agente dele,
+ Kirby) from the public-apis index, re-verified live 2026-12-17;
+ key-required entries (Pixabay, Pexels, Unsplash, Freesound, KLIPY/GIPHY,
+ Europeana) with limits/licenses from the GalaxyCut stock audit.
+ Professional integration rules: no-key first, owner key only behind a
+ server proxy (never in client code), cache before quota, fair
+ per-person rate limiting with queue, named degradation, license and
+ privacy checks, live smoke before claiming. Tenor marked do-not-use
+ (closed 2026-06-30).
+</li></ul>
+<h2 id="0-7-4-2026-12-17">0.7.4 — 2026-12-17</h2>
+<h3 id="added">Added</h3>
+<ul><li><strong>Intake protocol</strong> (<code>intake-optimized-question.md</code>): for open-ended
+ work the agent reads the relevant protocols/formation first, returns
+ ONE optimized question (bundled choices with options, recommended
+ defaults, &quot;you decide&quot; escape), joins the answers, selects only the
+ viable protocols and presents the plan. Simple tasks skip ceremony.
+</li><li><strong>Own-design rule</strong> in Design &amp; UX formation (0.6.1): identity/theme
+ belong to the owner and subject; Atlas is the quality bar, never the
+ look — professional, not copy. Award-level galleries (Awwwards, CSS
+ Design Awards, FWA, SiteInspire) as mechanism study only, never
+ identity/assets. Animation-in-code libraries license-checked
+ 2026-12-17: GSAP (free standard license, not OSS), Motion/Anime.js/
+ Lenis/Lottie/Rive runtimes (MIT), verify at point of use.
+</li></ul>
+<h2 id="0-7-3-2026-12-17">0.7.3 — 2026-12-17</h2>
+<h3 id="added">Added</h3>
+<ul><li><strong>Contribute protocol</strong> (<code>contribute-use-report.md</code>): at project end the
+ agent asks the owner once whether to contribute an Atlas use report;
+ professional template (consultation manifest, evidence, limits, what to
+ improve, honest attribution, no secrets/personal data); sending via
+ GitHub issue template (new), copy-paste block, or <code>ATLAS-USE-REPORT.md</code>
+ in the project — explicit consent before anything is sent, never
+ automatic. No public email is defined, so none is invented.
+</li></ul>
+<h2 id="0-7-2-2026-12-17">0.7.2 — 2026-12-17</h2>
+<p>Rename verification (lucsdevgg everywhere live; legacy/ keeps historical provenance only) + lessons from a real Atlas use report (Pesquisador Profissional de Produtos, 2026-12-16) + December 2026 skills research.</p>
+<h3 id="added">Added</h3>
+<ul><li><strong>Provenance &amp; attribution protocol</strong>: copy-ready consultation manifest
+ (pack/formation version, canonical URL, commit/hash, date, license),
+ attribution labels (Atlas principle / owner decision / own implementation
+ / future proposal), pre-registered evaluation rubric, and measured
+ accessibility evidence rules. Atlas is guidance, never certification.
+</li><li><strong>December 2026 skills sources</strong> (credited, license-checked, synthesis
+ only): obra/superpowers (MIT), addyosmani/agent-skills (MIT),
+ pbakaus/impeccable (Apache-2.0), OthmanAdi/planning-with-files (MIT),
+ anthropics/skills (per-skill license), trailofbits/skills (CC-BY-SA-4.0,
+ share-alike caution). Portable != safe: read SKILL.md and scripts first.
+</li></ul>
+<h3 id="changed">Changed</h3>
+<ul><li>Verification protocol: rubric-before-evaluation and numeric
+ accessibility measurement added to the evidence gate.
+</li><li>Design &amp; UX formation: measured accessibility checklist (contrast
+ numbers both themes, keyboard/focus, screen reader, zoom) — a comment
+ saying &quot;contrast&quot; is not proof.
+</li></ul>
+<h2 id="0-7-1-2026-12-13">0.7.1 — 2026-12-13</h2>
+<p>Weekly-research + stillpoint cold-test release. Knowledge snapshot moves to 2026-12-13 (sources S45–S46 reviewed that date). Catalog unchanged (28 entries); registered sources 44 → 46.</p>
+<h3 id="added">Added</h3>
+<ul><li><strong>Agent Plugins / Interoperable Context:</strong> source registry S45 (Agent
+ Plugins specification 1.0.0 — <code>plugin.json</code> + optional <code>skills/</code> and
+ <code>mcp.json</code>, exactly two portable component types) and S46
+ (Interoperable Context letter, 7 Dec 2026 — convergence signal, no spec
+ of its own). Notes in <code>professions/ai-agents.md</code> and
+ <code>protocols/skill-discovery.md</code>: portable ≠ safe; audit scripts and
+ <code>mcp.json</code> before installing, approval for MCP servers is explicit.
+</li><li><strong>Walk one real cycle</strong> (<code>protocols/verification-and-evals.md</code>,
+ echoed in <code>professions/testing-qa.md</code>): a long-loop app is proven by
+ one complete cycle against the real data source, not the author&#x27;s
+ fixture.
+</li><li><strong>Silent callback/timer checklist</strong> (verification protocol): GTK/Qt/
+ Tk/Electron failure modes — swallowed exceptions, return-value
+ contracts, object lifetime, thread affinity, blocked loop, lifecycle
+ throttling — plus a visible heartbeat as proof.
+</li><li><strong>Open question survives context reset:</strong> handoff template and
+ awareness protocol now carry the unanswered owner question verbatim
+ (options, default, when asked); never assume the answer, never re-ask
+ as new.
+</li><li><strong>Owner&#x27;s complaint = reproduction step</strong> (testing-qa principle 11):
+ reproduce the owner&#x27;s exact steps on the real thing before explaining
+ or answering from code reading.
+</li><li><strong>Migration between versions</strong> (BOOTSTRAP update path): apply skipped
+ changelog entries in order; deprecations already in force; open
+ questions carried across.
+</li><li><strong>Proportionality for one-file tasks</strong> (AGENTS law 6): read the file,
+ verify the change, skip the full ritual.
+</li><li><strong>Identity/authorship + owner-patterns laws</strong> (AGENTS laws 8–9): repo
+ owner ≠ requester ≠ target-machine person; match the owner&#x27;s standing
+ patterns (pt-BR README, branding per surface, plain-text links).
+</li><li><strong>pt-BR search synonyms</strong> for the new vocabulary (ciclo, temporizador,
+ reclamação, migração, identidade, autoria, dono, silencioso, pacote,
+ interoperável, pergunta aberta, retorno→callback) in CLI and site demo.
+</li></ul>
+<h3 id="what-to-do-differently">What to do differently</h3>
+<ul><li>Treat plugin packages as untrusted until audited, MCP entries included.
+</li><li>Prove loop apps with one real cycle; turn owner complaints into
+ reproduction steps first; carry open questions through every handoff.
+</li><li>Updating a copy: read every changelog entry between versions, in order.
+</li></ul>
+<h2 id="0-7-0-2026-12-12">0.7.0 — 2026-12-12</h2>
+<p>The token-economy release: how an agent locates itself without reading everything, and what compact agent-to-agent wording can and cannot do. Knowledge snapshot stays 2026-12-12 — the new sources (registry S30–S44) were reviewed that same date. Catalog grows 26 → 28 entries.</p>
+<h3 id="added">Added</h3>
+<ul><li><strong>Token-economy protocol</strong> <code>agent-pack/protocols/token-economy.md</code>
+ (atlas-mapa-primeiro): map first, layer budgets (L0 map ≤1,500 tok,
+ L1 index line ≤40, L2 protocol body ≤5,000, L3 references 0 until
+ opened, handoff ≤2,000, exploration ≤6 searches + 3 excerpt reads),
+ 12 numbered rules, project-map format, layered summaries, excerpt vs
+ whole file, compact handoff format, claim→evidence checklist,
+ cache-stable prefix. Budgets are ATLAS design anchored in cited sources
+ (Anthropic context engineering, Chroma context rot, Aider repo map,
+ Agent Skills progressive disclosure, llms.txt), not measured savings.
+</li><li><strong>Atlas Compact</strong> <code>agent-pack/protocols/atlas-compact.md</code>: optional
+ compact notation — telegraphic English + lean Markdown, fixed handoff
+ fields, dictionary of ≤20 stable abbreviations, compressed tabular data
+ (CSV/Markdown-table; JSON+schema intact for machines), AC-Lite profile
+ for weak models, use/never-use rules. Honest verdict included: there is
+ no magic agent language; invented symbols do not help and break weak
+ models. Never with the owner — final answers stay normal Portuguese.
+ Adoption per host/model only after A/B on total realized cost
+ (≥15% saving, no success drop, 10–20 real tasks); until then DEMO.
+</li><li>Catalog: 2 new <code>protocol</code> entries (<code>token-economy</code>, <code>atlas-compact</code>);
+ bilingual search synonyms for economia/compacta/língua/notação/mapa
+ (CLI and site demo); AGENTS.md, pack AGENTS.md, knowledge index,
+ BOOTSTRAP.md and llms.txt (root + pack) route to both; site Method
+ section now shows nine procedures; handoff template carries the budget
+ and compact-field pointer; source registry S30–S44.
+</li></ul>
+<h3 id="what-to-do-differently">What to do differently</h3>
+<ul><li>Arriving cold anywhere: read the map, pick one protocol by trigger,
+ search before reading, excerpt before whole file — and report instead
+ of exploring past the budget.
+</li><li>Agent-to-agent text may go compact only under the Atlas Compact rules;
+ anything to Lucas stays normal Portuguese, and no host claims compact
+ savings without the A/B measurement.
+</li></ul>
+<h2 id="0-6-0-2026-12-12">0.6.0 — 2026-12-12</h2>
+<p>The professions release: ATLAS is now trained in every category. Knowledge snapshot moved to 2026-12-12 (profession sources reviewed this date).</p>
+<h3 id="added">Added</h3>
+<ul><li><strong>13 professional formation files</strong> in <code>agent-pack/professions/</code> — Design &amp;
+ UX; Code &amp; Engineering; Projects &amp; Product; Research; Writing &amp;
+ Communication; Data; Security; Testing &amp; QA; DevOps &amp; Deploy; AI &amp; Agents;
+ Business &amp; Marketing; Media, Video &amp; 3D; Accessibility &amp; Performance.
+ Each is an original synthesis (CC BY 4.0) adapted from the best open skills,
+ official guides and big-company references, with every source credited in
+ the file: principles, standards with numbers, anti-patterns, workflow,
+ verification checklist, when to load / not load, pt-BR summary.
+</li><li>Catalog kind <code>profession</code> with 13 entries; site Professions section and
+ catalog filter; bilingual search indexes the formation files (area
+ <code>profession</code>); AGENTS.md and llms.txt route to them.
+</li></ul>
+<h3 id="what-to-do-differently">What to do differently</h3>
+<ul><li>Before a category task, load the one matching formation file — not all 13 —
+ and prove the deliverable with its verification checklist.
+</li></ul>
+<h2 id="0-5-0-2026-12-12">0.5.0 — 2026-12-12</h2>
+<p>The reference-home release: one obvious entry for every agent, awareness protocol, complete catalog, bilingual search. Knowledge snapshot unchanged (2026-12-05; sources were not re-reviewed in this release).</p>
+<h3 id="added">Added</h3>
+<ul><li><strong>Single entry:</strong> root <code>AGENTS.md</code> is now the visiting-agent bootstrap
+ (≤200 lines: entry order, laws, reading index, trust boundary), with the
+ maintainer rules kept in a compact final section. Thin pointers:
+ <code>CLAUDE.md</code> (<code>@AGENTS.md</code>), <code>GEMINI.md</code>, <code>.github/muse-instructions.md</code>.
+</li><li><code>BOOTSTRAP.md</code>: copy-paste phrase (pt-BR + EN) with raw link, version
+ check, ≤5-line comprehension summary, stop-without-access rule, per-host
+ snippets, no-web minimal block, and the pack update path.
+</li><li><code>llms.txt</code> at repo/site root and inside the pack: prioritized index for
+ agents pointed at a link.
+</li><li><strong>Awareness protocol</strong> <code>agent-pack/protocols/agent-awareness.md</code>:
+ capability inventory, state/handoff, budget, stop/escalation — with
+ fill-in templates in <code>agent-pack/templates/</code>.
+</li><li><code>COMPATIBILITY.md</code>: dated per-harness matrix. Every host remains <strong>DEMO</strong>
+ (no reproducible host test recorded yet) — now stated in one place.
+</li><li>This changelog; release procedure updated in <code>RELEASE.md</code>.
+</li></ul>
+<h3 id="changed">Changed</h3>
+<ul><li><strong>Catalog is complete:</strong> ATLAS&#x27;s own skills (<code>atlas-consult</code>,
+ <code>atlas-web-studio</code>) and the awareness protocol are catalog entries.
+ External entries carry <code>pinned_ref</code> (upstream commit observed 2026-12-12),
+ <code>license_verified</code> and <code>reverify_due</code> dates. Pinning records what was
+ looked at; it does not re-verify a license.
+</li><li><strong>Search understands Portuguese and the note body:</strong> Unicode/accent-folded
+ tokenization, pt-BR stopwords, curated pt↔en synonyms
+ (verificação→verification, acessibilidade→accessibility,
+ conscientização→awareness, …), and body terms indexed as
+ <code>body_keywords</code>. CLI, live-scan fallback and site demo share the rules.
+ Skill search uses the same normalization (no more substring noise).
+</li><li>Skill descriptions rewritten as what/when/when-not with pt-BR triggers;
+ frontmatter versions aligned to the pack version.
+</li><li>Evidence gate is now a stated law in the bootstrap, with a
+ claim→evidence table in the verification protocol.
+</li><li><code>mcp-config</code> emits an absolute server path by default (hosts that ignore
+ <code>cwd</code> work); <code>--relative</code> opts into the portable form.
+</li><li>Site: landing serves the entry (bootstrap section with copyable phrase,
+ llms.txt link), honest status seal, eight CLI commands listed as eight,
+ version/snapshot injected from <code>version.json</code> instead of typed by hand.
+</li></ul>
+<h3 id="fixed">Fixed</h3>
+<ul><li><code>verify</code> no longer requires the generated index (live-scan fallback is
+ the documented behavior); malformed index data falls back to scanning
+ instead of crashing.
+</li><li><code>read</code> by suffix: exact id/path wins; ambiguous suffixes error with the
+ candidate list instead of silently reading the first match.
+</li><li>Index freshness check no longer rewrites the index in place
+ (<code>build_knowledge_index.py --check</code>).
+</li><li>Historical root documents carry an archive banner; they are not rules.
+</li></ul>
+<h3 id="do-differently">Do differently</h3>
+<ul><li>Point agents at <code>AGENTS.md</code>/<code>BOOTSTRAP.md</code>, not at the site or pack folder.
+</li><li>If you copied the pack into a project: replace the pack folder, re-merge
+ <code>AGENTS.md</code> guidance, run <code>python3 agent-pack/bin/atlas.py verify</code>.
+</li></ul>
+<h2 id="0-4-0-2026-12-05">0.4.0 — 2026-12-05</h2>
+<p>Local read-only runtime + optional stdio MCP + modular Web Studio skill and knowledge. Snapshot 2026-12-05. (Pre-changelog release; summarized from <code>agent-pack/README.md</code>.)</p>
+</main>
+</div>
+</body>
+</html>

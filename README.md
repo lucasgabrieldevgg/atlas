@@ -30,9 +30,10 @@ work. The agent you already use stays in control.
 | `assets/social-preview.png` | 1200×630 link-preview card. |
 | `agent-pack/` | The normative source of truth: guidance, protocols, catalog, runtime. |
 | `AGENTS.md` / `BOOTSTRAP.md` / `llms.txt` | The single entry: bootstrap, copy-paste phrase per host, machine index. |
-| `CHANGELOG.md` / `COMPATIBILITY.md` | Version history; dated per-host status (all DEMO until tested). |
+| `CHANGELOG.md` / `COMPATIBILITY.md` | Version history; dated per-host status (DEMO until a reproducible test is recorded). |
 | `scripts/` | Verification. See [Verifying](#verifying). |
-| `legacy/` | An earlier PT-BR catalog. Nothing links to it; kept for provenance. |
+| `docs/archive/` | Historical documents and the earlier PT-BR catalog (`docs/archive/legacy/`). Kept for provenance, not current rules. |
+| `read/` | Generated human-readable pages for the Markdown documents. Do not edit; `scripts/build_site.py` regenerates them. |
 
 ## Using the pack
 
@@ -95,9 +96,9 @@ bash scripts/check_all.sh             # must end with "All checks passed"
 ```
 
 Nine steps: pack structure, runtime self-check, index freshness, zip fidelity,
-21 runtime tests, 19 site checks, skill mirror, eval fixture, and — when
-WebKitGTK is available — 26 checks in a real layout engine (including the live
-search demo and the no-JavaScript path).
+runtime tests, site checks, skill mirror, eval fixture, and — when WebKitGTK
+is available — browser checks in a real layout engine (including the live
+search demo, catalog search and filters, and the no-JavaScript path).
 
 `scripts/check_site.py` is static analysis; `scripts/test_browser.py` renders
 in WebKitGTK. Neither is a screen-reader test. Do not read "checks passed" as
@@ -123,4 +124,4 @@ redistribute them.
 
 Pack `0.7.8`, knowledge snapshot `2026-12-17`. Experimental. See
 [`CHANGELOG.md`](CHANGELOG.md) and [`COMPATIBILITY.md`](COMPATIBILITY.md)
-(every host integration is DEMO until a reproducible test is recorded).
+(host integrations stay DEMO until a reproducible test is recorded there).

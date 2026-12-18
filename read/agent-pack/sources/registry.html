@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<title>ATLAS Source Registry — ATLAS reader</title>
+<meta name="description" content="Human-readable rendering of agent-pack/sources/registry.md from the ATLAS pack v0.7.8. The raw Markdown stays the normative source for agents.">
+<link rel="canonical" href="https://atlas-lg.vercel.app/read/agent-pack/sources/registry.html">
+<style>:root{color-scheme:light dark;--bg:#f6f3ec;--surface:#fffdf8;--ink:#16140f;
+--muted:#4b463b;--accent:#7d4c0d;--rule:#cfc5b0}
+@media (prefers-color-scheme:dark){:root{--bg:#12100d;--surface:#1a1713;
+--ink:#f4efe4;--muted:#c5bcab;--accent:#d9a441;--rule:#453d31}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);
+font:1rem/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:46rem;margin:0 auto;padding:1.5rem 1.25rem 4rem}
+.reader-nav{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;
+border-bottom:1px solid var(--rule);padding-bottom:1rem;margin-bottom:2rem;
+font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.75rem}
+a{color:var(--accent)}h1,h2,h3{font-family:Georgia,Palatino,serif;font-weight:400;
+line-height:1.2}h1{font-size:2.25rem}h2{margin-top:2.25rem}h3{margin-top:1.75rem}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.875em}
+pre{background:var(--surface);border:1px solid var(--rule);border-radius:.625rem;
+padding:1rem;overflow-x:auto}pre code{font-size:.8125rem}
+blockquote{border-left:3px solid var(--rule);margin-left:0;padding-left:1rem;color:var(--muted)}
+.table-wrap{overflow-x:auto}table{border-collapse:collapse;font-size:.875rem}
+th,td{border-bottom:1px solid var(--rule);padding:.5rem .75rem;text-align:left;vertical-align:top}
+img{max-width:100%;height:auto}
+img[src*="logo"]:not([width]){width:96px}
+hr{border:0;border-top:1px solid var(--rule);margin:2rem 0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="reader-nav" aria-label="Reader">
+  <a href="../../../index.html">&larr; Back to ATLAS</a>
+  <span>pack v0.7.8 · <a href="../../../agent-pack/sources/registry.md">raw Markdown</a></span>
+</nav>
+<main>
+<h1 id="atlas-source-registry">ATLAS Source Registry</h1>
+<p>Source register for the initial agent orientation pack. A source&#x27;s inclusion means it informed a specific design choice; it does not imply endorsement of every claim or guarantee that the source is current. Verify the source at point of use, especially for changing requirements.</p>
+<div class="table-wrap"><table><thead><tr>
+<th scope="col">ID</th>
+<th scope="col">Source</th>
+<th scope="col">Type / use</th>
+<th scope="col">Accessed</th>
+<th scope="col">Notes / limits</th>
+</tr></thead><tbody>
+<tr><td>S1</td><td><a href="https://agentskills.io/specification">Agent Skills specification</a></td><td>Primary format specification; <code>SKILL.md</code> layout and progressive disclosure</td><td>2026-11-28</td><td>Use for format constraints; client support varies.</td></tr>
+<tr><td>S2</td><td><a href="https://agentskills.io/skill-creation/best-practices">Agent Skills: Best practices</a></td><td>Official creator guidance; grounded expertise, concise instructions, calibration</td><td>2026-11-28</td><td>Guidance, not an empirical guarantee of output quality.</td></tr>
+<tr><td>S3</td><td><a href="https://agentskills.io/skill-creation/optimizing-descriptions">Optimizing skill descriptions</a></td><td>Trigger evaluation and train/validation reasoning</td><td>2026-11-28</td><td>Suggested test counts/thresholds are heuristics.</td></tr>
+<tr><td>S4</td><td><a href="https://agentskills.io/skill-creation/evaluating-skills">Evaluating skill output quality</a></td><td>Compare outputs with/without skill; assertions and human review</td><td>2026-11-28</td><td>Evaluation design must fit the task.</td></tr>
+<tr><td>S5</td><td><a href="https://agents.md/">AGENTS.md</a></td><td>Open README-style guidance-file convention</td><td>2026-11-28</td><td>Host adoption and precedence vary; inspect the active client.</td></tr>
+<tr><td>S6</td><td><a href="https://docs.github.com/en/copilot/concepts/prompting-and-context/custom-instructions">GitHub Copilot custom instructions</a></td><td>Product-specific instruction scopes and guidance</td><td>2026-11-28</td><td>Copilot-specific behavior; not a universal host contract.</td></tr>
+<tr><td>S7</td><td><a href="https://modelcontextprotocol.io/specification/draft">MCP specification: security and trust</a></td><td>Consent, user control, tool safety and privacy principles</td><td>2026-11-28</td><td>Draft/revision may change; check current version before implementation.</td></tr>
+<tr><td>S8</td><td><a href="https://modelcontextprotocol.io/specification/draft/basic/security_best_practices">MCP security best practices</a></td><td>Security risks and mitigations for MCP implementations</td><td>2026-11-28</td><td>Normative status and version should be checked in implementation.</td></tr>
+<tr><td>S9</td><td><a href="https://genai.owasp.org/llm-top-10/">OWASP Top 10 for LLM Applications 2025 — LLM01</a></td><td>Prompt-injection and LLM risk taxonomy</td><td>2026-11-28</td><td>Security taxonomy; not a complete threat model.</td></tr>
+<tr><td>S10</td><td><a href="https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html">OWASP Prompt Injection Prevention Cheat Sheet</a></td><td>Defensive patterns for untrusted content and tool boundaries</td><td>2026-11-28</td><td>No prompt-only technique guarantees prevention.</td></tr>
+<tr><td>S11</td><td><a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf">NIST AI RMF Generative AI Profile, NIST AI 600-1</a></td><td>Risk management, provenance, evaluation, limitations</td><td>2026-11-28</td><td>Governance framework; tailor to system/use case.</td></tr>
+<tr><td>S12</td><td><a href="https://platform.openai.com/docs/guides/agent-evals">OpenAI: Evaluate agent workflows</a></td><td>Trace grading, datasets, repeated evaluation and iteration</td><td>2026-11-28</td><td>Vendor platform guidance; avoid dependence on its hosted eval tooling.</td></tr>
+<tr><td>S13</td><td><a href="https://github.com/vercel-labs/skills/tree/main/skills/find-skills">Vercel Labs Find Skills source</a></td><td>Skill discovery workflow and source of the Find Skills skill</td><td>2026-11-28</td><td>Inspect current README/SKILL.md and CLI syntax before installation.</td></tr>
+<tr><td>S14</td><td><a href="https://vercel.com/docs/agent-resources/skills">Vercel agent skills docs</a></td><td>Skills CLI/catalog use and Vercel guidance</td><td>2026-11-28</td><td>Product docs can change; use live version for commands.</td></tr>
+<tr><td>S15</td><td><a href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content">Google Search Central: Helpful, reliable, people-first content</a></td><td>Content quality: originality, completeness, sources, expertise</td><td>2026-11-28</td><td>Search quality guidance; adapted here as editorial criteria, not ranking claims.</td></tr>
+<tr><td>S16</td><td><a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/transports">MCP specification: transports (stdio vs Streamable HTTP)</a></td><td>Transport choice for the local MCP server</td><td>2026-11-28</td><td>stdio chosen for local-first (client launches a local subprocess); remote Streamable HTTP not required initially. Spec revisions change; check current version.</td></tr>
+<tr><td>S17</td><td><a href="https://modelcontextprotocol.io/registry/remote-servers">MCP registry: publishing remote servers</a></td><td>Documented remote-server publishing option</td><td>2026-11-28</td><td>Remote hosting documented but not used by the local-first pack.</td></tr>
+<tr><td>S18</td><td><a href="https://vercel.com/docs/mcp/deploy-mcp-servers-to-vercel">Vercel: deploy MCP servers to Vercel</a></td><td>Remote hosting option with function-duration limits (e.g. 300s hobby)</td><td>2026-11-28</td><td>Considered and deferred: hosted endpoints add privacy/security/hosting cost without a measured need. Limits/pricing change; check live docs.</td></tr>
+<tr><td>S19</td><td><a href="https://github.com/anthropics/skills/tree/main/skills/frontend-design">Anthropic Skills: frontend-design</a></td><td>Skill reference for subject-fit art direction, design choices and critique</td><td>2026-11-28</td><td>ATLAS summarizes original guidance; does not reproduce the full Skill. Verify folder-specific license before copying.</td></tr>
+<tr><td>S20</td><td><a href="https://github.com/addyosmani/agent-skills/tree/main/skills/frontend-ui-engineering">Addy Osmani Agent Skills: frontend-ui-engineering</a></td><td>Skill reference for UI architecture, accessibility, state and verification</td><td>2026-11-28</td><td>Original synthesis only; verify repository license before redistribution.</td></tr>
+<tr><td>S21</td><td><a href="https://github.com/vercel-labs/agent-skills">Vercel Labs Agent Skills</a></td><td>React engineering and web interface review references</td><td>2026-11-28</td><td>Mutable source; pin exact revision and verify license before copying.</td></tr>
+<tr><td>S22</td><td><a href="https://www.w3.org/TR/WCAG22/">W3C WCAG 2.2</a></td><td>Primary accessibility standard</td><td>2026-11-28</td><td>Conformance requires an evaluation scope; an automated scan alone is insufficient.</td></tr>
+<tr><td>S23</td><td><a href="https://www.w3.org/WAI/ARIA/apg/">W3C ARIA Authoring Practices Guide</a></td><td>Accessible interaction patterns for custom widgets</td><td>2026-11-28</td><td>Prefer native HTML when it already provides the needed semantics and behavior.</td></tr>
+<tr><td>S24</td><td><a href="https://developer.mozilla.org/en-US/docs/Web/HTML">MDN Web Docs</a></td><td>HTML, CSS, JavaScript and accessibility implementation reference</td><td>2026-11-28</td><td>Re-check platform and browser behavior against current docs.</td></tr>
+<tr><td>S25</td><td><a href="https://web.dev/articles/vitals">web.dev Web Vitals</a></td><td>Performance metrics, thresholds and measurement guidance</td><td>2026-11-28</td><td>Field and lab data differ; thresholds are subject to change.</td></tr>
+<tr><td>S26</td><td><a href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content">Google Search Central: helpful content</a></td><td>Editorial quality and people-first content self-assessment</td><td>2026-11-28</td><td>Guidance, not a ranking formula or guarantee.</td></tr>
+<tr><td>S27</td><td><a href="https://owasp.org/www-project-top-ten/">OWASP Top 10</a></td><td>Web application security awareness categories</td><td>2026-11-28</td><td>Awareness document, not a complete security checklist.</td></tr>
+<tr><td>S28</td><td><a href="https://owasp.org/www-project-application-security-verification-standard/">OWASP ASVS</a></td><td>Security verification requirements reference</td><td>2026-11-28</td><td>Tailor security requirements and verification to application risk.</td></tr>
+<tr><td>S29</td><td><a href="https://github.com/micsxnn/ponte-local">micsxnn/ponte-local</a></td><td>Optional remote-PC bridge reference, not an ATLAS dependency</td><td>2026-11-28</td><td>No source/code is included; inspect current repo license, actions, relay, tokens and safety model before use.</td></tr>
+</tbody></table></div>
+<div class="table-wrap"><table><thead><tr>
+<th scope="col">S30</th>
+<th scope="col"><a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Anthropic: Effective context engineering for AI agents</a></th>
+<th scope="col">Primary vendor engineering guidance; attention budget, just-in-time loading, compaction, subagent returns (token-economy protocol)</th>
+<th scope="col">2026-12-12</th>
+<th scope="col">Vendor guidance, not a controlled benchmark; host behavior varies.</th>
+</tr></thead><tbody>
+<tr><td>S31</td><td><a href="https://upsolve.ai/blog/context-rot">Chroma: Context Rot</a></td><td>Secondary synthesis of Chroma study (18 models); degradation with length/distractors</td><td>2026-12-12</td><td>Read via synthesis; re-check primary report before quoting exact numbers.</td></tr>
+<tr><td>S32</td><td><a href="https://aider.chat/2023/10/22/repomap.html">Aider: Building a better repository map with tree sitter</a></td><td>Primary project write-up; ranked signature repo map, 1k-token default budget</td><td>2026-12-12</td><td>Code-oriented (tree-sitter); docs equivalent is an ATLAS adaptation.</td></tr>
+<tr><td>S33</td><td><a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview">Anthropic: Agent Skills overview</a></td><td>Official docs; progressive disclosure layers and costs</td><td>2026-12-12</td><td>Costs are recommendations/approximations, not guarantees.</td></tr>
+<tr><td>S34</td><td><a href="https://llmsx.org/reference/spec/">llms.txt specification and adoption analysis</a></td><td>Secondary analysis of the llms.txt proposal (Jeremy Howard) and its adoption</td><td>2026-12-12</td><td>Proposal, not a ratified standard; no automatic discovery promised.</td></tr>
+<tr><td>S35</td><td><a href="http://bartlomiejkrupa.dev/articles/llm-cost-optimization/">Prompt caching cost optimization</a></td><td>Secondary compilation of provider cache pricing and agent-workload savings</td><td>2026-12-12</td><td>Prices/TTLs change fast; verify current provider pricing before budgeting.</td></tr>
+<tr><td>S36</td><td><a href="https://cms.llms.blog/how-your-coding-agent-reads-your-codebase-four-strategies-compared/">How coding agents read a codebase: four strategies compared</a></td><td>Secondary comparison; grep vs semantic index vs repo map vs LSP</td><td>2026-12-12</td><td>Vendor numbers inside are internal benchmarks; treat with discount.</td></tr>
+<tr><td>S37</td><td><a href="https://storage.googleapis.com/arxiv-dataset/arxiv/arxiv/pdf/2305/2305.15425v2.pdf">Petrov et al.: Language Model Tokenizers Introduce Unfairness Between Languages</a></td><td>NeurIPS 2023 paper; token premium per language (Portuguese ~1.48x vs English, cl100k)</td><td>2026-12-12</td><td>Tokenizer-specific; newer tokenizers shrink the premium.</td></tr>
+<tr><td>S38</td><td><a href="https://www.improvingagents.com/blog/best-nested-data-format">Improving Agents: best nested data format</a></td><td>Benchmark blog; YAML/Markdown/JSON/XML accuracy and token cost on nested data</td><td>2026-12-12</td><td>Stress scenario, small models; not peer-reviewed.</td></tr>
+<tr><td>S39</td><td><a href="https://arxiv.org/html/2310.05736v2">LLMLingua (Microsoft)</a></td><td>EMNLP 2023 paper; algorithmic prompt compression of redundant context</td><td>2026-12-12</td><td>Compresses redundancy, not hand-written instructions.</td></tr>
+<tr><td>S40</td><td><a href="https://www.infoworld.com/article/4193775/talk-like-a-caveman-prompts-save-tokens-but-far-less-than-promised.html">JetBrains Caveman test, via InfoWorld</a></td><td>Reported benchmark; telegraphic output saved ~8.5% in real engineering tasks</td><td>2026-12-12</td><td>Single harness/task set; savings vary by workload.</td></tr>
+<tr><td>S41</td><td><a href="https://arxiv.org/pdf/2606.24083">CAVEWOMAN</a></td><td>Preprint; output compression saves, input compression raises realized cost</td><td>2026-12-12</td><td>Preprint, not peer-reviewed.</td></tr>
+<tr><td>S42</td><td><a href="https://arxiv.org/html/2502.18600v2">Chain of Draft</a></td><td>Paper; &lt;=5-word reasoning steps vs verbose CoT token cost/accuracy</td><td>2026-12-12</td><td>Needs few-shot format examples; small accuracy cost.</td></tr>
+<tr><td>S43</td><td><a href="https://arxiv.org/pdf/2601.07354">MetaGlyph</a></td><td>Preprint; symbol instructions cut tokens, operator fidelity collapses on weak models</td><td>2026-12-12</td><td>Preprint; fidelity varies strongly by model.</td></tr>
+<tr><td>S44</td><td><a href="https://github.com/toon-format/toon">TOON format</a></td><td>Project repo/benchmark; tabular notation vs JSON token cost</td><td>2026-12-12</td><td>Project&#x27;s own benchmark; independent agentic eval found parse/retry costs.</td></tr>
+<tr><td>S45</td><td><a href="https://agent-plugins.org/specification">Agent Plugins specification 1.0.0</a></td><td>Primary specification; portable plugin package (<code>plugin.json</code> + optional <code>skills/</code> and <code>mcp.json</code>)</td><td>2026-12-13</td><td>Exactly two portable component types (skills + MCP servers); installation, permissions and trust stay with each client — a valid package is not a safety verdict.</td></tr>
+<tr><td>S46</td><td><a href="https://www.maximem.ai/blog/interoperable-context">Interoperable Context letter (7 Dec 2026), secondary coverage</a></td><td>Secondary coverage of the OpenAI/Microsoft/NVIDIA/Notion public letter + working group naming MCP, AGENTS.md, Agent Skills and Agent Plugins as foundations</td><td>2026-12-13</td><td>No spec of its own, no deadline/governance published; read via concordant secondary sources — re-check for a primary text before quoting.</td></tr>
+</tbody></table></div>
+<h2 id="credit-and-reuse-policy">Credit and reuse policy</h2>
+<p>ATLAS should credit upstream authors, repositories, standards, and licenses on the relevant skill/catalog page. Do not copy entire third-party Skills or reference files into ATLAS by default. Prefer links and concise original summaries. Before redistribution, inspect the source repository&#x27;s explicit license and comply with attribution, notices, and share-alike terms when applicable. If no clear license is present, record <code>unknown / no explicit license found</code> and do not assume permission to redistribute.</p>
+<h2 id="research-record-policy">Research record policy</h2>
+<p>For every future knowledge page, add exact source URL, source class (primary/secondary/community), title/author if available, publication or revision date, date checked, claim(s) supported, caveats, license where relevant, and next review date. Record disagreements and superseded guidance rather than silently rewriting history.</p>
+<h2 id="december-2026-skills-sweep-lote-d-checked-2026-12-17">December 2026 skills sweep — lote D (checked 2026-12-17)</h2>
+<p>Method: shallow clone at HEAD, LICENSE file read at that commit, SKILL.md inventory counted; no third-party scripts executed. Synthesis only — no upstream text copied. Stars/installs are not quality proof.</p>
+<div class="table-wrap"><table><thead><tr>
+<th scope="col">ID</th>
+<th scope="col">Source</th>
+<th scope="col">Pinned HEAD (2026-12-17)</th>
+<th scope="col">License (file read)</th>
+<th scope="col">What informed Atlas</th>
+</tr></thead><tbody>
+<tr><td>S47</td><td><a href="https://github.com/EncidXVII/claude-reverse-engineering-skill">EncidXVII/claude-reverse-engineering-skill</a></td><td>c80130d (2026-12-11)</td><td>Apache-2.0</td><td>Grounded findings (address/offset/symbol + how known), sample text is data not instructions, pick installed tools, evals+trigger-evals shipped</td></tr>
+<tr><td>S48</td><td><a href="https://github.com/ashrafiucse/security-audit-skills">ashrafiucse/security-audit-skills</a></td><td>8056d15 (2026-12-15)</td><td>MIT</td><td>Route census, live OSV + reachability, re-audit/fix-verification mode, prioritized register</td></tr>
+<tr><td>S49</td><td><a href="https://agentlefs.com/context/samber/cc-skills/skills/deep-research/SKILL.md">samber/cc-skills deep-research</a></td><td>e5d716e (2026-12-01)</td><td>MIT</td><td>Write findings as you go, confidence tracking, research-type axes</td></tr>
+<tr><td>S50</td><td><a href="https://github.com/Sagar120312/agami">Sagar120312/agami</a></td><td>0495111 (2026-12-17)</td><td>MIT</td><td>Realism audit (real/styled/fake-real), interaction_check proof, agami-ui/motion/3d split</td></tr>
+<tr><td>S51</td><td><a href="https://github.com/codepawl/creator-generalist">codepawl/creator-generalist</a></td><td>edec7f1 (2026-12-10)</td><td>MIT</td><td>QA gate before preview, CC0/CC-BY asset sourcing, greybox-before-art</td></tr>
+<tr><td>S52</td><td><a href="https://github.com/iamaanahmad/agents-video-editing-skills">iamaanahmad/agents-video-editing-skills</a></td><td>263d96d (2026-12-17)</td><td>MIT</td><td>Router + platform-export/QA skills; defers deep Remotion API to official remotion-dev/skills</td></tr>
+<tr><td>S53</td><td><a href="https://github.com/emilkowalski/skills">emilkowalski/skills</a></td><td>2f93ed7 (2026-12-16)</td><td>MIT</td><td>Motion review vocabulary: when NOT to animate, interruptibility, review-animations gate</td></tr>
+<tr><td>S54</td><td><a href="https://agentlefs.com/context/fainir/agent-harness/skills/product-spec/SKILL.md">fainir/agent-harness product-spec</a></td><td>335f2e2 (2026-12-17)</td><td>MIT</td><td>PRODUCT.md + READINESS flow rows (happy+unhappy), press-release-first, study category leaders before flows</td></tr>
+<tr><td>S55</td><td><a href="https://dev.to/asostudio/scanning-skillmd-and-agentsmd-against-the-owasp-agentic-skills-top-10-in-github-actions-22p6">OWASP Agentic Skills Top 10 via dev.to coverage</a></td><td>coverage 2026-12-11</td><td>unknown (secondary)</td><td>AST01–AST10 names (malicious skills, update drift, over-privilege); re-check primary OWASP text before quoting normatively</td></tr>
+<tr><td>S56</td><td><a href="https://github.com/public-apis/public-apis">public-apis/public-apis</a> + Micael San no-key shortlist (<code>apis-uteis-sem-chave.md</code>, garimpada pelo agente Kirby)</td><td>verified live 2026-12-17</td><td>index (lead only); per-API terms govern</td><td>Category/key-class catalog in protocols/public-apis.md; no-key entries re-verified 200 (Openverse anonymous 429 = optional key); limits/licenses from GalaxyCut stock audit same date</td></tr>
+</tbody></table></div>
+<div class="table-wrap"><table><thead><tr>
+<th scope="col">S57</th>
+<th scope="col"><a href="https://github.com/lucsdevgg/motion">lucsdevgg/motion</a> 1.1.0 <code>references/shorts-motion.md</code> + visual proof (storyboard pro-vs-IA, frame-a-frame highlight, MP4 1080×1920/30fps)</th>
+<th scope="col">2026-12-17</th>
+<th scope="col">own skill</th>
+<th scope="col">Motion-cinema protocol: reference mechanisms (Vox/Kurzgesagt/Harris/PolyMatter/LEMMiNO/Bass/EFAP), 20-piece catalog, video tokens, anti-slop hard gates; tokens v0.1 starting points, not yet owner-approved in a real Short</th>
+</tr></thead><tbody>
+<tr><td>S58</td><td><a href="https://github.com/pbakaus/impeccable">pbakaus/impeccable</a></td><td>Skill reference; design vocabulary, critique/audit, generic-layout detection</td><td>2026-12-17</td><td>Shallow clone at HEAD 71fe3b3 (2026-12-17); Apache-2.0 read from LICENSE. Critique habit adapted, no text copied. Catalog entry <code>impeccable</code>.</td></tr>
+<tr><td>S59</td><td><a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill">nextlevelbuilder/ui-ux-pro-max-skill</a></td><td>Skill reference; product-type design rules, style/palette/type data, numeric gates</td><td>2026-12-17</td><td>Shallow clone at HEAD b8120d2 (2026-12-17); MIT read from LICENSE. Rule priority and numeric checks adapted; the data bundle is not redistributed. Catalog entry <code>ui-ux-pro-max</code>.</td></tr>
+<tr><td>S60</td><td><a href="https://github.com/obra/superpowers">obra/superpowers</a></td><td>Skill reference; methodology as skills (brainstorm, plan, TDD, debug, verify)</td><td>2026-12-17</td><td>Shallow clone at HEAD 522986d (release v7.1.0, 2026-12-12); MIT read from LICENSE. Discipline adapted across professions, text not copied. Catalog entry <code>superpowers</code>.</td></tr>
+</tbody></table></div>
+<p>Rejected / not adopted in this sweep: engrshoaibh/owasp-security-audit-skill (license NOASSERTION per Skillget listing — no redistribution assumption); zhaoxuya520/reverse-skill (exploit/pwn framing beyond defensive scope, license not verified); SkillMD-only listings without a readable repo+license (amanpal3/project-management, abdullahamjad0067-code/motion-animation); remotion-dev/skills (official, HEAD 5aa7ec5 2026-12-14, but no root LICENSE file found in clone — reference only until license located); gabros20/3d-skill, RNT56/agent-skill-blender-export-three.js (clone failed twice 2026-12-17 — claims unverified here, do not cite versions). pbakaus/impeccable left this list on 2026-12-17: the shallow clone succeeded on retry, so it is registered as S58 with the license read at the pinned ref.</p>
+<h2 id="december-2026-apple-ios-skills-sweep-lote-e-checked-2026-12-17">December 2026 Apple/iOS skills sweep — lote E (checked 2026-12-17)</h2>
+<p>Method: GitHub metadata plus raw <code>SKILL.md</code> and <code>LICENSE</code>/<code>LICENSE.md</code> read at the pinned HEAD; no third-party scripts executed. Synthesis only — no upstream text copied. Stars/installs are not quality proof.</p>
+<div class="table-wrap"><table><thead><tr>
+<th scope="col">ID</th>
+<th scope="col">Source</th>
+<th scope="col">Pinned HEAD (read 2026-12-17)</th>
+<th scope="col">License (file read at pin)</th>
+<th scope="col">What informed Atlas</th>
+</tr></thead><tbody>
+<tr><td>S61</td><td><a href="https://github.com/twostraws/SwiftUI-Agent-Skill">twostraws/SwiftUI-Agent-Skill</a></td><td>f2920b6 (2026-10-26)</td><td>MIT</td><td>SwiftUI review path: deprecated API, view/modifier cost, data flow, navigation, HIG, resizability incl. folding iPhone Duo, Dynamic Type/VoiceOver/Reduce Motion; suggestions separate from the requested change</td></tr>
+<tr><td>S62</td><td><a href="https://github.com/AvdLee/Swift-Concurrency-Agent-Skill">AvdLee/Swift-Concurrency-Agent-Skill</a></td><td>73194a0 (2026-12-14)</td><td>MIT</td><td>Read Swift mode/strict concurrency/default isolation first; name the isolation boundary; smallest safe fix; verify cancellation, resume-once continuations, deallocation</td></tr>
+<tr><td>S63</td><td><a href="https://github.com/twostraws/SwiftData-Agent-Skill">twostraws/SwiftData-Agent-Skill</a></td><td>8051f17 (2026-10-19)</td><td>MIT</td><td>SwiftData core rules, safe predicates, CloudKit constraints, iOS 18+ indexing and iOS 26+ class inheritance</td></tr>
+<tr><td>S64</td><td><a href="https://github.com/twostraws/Swift-Testing-Agent-Skill">twostraws/Swift-Testing-Agent-Skill</a></td><td>2d6bba1 (2026-05-17)</td><td>MIT</td><td>Swift Testing review path: struct suites, #expect/#require, async confirmations, XCTest kept for UI tests, installed toolchain is authoritative</td></tr>
+<tr><td>S65</td><td><a href="https://github.com/AvdLee/Xcode-Build-Optimization-Agent-Skill">AvdLee/Xcode-Build-Optimization-Agent-Skill</a></td><td>6bd7b59 (2026-04-15)</td><td>MIT</td><td>Recommend-first build optimization: benchmark → analyze → explicit approval → fix → re-benchmark; wall-clock time as the metric; 6-skill router</td></tr>
+<tr><td>S66</td><td><a href="https://github.com/conorluddy/ios-simulator-skill">conorluddy/ios-simulator-skill</a></td><td>86fb9ba (2026-11-08)</td><td>MIT (LICENSE.md)</td><td>Accessibility-label navigation instead of pixels; 31 scripts; verify via screenshots/audits/logs; macOS-only needs (Xcode, Python 3.12+, idb)</td></tr>
+<tr><td>S67</td><td><a href="https://github.com/safaiyeh/app-store-review-skill">safaiyeh/app-store-review-skill</a></td><td>7197cff (2026-10-17)</td><td>MIT</td><td>App Review guidelines checker current through Oct 2026; risk-ranked patterns; evidence before flagging; pre-submission checklist</td></tr>
+<tr><td>S68</td><td><a href="https://github.com/CarlosZiegler/apple-hig-skills">CarlosZiegler/apple-hig-skills</a></td><td>2e7bef (2026-10-27)</td><td>MIT</td><td>21 HIG design skills, 158 topic references; load platform + topic only; preserve framework; independent synthesis, not Apple-endorsed</td></tr>
+<tr><td>S69</td><td><a href="https://github.com/YordiLorenzo/liquid-glass-skills">YordiLorenzo/liquid-glass-skills</a></td><td>a6bac94 (2026-08-09)</td><td>MIT</td><td>Liquid Glass hard rules: availability gates, one GlassEffectContainer, no glass-on-glass/opacity &lt; 1, content to refract, Reduce Transparency, device-not-simulator evidence</td></tr>
+<tr><td>S70</td><td><a href="https://github.com/heyimjames/ios-design-skills">heyimjames/ios-design-skills</a></td><td>195b5cc (2026-06-10)</td><td>MIT</td><td>5 design-engineering skills: interaction primitives (widgets, Live Activities, Dynamic Island, haptics, App Intents), camera/photos, chat, macOS design, final 5% polish</td></tr>
+<tr><td>S71</td><td><a href="https://github.com/Livsy90/iOS-Performance-Agent-Skills">Livsy90/iOS-Performance-Agent-Skills</a></td><td>c259885 (2026-07-12)</td><td>MIT</td><td>6 performance skills: launch, profiling (Instruments/MetricKit/signposts), perceived performance, SwiftUI invalidation, Swift Concurrency, Swift runtime costs; measure before claiming</td></tr>
+<tr><td>S72</td><td><a href="https://github.com/rgmez/apple-accessibility-skills">rgmez/apple-accessibility-skills</a></td><td>2fff4d8 (2026-11-14)</td><td>MIT</td><td>3 auditors (SwiftUI/UIKit/AppKit): VoiceOver, Dynamic Type, focus, custom controls; P0/P1/P2 findings, patch-ready fixes, manual verification steps</td></tr>
+</tbody></table></div>
+<p>Re-checked in this sweep: <a href="https://github.com/vercel-labs/skills/tree/main/skills/find-skills">vercel-labs/skills find-skills</a> HEAD moved from d6a9216 to 97dc068 (2026-12-17); MIT LICENSE read at the new ref. The description narrowed (skip ordinary how-to questions without an installable-skill need); pin, dates, summary and trigger updated.</p>
+<p>Rejected / not adopted in this sweep: AyushRajSinghParihar/apple-human-interface-skills (GitHub license NOASSERTION despite LICENSE files — license clarity pending); haider-nawaz/liquid-glass-skill (no LICENSE file at HEAD 2c1b278); twostraws/SwiftAgents (no LICENSE file, and not a SKILL.md skill); ivan-magda/uikit-expert-skill, AvdLee/SwiftUI-Agent-Skill, AvdLee/Swift-Testing-Agent-Skill and the large Apple collections (Prisma-Labs-Dev/apple-skills, rshankras/claude-code-apple-skills) were inspected but left out to avoid duplicate SwiftUI/testing coverage and keep this lot at 12 focused entries.</p>
+</main>
+</div>
+</body>
+</html>

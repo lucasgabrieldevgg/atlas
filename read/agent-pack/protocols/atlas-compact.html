@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<title>Atlas Compact — optional compact notation (not a magic language) — ATLAS reader</title>
+<meta name="description" content="Human-readable rendering of agent-pack/protocols/atlas-compact.md from the ATLAS pack v0.7.8. The raw Markdown stays the normative source for agents.">
+<link rel="canonical" href="https://atlas-lg.vercel.app/read/agent-pack/protocols/atlas-compact.html">
+<style>:root{color-scheme:light dark;--bg:#f6f3ec;--surface:#fffdf8;--ink:#16140f;
+--muted:#4b463b;--accent:#7d4c0d;--rule:#cfc5b0}
+@media (prefers-color-scheme:dark){:root{--bg:#12100d;--surface:#1a1713;
+--ink:#f4efe4;--muted:#c5bcab;--accent:#d9a441;--rule:#453d31}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);
+font:1rem/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:46rem;margin:0 auto;padding:1.5rem 1.25rem 4rem}
+.reader-nav{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;
+border-bottom:1px solid var(--rule);padding-bottom:1rem;margin-bottom:2rem;
+font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.75rem}
+a{color:var(--accent)}h1,h2,h3{font-family:Georgia,Palatino,serif;font-weight:400;
+line-height:1.2}h1{font-size:2.25rem}h2{margin-top:2.25rem}h3{margin-top:1.75rem}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.875em}
+pre{background:var(--surface);border:1px solid var(--rule);border-radius:.625rem;
+padding:1rem;overflow-x:auto}pre code{font-size:.8125rem}
+blockquote{border-left:3px solid var(--rule);margin-left:0;padding-left:1rem;color:var(--muted)}
+.table-wrap{overflow-x:auto}table{border-collapse:collapse;font-size:.875rem}
+th,td{border-bottom:1px solid var(--rule);padding:.5rem .75rem;text-align:left;vertical-align:top}
+img{max-width:100%;height:auto}
+img[src*="logo"]:not([width]){width:96px}
+hr{border:0;border-top:1px solid var(--rule);margin:2rem 0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="reader-nav" aria-label="Reader">
+  <a href="../../../index.html">&larr; Back to ATLAS</a>
+  <span>pack v0.7.8 · <a href="../../../agent-pack/protocols/atlas-compact.md">raw Markdown</a></span>
+</nav>
+<main>
+<h1 id="atlas-compact-optional-compact-notation-not-a-magic-language">Atlas Compact — optional compact notation (not a magic language)</h1>
+<blockquote><p>Língua compacta opcional do Atlas: registro telegráfico em inglês para</p></blockquote>
+<blockquote><p>comunicação agente→agente, campos fixos de handoff e dados tabulares</p></blockquote>
+<blockquote><p>comprimidos. Honesto: não existe língua mágica de agente — símbolo</p></blockquote>
+<blockquote><p>inventado não ajuda e quebra modelo fraco. Com o dono, sempre português</p></blockquote>
+<blockquote><p>normal.</p></blockquote>
+<p>Load this protocol only when agent-to-agent wording itself is the cost (handoffs, logs, status, repeated instructions, large uniform data) and the model/host is known. It is a register, not a new language, and it is optional per task/model with a readable fallback. Token <em>loading</em> economy (map, budgets, search-first) lives in <code>token-economy.md</code>; this file is about token <em>wording</em> economy.</p>
+<h2 id="the-honest-verdict-first">The honest verdict first</h2>
+<p>There is no universal invented/symbolic language that makes any model think better just by being symbolic. What the evidence supports:</p>
+<ol><li><strong>Telegraphic English + lean Markdown</strong> for internal instructions costs
+ fewer tokens than prolix Portuguese or JSON/XML, with no relevant
+ measured quality loss. Portuguese pays a token premium vs English
+ (~1.48× in GPT-4-era tokenizers, roughly half that premium in newer
+ ones, sample-dependent) — an economy argument, not a reasoning
+ argument, and never a reason to remove Portuguese from the owner&#x27;s
+ interface. Content whose object <em>is</em> Portuguese stays Portuguese.
+</li><li><strong>Uniform tabular data compresses well</strong>: CSV / Markdown-table (TOON
+ after testing on the target model) run ~30–60% below indented JSON for
+ reading. JSON + schema remains the format for machine consumption.
+</li><li><strong>Telegraphic output</strong> saves real but modest amounts in coding agents
+ (~8.5% of output in one JetBrains test, not the marketed ~65% — most
+ agent tokens are files, thinking, tools and code). Short-draft visible
+ reasoning (≤5 words/step) can match verbose reasoning on mechanical
+ tasks at a fraction of the tokens, with a small accuracy cost.
+</li><li><strong>Invented symbols do not help.</strong> A common symbol costs about one token,
+ same as the short word it replaces; exotic glyphs cost several tokens.
+ Worse, weak models parse symbol instructions and silently disobey them
+ (one preprint: 100% parse, 26% operator fidelity on a small model).
+ Chinese/emoji/glyph shortcuts are tokenizer-dependent myths, not
+ universal compression.
+</li><li><strong>Compressing input can raise total cost</strong>: models compensate with
+ longer output while accuracy drops. Measure realized total cost
+ (input + thinking + output + retries), never the prompt alone.
+</li><li>The true efficient agent language in research is latent (embeddings /
+ shared KV-cache) — inaccessible through common APIs, unauditable, and
+ out of scope here. Today&#x27;s ceiling is well-designed text + tool/ID
+ references + prompt cache.
+</li></ol>
+<h2 id="three-channels-do-not-confuse-them">Three channels — do not confuse them</h2>
+<div class="table-wrap"><table><thead><tr>
+<th scope="col">Channel</th>
+<th scope="col">Controlled by</th>
+<th scope="col">Compact helps?</th>
+</tr></thead><tbody>
+<tr><td>Internal thinking/reasoning</td><td>Host parameter (<code>effort</code>/budget), when exposed</td><td>No — prompt tricks do not guarantee changing it</td></tr>
+<tr><td>Visible text the agent writes (reply, handoff, log)</td><td>Instruction: format, length, register</td><td>Yes — this is where telegraphic output pays</td></tr>
+<tr><td>Text the agent reads (system, skill, tool result)</td><td>Pack design: format, cache, ID reference</td><td>Yes, carefully — instruction words can be payload</td></tr>
+</tbody></table></div>
+<p>Expose thinking effort per task (low for mechanical, high for design/risk); never promise thinking savings via prompt wording. And keep the stable prefix stable: a cached prefix can be worth more than compression — compress what varies, stabilize what does not.</p>
+<h2 id="the-register-atlas-compact-ac">The register (Atlas Compact, AC)</h2>
+<ul><li><strong>Base:</strong> telegraphic English + minimal Markdown. Short sentences, verb
+ first, drop articles/copula only when meaning is unchanged.
+</li><li><strong>Never compress:</strong> negation, scope (&quot;only&quot;, &quot;except&quot;, &quot;never&quot;), numbers,
+ names, paths, commands, acceptance criteria. These are the first victims
+ of compression and the most expensive to get wrong.
+</li><li><strong>Delimit clearly:</strong> headings, fences or tags with descriptive names so
+ instruction never mixes with data. Delimitation is not compression;
+ XML/JSON &quot;because structured&quot; adds cost without measured gain for
+ instructions.
+</li><li><strong>Pseudocode only for logic/state</strong> (<code>if X: do Y else: stop</code>). Turning
+ nuanced prose into invented pseudo-code adds syntax without executable
+ semantics — false precision.
+</li><li><strong>Reference by ID/path/tool</strong> instead of inlining content the reader can
+ fetch (see <code>token-economy.md</code>).
+</li></ul>
+<h3 id="fixed-handoff-fields">Fixed handoff fields</h3>
+<p>Readable by human and model, parseable by both:</p>
+<pre><code class="language-text">TASK: &lt;one line&gt;
+IN: &lt;ids/paths&gt;
+OUT: &lt;file/format&gt;
+DO: 1. ... 2. ...
+NOT: &lt;prohibitions, scope limits&gt;
+DONE-WHEN: &lt;acceptance criteria, verbatim&gt;
+EVID: &lt;commands run + results, or &quot;not verified&quot;&gt;
+RISKS: &lt;open risks/blockers&gt;
+NEXT: &lt;one concrete action&gt;</code></pre>
+<h3 id="dictionary-20-stable-abbreviations-defined-once">Dictionary (≤ 20 stable abbreviations, defined once)</h3>
+<p>Defined once in the cacheable prefix; only obvious or already-used abbreviations. No private glyphs; universal operators (<code>→</code>, <code>≠</code>, <code>≤</code>) only when they replace a whole phrase, and only after testing on the host.</p>
+<div class="table-wrap"><table><thead><tr>
+<th scope="col">Abbr</th>
+<th scope="col">Means</th>
+<th scope="col">Abbr</th>
+<th scope="col">Means</th>
+</tr></thead><tbody>
+<tr><td>AC</td><td>Atlas Compact</td><td>AC-Lite</td><td>weak-model profile (below)</td></tr>
+<tr><td>L0–L3</td><td>loading layers (<code>token-economy.md</code>)</td><td>tok</td><td>tokens</td></tr>
+<tr><td>ctx</td><td>context</td><td>TASK</td><td>goal, one line</td></tr>
+<tr><td>IN</td><td>inputs (ids/paths)</td><td>OUT</td><td>deliverable file/format</td></tr>
+<tr><td>DO</td><td>ordered actions</td><td>NOT</td><td>prohibitions/scope</td></tr>
+<tr><td>DONE-WHEN</td><td>acceptance criteria</td><td>EVID</td><td>evidence produced</td></tr>
+<tr><td>RISKS</td><td>open risks/blockers</td><td>NEXT</td><td>next concrete action</td></tr>
+<tr><td>PTR</td><td>pointer (path/URL + 1 line)</td><td>WIP</td><td>in progress, not done</td></tr>
+</tbody></table></div>
+<p>That is the whole dictionary. A private dictionary must be sent, read and remembered; if savings-per-use × uses &lt; legend cost + errors, it loses — the full &quot;caveman&quot; skill adding ~1,000–1,500 input tokens/turn is the cautionary example. Adding an abbreviation requires the A/B test below.</p>
+<h3 id="tabular-and-structured-data">Tabular and structured data</h3>
+<div class="table-wrap"><table><thead><tr>
+<th scope="col">Use</th>
+<th scope="col">Default</th>
+<th scope="col">Avoid</th>
+</tr></thead><tbody>
+<tr><td>Instruction/rule for an agent</td><td>Lean Markdown / telegraphic English, short lists</td><td>XML/JSON just to &quot;look structured&quot;</td></tr>
+<tr><td>Delimiting untrusted document/input</td><td>Named tags or fences</td><td>Loose heading with no closing</td></tr>
+<tr><td>Large uniform table/list (read-only)</td><td>CSV / Markdown-table; TOON only after target-model test</td><td>Indented JSON repeating keys per row</td></tr>
+<tr><td>Nested data for a model to read</td><td>YAML or Markdown key-value</td><td>Verbose XML</td></tr>
+<tr><td>Output a program consumes</td><td>JSON + schema / structured output, uncompressed</td><td>&quot;Almost JSON&quot; Markdown</td></tr>
+<tr><td>Agent→agent handoff</td><td>Fixed fields above</td><td>Private symbols without legend</td></tr>
+</tbody></table></div>
+<p>Compress data the model only reads; never compress a format it must <em>generate with exact parse</em> (tool calls, schemas) without cheap validation — parse failures cascade across turns and retries erase the saving. Algorithmic compression of redundant context (e.g. LLMLingua, up to ~20× with small loss on redundant examples/documents) is a different thing from hand-abbreviating instructions, where every word may be payload.</p>
+<h2 id="ac-lite-weak-model-profile">AC-Lite: weak-model profile</h2>
+<p>Weak/unknown models fail first under compression — what a strong model &quot;understands&quot;, a weak one parses and disobeys. AC-Lite is therefore:</p>
+<ul><li>Fixed handoff fields + complete short sentences in simple English.
+</li><li>No new abbreviations, no symbols, no aggressive short-draft reasoning.
+</li><li>1–2 worked examples in the exact format.
+</li><li>Automatic fallback: if parse/obedience fails in test, return to normal
+ Markdown for that model — do not debug the notation on a live task.
+</li></ul>
+<h2 id="when-to-use-when-never-to-use">When to use / when never to use</h2>
+<p><strong>Use AC:</strong> agent→agent handoff, log/status, task lists, large tabular data, repeated instructions, known strong model, output that becomes another agent&#x27;s input (compact pays twice there).</p>
+<p><strong>Never use AC:</strong></p>
+<ul><li>With the owner — final answers to Lucas are always normal Portuguese,
+ with nuance, tone and uncertainty intact. Legibility for the human is a
+ safety feature, not overhead.
+</li><li>Decisions with nuance/risk, new or complex instructions, safety/scope
+ rules (clear redundant prose is cheap next to the error).
+</li><li>Weak/unknown model without a passed test (use AC-Lite or plain Markdown).
+</li><li>Final human-facing text, or anything where ambiguity is expensive.
+</li></ul>
+<h2 id="adoption-criterion-a-b-on-total-cost-mandatory">Adoption criterion: A/B on total cost (mandatory)</h2>
+<p>AC is adopted per host/model only after measurement, never by vibes:</p>
+<ol><li>Pick 10–20 real ATLAS tasks; run each in lean Markdown and in AC.
+</li><li>Measure <strong>realized total cost</strong> (input + thinking + output + retries),
+ task success, and wall time — not message tokens.
+</li><li>Adopt only if ≥ 15% total saving with no success drop. Otherwise keep
+ lean Markdown, which already captures most of the gain without risk.
+</li><li>Record host, model, date, tasks and numbers where the decision lives
+ (changelog/compatibility), so the next agent inherits evidence, not lore.
+</li></ol>
+<p>Until that test exists for a host, AC there is <code>DEMO</code> — designed, not measured — and the default stays lean Markdown + normal Portuguese to the owner.</p>
+<h2 id="credits-and-sources-reviewed-2026-12-12">Credits and sources (reviewed 2026-12-12)</h2>
+<p>Original ATLAS synthesis (CC BY 4.0); registry entries S37–S44 in <code>sources/registry.md</code>. Preprints and vendor/blog benchmarks are marked as such in the research record; numbers are sample- and tokenizer-dependent.</p>
+<ul><li>Petrov et al. (NeurIPS 2023): token premium per language; Portuguese
+ ~1.48× vs English (cl100k). https://storage.googleapis.com/arxiv-dataset/arxiv/arxiv/pdf/2305/2305.15425v2.pdf
+</li><li>Format comparisons (instructions vs data): XML adds tokens without
+ measured gain; Markdown/YAML/CSV win by use case.
+ https://www.improvingagents.com/blog/best-nested-data-format
+</li><li>LLMLingua (Microsoft, EMNLP 2023): algorithmic compression of redundant
+ context, up to ~20× with small loss. https://arxiv.org/html/2310.05736v2
+</li><li>JetBrains Caveman test via InfoWorld: ~8.5% output saving in real
+ engineering tasks, no detected quality change.
+ https://www.infoworld.com/article/4193775/talk-like-a-caveman-prompts-save-tokens-but-far-less-than-promised.html
+</li><li>CAVEWOMAN (preprint): compressing output saves; compressing input raises
+ realized cost. https://arxiv.org/pdf/2606.24083
+</li><li>Chain of Draft: ≤5 words/step, fraction of CoT tokens, small accuracy
+ cost. https://arxiv.org/html/2502.18600v2
+</li><li>MetaGlyph (preprint): symbol instructions cut tokens but operator
+ fidelity collapses on weak models. https://arxiv.org/pdf/2601.07354
+</li><li>TOON format + independent agentic evaluation: tabular compression works
+ for reading; tool-call compression does not pay after retries.
+ https://github.com/toon-format/toon · https://arxiv.org/html/2605.29676
+</li></ul>
+</main>
+</div>
+</body>
+</html>

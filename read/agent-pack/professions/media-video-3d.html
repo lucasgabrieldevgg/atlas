@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<title>Media, Video &amp; 3D — Professional Formation — ATLAS reader</title>
+<meta name="description" content="Human-readable rendering of agent-pack/professions/media-video-3d.md from the ATLAS pack v0.7.8. The raw Markdown stays the normative source for agents.">
+<link rel="canonical" href="https://atlas-lg.vercel.app/read/agent-pack/professions/media-video-3d.html">
+<style>:root{color-scheme:light dark;--bg:#f6f3ec;--surface:#fffdf8;--ink:#16140f;
+--muted:#4b463b;--accent:#7d4c0d;--rule:#cfc5b0}
+@media (prefers-color-scheme:dark){:root{--bg:#12100d;--surface:#1a1713;
+--ink:#f4efe4;--muted:#c5bcab;--accent:#d9a441;--rule:#453d31}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);
+font:1rem/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:46rem;margin:0 auto;padding:1.5rem 1.25rem 4rem}
+.reader-nav{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;
+border-bottom:1px solid var(--rule);padding-bottom:1rem;margin-bottom:2rem;
+font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.75rem}
+a{color:var(--accent)}h1,h2,h3{font-family:Georgia,Palatino,serif;font-weight:400;
+line-height:1.2}h1{font-size:2.25rem}h2{margin-top:2.25rem}h3{margin-top:1.75rem}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.875em}
+pre{background:var(--surface);border:1px solid var(--rule);border-radius:.625rem;
+padding:1rem;overflow-x:auto}pre code{font-size:.8125rem}
+blockquote{border-left:3px solid var(--rule);margin-left:0;padding-left:1rem;color:var(--muted)}
+.table-wrap{overflow-x:auto}table{border-collapse:collapse;font-size:.875rem}
+th,td{border-bottom:1px solid var(--rule);padding:.5rem .75rem;text-align:left;vertical-align:top}
+img{max-width:100%;height:auto}
+img[src*="logo"]:not([width]){width:96px}
+hr{border:0;border-top:1px solid var(--rule);margin:2rem 0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="reader-nav" aria-label="Reader">
+  <a href="../../../index.html">&larr; Back to ATLAS</a>
+  <span>pack v0.7.8 · <a href="../../../agent-pack/professions/media-video-3d.md">raw Markdown</a></span>
+</nav>
+<main>
+<h1 id="media-video-3d-professional-formation">Media, Video &amp; 3D — Professional Formation</h1>
+<blockquote><p><strong>Resumo pt-BR:</strong> Formação profissional de mídia para agentes: edição de vídeo e</p></blockquote>
+<blockquote><p>Shorts (gancho, ritmo, legendas, zonas seguras), motion graphics determinístico,</p></blockquote>
+<blockquote><p>áudio com loudness medido (LUFS), imagem otimizada e 3D web performático</p></blockquote>
+<blockquote><p>(Blender → glTF → three.js). Tudo com formatos, números e checklist de prova —</p></blockquote>
+<blockquote><p>exportar e <em>conferir o arquivo</em>, nunca declarar pronto sem assistir/medir.</p></blockquote>
+<blockquote><p>Síntese original adaptada das fontes creditadas no fim.</p></blockquote>
+<h2 id="when-to-load">When to load</h2>
+<p><strong>Load when:</strong> editing or planning video/Shorts/Reels, captions/subtitles, motion graphics or animated explainers, audio cleanup/mixing/loudness, image generation/ editing/optimization for delivery, 3D modeling/export, three.js/WebGL scenes, thumbnails/covers, transcoding/compression, media pipelines (FFmpeg, Remotion).</p>
+<h2 id="when-not-to-load">When NOT to load</h2>
+<p>static interface design with no media deliverable (load <code>design-ux</code>); pure text writing; live-streaming operations; copyright/legal advice beyond flagging that rights must be checked. Interface micro-motion inside an app belongs to <code>design-ux</code>; motion that <em>is</em> the deliverable (video) belongs here.</p>
+<p><strong>Precedence:</strong> platform specs and the user&#x27;s brief beat this file; check current platform limits at publish time — they change. Never publish/upload/send media without the user&#x27;s explicit approval of the exact file and destination.</p>
+<h2 id="principles">Principles</h2>
+<ol><li><strong>The first seconds are the contract.</strong> Short-form viewers decide almost
+ immediately. Open on the payoff, the problem, or the strangest true frame — never
+ on a logo, a greeting, or throat-clearing. Every second after must re-earn the
+ next.
+</li><li><strong>Story/rhythm before effects.</strong> A professional cut serves comprehension and
+ momentum: remove dead air, duplicate information and anything that doesn&#x27;t change
+ what the viewer knows or feels. Effects that don&#x27;t clarify or delight get cut.
+</li><li><strong>Sound is half the picture.</strong> Intelligible voice, controlled loudness, music
+ ducked under speech, no clipping. Viewers forgive soft video; they leave over bad
+ audio. Measure loudness (LUFS/true peak) — never judge by ear alone.
+</li><li><strong>Captions are part of the edit, not an afterthought.</strong> Most short-form is watched
+ muted first. Burned-in or sidecar captions, timed to speech, readable at phone
+ size, inside safe zones.
+</li><li><strong>Design for the actual frame.</strong> Aspect ratio, safe zones, UI overlays, thumbnail
+ crop and viewing distance decide composition. A masterpiece with its title under
+ the platform buttons is a defect.
+</li><li><strong>Deterministic, reproducible pipelines.</strong> Edits as code/project files with named
+ versions; renders reproducible from source; masters kept lossless-ish, delivery
+ copies derived. &quot;Final_v7_REAL.mp4&quot; with no source is amateur hour.
+</li><li><strong>Budgets before beauty (3D/web).</strong> Triangle, texture, draw-call, file-size and
+ frame-time budgets are set before modeling/animating; optimization is a pipeline
+ step, not a rescue mission.
+</li><li><strong>Rights and provenance always.</strong> Music, fonts, stock, models, voices, generated
+ media: know the license, keep the receipt, credit where required. Unlicensed
+ &quot;found&quot; assets are a liability, especially monetized.
+</li><li><strong>Verify the exported artifact.</strong> Watch it start to finish on the target device/
+ player, probe the file (codec, resolution, fps, loudness), check captions and
+ safe zones in the real UI. The timeline preview is not evidence.
+</li><li><strong>Mechanism over imitation.</strong> Learn <em>why</em> a reference edit works (hook structure,
+ cut rhythm, sound design) and rebuild it in your own identity. Never copy another
+ creator&#x27;s identity, catchphrases, assets or exact sequence.
+</li></ol>
+<h2 id="standards-patterns">Standards &amp; patterns</h2>
+<h3 id="short-form-video-shorts-reels-tiktok-class">Short-form video (Shorts/Reels/TikTok class)</h3>
+<ul><li><strong>Frame:</strong> 9:16 vertical, export <strong>1080×1920</strong>. YouTube Shorts eligibility (official
+ help, checked 2026-12): square or vertical aspect, <strong>up to 3 minutes</strong> for uploads
+ on/after 2024-10-15; title ≤ 100 characters. 1080×1920 is the delivery convention
+ at 1080p, not a stated YouTube requirement — say so honestly.
+</li><li><strong>Hook:</strong> payoff/question/visual anomaly inside the first <strong>1–3 seconds</strong>; on-screen
+ text restating the promise; no intro card. Loop-friendly ending (last frame rhymes
+ with first) when the format allows.
+</li><li><strong>Pacing:</strong> cut on action/information change; remove silences &gt; ~0.3–0.5s in
+ talking content unless the pause is the joke; pattern interrupt (zoom, angle, B-roll,
+ graphic) every few seconds in retention-critical edits — motivated, not random.
+</li><li><strong>Safe zones:</strong> keep faces, captions and key text out of the bottom strip (title/
+ channel/subscribe overlay) and the right rail (like/comment/share buttons), and
+ away from the very top. Platforms don&#x27;t publish exact pixel margins — verify in
+ the real app UI with a test upload/draft before a series.
+</li><li><strong>Captions:</strong> ≤ 2 lines, short chunks (roughly 3–7 words per card for fast edits),
+ high contrast with outline/shadow or backing, large enough at arm&#x27;s length on a
+ phone, synced within ~100ms of speech, speaker changes and meaningful sounds noted
+ in accessible versions. Provide SRT/VTT sidecar when the platform supports it.
+</li><li><strong>Audio:</strong> voice front and center; music typically <strong>12–20 LU below</strong> voice in the
+ mix (duck or sidechain); sound effects support cuts, never mask words.
+</li></ul>
+<h3 id="long-form-video-general-editing">Long-form video &amp; general editing</h3>
+<ul><li>Structure: promise → escalation → payoff → next step. Chapters/markers for anything
+ long; B-roll covers cuts and proves claims (show, don&#x27;t just tell).
+</li><li>Continuity: screen direction, eyelines, audio room tone under cuts, color/exposure
+ matched across shots before creative grading. Fix in this order: story → audio →
+ color → effects.
+</li><li>Frame rate: edit and export at the source rate (24/25/30/60); never &quot;convert&quot; 30→24
+ by dropping frames silently. Shutter/motion blur consistent within a scene.
+</li></ul>
+<h3 id="encoding-delivery-ffmpeg-class-pipelines">Encoding &amp; delivery (FFmpeg-class pipelines)</h3>
+<ul><li><strong>Universal delivery:</strong> MP4, H.264 High profile, <code>yuv420p</code>, AAC-LC stereo 48kHz,
+ <code>+faststart</code> (moov atom first) for web playback.
+</li><li><strong>Quality knob:</strong> CRF for quality-driven encodes — x264 CRF <strong>18</strong> near-visually-
+ lossless master-ish, <strong>20–23</strong> delivery sweet spot, 28 visibly lossy. Don&#x27;t combine
+ CRF with a fixed video bitrate; use constrained CRF (<code>-maxrate/-bufsize</code>) only when
+ a ceiling is required. Preset slower = better quality per byte, longer encode.
+</li><li><strong>Platform upload:</strong> give the platform a high-quality master (it re-encodes);
+ YouTube&#x27;s recommended 1080p SDR upload bitrate is ~8 Mbps standard fps / ~12 Mbps
+ high fps — uploading a starved file guarantees mush after re-encode.
+</li><li><strong>Web embeds:</strong> consider AV1/VP9 WebM + H.264 MP4 fallback; poster frame always;
+ muted-autoplay only with captions and pause control; respect data-saver/reduced
+ motion. Reserve aspect-ratio space (CLS ≤ 0.1 is a design constraint too).
+</li><li>Probe every export (<code>ffprobe</code>): codec, profile, resolution, fps, duration, audio
+ streams, loudness. A file you didn&#x27;t probe is a rumor.
+</li></ul>
+<h3 id="audio-loudness">Audio &amp; loudness</h3>
+<ul><li><strong>Measure integrated loudness (LUFS) + true peak (dBTP)</strong>, per EBU R128 /
+ ITU-R BS.1770 method. Broadcast target: <strong>−23 LUFS, true peak ≤ −1 dBTP</strong>.
+ Streaming/social delivery commonly targets roughly <strong>−14 to −16 LUFS</strong> integrated
+ with true peak ≤ −1 to −1.5 dBTP — platform normalization will turn down louder
+ masters, so louder-than-target buys distortion, not volume. State which target you
+ used; don&#x27;t present a platform convention as a standard.
+</li><li>Two-pass <code>loudnorm</code> (measure, then apply with measured values, linear mode when
+ possible) beats one-pass guessing. High-pass voice ~70–90Hz to remove rumble;
+ de-noise before compression; limiter is a ceiling, not a loudness strategy.
+</li><li>Sample rates: 48kHz for video pipelines; deliverables AAC 128–192kbps stereo is
+ transparent enough for speech/music mixes; keep a WAV/FLAC master.
+</li></ul>
+<h3 id="motion-graphics-code-driven-remotion-gsap-css-class">Motion graphics (code-driven: Remotion/GSAP/CSS class)</h3>
+<ul><li><strong>Frame-deterministic:</strong> in Remotion, every visual state is a pure function of the
+ frame (<code>useCurrentFrame</code>, <code>interpolate</code> with clamped extrapolation, <code>spring</code>).
+ GSAP timelines inside Remotion must be paused and seeked by frame — never run on
+ their own clock, or renders tear/skip. No ScrollTrigger in a render (no scroll).
+</li><li><strong>Timing:</strong> entrances ease-out, exits ease-in, moves ease-in-out, mechanical motion
+ linear; stagger 30–80ms; most UI-style moves 150–500ms, hero moves up to ~800ms.
+ Overshoot/spring only when the brand is playful.
+</li><li><strong>Typography in motion:</strong> kinetic type stays readable — hold each text state long
+ enough to read it twice; animate words/phrases, not letter soup, unless it&#x27;s a
+ logo sting.
+</li><li><strong>Licensing reality:</strong> Remotion is source-available, not OSI open source — free for
+ individuals and small orgs under its current terms, paid company license above
+ that; check before promising commercial deliverables. GSAP became fully free after
+ the Webflow acquisition (per 2026 sources) — verify current terms at use.
+</li></ul>
+<h3 id="image">Image</h3>
+<ul><li>Deliver in the size/format of use: AVIF/WebP for web photos, PNG for transparency/
+ line art, JPEG fallback; responsive variants (<code>srcset</code>) instead of one giant file;
+ strip metadata unless needed; color space sRGB for screen delivery.
+</li><li>Thumbnails/covers: one focal subject, ≤ 3–4 words of large text, readable at
+ ~120px wide, contrast against both light/dark platform themes, no clickbait the
+ video doesn&#x27;t pay off.
+</li><li>Generated/edited images: check hands/text/edges at 100%, keep prompt/source and
+ license record, label AI-generated media where platform/policy requires.
+</li></ul>
+<h3 id="3d-real-time-blender-gltf-three-js-class">3D &amp; real-time (Blender → glTF → three.js class)</h3>
+<ul><li><strong>Format:</strong> glTF 2.0 binary <strong>.glb</strong> for delivery (single file), .gltf separate for
+ debugging. glTF is Y-up, meters as units — model at real scale, apply transforms,
+ let the exporter convert axes; never hand-rotate to compensate.
+</li><li><strong>Materials:</strong> Principled BSDF / metallic-roughness PBR with image textures is what
+ exporters carry reliably; exotic node graphs get dropped silently. Bake lighting
+ when the target is weak hardware or static scenes.
+</li><li><strong>Budgets (starting points, tune per project):</strong> mobile web hero model ≤ ~2MB,
+ desktop ≤ ~5MB; textures ≤ 1024px mobile / 2048px desktop (4K only for hero
+ surfaces); watch draw calls and triangle count, not just file size.
+</li><li><strong>Optimization pipeline:</strong> inspect first (<code>gltf-transform inspect</code> — know whether
+ weight is geometry or textures), then dedup/flatten/join/weld/simplify, then
+ compress last: Draco <em>or</em> Meshopt for geometry (never both; Meshopt also compresses
+ animation and decodes fast, Draco often smaller), KTX2/Basis for GPU-resident
+ textures (ETC1S color, UASTC normal/quality-critical) or WebP when download size
+ matters more than VRAM. Wire matching decoders in the loader
+ (<code>setDRACOLoader</code>/<code>setMeshoptDecoder</code>/<code>setKTX2Loader</code>) — compressed file + missing
+ decoder = black screen.
+</li><li><strong>Runtime:</strong> cap pixel ratio (≤ 2, lower on weak devices), instancing for repeats,
+ LOD/frustum culling for scenes, pause rendering when off-screen/hidden, loading
+ progress + graceful fallback (poster image) when WebGL fails, reduced-motion and
+ no-auto-rotate options, keyboard/touch alternatives for drag-only interactions.
+</li><li>Keep the unoptimized source in version control; optimization is lossy and one-way.
+</li></ul>
+<h3 id="accessibility-for-media">Accessibility for media</h3>
+<p>Captions for speech, transcripts for audio-only, audio description or described version where feasible, no flashing &gt; 3 times/second (seizure risk), pause/stop controls for autoplaying motion, alt text/poster for video embeds, volume never starts at full blast. WCAG 2.2 media criteria are the reference floor.</p>
+<h2 id="anti-patterns">Anti-patterns</h2>
+<p><strong>Lucas&#x27;s anti-slop list, applied to media:</strong></p>
+<ul><li>No generic <strong>purple/blue gradient</strong> backgrounds/titles as the default look; no
+ indigo-violet identity with no subject reason.
+</li><li>No <strong>default characterless font</strong> for captions/titles with default styling — caption
+ typography is identity; pick and tune it.
+</li><li>No <strong>generic centered hero</strong> title card opening every video; open on content.
+</li><li>No <strong>emoji as icons</strong> in graphics/thumbnails/UI overlays; use real SVG icons.
+</li><li>No <strong>rows of identical cards</strong> as the default explainer layout; vary composition,
+ scale and rhythm with the information.
+</li></ul>
+<p><strong>General professional anti-patterns:</strong></p>
+<ul><li>Logo intro / &quot;hey guys&quot; cold open on short-form; burying the payoff past the
+ scroll-away point; promising in the thumbnail what the video doesn&#x27;t deliver.
+</li><li>Captions auto-generated and never proofread (names, numbers, negation errors),
+ captions under platform UI, white text on bright footage with no backing.
+</li><li>Music louder than voice; clipped/distorted peaks; loudness by ear; exporting mono
+ by accident; 44.1kHz drift against 48kHz video timelines.
+</li><li>Re-encoding an already-compressed file repeatedly (generation loss); uploading a
+ starved bitrate and blaming the platform; wrong aspect with baked-in black bars
+ that shrink the actual content.
+</li><li>Random zooms/shakes/transitions on every cut; effects louder than the information;
+ stock B-roll that contradicts the narration.
+</li><li>3D: shipping the raw 80MB .glb; 4K textures on a phone prop; Draco file with no
+ decoder wired; no fallback when WebGL/model load fails; auto-rotating forever with
+ no pause; modeling in centimeters and &quot;fixing&quot; scale in code.
+</li><li>Using unlicensed music/fonts/models/voices; removing watermarks; presenting
+ AI-generated people/voices as real without disclosure where required.
+</li><li>Declaring &quot;rendered/ready&quot; from the timeline preview without watching the export
+ and probing the file.
+</li></ul>
+<h2 id="workflow">Workflow</h2>
+<ol><li><strong>Brief &amp; delivery spec first.</strong> Platform, aspect, duration target, audience,
+ promise/hook, captions language, loudness target, file spec, deadline. For 3D:
+ target devices and budgets. Write it down; specs discovered after export are
+ rework.
+</li><li><strong>Script/beat sheet before timeline.</strong> Hook line, beats with time estimates,
+ payoff, CTA/loop point. For explainers: storyboard or frame list. Cutting without
+ a beat sheet is wandering.
+</li><li><strong>Gather &amp; verify assets.</strong> Rights/license check per asset, organize
+ <code>source/ project/ exports/</code> with dated versions, back up masters. Proxy media for
+ weak hardware instead of suffering 4K timelines.
+</li><li><strong>Rough cut / blockout.</strong> Story and rhythm only: selects, order, dead-air removal,
+ placeholder graphics. Watch it muted (does it read?) and listen eyes-closed (does
+ it make sense?).
+</li><li><strong>Fine cut + sound.</strong> Precise cuts, B-roll/graphics, voice cleanup → music ducking
+ → effects → loudness measure/normalize (two-pass) → true-peak check.
+</li><li><strong>Captions &amp; graphics pass.</strong> Transcribe, proofread names/numbers, time cards,
+ style from the identity (font, backing, position in safe zone), export sidecar
+ SRT/VTT alongside any burn-in.
+</li><li><strong>Color/finish.</strong> Exposure/white-balance match first, creative grade second,
+ check on a phone screen at normal brightness — that&#x27;s the real cinema.
+ For 3D: optimize pipeline (inspect → simplify → compress), wire decoders,
+ loading/fallback states.
+</li><li><strong>Export from spec, then verify the artifact.</strong> Probe the file; watch start to
+ finish on target device/player; check safe zones in the real platform UI (draft/
+ unlisted test); measure loudness of the <em>exported</em> file; captions sync spot-check
+ at start/middle/end.
+</li><li><strong>Deliver with receipts.</strong> Final file + source/project + caption sidecar + asset/
+ license list + spec sheet (codec, resolution, fps, LUFS, duration). Publish only
+ with explicit approval of exact file and destination.
+</li></ol>
+<p>Weak-model shortcut: hook in 2s, cut dead air, captions proofread inside safe zones, voice louder than music, export 1080×1920 H.264 CRF 20 + AAC 48kHz, loudness measured ≈ −14…−16 LUFS / ≤ −1 dBTP, watch the export on a phone. That chain alone beats most amateur uploads.</p>
+<h2 id="verification-checklist">Verification checklist</h2>
+<div class="table-wrap"><table><thead><tr>
+<th scope="col">Claim</th>
+<th scope="col">Evidence required</th>
+</tr></thead><tbody>
+<tr><td>&quot;Hook works&quot;</td><td>First 3s shown/described: payoff or question visible, no intro card</td></tr>
+<tr><td>&quot;Captions are correct&quot;</td><td>Proofread transcript; sync checked at start/middle/end; safe-zone screenshot in platform UI</td></tr>
+<tr><td>&quot;Audio is professional&quot;</td><td>Measured integrated LUFS + true peak of the exported file vs stated target</td></tr>
+<tr><td>&quot;Export meets spec&quot;</td><td><code>ffprobe</code> output: codec/profile, resolution, fps, duration, audio format</td></tr>
+<tr><td>&quot;Looks good on phone&quot;</td><td>Watched on real device/player at normal brightness, start to finish</td></tr>
+<tr><td>&quot;Shorts-eligible&quot;</td><td>Aspect square/vertical + duration ≤ 3min checked against current official help</td></tr>
+<tr><td>&quot;3D is performant&quot;</td><td>File size, triangles, draw calls, texture sizes + FPS/frame-time on target-class device; decoders wired</td></tr>
+<tr><td>&quot;Assets are legal&quot;</td><td>License list per music/font/model/stock asset, kept with the project</td></tr>
+<tr><td>&quot;Reproducible&quot;</td><td>Project/source + settings saved; re-render path named</td></tr>
+<tr><td>&quot;Not generic / anti-slop&quot;</td><td>Explicit check: no purple-blue gradient default, no emoji icons, no identical-card explainer, caption/title type has identity</td></tr>
+</tbody></table></div>
+<p>Never report &quot;edited/rendered/ready to post&quot; without watching the export and measuring what the claim depends on. Name what you did not check (e.g., platform UI not tested, loudness estimated not measured).</p>
+<h2 id="sources-credits">Sources &amp; credits</h2>
+<p>Original synthesis in ATLAS&#x27;s own words. Sources informed specs, numbers and pipelines; no source text is reproduced beyond short standard terms. Platform specs and licenses change — verify at point of use.</p>
+<div class="table-wrap"><table><thead><tr>
+<th scope="col">Source</th>
+<th scope="col">URL</th>
+<th scope="col">License</th>
+<th scope="col">What was adapted</th>
+</tr></thead><tbody>
+<tr><td>YouTube Help — Upload YouTube Shorts</td><td>https://support.google.com/youtube/answer/12779649?hl=en-eu</td><td>unknown (proprietary help, reference only)</td><td>Square/vertical + up-to-3-minutes eligibility, title limit</td></tr>
+<tr><td>YouTube Help — Understand three-minute Shorts</td><td>https://support.google.com/youtube/answer/15424877?hl=en-GB</td><td>unknown (proprietary help, reference only)</td><td>2024-10-15 eligibility date, copyright-claim caveat for &gt;1min Shorts</td></tr>
+<tr><td>FFmpeg documentation &amp; filters</td><td>https://ffmpeg.org/documentation.html</td><td>unknown here — FFmpeg is LGPL/GPL depending on build; verify your build</td><td>Encoding, loudnorm two-pass, faststart/yuv420p delivery pattern</td></tr>
+<tr><td>EBU R128 (loudness recommendation)</td><td>https://tech.ebu.ch/docs/r/r128v4_0.pdf</td><td>unknown (EBU publication, reference only)</td><td>−23 LUFS broadcast target, −1 dBTP true-peak ceiling, BS.1770 measurement</td></tr>
+<tr><td>Khronos — glTF 2.0 specification</td><td>https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html#coordinate-system-and-units</td><td>Royalty-free open standard (Khronos)</td><td>Y-up/meters units, .glb delivery format, PBR metallic-roughness</td></tr>
+<tr><td>Blender Manual — glTF 2.0 add-on</td><td>https://docs.blender.org/manual/en/latest/addons/scene_gltf2.html</td><td>unknown (verify; manual is CC-BY-SA per Blender project — confirm before reuse)</td><td>Exporter settings, Principled BSDF pattern, +Y Up conversion</td></tr>
+<tr><td>three.js — GLTFLoader docs</td><td>https://threejs.org/docs/pages/GLTFLoader.html</td><td>unknown here (verify in repo; three.js is MIT)</td><td>Decoder wiring for Draco/Meshopt/KTX2 extensions</td></tr>
+<tr><td>glTF Transform (CLI)</td><td>https://gltf-transform.dev/cli</td><td>unknown here (verify in repo)</td><td>Inspect → optimize pipeline, compress/texture-compress options</td></tr>
+<tr><td>Remotion docs</td><td>https://www.remotion.dev/docs/</td><td>Source-available, not OSI; free tier for individuals/small orgs, paid company license (verify current terms)</td><td>Frame-deterministic motion, interpolate/spring, render pipeline</td></tr>
+<tr><td>GSAP (via 2026 integration research)</td><td>https://github.com/notedit/happy-skills/blob/HEAD/docs/gsap-video-pipeline-research.md</td><td>unknown here (reported fully free post-Webflow acquisition; verify)</td><td>Paused-timeline seeked by Remotion frame; easing vocabulary</td></tr>
+<tr><td>W3C — WCAG 2.2</td><td>https://www.w3.org/TR/WCAG22/</td><td>W3C Document License (reference)</td><td>Captions, flashing, pause/stop media criteria</td></tr>
+<tr><td>web.dev — Web Vitals</td><td>https://web.dev/articles/vitals</td><td>unknown (reference)</td><td>CLS ≤ 0.1 constraint for embeds/posters</td></tr>
+<tr><td>Lucas Gabriel — motion skill</td><td>https://github.com/lucsdevgg/motion</td><td>unknown — NOT VERIFIED in catalog; do not assume redistribution rights</td><td>Code-driven motion with accessibility gates (concept only)</td></tr>
+<tr><td>Local skill — scroll-experience (<code>~/workspace/skills-externas/scroll-experience/SKILL.md</code>)</td><td>local file; metadata says vibeship-spawner-skills</td><td>Apache-2.0 (per file metadata; upstream URL not recorded)</td><td>Cinematic scroll narrative, parallax/sticky patterns</td></tr>
+<tr><td>Local skill — premium-web-design (<code>~/workspace/skills-externas/premium-web-design/SKILL.md</code>)</td><td>local file, upstream not recorded</td><td>unknown</td><td>Anti-slop blacklist applied to titles/graphics/thumbnails</td></tr>
+<tr><td>ATLAS web-studio modules</td><td><code>knowledge/web-studio/</code> (02 visual, 05 performance)</td><td>CC BY 4.0 (ATLAS original)</td><td>Image treatment, performance budgets for media on pages</td></tr>
+</tbody></table></div>
+<p>Honest limits: YouTube does not publish exact safe-zone pixel margins or a required Shorts resolution — 1080×1920 and safe-zone guidance here are delivery conventions to verify in the live app. Streaming loudness figures (−14…−16 LUFS) are common platform-normalization conventions, not an EBU/ITU standard; the standardized numbers are EBU R128&#x27;s −23 LUFS / −1 dBTP. Several tool licenses (FFmpeg build variant, three.js, glTF Transform, GSAP, Blender Manual) are marked unknown where this session did not open the license file itself — verify before redistribution.</p>
+<h2 id="december-2026-additions-lote-d">December 2026 additions (lote D)</h2>
+<ul><li><strong>Edit as text:</strong> transcript (word timestamps) + EDL JSON with picks and
+ rationale + cue sheet timed to spoken words; ffmpeg/Remotion execute the
+ files. Every decision diffable and re-renderable; verify frames/contact
+ sheet from the exported file, not the plan (synthesis, S52 + Quillwright
+ pattern reviewed 2026-12-17).
+</li><li><strong>3D done-gate:</strong> build exits 0 AND manifest/validator says passed AND a
+ human/agent actually looked at the preview render AND the GLB loads in the
+ target engine. A log reading is not an asset proof (S50/S51 synthesis).
+</li><li><strong>Motion budget first:</strong> decide tooling cost (KB gz), animated properties
+ (transform/opacity), and reduced-motion behavior before writing animation
+ code; review when NOT to animate is part of the craft (S53).
+</li><li><strong>Realism audit:</strong> grade every visible layer real / styled / fake-real
+ after building; fake-real (dead buttons, invented data) is a defect (S50).
+</li></ul>
+</main>
+</div>
+</body>
+</html>
