@@ -432,7 +432,7 @@ else:
 knowledge = json.loads((PACK / "index" / "knowledge-index.json").read_text(encoding="utf-8"))
 reader_missing = []
 for entry in knowledge["entries"]:
-    rel = "read/agent-pack/" + entry["path"].removesuffix(".md") + ".html"
+    rel = "read/agent-pack/" + (entry["path"][:-3] if entry["path"].endswith(".md") else entry["path"]) + ".html"
     if not (ROOT / rel).is_file():
         reader_missing.append(rel)
 if reader_missing:

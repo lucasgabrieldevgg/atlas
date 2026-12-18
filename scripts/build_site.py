@@ -136,7 +136,7 @@ def render_static_cards(entries: list) -> str:
             link = f'<a href="{h(entry["url"])}" target="_blank" rel="noopener">Upstream repo</a>'
         else:
             label = {"atlas-skill": "Read the skill", "profession": "Read the formation"}.get(entry["kind"], "Read the protocol")
-            reader = "read/agent-pack/" + entry["localPath"].removesuffix(".md") + ".html"
+            reader = "read/agent-pack/" + (entry["localPath"][:-3] if entry["localPath"].endswith(".md") else entry["localPath"]) + ".html"
             link = f'<a href="{h(reader)}">{label}</a>'
         lic_class = ' class="card-license is-unverified"' if entry["licenseBadge"] == "unverified" else ' class="card-license"'
         label = "License not verified:" if entry["licenseBadge"] == "unverified" else "License:"
