@@ -186,6 +186,11 @@ artifact (goal, decisions + why, state, next steps, exact identifiers), not
 free-prose summary of a transcript. Subagents follow the same shape: explore
 in a clean window, return a distilled 1,000–2,000-token summary.
 
+The end-of-project Atlas use report follows the same economy: it reuses
+notes already produced, targets ~300–600 output tokens, and is presented
+at the start of non-trivial work in one line, together with this protocol
+— see `contribute-use-report.md`. Cheap is the claim, never free.
+
 ## Claim → evidence checklist
 
 Before claiming anything about the pack/project to the owner or another agent:

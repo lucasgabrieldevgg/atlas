@@ -4,6 +4,42 @@ Pack contract versions. Version source of truth: `agent-pack/version.json`.
 Each entry says what changed and what an agent/human should do differently.
 Deprecated rules are announced here one version before removal.
 
+## 0.7.8 — 2026-12-18
+
+### Changed
+- **Contribute protocol** (`contribute-use-report.md`), idea by Lucas
+  Gabriel: the use report is now presented at the **start** of
+  non-trivial work, in one line of the initial summary, together with the
+  token-economy practice (map first, load only what the task needs) — so
+  the owner hears early that Atlas is designed to save their tokens and
+  that an optional report may be offered at the end. Simple tasks get no
+  ceremony and no mention.
+- The end-of-project ask stays **one question only**, now stating the
+  report is short and cheap in tokens: it reuses notes already produced,
+  design target ~300–600 output tokens, with a 5-line micro-report when
+  the budget is tight. Cheap is the claim, never free.
+- Default report form is **anonymous about owner and project,
+  identified by the declared model**: generalized task type, declared
+  model as the platform presents it plus certainty (alta/baixa/não sei —
+  never guess), platform/host, pack version, protocols/formations used,
+  what helped, what confused or was missing, limits. Declared identity
+  is explicitly not proven identity. The owner decides separately
+  whether to send and whether to include the model name.
+- Anonymization checklist added: no names, code, paths, secrets or
+  personal data; generalize unique details; if the case stays
+  identifiable even without names, warn the owner before sending.
+- Cross-links with `token-economy.md` in both directions; index lines in
+  root `AGENTS.md`, pack `AGENTS.md` and both `llms.txt` updated.
+- Knowledge snapshot unchanged (2026-12-17): no sources were re-reviewed
+  in this release.
+
+### What an agent should do differently
+- On non-trivial work, spend one line of your opening summary on token
+  economy + the optional anonymous report. At delivery, ask once, offer
+  the anonymous/model-identified form, and let the owner decide sending
+  and model-name inclusion separately. Never ask twice, never guess
+  which model you are.
+
 ## 0.7.7 — 2026-12-17
 
 ### Added

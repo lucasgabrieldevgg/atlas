@@ -52,6 +52,6 @@ Markdown files are the source of truth and can be served statically from GitHub/
 
 ## Version and review
 
-Pack version: `0.7.7` (skill-freshness protocol, pinned design/methodology and Apple/iOS skills, catalog 48 entries; see `CHANGELOG.md`)
+Pack version: `0.7.8` (anonymous, declared-model-identified use reports presented with token economy at project start; catalog 48 entries; see `CHANGELOG.md`)
 Last source review: `2026-12-17`
 Status: experimental; not a claim of measured performance improvement.

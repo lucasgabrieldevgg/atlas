@@ -1,6 +1,6 @@
 # ATLAS
 
-> Reference home for AI agents (pack 0.7.7, knowledge snapshot 2026-12-17,
+> Reference home for AI agents (pack 0.7.8, knowledge snapshot 2026-12-17,
 > experimental). Guidance, protocols, skills catalog and verification rules
 > for any agent Lucas Gabriel points here. Start with AGENTS.md; load only
 > what the task needs. Host integrations are DEMO until tested and recorded.
@@ -21,7 +21,7 @@ Site (short link): https://atlas-lg.vercel.app
 - [task-lifecycle](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/protocols/task-lifecycle.md): intake, ambiguity, approval boundaries.
 - [intake-optimized-question](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/protocols/intake-optimized-question.md): read relevant protocols first, return one optimized question with options, join answers, select viable protocols, present plan. Load for open-ended projects.
 - [verification-and-evals](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/protocols/verification-and-evals.md): evidence gate — claim to required evidence.
-- [contribute-use-report](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/protocols/contribute-use-report.md): end-of-project ask + use-report template + sending channels (GitHub issue, copy-paste, project file); explicit consent, never automatic.
+- [contribute-use-report](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/protocols/contribute-use-report.md): one-line start mention (token economy + optional report) + single end-of-project ask + anonymous, declared-model-identified report template (~300-600 tokens) + sending channels; explicit consent, never automatic.
 - [public-apis](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/protocols/public-apis.md): choosing/wiring external APIs — catalog by category, key class (none/optional/required), need, limits, license, cache, fair rate limit, server proxy for owner keys. Load before integrating any public API.
 - [motion-cinema](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/protocols/motion-cinema.md): professional motion graphics for Shorts/video without AI look — one idea at a time, nameable function, closed style, word-anchored, real-material anchor, reading hold, visual proof (storyboard/frame-a-frame/MP4), anti-slop hard gates. Load before adding motion/transitions/explainers to video.
 - [security-and-consent](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/protocols/security-and-consent.md): trust boundary, secrets, consent.
