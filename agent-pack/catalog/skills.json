@@ -1923,6 +1923,88 @@
       "pinned_at": "2026-12-17",
       "license_verified": "2026-12-17",
       "reverify_due": "2027-03-17"
+    },
+    {
+      "id": "anti-algorithm",
+      "name": "anti-algorithm",
+      "kind": "atlas-skill",
+      "title": "Anti-Algorithm — escape the average first pick",
+      "area": "Creativity",
+      "category": "atlas",
+      "source_url": "https://github.com/mankidev/antialgorithm",
+      "pack_path": "skills/anti-algorithm/SKILL.md",
+      "repo": "ATLAS Agent Pack (adapted from mankidev/antialgorithm)",
+      "origins": [
+        "pack",
+        "mankidev/antialgorithm (MIT)"
+      ],
+      "license": "MIT (adaptation; credit mankidev)",
+      "install_hint": "Nothing to install. Read skills/anti-algorithm/SKILL.md or copy .agents/skills/anti-algorithm into your project.",
+      "summary": "Creative choices without the generic first pick: name the obvious default, escape through what is specific to the project. Ideias sem cara de IA, fugir do genérico.",
+      "trigger": "Brainstorm, names, titles, taglines, visual direction, creative copy; user says generic, boring, cliché, typical AI; brainstorm, nomes, slogan, genérico",
+      "checklist": [
+        "Name the default in one line",
+        "Escape through the specific, not randomness",
+        "No famous-opposite swap, no reasonless strangeness",
+        "Check: could this belong to another project?"
+      ],
+      "gate": "Choice could only belong to this project, with a one-sentence reason.",
+      "risk": "Escape can become its own cliché; watch repeated moves.",
+      "keywords": [
+        "creative",
+        "criatividade",
+        "brainstorm",
+        "generic",
+        "generico",
+        "cliche",
+        "names",
+        "nomes",
+        "tagline",
+        "slogan",
+        "anti-algorithm"
+      ]
+    },
+    {
+      "id": "site-launch",
+      "name": "Site Launch — no-surprises checklist",
+      "kind": "protocol",
+      "title": "Site Launch — technical, legal-proportional and micro-transitions",
+      "area": "Web Platform",
+      "category": "protocol",
+      "source_url": "protocols/site-launch.md",
+      "pack_path": "protocols/site-launch.md",
+      "repo": "ATLAS Agent Pack",
+      "origins": [
+        "pack"
+      ],
+      "license": "CC BY 4.0 (ATLAS original; sources credited in file)",
+      "install_hint": "Nothing to install. Read protocols/site-launch.md.",
+      "summary": "Launch checklist: llms.txt, robots, sitemap, meta, speed, domain; proportional privacy/terms/cookies/accessibility; 10 named micro-transitions with reduced-motion. Colocar site no ar sem problema jurídico.",
+      "trigger": "Putting a site online, launch checklist, privacy page, terms, cookies, micro-transitions; colocar site no ar, lançamento, privacidade, termos, transições",
+      "checklist": [
+        "llms.txt + robots.txt + sitemap.xml respond live",
+        "Privacy page always; terms/cookies only when proportional",
+        "Accessibility: contrast, keyboard, alt text",
+        "Micro-transitions named, function first, reduced-motion honored"
+      ],
+      "gate": "Every item verified on the live site, not only in code.",
+      "risk": "Checklist is practical guidance, not legal advice.",
+      "keywords": [
+        "launch",
+        "lancamento",
+        "site",
+        "privacy",
+        "privacidade",
+        "terms",
+        "termos",
+        "cookies",
+        "llms",
+        "robots",
+        "sitemap",
+        "transitions",
+        "transicoes",
+        "micro-interactions"
+      ]
     }
   ]
 }

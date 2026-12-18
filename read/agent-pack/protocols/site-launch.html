@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<title>Launch Protocol: Putting a Site Live Without Trouble — ATLAS reader</title>
+<meta name="description" content="Human-readable rendering of agent-pack/protocols/site-launch.md from the ATLAS pack v0.7.9. The raw Markdown stays the normative source for agents.">
+<link rel="canonical" href="https://atlas-lg.vercel.app/read/agent-pack/protocols/site-launch.html">
+<style>:root{color-scheme:light dark;--bg:#f6f3ec;--surface:#fffdf8;--ink:#16140f;
+--muted:#4b463b;--accent:#7d4c0d;--rule:#cfc5b0}
+@media (prefers-color-scheme:dark){:root{--bg:#12100d;--surface:#1a1713;
+--ink:#f4efe4;--muted:#c5bcab;--accent:#d9a441;--rule:#453d31}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);
+font:1rem/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:46rem;margin:0 auto;padding:1.5rem 1.25rem 4rem}
+.reader-nav{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;
+border-bottom:1px solid var(--rule);padding-bottom:1rem;margin-bottom:2rem;
+font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.75rem}
+a{color:var(--accent)}h1,h2,h3{font-family:Georgia,Palatino,serif;font-weight:400;
+line-height:1.2}h1{font-size:2.25rem}h2{margin-top:2.25rem}h3{margin-top:1.75rem}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.875em}
+pre{background:var(--surface);border:1px solid var(--rule);border-radius:.625rem;
+padding:1rem;overflow-x:auto}pre code{font-size:.8125rem}
+blockquote{border-left:3px solid var(--rule);margin-left:0;padding-left:1rem;color:var(--muted)}
+.table-wrap{overflow-x:auto}table{border-collapse:collapse;font-size:.875rem}
+th,td{border-bottom:1px solid var(--rule);padding:.5rem .75rem;text-align:left;vertical-align:top}
+img{max-width:100%;height:auto}
+img[src*="logo"]:not([width]){width:96px}
+hr{border:0;border-top:1px solid var(--rule);margin:2rem 0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="reader-nav" aria-label="Reader">
+  <a href="../../../index.html">&larr; Back to ATLAS</a>
+  <span>pack v0.7.9 · <a href="../../../agent-pack/protocols/site-launch.md">raw Markdown</a></span>
+</nav>
+<main>
+<h1 id="launch-protocol-putting-a-site-live-without-trouble">Launch Protocol: Putting a Site Live Without Trouble</h1>
+<p>A practical, proportional checklist for launching a website well — technically discoverable, legally honest for what the site actually does, and polished in the small interactions people feel. It is written for a static site like Atlas (atlas-lg.vercel.app: no accounts, no server of its own, no telemetry), but each item says when it applies, so the same protocol scales to sites that do more.</p>
+<p>Rule of thumb: <strong>check everything, add only what the site&#x27;s real behaviour requires.</strong> A launch checklist is not a licence to add trackers, banners, or legal pages the site does not need.</p>
+<hr>
+<h2 id="1-technical-checklist">1. Technical checklist</h2>
+<h3 id="discoverability-files">Discoverability files</h3>
+<ul><li>[ ] <strong><code>robots.txt</code></strong> exists at the site root, allows the pages that should
+ be indexed, and points to the sitemap. Never use it to &quot;hide&quot; sensitive
+ pages — it is a request to crawlers, not access control.
+</li><li>[ ] <strong><code>sitemap.xml</code></strong> exists at the site root, lists the canonical public
+ URLs, and is regenerated (or updated) whenever pages are added, moved,
+ or removed. No dead URLs, no duplicates, no private pages.
+</li><li>[ ] <strong><code>llms.txt</code></strong> exists at the site root: a short, plain-text/Markdown
+ summary of what the site is, who it is for, and links to its key pages,
+ so AI assistants and agents can understand and cite it correctly. Keep
+ it factual and in sync with the real site — it is a summary, not
+ marketing copy, and it must not promise features that do not exist.
+</li></ul>
+<h3 id="page-metadata">Page metadata</h3>
+<ul><li>[ ] Every page has a unique, descriptive <strong><code>&lt;title&gt;</code></strong> that says what the
+ page is, in the page&#x27;s own language, without keyword stuffing.
+</li><li>[ ] Every page has a <strong>meta description</strong>: one or two honest sentences a
+ person can judge from a search result. If a page cannot be described
+ honestly in two sentences, the page itself is probably unclear.
+</li><li>[ ] Canonical URLs are consistent (one address per page; redirects for the
+ rest), headings follow a logical order, and images that carry meaning
+ have alternative text.
+</li></ul>
+<h3 id="speed">Speed</h3>
+<ul><li>[ ] Pages load fast on a mid-range phone on a real mobile connection, not
+ just on the developer&#x27;s machine. Test with throttling.
+</li><li>[ ] Images are sized for how they are displayed and compressed; fonts are
+ subset or system fonts where possible; JavaScript is only what the page
+ needs.
+</li><li>[ ] No layout jumps while loading: reserve space for images, embeds, and
+ late-loading blocks so content does not move under the reader&#x27;s finger.
+</li><li>[ ] Speed is checked again after every launch, not only before the first
+ one — regressions creep in one &quot;small&quot; addition at a time.
+</li></ul>
+<h3 id="domain">Domain</h3>
+<ul><li>[ ] A <strong>custom domain</strong> is a deliberate owner decision, not an automatic
+ step. A platform subdomain (such as <code>*.vercel.app</code>) is fine to launch
+ on; move to a custom domain when the project needs a stable,
+ memorable, ownable address — and then set up redirects from the old
+ address so existing links keep working.
+</li><li>[ ] HTTPS works everywhere, the <code>www</code>/non-<code>www</code> choice is made once, and
+ the other variant redirects to it.
+</li></ul>
+<h3 id="search-console-and-analytics-the-owner-s-decision">Search Console and Analytics — the owner&#x27;s decision</h3>
+<ul><li>[ ] <strong>Search Console</strong> (or the equivalent webmaster tool) is low-risk and
+ usually worth connecting: it shows how search engines see the site and
+ flags indexing problems. It observes search engines, not visitors.
+</li><li>[ ] <strong>Analytics is the site owner&#x27;s decision, never a default.</strong> Adding it
+ means collecting visitor data, which then requires a privacy notice
+ that says so, possibly a cookie notice, and a real reason to look at
+ the numbers. A site that collects nothing — like Atlas today — should
+ not add analytics just because a checklist mentions it. If the owner
+ later chooses analytics, update the privacy page <em>before</em> switching it
+ on, and prefer a privacy-respecting setup (no cross-site tracking,
+ minimal retention).
+</li></ul>
+<h3 id="final-technical-pass-before-announcing">Final technical pass before announcing</h3>
+<ul><li>[ ] Open the live site (not the preview) on a phone and a desktop; click
+ every main link; check that external links go where they claim to go.
+</li><li>[ ] Verify <code>robots.txt</code>, <code>sitemap.xml</code>, and <code>llms.txt</code> are reachable at
+ the live address and describe the live site.
+</li><li>[ ] Check the page title and description as they would appear in a search
+ result or a shared link.
+</li></ul>
+<hr>
+<h2 id="2-legal-checklist-proportional-to-what-the-site-does">2. Legal checklist, proportional to what the site does</h2>
+<p>This section is a practical checklist, not legal advice. The principle is proportionality: the more a site collects, hosts, or sells, the more it owes its visitors in writing. A static site with no accounts owes honesty, not a forty-page contract.</p>
+<ul><li>[ ] <strong>Privacy notice — always.</strong> Every site should have a short, honest
+ privacy page that matches its real behaviour: what is collected, why,
+ and what is not collected. If nothing is collected, say exactly that,
+ plainly, and do not copy a template that claims otherwise. Update it
+ whenever behaviour changes, before the change goes live.
+</li><li>[ ] <strong>Terms of use — when there is something to agree to.</strong> Terms become
+ necessary when the site has <strong>accounts</strong>, accepts <strong>uploads</strong>, or hosts
+ <strong>third-party media or user content</strong>: who may use it, what users may
+ not post, who owns uploaded content, and how accounts/content can be
+ removed. A read-only static site with none of these usually does not
+ need terms; adding them anyway creates obligations nobody reads.
+</li><li>[ ] <strong>Cookie notice — only with tracking.</strong> A cookie banner is required by
+ the <em>tracking</em>, not by the website. If the site sets no tracking or
+ advertising cookies, do not show a banner &quot;just in case&quot; — it trains
+ visitors to click through warnings that matter elsewhere. If tracking
+ is added later, the notice (and a real choice, where the law requires
+ consent) must arrive with it, not after it.
+</li><li>[ ] <strong>Accessibility.</strong> Text has sufficient <strong>contrast</strong> against its
+ background; everything interactive is reachable and usable by
+ <strong>keyboard</strong> alone, with a visible focus indicator; meaning is never
+ carried by colour alone; images that inform have alternative text.
+ Accessibility is part of &quot;the site works&quot;, not an extra feature.
+</li><li>[ ] <strong>Image and media rights.</strong> Only publish images, video, music, and
+ text the project has the right to use: its own work, properly licensed
+ material, or material whose licence terms (including attribution) are
+ followed. &quot;Found on the internet&quot; is not a licence. Keep a note of
+ where each asset came from.
+</li><li>[ ] <strong>No fake reviews or fake proof.</strong> Never publish invented testimonials,
+ ratings, user counts, or endorsements. If social proof is shown, it is
+ real, attributable, and current — or it is not shown.
+</li><li>[ ] <strong>Company/owner data — when applicable.</strong> If the site represents a
+ company or sells something, publish the identification the law of its
+ market requires (legal name, registration/tax ID, contact channel).
+ A personal, non-commercial project should still offer a truthful way
+ to reach its owner where that is appropriate, without inventing a
+ company that does not exist.
+</li><li>[ ] <strong>Local laws.</strong> Check the rules where the site&#x27;s owner and its audience
+ actually are — privacy/data-protection law, consumer rules if anything
+ is sold, and sector rules if the content touches health, finance, or
+ children. When in doubt on a point that carries real risk, ask a local
+ professional instead of copying another site&#x27;s pages.
+</li></ul>
+<hr>
+<h2 id="3-catalogue-ten-nameable-micro-transitions">3. Catalogue: ten nameable micro-transitions</h2>
+<p>Small animations earn their place when they explain something: what changed, where it came from, or that the action worked. Each transition below has a name (so a team can ask for it in one phrase), its function, and its rule for <code>prefers-reduced-motion</code>. The general rule stands behind all of them: <strong>when the visitor asks for reduced motion, meaning stays, movement goes</strong> — replace travel, bounce, and morphing with an instant change or a short opacity fade, and never hide information behind an animation that no longer plays.</p>
+<h3 id="1-the-stretching-toggle">1. The Stretching Toggle</h3>
+<ul><li><strong>Function:</strong> a switch whose knob stretches toward the other side before
+ settling, making the on/off change feel physical and unmistakable.
+</li><li><strong>Reduced motion:</strong> the knob moves instantly to its new position; the
+ on/off state is still shown by position, label, and colour — never by the
+ animation alone.
+</li></ul>
+<h3 id="2-hold-to-confirm">2. Hold to Confirm</h3>
+<ul><li><strong>Function:</strong> for destructive or irreversible actions, the visitor presses
+ and holds while a fill grows; releasing early cancels. It prevents
+ accidental taps better than a second dialog, and shows the commitment
+ building.
+</li><li><strong>Reduced motion:</strong> keep the hold and its duration (it is a safety
+ mechanism, not decoration), but show progress as a plain filling bar or
+ percentage without pulsing, scaling, or shaking.
+</li></ul>
+<h3 id="3-the-magnetic-button">3. The Magnetic Button</h3>
+<ul><li><strong>Function:</strong> a primary button that leans slightly toward the cursor as it
+ approaches, signalling &quot;this is the main action&quot; and making it feel alive.
+ Desktop pointer only; subtle enough never to move the click target away.
+</li><li><strong>Reduced motion:</strong> the button stays exactly in place. Hover is shown by
+ colour or underline only, and the button never moves on touch devices.
+</li></ul>
+<h3 id="4-the-sliding-navbar">4. The Sliding Navbar</h3>
+<ul><li><strong>Function:</strong> the navigation bar slides away while scrolling down to give
+ content room, and slides back the moment the visitor scrolls up, so
+ navigation is always one small gesture away.
+</li><li><strong>Reduced motion:</strong> the bar appears and disappears without sliding — or
+ simply stays fixed. It must never be unreachable because an animation was
+ suppressed.
+</li></ul>
+<h3 id="5-the-loading-skeleton">5. The Loading Skeleton</h3>
+<ul><li><strong>Function:</strong> grey placeholder shapes in the layout of the coming content,
+ so the page feels fast, nothing jumps when content arrives, and the
+ visitor knows what kind of thing is loading.
+</li><li><strong>Reduced motion:</strong> show the same static placeholders without the shimmer
+ sweep; if loading is long, add a plain text status (&quot;Loading…&quot;) that
+ assistive technology can announce.
+</li></ul>
+<h3 id="6-the-button-that-becomes-progress">6. The Button That Becomes Progress</h3>
+<ul><li><strong>Function:</strong> after a tap, the button itself morphs into a progress
+ indicator and then into a success state, keeping the visitor&#x27;s eyes on the
+ exact spot they acted and preventing double submissions.
+</li><li><strong>Reduced motion:</strong> no morphing or spinning; the button label changes in
+ place (&quot;Sending…&quot; → &quot;Sent ✓&quot;) with at most a brief opacity fade, and it
+ stays disabled until the action finishes.
+</li></ul>
+<h3 id="7-the-menu-born-from-its-button">7. The Menu Born from Its Button</h3>
+<ul><li><strong>Function:</strong> a menu that grows out of the button that opened it, so the
+ visitor sees where it came from and where it will return to when closed.
+ Spatial origin is the explanation.
+</li><li><strong>Reduced motion:</strong> the menu appears in place with no growth or travel;
+ focus still moves into it on open and returns to the button on close.
+</li></ul>
+<h3 id="8-search-that-opens-softly">8. Search That Opens Softly</h3>
+<ul><li><strong>Function:</strong> the search field expands smoothly from its icon into a full
+ input, inviting typing without a jarring page change, and collapses back
+ when dismissed.
+</li><li><strong>Reduced motion:</strong> the field appears at full size immediately, already
+ focused; closing returns focus to the search icon. No width animation.
+</li></ul>
+<h3 id="9-progress-that-follows-along">9. Progress That Follows Along</h3>
+<ul><li><strong>Function:</strong> a thin progress bar that fills as the visitor scrolls through
+ a long page or article, answering &quot;how far am I, and how much is left?&quot;
+ at a glance.
+</li><li><strong>Reduced motion:</strong> the bar may still fill — it reports position rather
+ than decorating — but it updates directly with scroll, with no easing,
+ lag, or catch-up animation of its own.
+</li></ul>
+<h3 id="10-the-liquid-heart">10. The Liquid Heart</h3>
+<ul><li><strong>Function:</strong> a like/favourite heart that fills with a liquid rise and a
+ small overshoot when tapped, turning a state change into a moment of
+ feedback the visitor can feel.
+</li><li><strong>Reduced motion:</strong> the heart fills instantly, with no rise, bounce, or
+ particles; the filled/unfilled state and its accessible label carry the
+ meaning.
+</li></ul>
+<hr>
+<h2 id="sources">Sources</h2>
+<p>This protocol was assembled from launch and design checklists shared on Instagram Reels on 2026-12-18, credited here as requested by their authors&#x27; handles:</p>
+<ul><li>Launch checklist — @omestredosites (Instagram Reels, 2026-12-18)
+</li><li>Micro-transitions — @jorgedaweb (Instagram Reels, 2026-12-18)
+</li><li>Legal checklist — @o.lucasevangelista (Instagram Reels, 2026-12-18)
+</li></ul>
+</main>
+</div>
+</body>
+</html>

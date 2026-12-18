@@ -13,7 +13,7 @@ implementation; npm is only a distribution channel.
 ## Goals
 
 - `package.json` at the repo root named `atlas-agent-pack`, version equal to
-  `agent-pack/version.json` (0.7.8 at the time of writing).
+  `agent-pack/version.json` (0.7.9 at the time of writing).
 - Ship `agent-pack/` (the normative pack) plus thin Node wrappers for the
   existing Python CLI and MCP server.
 - A new check (`scripts/check_npm_package.py`) that validates the manifest,
@@ -22,7 +22,7 @@ implementation; npm is only a distribution channel.
   Python). Wire it into `scripts/check_all.sh` and therefore CI.
 - Document npm usage in `README.md` and `README.pt-BR.md`, update `RELEASE.md`
   (version sync rule) and add a CHANGELOG entry.
-- Publish `0.7.8` to npm with the token from the desktop file (passed through
+- Publish `0.7.9` to npm with the token from the desktop file (passed through
   a temporary userconfig, never committed or echoed), then open a PR on
   `lucsdevgg/atlas` explaining the change and the code diff.
 
@@ -97,7 +97,7 @@ implementation; npm is only a distribution channel.
 ## Publishing and PR
 
 - Branch `feat/npm-package` based on `origin/main` (`8e47c6b`).
-- Commit code/docs/checks; publish `atlas-agent-pack@0.7.8` from the branch
+- Commit code/docs/checks; publish `atlas-agent-pack@0.7.9` from the branch
   using `npm publish` with a temporary userconfig built from the npm token in
   a local credentials file outside the repository.
 - Verify from the registry (`npm view atlas-agent-pack version` and a temp-dir

@@ -387,3 +387,5 @@ text scattered in components. Verify: first visit (selector appears), reload
 (choice kept, no selector), change language (all surfaces switch), new page
 (same language). Gap noted 2026-12-17: lucsdevgg/design skill does not yet
 carry this pattern; lucsdevgg/projects still defaults to PT-BR UI text.
+
+- Creative direction without the generic first pick: `skills/anti-algorithm/SKILL.md`; micro-transitions catalog: `protocols/site-launch.md`.

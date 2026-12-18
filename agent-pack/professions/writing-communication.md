@@ -308,3 +308,5 @@ referenced and credited — its text is not adapted or reproduced.
 Checked 2026-12-12. Re-verify licenses at point of reuse, especially GOV.UK,
 Microsoft, and gov.br material marked `unknown`, and respect Diátaxis
 share-alike terms if ever adapting its text rather than referencing the idea.
+
+- Names, taglines and creative copy without cliché: `skills/anti-algorithm/SKILL.md`.

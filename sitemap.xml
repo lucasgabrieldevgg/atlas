@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://atlas-lg.vercel.app/</loc></url>
+  <url><loc>https://atlas-lg.vercel.app/read/agent-pack/.agents/skills/anti-algorithm/SKILL.html</loc></url>
   <url><loc>https://atlas-lg.vercel.app/read/agent-pack/.agents/skills/atlas-consult/SKILL.html</loc></url>
   <url><loc>https://atlas-lg.vercel.app/read/agent-pack/.agents/skills/atlas-consult/references/request-triage.html</loc></url>
   <url><loc>https://atlas-lg.vercel.app/read/agent-pack/.agents/skills/atlas-web-studio/SKILL.html</loc></url>
@@ -51,11 +52,13 @@
   <url><loc>https://atlas-lg.vercel.app/read/agent-pack/protocols/public-apis.html</loc></url>
   <url><loc>https://atlas-lg.vercel.app/read/agent-pack/protocols/research-routing.html</loc></url>
   <url><loc>https://atlas-lg.vercel.app/read/agent-pack/protocols/security-and-consent.html</loc></url>
+  <url><loc>https://atlas-lg.vercel.app/read/agent-pack/protocols/site-launch.html</loc></url>
   <url><loc>https://atlas-lg.vercel.app/read/agent-pack/protocols/skill-discovery.html</loc></url>
   <url><loc>https://atlas-lg.vercel.app/read/agent-pack/protocols/skill-freshness.html</loc></url>
   <url><loc>https://atlas-lg.vercel.app/read/agent-pack/protocols/task-lifecycle.html</loc></url>
   <url><loc>https://atlas-lg.vercel.app/read/agent-pack/protocols/token-economy.html</loc></url>
   <url><loc>https://atlas-lg.vercel.app/read/agent-pack/protocols/verification-and-evals.html</loc></url>
+  <url><loc>https://atlas-lg.vercel.app/read/agent-pack/skills/anti-algorithm/SKILL.html</loc></url>
   <url><loc>https://atlas-lg.vercel.app/read/agent-pack/skills/atlas-consult/SKILL.html</loc></url>
   <url><loc>https://atlas-lg.vercel.app/read/agent-pack/skills/atlas-web-studio/SKILL.html</loc></url>
   <url><loc>https://atlas-lg.vercel.app/read/agent-pack/sources/knowledge-note-template.html</loc></url>

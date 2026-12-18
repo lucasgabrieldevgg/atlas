@@ -302,3 +302,5 @@ search extracts on 2026-12-12, not by operating a live account in this
 session; plan limits, pricing, and feature availability must be re-checked
 on the live docs/account. Rollback depth and protection-rule availability
 vary by plan.
+
+- Putting a site online (technical + proportional legal checklist): `protocols/site-launch.md`.

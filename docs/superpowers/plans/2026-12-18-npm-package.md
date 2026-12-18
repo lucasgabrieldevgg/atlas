@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Publish the ATLAS pack on npm as `atlas-agent-pack@0.7.8` with Node wrapper bins, a tarball smoke-test check wired into `check_all.sh`, docs, and a PR explaining the change.
+**Goal:** Publish the ATLAS pack on npm as `atlas-agent-pack@0.7.9` with Node wrapper bins, a tarball smoke-test check wired into `check_all.sh`, docs, and a PR explaining the change.
 
 **Architecture:** npm ships `agent-pack/` plus tiny Node wrappers that spawn `python3` on the existing Python CLI/MCP. A new stdlib-only Python check builds the real tarball with `npm pack`, inspects it, and smoke-tests the wrappers. Everything is verified locally, then published and pushed as a PR.
 
@@ -12,7 +12,7 @@
 
 ## Global Constraints
 
-- Package name `atlas-agent-pack`; version must equal `agent-pack/version.json` (currently `0.7.8`).
+- Package name `atlas-agent-pack`; version must equal `agent-pack/version.json` (currently `0.7.9`).
 - `package.json` license `CC-BY-4.0`; repository `https://github.com/lucsdevgg/atlas`; homepage `https://atlas-lg.vercel.app`.
 - Wrappers: Node >= 18, no dependencies, forward args + stdin/stdout/stderr + exit code; interpreter from `ATLAS_PYTHON`, else `python3` (POSIX) / `python` (Windows).
 - New Python scripts must parse as Python 3.8 (CI enforces) and use stdlib only.
@@ -62,7 +62,7 @@ Expected: FAIL/ERROR because `package.json`, `bin/`, and wrappers do not exist y
 
 - [ ] **Step 3: Create `package.json`, `.npmignore`, and the wrappers**
 
-`package.json`: `name` `atlas-agent-pack`, `version` `0.7.8`, `description` from the repo README one-liner, `license` `CC-BY-4.0`, `author` `Lucas Gabriel (lucsdevgg)`, `homepage`, `repository` (`git+https://github.com/lucsdevgg/atlas.git`), `bugs`, `keywords` (`ai-agents`, `agent-skills`, `mcp`, `knowledge-base`, `prompt-engineering`, `local-first`, `developer-tools`), `bin` map, `files` whitelist (`bin/`, `agent-pack/`, `AGENTS.md`, `BOOTSTRAP.md`, `HOW-IT-WORKS.md`, `COMPATIBILITY.md`, `CHANGELOG.md`, `LICENSE`, `NOTICE.md`, `llms.txt`, `README.md`, `README.pt-BR.md`), `engines.node` `>=18`, `publishConfig.access` `public`.
+`package.json`: `name` `atlas-agent-pack`, `version` `0.7.9`, `description` from the repo README one-liner, `license` `CC-BY-4.0`, `author` `Lucas Gabriel (lucsdevgg)`, `homepage`, `repository` (`git+https://github.com/lucsdevgg/atlas.git`), `bugs`, `keywords` (`ai-agents`, `agent-skills`, `mcp`, `knowledge-base`, `prompt-engineering`, `local-first`, `developer-tools`), `bin` map, `files` whitelist (`bin/`, `agent-pack/`, `AGENTS.md`, `BOOTSTRAP.md`, `HOW-IT-WORKS.md`, `COMPATIBILITY.md`, `CHANGELOG.md`, `LICENSE`, `NOTICE.md`, `llms.txt`, `README.md`, `README.pt-BR.md`), `engines.node` `>=18`, `publishConfig.access` `public`.
 
 `.npmignore`: `__pycache__/`, `*.pyc`, `*.pyo`, `.DS_Store`.
 
@@ -106,7 +106,7 @@ Add the npm check as step 9/10 before the browser step (now 10/10); update every
 - "What is in here" adds `package.json` / `bin/` row.
 `README.pt-BR.md`: parity with the same sections ("Dez etapas", npm block).
 `RELEASE.md`: add `package.json` row in the version table (must equal `version.json`, enforced by `check_npm_package.py`).
-`CHANGELOG.md` under `## Unreleased` -> `### Added`: npm distribution entry (`atlas-agent-pack` 0.7.8, wrappers, check).
+`CHANGELOG.md` under `## Unreleased` -> `### Added`: npm distribution entry (`atlas-agent-pack` 0.7.9, wrappers, check).
 `.vercelignore`: add `docs/superpowers/` with a comment that process docs are not published.
 
 - [ ] **Step 3: Run the full suite**
@@ -127,7 +127,7 @@ git commit -m "docs(npm): document atlas-agent-pack and wire package check into 
 
 **Files:** none (registry + GitHub side effects).
 
-**Interfaces:** npm registry package `atlas-agent-pack@0.7.8`; PR on `lucsdevgg/atlas` from `feat/npm-package` into `main`.
+**Interfaces:** npm registry package `atlas-agent-pack@0.7.9`; PR on `lucsdevgg/atlas` from `feat/npm-package` into `main`.
 
 - [ ] **Step 1: Pre-flight publish dry run**
 
@@ -136,11 +136,11 @@ Check package name availability: `python3 -c "import urllib.request; urllib.requ
 
 - [ ] **Step 2: Publish with token from the desktop file**
 
-In a shell (never echoing the token), extract the `npm_…` token from a local credentials file outside the repository into a 0600 temp npmrc in `/tmp/opencode`, run `npm publish --userconfig <tmp> --access public`; delete the temp file. Expected: `+ atlas-agent-pack@0.7.8`.
+In a shell (never echoing the token), extract the `npm_…` token from a local credentials file outside the repository into a 0600 temp npmrc in `/tmp/opencode`, run `npm publish --userconfig <tmp> --access public`; delete the temp file. Expected: `+ atlas-agent-pack@0.7.9`.
 
 - [ ] **Step 3: Verify from the registry**
 
-Run `npm view atlas-agent-pack version dist.tarball` (expect `0.7.8`), and in a temp dir with npm cache allowed run `npx -p atlas-agent-pack atlas version --json` (expect `version: 0.7.8`).
+Run `npm view atlas-agent-pack version dist.tarball` (expect `0.7.9`), and in a temp dir with npm cache allowed run `npx -p atlas-agent-pack atlas version --json` (expect `version: 0.7.9`).
 
 - [ ] **Step 4: Push branch and open PR**
 

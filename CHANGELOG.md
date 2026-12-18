@@ -15,6 +15,14 @@ Deprecated rules are announced here one version before removal.
   tarball and smoke-tests CLI/MCP from it (wired as step 9/10 of
   `scripts/check_all.sh`). Process docs under `docs/superpowers/` stay out of
   the published site.
+- Anti-Algorithm skill adapted into the pack (MIT, credit mankidev):
+  name the obvious default, escape through the specific.
+- Site-launch protocol: technical checklist, proportional legal
+  checklist, 10 named micro-transitions with reduced-motion rules
+  (sources credited in the protocol).
+- Privacy page for the site: no account, no server of its own,
+  no telemetry, no analytics.
+- Catalog 48 -> 50 entries. Pack version 0.7.9.
 
 ### Fixed
 - **Reader-page review fixes**: the README screenshots embedded by the
