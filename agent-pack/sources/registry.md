@@ -132,3 +132,8 @@ AvdLee/Swift-Testing-Agent-Skill and the large Apple collections
 (Prisma-Labs-Dev/apple-skills, rshankras/claude-code-apple-skills) were
 inspected but left out to avoid duplicate SwiftUI/testing coverage and keep
 this lot at 12 focused entries.
+
+| S73 | [mankidev/antialgorithm](https://github.com/mankidev/antialgorithm) | read 2026-12-18 | MIT | Anti-Algorithm skill adapted into the pack with credit; scripts not adopted |
+| S74 | [@omestredosites — 10 coisas ao colocar o site no ar](https://www.instagram.com/reel/Dgqgxt8PQ71/) | — | credited, not copied | Site-launch technical checklist items |
+| S75 | [@jorgedaweb — 10 transições que a IA não faz se você não pedir](https://www.instagram.com/reel/DhBkty8hMb9/) | — | credited, not copied | 10 named micro-transitions |
+| S76 | [@o.lucasevangelista — 19 coisas pro site não dar problema jurídico](https://www.instagram.com/reel/DgaJZF4zL2f/) | — | credited, not copied | Proportional legal checklist items |
