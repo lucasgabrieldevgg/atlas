@@ -21,6 +21,24 @@ Deprecated rules are announced here one version before removal.
   `superpowers` (obra/superpowers, MIT). Each is pinned to the HEAD read on
   2026-12-17, with the license read from the `LICENSE` file at that ref.
   Catalog goes from 33 to 36 entries.
+- **Apple/iOS catalog sweep (lote E)**: 12 external skills pinned to the HEAD
+  read on 2026-12-17 (license read from `LICENSE`/`LICENSE.md` at that ref):
+  `swiftui-pro` (twostraws/SwiftUI-Agent-Skill), `swift-concurrency`
+  (AvdLee/Swift-Concurrency-Agent-Skill), `swiftdata-pro`
+  (twostraws/SwiftData-Agent-Skill), `swift-testing-pro`
+  (twostraws/Swift-Testing-Agent-Skill), `xcode-build-optimization`
+  (AvdLee/Xcode-Build-Optimization-Agent-Skill), `ios-simulator-skill`
+  (conorluddy/ios-simulator-skill), `app-store-review`
+  (safaiyeh/app-store-review-skill), `apple-hig-skills`
+  (CarlosZiegler/apple-hig-skills), `liquid-glass-skills`
+  (YordiLorenzo/liquid-glass-skills), `ios-design-skills`
+  (heyimjames/ios-design-skills), `ios-performance-skills`
+  (Livsy90/iOS-Performance-Agent-Skills) and `apple-accessibility-skills`
+  (rgmez/apple-accessibility-skills) — all MIT. Catalog goes from 36 to 48
+  entries.
+- **`find-skills` refreshed**: upstream HEAD moved from `d6a9216` to `97dc068`
+  (2026-12-17); its description narrowed to skip ordinary how-to questions.
+  Pin, dates, summary and trigger updated; MIT license re-read at the new ref.
 - **Wiring**: both `AGENTS.md`, `atlas-consult` step 5, the `knowledge/index.md`
   intent table, both `llms.txt` and the catalog policy now route to the
   freshness protocol. `sources/registry.md` gains S58–S60 and removes
@@ -30,12 +48,20 @@ Deprecated rules are announced here one version before removal.
 ### Changed
 - Root `AGENTS.md`, `BOOTSTRAP.md` and both `llms.txt` now state pack 0.7.7
   (they still said 0.7.4 and 0.7.6).
+- CI: the Python 3.8 job runs on `ubuntu-22.04` because the current
+  `ubuntu-latest` image no longer provides Python 3.8 through setup-python;
+  the 3.8 grammar/compat check stays in the matrix.
 
 ### What an agent should do differently
 - Before relying on a cataloged external skill, read `pinned_at` and
   `reverify_due`. Past due is a reason to check before claiming current
   behavior — not a reason to distrust it blindly, and never a reason to update
   it silently.
+- For Apple/iOS work, start from the matching catalog entry: `swiftui-pro`,
+  `swift-concurrency`, `swiftdata-pro`, `swift-testing-pro`,
+  `xcode-build-optimization`, `ios-simulator-skill`, `app-store-review`,
+  `apple-hig-skills`, `liquid-glass-skills`, `ios-design-skills`,
+  `ios-performance-skills` or `apple-accessibility-skills`.
 
 ## 0.7.6 — 2026-12-17
 

@@ -300,28 +300,29 @@
         "fixed"
       ],
       "body_keywords": [
-        "2026",
         "agent",
+        "2026",
+        "skills",
         "atlas",
         "pack",
+        "skill",
         "protocol",
+        "license",
         "agents",
         "catalog",
-        "license",
+        "read",
         "before",
+        "entries",
         "never",
         "owner",
         "added",
         "compact",
-        "entries",
         "index",
-        "skill",
-        "read",
         "knowledge",
         "only",
         "rules",
-        "skills",
         "bootstrap",
+        "design",
         "real",
         "release",
         "site",
@@ -337,9 +338,8 @@
         "protocols",
         "search",
         "verification",
-        "design",
-        "differently",
-        "every"
+        "accessibility",
+        "differently"
       ],
       "headings": [
         "0.7.7 — 2026-12-17",
@@ -4952,7 +4952,8 @@
         "skills",
         "sweep",
         "lote",
-        "checked"
+        "checked",
+        "apple"
       ],
       "body_keywords": [
         "2026",
@@ -4962,44 +4963,45 @@
         "agent",
         "github",
         "license",
-        "docs",
         "before",
-        "security",
+        "docs",
         "source",
+        "read",
+        "security",
         "guidance",
+        "vercel",
+        "design",
         "owasp",
         "reference",
         "specification",
-        "vercel",
-        "agents",
-        "context",
         "engineering",
-        "primary",
-        "read",
-        "secondary",
-        "check",
+        "agents",
+        "apple",
+        "context",
+        "head",
+        "review",
         "cost",
-        "html",
-        "arxiv",
+        "only",
+        "primary",
+        "secondary",
+        "swift",
         "atlas",
-        "audit",
-        "catalog",
-        "clone",
+        "check",
         "content",
         "current",
         "data",
-        "design",
-        "format",
+        "html",
         "motion",
-        "remote",
-        "apis",
-        "best",
-        "change"
+        "verify",
+        "arxiv",
+        "audit",
+        "benchmark"
       ],
       "headings": [
         "Credit and reuse policy",
         "Research record policy",
-        "December 2026 skills sweep — lote D (checked 2026-12-17)"
+        "December 2026 skills sweep — lote D (checked 2026-12-17)",
+        "December 2026 Apple/iOS skills sweep — lote E (checked 2026-12-17)"
       ],
       "sources": [
         "https://agentskills.io/specification",
@@ -5791,10 +5793,10 @@
       "origins": [
         "vercel"
       ],
-      "license": "MIT (repository LICENSE verified 2026-11-28)",
+      "license": "MIT (repository LICENSE read at pinned ref, 2026-12-17)",
       "install_hint": "npx skills add vercel-labs/skills --skill find-skills  # verify current syntax upstream before use",
-      "summary": "Meta-skill to discover and install external agent skills through the Skills CLI ecosystem.",
-      "trigger": "When the required task capability is absent from the current local catalog",
+      "summary": "Meta-skill to discover and install external agent skills through the Skills CLI ecosystem; ordinary how-to questions that need no new capability are skipped.",
+      "trigger": "User asks to find or install a skill, whether one exists for a task, or wants to extend agent capabilities with skills",
       "checklist": [
         "Query with the Skills CLI",
         "Inspect author provenance and repository license",
@@ -5814,10 +5816,10 @@
         "habilidade",
         "descoberta"
       ],
-      "pinned_ref": "d6a9216cb6f70efaec9906aa923dd4a3d4b1f5a3",
-      "pinned_at": "2026-12-12",
-      "license_verified": "2026-11-28",
-      "reverify_due": "2027-03-12"
+      "pinned_ref": "97dc068369c333513f644050f39315cb745d73d4",
+      "pinned_at": "2026-12-17",
+      "license_verified": "2026-12-17",
+      "reverify_due": "2027-03-17"
     },
     {
       "id": "superpowers",
@@ -5898,6 +5900,502 @@
       "pinned_at": "2026-12-12",
       "license_verified": "2026-11-28",
       "reverify_due": "2027-03-12"
+    },
+    {
+      "id": "swiftui-pro",
+      "name": "swiftui-pro",
+      "kind": "skill",
+      "title": "swiftui-pro — SwiftUI review & craft",
+      "area": "iOS Development",
+      "category": "interface",
+      "source_url": "https://github.com/twostraws/SwiftUI-Agent-Skill",
+      "repo": "twostraws/SwiftUI-Agent-Skill",
+      "origins": [
+        "community"
+      ],
+      "license": "MIT (LICENSE file read at pinned ref, 2026-12-17)",
+      "install_hint": "Inspect https://github.com/twostraws/SwiftUI-Agent-Skill first; this pack does not install it.",
+      "summary": "SwiftUI review and writing skill (Paul Hudson, swiftui-pro 2.0.0): checks deprecated API, view/modifier/animation cost, data flow, navigation, HIG-aligned design, resizability (iPad multitasking and folding iPhone Duo), Dynamic Type/VoiceOver/Reduce Motion, localization, performance and code hygiene, loading only the relevant references.",
+      "trigger": "Reading, writing or reviewing SwiftUI code: modern APIs, layout, navigation, accessibility, localization or performance review",
+      "checklist": [
+        "Check the project's deployment target before applying iOS 27/Xcode 27-era API advice",
+        "Review deprecated API, views/modifiers, data flow, navigation and resizing behavior",
+        "Validate HIG design, Dynamic Type, VoiceOver and Reduce Motion",
+        "Keep unrelated modernization suggestions separate from the requested change"
+      ],
+      "gate": "Findings cite file and line with a before/after fix; unrelated modernization is not applied unasked.",
+      "risk": "Adds instructions into agent skill directories; guidance assumes Swift 6.4 and Xcode 27-era APIs, so earlier toolchains need the deployment-target check. Review the repo before installing.",
+      "keywords": [
+        "swiftui",
+        "swift",
+        "ios",
+        "iphone",
+        "ipad",
+        "apple",
+        "interface",
+        "ui",
+        "acessibilidade",
+        "swiftui pro"
+      ],
+      "pinned_ref": "f2920b63995263f57b3e198674e89a602efba6d2",
+      "pinned_at": "2026-12-17",
+      "license_verified": "2026-12-17",
+      "reverify_due": "2027-03-17"
+    },
+    {
+      "id": "swift-concurrency",
+      "name": "swift-concurrency",
+      "kind": "skill",
+      "title": "swift-concurrency — Swift 6 concurrency guidance",
+      "area": "iOS Development",
+      "category": "engineering",
+      "source_url": "https://github.com/AvdLee/Swift-Concurrency-Agent-Skill",
+      "repo": "AvdLee/Swift-Concurrency-Agent-Skill",
+      "origins": [
+        "community"
+      ],
+      "license": "MIT (LICENSE file read at pinned ref, 2026-12-17)",
+      "install_hint": "Inspect https://github.com/AvdLee/Swift-Concurrency-Agent-Skill first; this pack does not install it.",
+      "summary": "Diagnoses Swift Concurrency issues, refactors callback-based code to async/await and guides Swift 6 migration: tasks, actors, @MainActor, Sendable, data races, cancellation, continuations and compiler/linter diagnostics — always reading the project's Swift language mode and strict-concurrency level first.",
+      "trigger": "Data-race warnings, @MainActor/Sendable diagnostics, async/await refactors, Swift 6 migration, task cancellation or continuation bugs",
+      "checklist": [
+        "Read Swift language mode, strict concurrency and default isolation from the project",
+        "Capture the exact diagnostic and name the isolation boundary",
+        "Prefer the smallest safe fix; no semaphores or ad-hoc locks in async code",
+        "Verify cancellation, resume-once continuations and deallocation; run actor-sensitive tests"
+      ],
+      "gate": "Build and tests pass after the fix; concurrency performance claims come from Instruments, not guesses.",
+      "risk": "Requires editing Swift sources; targets modern Swift 6.x toolchains — confirm against the installed compiler. Adds instructions into agent skill directories.",
+      "keywords": [
+        "swift",
+        "concurrency",
+        "swift 6",
+        "actor",
+        "mainactor",
+        "sendable",
+        "async",
+        "await",
+        "data race",
+        "ios",
+        "concorrencia"
+      ],
+      "pinned_ref": "73194a07a3f1ae43bcd0a2c985a9c49c0a8d371f",
+      "pinned_at": "2026-12-17",
+      "license_verified": "2026-12-17",
+      "reverify_due": "2027-03-17"
+    },
+    {
+      "id": "swiftdata-pro",
+      "name": "swiftdata-pro",
+      "kind": "skill",
+      "title": "swiftdata-pro — SwiftData review & craft",
+      "area": "iOS Development",
+      "category": "engineering",
+      "source_url": "https://github.com/twostraws/SwiftData-Agent-Skill",
+      "repo": "twostraws/SwiftData-Agent-Skill",
+      "origins": [
+        "community"
+      ],
+      "license": "MIT (LICENSE file read at pinned ref, 2026-12-17)",
+      "install_hint": "Inspect https://github.com/twostraws/SwiftData-Agent-Skill first; this pack does not install it.",
+      "summary": "Writes, reviews and improves SwiftData code using modern APIs: core rules, safe predicates, CloudKit constraints, iOS 18+ indexing and iOS 26+ class inheritance, on Swift 6.2 concurrency — loading only the reference files the task needs.",
+      "trigger": "Reading, writing or reviewing SwiftData code: @Model, ModelContainer, predicates, relationships, migrations or CloudKit sync",
+      "checklist": [
+        "Check core SwiftData rules and predicate safety",
+        "Declare explicit relationship delete rules and inverses where needed",
+        "Load CloudKit constraints only when CloudKit is used",
+        "Check iOS 18+ indexing and iOS 26+ class inheritance against the deployment target"
+      ],
+      "gate": "Findings cite file and line with before/after fixes that respect the project's deployment target.",
+      "risk": "Adds instructions into agent skill directories; guidance reflects iOS 26-era APIs — load only references that match the target. Review the repo before installing.",
+      "keywords": [
+        "swiftdata",
+        "swift",
+        "ios",
+        "model",
+        "predicate",
+        "cloudkit",
+        "persistencia",
+        "dados",
+        "swiftdata pro"
+      ],
+      "pinned_ref": "8051f177a0076e7fd45bdf4ee687b070ba58fdc6",
+      "pinned_at": "2026-12-17",
+      "license_verified": "2026-12-17",
+      "reverify_due": "2027-03-17"
+    },
+    {
+      "id": "swift-testing-pro",
+      "name": "swift-testing-pro",
+      "kind": "skill",
+      "title": "swift-testing-pro — Swift Testing review & craft",
+      "area": "iOS Development",
+      "category": "engineering",
+      "source_url": "https://github.com/twostraws/Swift-Testing-Agent-Skill",
+      "repo": "twostraws/Swift-Testing-Agent-Skill",
+      "origins": [
+        "community"
+      ],
+      "license": "MIT (LICENSE file read at pinned ref, 2026-12-17)",
+      "install_hint": "Inspect https://github.com/twostraws/Swift-Testing-Agent-Skill first; this pack does not install it.",
+      "summary": "Writes, reviews and migrates tests to Swift Testing: struct suites, #expect/#require, async tests, confirmations, time limits, actor isolation, traits, exit tests and attachments; XCTest stays for UI tests.",
+      "trigger": "Writing or reviewing Swift unit/integration tests, migrating from XCTest, async tests, confirmations or test scopes",
+      "checklist": [
+        "Use struct test suites and the #expect/#require idioms",
+        "Check async tests, confirmations, time limits and actor isolation",
+        "Keep XCTest for UI tests; migrate unit and integration tests only",
+        "Verify APIs against the installed Swift toolchain instead of stale docs"
+      ],
+      "gate": "New or changed tests compile and pass on the project's toolchain; failing behavior is observed first.",
+      "risk": "Adds instructions into agent skill directories; Swift Testing evolves with each Swift release — confirm APIs against the installed compiler. Review the repo before installing.",
+      "keywords": [
+        "swift testing",
+        "swift",
+        "test",
+        "xctest",
+        "unit test",
+        "ios",
+        "testes",
+        "migracao"
+      ],
+      "pinned_ref": "2d6bba14a3c8bf3694f218b92fffe617c41ae43e",
+      "pinned_at": "2026-12-17",
+      "license_verified": "2026-12-17",
+      "reverify_due": "2027-03-17"
+    },
+    {
+      "id": "xcode-build-optimization",
+      "name": "xcode-build-optimization",
+      "kind": "router",
+      "title": "xcode-build-optimization — measure, then fix build time",
+      "area": "iOS Development",
+      "category": "engineering",
+      "source_url": "https://github.com/AvdLee/Xcode-Build-Optimization-Agent-Skill",
+      "repo": "AvdLee/Xcode-Build-Optimization-Agent-Skill",
+      "origins": [
+        "community"
+      ],
+      "license": "MIT (LICENSE file read at pinned ref, 2026-12-17)",
+      "install_hint": "Inspect https://github.com/AvdLee/Xcode-Build-Optimization-Agent-Skill first; this pack does not install it.",
+      "summary": "Recommend-first Xcode build optimization: an orchestrator coordinates five specialist skills (benchmark, compilation analyzer, project analyzer, SPM analyzer, build fixer) around wall-clock build time, with over 40 checks and a plan written to .build-benchmark/optimization-plan.md. Nothing changes until the developer approves.",
+      "trigger": "Slow Xcode clean or incremental builds, a full build audit, compile hotspots, project settings or Swift Package Manager overhead",
+      "checklist": [
+        "Benchmark clean and incremental builds before any change",
+        "Run the specialist analyzers and write a prioritized plan with expected wall-clock impact",
+        "Wait for explicit developer approval; modify only approved items",
+        "Re-benchmark after fixes and report the measured delta"
+      ],
+      "gate": "Plan approved by the developer; before/after wall-clock build times shown from real runs.",
+      "risk": "Runs build benchmarks and may edit Xcode project files after approval; adds instructions into agent skill directories — review the repo before installing.",
+      "keywords": [
+        "xcode",
+        "build",
+        "compile",
+        "spm",
+        "swift package",
+        "performance",
+        "ios",
+        "build time",
+        "desempenho",
+        "compilacao"
+      ],
+      "pinned_ref": "6bd7b596cd688b1127ded00e812b1b6937ec35d6",
+      "pinned_at": "2026-12-17",
+      "license_verified": "2026-12-17",
+      "reverify_due": "2027-03-17"
+    },
+    {
+      "id": "ios-simulator-skill",
+      "name": "ios-simulator-skill",
+      "kind": "skill",
+      "title": "ios-simulator-skill — build, drive and inspect the Simulator",
+      "area": "iOS Development",
+      "category": "engineering",
+      "source_url": "https://github.com/conorluddy/ios-simulator-skill",
+      "repo": "conorluddy/ios-simulator-skill",
+      "origins": [
+        "community"
+      ],
+      "license": "MIT (LICENSE.md read at pinned ref, 2026-12-17)",
+      "install_hint": "Inspect https://github.com/conorluddy/ios-simulator-skill first; this pack does not install it.",
+      "summary": "Builds, tests and drives iOS apps in the Simulator with 31 token-efficient scripts: accessibility-driven navigation by label, screenshots and visual diffs, accessibility audits, log reading and hang diagnosis, and simulator management (boot, erase, permissions, location, push, appearance). macOS only.",
+      "trigger": "Build or test an Xcode project, launch an app on the Simulator, tap/type/swipe by accessibility label, take screenshots, audit accessibility, read logs or manage simulators",
+      "checklist": [
+        "Run the environment health check first (macOS, Xcode, Python 3.12+, idb)",
+        "Map the screen and navigate via accessibility labels, not pixel coordinates",
+        "Verify with a screenshot, visual diff, log or accessibility audit output",
+        "Report the exact command output as evidence"
+      ],
+      "gate": "Simulator state or screenshot evidence shows the action happened; unverified behavior is named.",
+      "risk": "Executes scripts against Xcode and the Simulator (macOS only; needs Xcode, Python 3.12+ and idb); review the scripts and simulator targets before running.",
+      "keywords": [
+        "ios",
+        "simulator",
+        "simulador",
+        "xcode",
+        "xcodebuild",
+        "idb",
+        "screenshot",
+        "accessibility",
+        "automation",
+        "teste"
+      ],
+      "pinned_ref": "86fb9ba90a438bd2ee7ab640165bd77da396d941",
+      "pinned_at": "2026-12-17",
+      "license_verified": "2026-12-17",
+      "reverify_due": "2027-03-17"
+    },
+    {
+      "id": "app-store-review",
+      "name": "app-store-review",
+      "kind": "skill",
+      "title": "app-store-review — pre-submission guidelines check",
+      "area": "App Store",
+      "category": "engineering",
+      "source_url": "https://github.com/safaiyeh/app-store-review-skill",
+      "repo": "safaiyeh/app-store-review-skill",
+      "origins": [
+        "community"
+      ],
+      "license": "MIT (LICENSE file read at pinned ref, 2026-12-17)",
+      "install_hint": "Inspect https://github.com/safaiyeh/app-store-review-skill first; this pack does not install it.",
+      "summary": "Evaluates iOS, macOS, tvOS, watchOS and visionOS code (Swift, Objective-C, React Native, Expo) against Apple's App Store Review Guidelines: risk-ranked rejection patterns, rule files and a pre-submission checklist. Guidelines current through the October 2026 update.",
+      "trigger": "Preparing an App Store submission, auditing rejection risk, privacy/ATT, payments/StoreKit, account deletion or review-guideline compliance",
+      "checklist": [
+        "Gather code and Info.plist evidence before flagging a rejection risk",
+        "Check privacy, purpose strings, ATT and account deletion",
+        "Check payments/StoreKit and restore-purchases exceptions by storefront",
+        "Verify time-sensitive rules against current Apple guidance"
+      ],
+      "gate": "Findings cite concrete code/config evidence and the guideline section; unverifiable points are marked for manual verification.",
+      "risk": "Guidance can lag Apple's rules; adds instructions into agent skill directories — review the repo before installing and confirm current guidelines before acting.",
+      "keywords": [
+        "app store",
+        "review",
+        "ios",
+        "apple",
+        "storekit",
+        "privacy",
+        "att",
+        "compliance",
+        "rejeicao",
+        "publicacao"
+      ],
+      "pinned_ref": "7197cff003728b660542b37d6b6d0167fe2ec1ed",
+      "pinned_at": "2026-12-17",
+      "license_verified": "2026-12-17",
+      "reverify_due": "2027-03-17"
+    },
+    {
+      "id": "apple-hig-skills",
+      "name": "apple-hig-skills",
+      "kind": "skill",
+      "title": "apple-hig-skills — 21 Apple HIG design skills",
+      "area": "Apple Design",
+      "category": "interface",
+      "source_url": "https://github.com/CarlosZiegler/apple-hig-skills",
+      "repo": "CarlosZiegler/apple-hig-skills",
+      "origins": [
+        "community"
+      ],
+      "license": "MIT (LICENSE file read at pinned ref, 2026-12-17)",
+      "install_hint": "Inspect https://github.com/CarlosZiegler/apple-hig-skills first; this pack does not install it.",
+      "summary": "21 focused Apple Human Interface Guidelines design skills (iOS, iPadOS, macOS, watchOS, tvOS, visionOS and web adaptations) over 158 HIG topic references: principles, iOS screen structure, typography/color/materials, navigation, controls, accessibility, privacy, commerce, AI and more. Independent community synthesis, not endorsed by Apple.",
+      "trigger": "Designing or reviewing an iPhone or Apple-platform interface against HIG: navigation, controls, typography, materials, accessibility, permissions or alerts",
+      "checklist": [
+        "Load only the platform skill plus the relevant design topic",
+        "Preserve the project's framework; translate native behavior instead of replacing it",
+        "Check touch ergonomics, adaptive layout, accessibility and recovery states",
+        "Consult linked Apple pages for current specs; summaries are not authoritative"
+      ],
+      "gate": "Design notes name HIG principles and concrete screen changes; framework and accessibility states covered.",
+      "risk": "Adds 21 skill folders with large reference sets to agent skill directories; independent community synthesis, not official Apple documentation — review before installing.",
+      "keywords": [
+        "apple",
+        "hig",
+        "human interface guidelines",
+        "ios",
+        "iphone",
+        "ipad",
+        "design",
+        "interface",
+        "design ios",
+        "acessibilidade",
+        "navegacao"
+      ],
+      "pinned_ref": "2e7befed3a1d31a87fe18c846b0fce38557f4386",
+      "pinned_at": "2026-12-17",
+      "license_verified": "2026-12-17",
+      "reverify_due": "2027-03-17"
+    },
+    {
+      "id": "liquid-glass-skills",
+      "name": "liquid-glass-skills",
+      "kind": "skill",
+      "title": "liquid-glass-skills — Liquid Glass material & motion",
+      "area": "Liquid Glass",
+      "category": "interface",
+      "source_url": "https://github.com/YordiLorenzo/liquid-glass-skills",
+      "repo": "YordiLorenzo/liquid-glass-skills",
+      "origins": [
+        "community"
+      ],
+      "license": "MIT (LICENSE file read at pinned ref, 2026-12-17)",
+      "install_hint": "Inspect https://github.com/YordiLorenzo/liquid-glass-skills first; this pack does not install it.",
+      "summary": "Liquid Glass design skills for SwiftUI, UIKit and AppKit on iOS 26+/macOS 26 Tahoe through iOS 27/macOS 27: availability-gated glassEffect variants, GlassEffectContainer, toolbar and tab bar glass, pre-26 Material fallbacks, Reduce Transparency/Increase Contrast behavior, plus companion liquid-glass-motion and apple-motion-feel skills.",
+      "trigger": "Implementing, reviewing or migrating to Liquid Glass on Apple platforms: glassEffect, toolbar/tab bar glass, pre-26 fallbacks, glass morphing and transitions",
+      "checklist": [
+        "Read the availability/SDK reference before generating glass code",
+        "Gate every glass API to its real platform floor and fall back to Materials below 26",
+        "Never stack glass, set opacity below 1 on glass, or use glass without content to refract",
+        "Respect Reduce Transparency/Increase Contrast; verify on devices, not simulator pixels"
+      ],
+      "gate": "Glass code respects availability and the hard rules; simulator/screenshot pixels are not claimed as proof.",
+      "risk": "Apple-only APIs (iOS 26+/macOS 26+) that shift across SDKs; adds instructions into agent skill directories — review the repo before installing.",
+      "keywords": [
+        "liquid glass",
+        "glass",
+        "ios 26",
+        "swiftui",
+        "uikit",
+        "appkit",
+        "apple",
+        "design",
+        "materials",
+        "motion",
+        "vidro",
+        "interface"
+      ],
+      "pinned_ref": "a6bac94c5a7a65ac42207452e3e63bb4eb7518e8",
+      "pinned_at": "2026-12-17",
+      "license_verified": "2026-12-17",
+      "reverify_due": "2027-03-17"
+    },
+    {
+      "id": "ios-design-skills",
+      "name": "ios-design-skills",
+      "kind": "skill",
+      "title": "ios-design-skills — iOS design-engineering polish",
+      "area": "iOS Design",
+      "category": "interface",
+      "source_url": "https://github.com/heyimjames/ios-design-skills",
+      "repo": "heyimjames/ios-design-skills",
+      "origins": [
+        "community"
+      ],
+      "license": "MIT (LICENSE file read at pinned ref, 2026-12-17)",
+      "install_hint": "Inspect https://github.com/heyimjames/ios-design-skills first; this pack does not install it.",
+      "summary": "Five opinionated iOS/macOS design-engineering skills for native Swift/SwiftUI: interaction primitives (Home/Lock Screen widgets, Live Activities, Dynamic Island, Control Center controls, haptics, App Intents), camera and photos, chat and messaging, macOS app design and 'the final 5 percent' polish.",
+      "trigger": "Building or polishing native iOS surfaces: WidgetKit, Live Activities, Dynamic Island, haptics, camera/photo flows, chat UI or final visual polish",
+      "checklist": [
+        "Load only the skill for the surface being built",
+        "Match layout grid, typography, touch and haptic conventions",
+        "Cover empty, loading, error and permission states",
+        "Verify against a running app or preview; name what was not checked"
+      ],
+      "gate": "The chosen surface matches its checklist and the app renders the states shown; unverified claims named.",
+      "risk": "Large reference skills (the interaction skill is ~1.4k lines) can consume context when loaded whole; adds instructions into agent skill directories.",
+      "keywords": [
+        "ios",
+        "design",
+        "swiftui",
+        "widgets",
+        "live activities",
+        "dynamic island",
+        "haptics",
+        "camera",
+        "chat",
+        "polish",
+        "design ios",
+        "interacao"
+      ],
+      "pinned_ref": "195b5cc2f4861f8dc289abb797ce461240160959",
+      "pinned_at": "2026-12-17",
+      "license_verified": "2026-12-17",
+      "reverify_due": "2027-03-17"
+    },
+    {
+      "id": "ios-performance-skills",
+      "name": "ios-performance-skills",
+      "kind": "skill",
+      "title": "ios-performance-skills — measure iOS performance",
+      "area": "iOS Performance",
+      "category": "engineering",
+      "source_url": "https://github.com/Livsy90/iOS-Performance-Agent-Skills",
+      "repo": "Livsy90/iOS-Performance-Agent-Skills",
+      "origins": [
+        "community"
+      ],
+      "license": "MIT (LICENSE file read at pinned ref, 2026-12-17)",
+      "install_hint": "Inspect https://github.com/Livsy90/iOS-Performance-Agent-Skills first; this pack does not install it.",
+      "summary": "Six performance skills for iOS apps: launch (cold/warm/prewarmed), profiling workflows (Instruments, XCTest metrics, MetricKit, signposts), perceived performance, SwiftUI update/invalidation behavior, Swift Concurrency performance and Swift runtime costs.",
+      "trigger": "Slow launch, scroll hitches, SwiftUI invalidation/body cost, main-actor stalls, allocation/ARC costs or interpreting Instruments and MetricKit data",
+      "checklist": [
+        "Name which change invalidates which UI work and how updates stay local",
+        "Require measurements from Instruments, traces or MetricKit before optimization claims",
+        "Load only the SwiftUI, concurrency or runtime skill that matches the symptom",
+        "Re-measure after the refactor"
+      ],
+      "gate": "Optimization claims are backed by a trace, metric or benchmark; before/after evidence shown.",
+      "risk": "Some workflows point to external profiling tools; adds instructions into agent skill directories — review the repo before installing.",
+      "keywords": [
+        "ios",
+        "performance",
+        "desempenho",
+        "swiftui",
+        "instruments",
+        "metrickit",
+        "launch",
+        "hitch",
+        "allocations",
+        "profiling"
+      ],
+      "pinned_ref": "c259885045dd50f3a27b4df0eeab537b58799777",
+      "pinned_at": "2026-12-17",
+      "license_verified": "2026-12-17",
+      "reverify_due": "2027-03-17"
+    },
+    {
+      "id": "apple-accessibility-skills",
+      "name": "apple-accessibility-skills",
+      "kind": "skill",
+      "title": "apple-accessibility-skills — SwiftUI/UIKit/AppKit accessibility audits",
+      "area": "Accessibility",
+      "category": "interface",
+      "source_url": "https://github.com/rgmez/apple-accessibility-skills",
+      "repo": "rgmez/apple-accessibility-skills",
+      "origins": [
+        "community"
+      ],
+      "license": "MIT (LICENSE file read at pinned ref, 2026-12-17)",
+      "install_hint": "Inspect https://github.com/rgmez/apple-accessibility-skills first; this pack does not install it.",
+      "summary": "Three accessibility auditor skills for Apple UI frameworks (SwiftUI, UIKit, AppKit): VoiceOver semantics, Dynamic Type, keyboard/focus, Switch Control, Voice Control and custom controls, returning P0/P1/P2 findings with patch-ready fixes and manual verification steps.",
+      "trigger": "Reviewing or fixing accessibility in SwiftUI, UIKit or AppKit: VoiceOver labels, Dynamic Type, focus order, contrast or custom controls",
+      "checklist": [
+        "Pick the auditor matching the UI framework",
+        "Audit semantics, reading order, focus, Dynamic Type and custom gestures",
+        "Rank findings P0/P1/P2 with minimal patch-ready fixes",
+        "List the manual assistive-tech checks the agent cannot perform"
+      ],
+      "gate": "Findings are prioritized with evidence and manual verification steps; automated checks are not full accessibility proof.",
+      "risk": "Adds instructions into agent skill directories; manual VoiceOver/keyboard verification still required — review the repo before installing.",
+      "keywords": [
+        "accessibility",
+        "acessibilidade",
+        "voiceover",
+        "dynamic type",
+        "swiftui",
+        "uikit",
+        "appkit",
+        "ios",
+        "apple",
+        "audit",
+        "auditoria"
+      ],
+      "pinned_ref": "2fff4d8bcf82d5f1a99e31ac8fda72698d5ff3a3",
+      "pinned_at": "2026-12-17",
+      "license_verified": "2026-12-17",
+      "reverify_due": "2027-03-17"
     },
     {
       "id": "profession-design-ux",
@@ -7075,6 +7573,102 @@
       "type": "Skill reference; methodology as skills (brainstorm, plan, TDD, debug, verify)",
       "accessed": "2026-12-17",
       "notes": "Shallow clone at HEAD 522986d (release v7.1.0, 2026-12-12); MIT read from LICENSE. Discipline adapted across professions, text not copied. Catalog entry `superpowers`."
+    },
+    {
+      "id": "S61",
+      "title": "twostraws/SwiftUI-Agent-Skill",
+      "url": "https://github.com/twostraws/SwiftUI-Agent-Skill",
+      "type": "f2920b6 (2026-10-26)",
+      "accessed": "MIT",
+      "notes": "SwiftUI review path: deprecated API, view/modifier cost, data flow, navigation, HIG, resizability incl. folding iPhone Duo, Dynamic Type/VoiceOver/Reduce Motion; suggestions separate from the requested change"
+    },
+    {
+      "id": "S62",
+      "title": "AvdLee/Swift-Concurrency-Agent-Skill",
+      "url": "https://github.com/AvdLee/Swift-Concurrency-Agent-Skill",
+      "type": "73194a0 (2026-12-14)",
+      "accessed": "MIT",
+      "notes": "Read Swift mode/strict concurrency/default isolation first; name the isolation boundary; smallest safe fix; verify cancellation, resume-once continuations, deallocation"
+    },
+    {
+      "id": "S63",
+      "title": "twostraws/SwiftData-Agent-Skill",
+      "url": "https://github.com/twostraws/SwiftData-Agent-Skill",
+      "type": "8051f17 (2026-10-19)",
+      "accessed": "MIT",
+      "notes": "SwiftData core rules, safe predicates, CloudKit constraints, iOS 18+ indexing and iOS 26+ class inheritance"
+    },
+    {
+      "id": "S64",
+      "title": "twostraws/Swift-Testing-Agent-Skill",
+      "url": "https://github.com/twostraws/Swift-Testing-Agent-Skill",
+      "type": "2d6bba1 (2026-05-17)",
+      "accessed": "MIT",
+      "notes": "Swift Testing review path: struct suites, #expect/#require, async confirmations, XCTest kept for UI tests, installed toolchain is authoritative"
+    },
+    {
+      "id": "S65",
+      "title": "AvdLee/Xcode-Build-Optimization-Agent-Skill",
+      "url": "https://github.com/AvdLee/Xcode-Build-Optimization-Agent-Skill",
+      "type": "6bd7b59 (2026-04-15)",
+      "accessed": "MIT",
+      "notes": "Recommend-first build optimization: benchmark → analyze → explicit approval → fix → re-benchmark; wall-clock time as the metric; 6-skill router"
+    },
+    {
+      "id": "S66",
+      "title": "conorluddy/ios-simulator-skill",
+      "url": "https://github.com/conorluddy/ios-simulator-skill",
+      "type": "86fb9ba (2026-11-08)",
+      "accessed": "MIT (LICENSE.md)",
+      "notes": "Accessibility-label navigation instead of pixels; 31 scripts; verify via screenshots/audits/logs; macOS-only needs (Xcode, Python 3.12+, idb)"
+    },
+    {
+      "id": "S67",
+      "title": "safaiyeh/app-store-review-skill",
+      "url": "https://github.com/safaiyeh/app-store-review-skill",
+      "type": "7197cff (2026-10-17)",
+      "accessed": "MIT",
+      "notes": "App Review guidelines checker current through Oct 2026; risk-ranked patterns; evidence before flagging; pre-submission checklist"
+    },
+    {
+      "id": "S68",
+      "title": "CarlosZiegler/apple-hig-skills",
+      "url": "https://github.com/CarlosZiegler/apple-hig-skills",
+      "type": "2e7bef (2026-10-27)",
+      "accessed": "MIT",
+      "notes": "21 HIG design skills, 158 topic references; load platform + topic only; preserve framework; independent synthesis, not Apple-endorsed"
+    },
+    {
+      "id": "S69",
+      "title": "YordiLorenzo/liquid-glass-skills",
+      "url": "https://github.com/YordiLorenzo/liquid-glass-skills",
+      "type": "a6bac94 (2026-08-09)",
+      "accessed": "MIT",
+      "notes": "Liquid Glass hard rules: availability gates, one GlassEffectContainer, no glass-on-glass/opacity < 1, content to refract, Reduce Transparency, device-not-simulator evidence"
+    },
+    {
+      "id": "S70",
+      "title": "heyimjames/ios-design-skills",
+      "url": "https://github.com/heyimjames/ios-design-skills",
+      "type": "195b5cc (2026-06-10)",
+      "accessed": "MIT",
+      "notes": "5 design-engineering skills: interaction primitives (widgets, Live Activities, Dynamic Island, haptics, App Intents), camera/photos, chat, macOS design, final 5% polish"
+    },
+    {
+      "id": "S71",
+      "title": "Livsy90/iOS-Performance-Agent-Skills",
+      "url": "https://github.com/Livsy90/iOS-Performance-Agent-Skills",
+      "type": "c259885 (2026-07-12)",
+      "accessed": "MIT",
+      "notes": "6 performance skills: launch, profiling (Instruments/MetricKit/signposts), perceived performance, SwiftUI invalidation, Swift Concurrency, Swift runtime costs; measure before claiming"
+    },
+    {
+      "id": "S72",
+      "title": "rgmez/apple-accessibility-skills",
+      "url": "https://github.com/rgmez/apple-accessibility-skills",
+      "type": "2fff4d8 (2026-11-14)",
+      "accessed": "MIT",
+      "notes": "3 auditors (SwiftUI/UIKit/AppKit): VoiceOver, Dynamic Type, focus, custom controls; P0/P1/P2 findings, patch-ready fixes, manual verification steps"
     }
   ]
 }
