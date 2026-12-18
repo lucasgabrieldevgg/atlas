@@ -44,7 +44,7 @@ hr{border:0;border-top:1px solid var(--rule);margin:2rem 0}
 <ul><li><strong>npm distribution</strong>: the pack is published as <code>atlas-agent-pack</code> (version
  matches <code>agent-pack/version.json</code>). The tarball ships <code>agent-pack/</code> plus thin
  Node wrappers (<code>atlas</code>, <code>atlas-mcp</code>) that run the existing Python CLI/MCP, so
- <code>npx atlas-agent-pack …</code> or a global install works without cloning the repo.
+ <code>npx -p atlas-agent-pack atlas …</code> or a global install works without cloning the repo.
  <code>scripts/check_npm_package.py</code> validates the manifest, builds the real
  tarball and smoke-tests CLI/MCP from it (wired as step 9/10 of
  <code>scripts/check_all.sh</code>). Process docs under <code>docs/superpowers/</code> stay out of

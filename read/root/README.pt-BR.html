@@ -43,7 +43,7 @@ hr{border:0;border-top:1px solid var(--rule);margin:2rem 0}
 <p><img src="../../assets/social-preview.png" alt="ATLAS — um guia de conhecimento para agentes de IA"></p>
 <p>Uma camada local de orientação para agentes de IA: um pacote de conhecimento portátil mais um site estático que o explica.</p>
 <p>O ATLAS <strong>não</strong> é um chatbot, não é um modelo e não é um serviço. É um conjunto de arquivos Markdown, uma CLI Python somente-leitura e um servidor MCP local opcional que ajudam um agente a decidir o que consultar, em quem confiar e como verificar o próprio trabalho. O agente que você já usa continua no controle.</p>
-<p><strong>Veja:</strong> https://atlas-lg.vercel.app (ou abra <code>index.html</code> direto). <strong>Como funciona:</strong> <a href="HOW-IT-WORKS.html">HOW-IT-WORKS.md</a> — o mecanismo e seus pontos fracos. <strong>Aponte um agente para cá:</strong> copie a frase de <a href="BOOTSTRAP.html"><code>BOOTSTRAP.md</code></a> — uma entrada única (<code>AGENTS.md</code>) para Claude Code, Codex, Gemini, harness próprio ou agente web via <a href="../../llms.txt"><code>llms.txt</code></a>. A busca entende português: <code>python3 agent-pack/bin/atlas.py search &quot;verificação&quot;</code>. <strong>Baixe o pacote:</strong> archive do repositório no GitHub (Code → Download ZIP), clone (o pacote é a pasta <code>agent-pack/</code>) ou use o pacote npm — <code>npx atlas-agent-pack version</code> ou <code>npm install -g atlas-agent-pack</code>. Sem conta, sem build.</p>
+<p><strong>Veja:</strong> https://atlas-lg.vercel.app (ou abra <code>index.html</code> direto). <strong>Como funciona:</strong> <a href="HOW-IT-WORKS.html">HOW-IT-WORKS.md</a> — o mecanismo e seus pontos fracos. <strong>Aponte um agente para cá:</strong> copie a frase de <a href="BOOTSTRAP.html"><code>BOOTSTRAP.md</code></a> — uma entrada única (<code>AGENTS.md</code>) para Claude Code, Codex, Gemini, harness próprio ou agente web via <a href="../../llms.txt"><code>llms.txt</code></a>. A busca entende português: <code>python3 agent-pack/bin/atlas.py search &quot;verificação&quot;</code>. <strong>Baixe o pacote:</strong> archive do repositório no GitHub (Code → Download ZIP), clone (o pacote é a pasta <code>agent-pack/</code>) ou use o pacote npm — <code>npx -p atlas-agent-pack atlas version</code> ou <code>npm install -g atlas-agent-pack</code>. Sem conta, sem build.</p>
 <h2 id="o-que-tem-aqui">O que tem aqui</h2>
 <div class="table-wrap"><table><thead><tr>
 <th scope="col">Caminho</th>
@@ -62,9 +62,9 @@ hr{border:0;border-top:1px solid var(--rule);margin:2rem 0}
 </tbody></table></div>
 <h2 id="usando-o-pacote">Usando o pacote</h2>
 <pre><code class="language-bash"># Via npm (Node 18+ e Python 3.8+ no PATH):
-npx atlas-agent-pack list
-npx atlas-agent-pack search &quot;skill discovery&quot;
-npx atlas-agent-pack mcp-config
+npx -p atlas-agent-pack atlas list
+npx -p atlas-agent-pack atlas search &quot;skill discovery&quot;
+npx -p atlas-agent-pack atlas mcp-config
 # ou instale globalmente: npm install -g atlas-agent-pack
 # e use `atlas` e `atlas-mcp` diretamente.</code></pre>
 <pre><code class="language-bash"># Leia com qualquer editor, ou consulte localmente a partir de um clone:

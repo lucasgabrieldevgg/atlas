@@ -19,7 +19,7 @@ work. The agent you already use stays in control.
 **See it:** https://atlas-lg.vercel.app (or open `index.html` directly).
 **How it works:** [HOW-IT-WORKS.md](HOW-IT-WORKS.md) — the mechanism, and its weak points.
 **Point an agent here:** copy the phrase in [`BOOTSTRAP.md`](BOOTSTRAP.md) — one entry (`AGENTS.md`) for Claude Code, Codex, Gemini, a custom harness, or a web agent via [`llms.txt`](llms.txt).
-**Get the pack:** download the repository archive from GitHub (Code → Download ZIP), clone it (the pack is the `agent-pack/` folder), or use the npm package — `npx atlas-agent-pack version` or `npm install -g atlas-agent-pack`. No account, no build.
+**Get the pack:** download the repository archive from GitHub (Code → Download ZIP), clone it (the pack is the `agent-pack/` folder), or use the npm package — `npx -p atlas-agent-pack atlas version` or `npm install -g atlas-agent-pack`. No account, no build.
 
 ## What is in here
 
@@ -40,9 +40,9 @@ work. The agent you already use stays in control.
 
 ```bash
 # Via npm (Node 18+ and Python 3.8+ on your PATH):
-npx atlas-agent-pack list
-npx atlas-agent-pack search "skill discovery"
-npx atlas-agent-pack mcp-config
+npx -p atlas-agent-pack atlas list
+npx -p atlas-agent-pack atlas search "skill discovery"
+npx -p atlas-agent-pack atlas mcp-config
 # or install it globally: npm install -g atlas-agent-pack
 # then use `atlas` and `atlas-mcp` directly.
 ```

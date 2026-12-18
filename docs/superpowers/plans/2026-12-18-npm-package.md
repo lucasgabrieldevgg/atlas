@@ -100,8 +100,8 @@ Add the npm check as step 9/10 before the browser step (now 10/10); update every
 - [ ] **Step 2: Update docs**
 
 `README.md`:
-- "Get the pack" line mentions npm as an alternative (`npx atlas-agent-pack version` / `npm install -g atlas-agent-pack`).
-- "Using the pack" adds an npm block showing `npx atlas-agent-pack list|search|mcp-config` and notes Node 18+ plus Python 3.8+; keep the Python direct commands.
+- "Get the pack" line mentions npm as an alternative (`npx -p atlas-agent-pack atlas version` / `npm install -g atlas-agent-pack`).
+- "Using the pack" adds an npm block showing `npx -p atlas-agent-pack atlas list|search|mcp-config` and notes Node 18+ plus Python 3.8+; keep the Python direct commands.
 - "Verifying" says Ten steps and mentions the npm tarball check; `check_all` regenerates index + zip unchanged.
 - "What is in here" adds `package.json` / `bin/` row.
 `README.pt-BR.md`: parity with the same sections ("Dez etapas", npm block).
@@ -136,11 +136,11 @@ Check package name availability: `python3 -c "import urllib.request; urllib.requ
 
 - [ ] **Step 2: Publish with token from the desktop file**
 
-In a shell (never echoing the token), extract the `npm_…` token from `/home/micael/Área de trabalho/todos os tokens` into a 0600 temp npmrc in `/tmp/opencode`, run `npm publish --userconfig <tmp> --access public`; delete the temp file. Expected: `+ atlas-agent-pack@0.7.8`.
+In a shell (never echoing the token), extract the `npm_…` token from a local credentials file outside the repository into a 0600 temp npmrc in `/tmp/opencode`, run `npm publish --userconfig <tmp> --access public`; delete the temp file. Expected: `+ atlas-agent-pack@0.7.8`.
 
 - [ ] **Step 3: Verify from the registry**
 
-Run `npm view atlas-agent-pack version dist.tarball` (expect `0.7.8`), and in a temp dir with npm cache allowed run `npx --yes atlas-agent-pack version --json` (expect `version: 0.7.8`).
+Run `npm view atlas-agent-pack version dist.tarball` (expect `0.7.8`), and in a temp dir with npm cache allowed run `npx -p atlas-agent-pack atlas version --json` (expect `version: 0.7.8`).
 
 - [ ] **Step 4: Push branch and open PR**
 

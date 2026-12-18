@@ -23,11 +23,16 @@
   ],
   "bin": {
     "atlas": "bin/atlas.js",
+    "atlas-agent-pack": "bin/atlas.js",
     "atlas-mcp": "bin/atlas-mcp.js"
   },
   "files": [
     "bin/",
     "agent-pack/",
+    "!**/__pycache__",
+    "!**/*.pyc",
+    "!**/*.pyo",
+    "!**/.DS_Store",
     "AGENTS.md",
     "BOOTSTRAP.md",
     "HOW-IT-WORKS.md",

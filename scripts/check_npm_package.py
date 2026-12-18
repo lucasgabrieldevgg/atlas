@@ -78,6 +78,7 @@ class PackageCheck(unittest.TestCase):
             "git+https://github.com/lucsdevgg/atlas.git",
         )
         self.assertEqual(manifest.get("bin", {}).get("atlas"), "bin/atlas.js")
+        self.assertEqual(manifest.get("bin", {}).get("atlas-agent-pack"), "bin/atlas.js")
         self.assertEqual(manifest.get("bin", {}).get("atlas-mcp"), "bin/atlas-mcp.js")
         for rel in manifest.get("bin", {}).values():
             self.assertTrue((ROOT / rel).is_file(), f"missing bin file: {rel}")
@@ -107,6 +108,8 @@ class PackageCheck(unittest.TestCase):
             or name.endswith(".pyc")
             or name.endswith("agent-pack.zip")
             or "/.git/" in name
+            or any(name.startswith("package/" + prefix)
+                   for prefix in ("scripts/", "site/", "docs/", "read/"))
         ]
         self.assertFalse(forbidden, f"forbidden files in tarball: {forbidden}")
 
@@ -124,7 +127,11 @@ class PackageCheck(unittest.TestCase):
 
         result = self.run_pkg_node("bin/atlas.js", ["search", "verificação", "--json"])
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertIsInstance(json.loads(result.stdout), list)
+        unicode_hits = json.loads(result.stdout)
+        self.assertIsInstance(unicode_hits, list)
+        self.assertTrue(unicode_hits, "unicode search returned no results")
+        self.assertIn("protocols/verification-and-evals",
+                      [hit.get("id") for hit in unicode_hits])
 
         result = self.run_pkg_node("bin/atlas.js", ["verify", "--json"])
         self.assertEqual(result.returncode, 0, result.stderr)
@@ -132,7 +139,56 @@ class PackageCheck(unittest.TestCase):
 
     def test_exit_code_propagates(self) -> None:
         result = self.run_pkg_node("bin/atlas.js", ["not-a-command"])
-        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(result.returncode, 2)
+
+    def test_cache_hygiene(self) -> None:
+        copy = self.tmp / "hygiene"
+        shutil.copytree(
+            str(ROOT), str(copy),
+            ignore=shutil.ignore_patterns(
+                ".git", "node_modules", ".superpowers", "agent-pack.zip",
+                "*.tgz", "__pycache__", "*.pyc",
+            ),
+        )
+        for relative in (
+            "bin/__pycache__/x.pyc",
+            "bin/loose.pyc",
+            "agent-pack/bin/__pycache__/atlas.cpython-312.pyc",
+            "agent-pack/knowledge/__pycache__/note.pyc",
+        ):
+            target = copy / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(b"cache")
+        out_dir = self.tmp / "hygiene-pack"
+        out_dir.mkdir()
+        result = subprocess.run(
+            ["npm", "pack", "--json", "--pack-destination", str(out_dir)],
+            cwd=str(copy), capture_output=True, text=True, timeout=180,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr[-1000:])
+        hygiene_tarballs = sorted(out_dir.glob("*.tgz"))
+        self.assertEqual(len(hygiene_tarballs), 1)
+        with tarfile.open(str(hygiene_tarballs[0]), "r:gz") as tar:
+            names = tar.getnames()
+        leaked = [name for name in names if "__pycache__" in name or name.endswith(".pyc")]
+        self.assertFalse(leaked, f"cache leaked into tarball: {leaked}")
+        self.assertIn("package/bin/atlas.js", names)
+
+    def test_package_name_bin(self) -> None:
+        manifest = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))
+        self.assertEqual(manifest.get("bin", {}).get("atlas-agent-pack"), "bin/atlas.js")
+        prefix = self.tmp / "prefix"
+        result = subprocess.run(
+            ["npm", "install", "--prefix", str(prefix), "--no-save", "--ignore-scripts",
+             "--no-audit", "--no-fund", str(self.tarball)],
+            cwd=str(self.tmp), capture_output=True, text=True, timeout=180,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr[-1000:])
+        shim = prefix / "node_modules" / ".bin" / "atlas-agent-pack"
+        self.assertTrue(shim.exists(), f"missing bin shim for atlas-agent-pack: {shim}")
+        run = subprocess.run([str(shim), "version", "--json"], capture_output=True, text=True, timeout=60)
+        self.assertEqual(run.returncode, 0, run.stderr)
+        self.assertEqual(json.loads(run.stdout).get("version"), load_version())
 
     def test_missing_python(self) -> None:
         result = self.run_pkg_node(

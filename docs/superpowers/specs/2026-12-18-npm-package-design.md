@@ -6,7 +6,7 @@ Status: approved by the human partner (2026-12-18)
 ## Intent
 
 Publish the ATLAS agent pack on npm as `atlas-agent-pack`, so a user with Node
-can run `npx atlas-agent-pack …` or install it globally and use `atlas` /
+can run `npx -p atlas-agent-pack atlas …` or install it globally and use `atlas` /
 `atlas-mcp` without cloning the repository. The Python runtime stays the single
 implementation; npm is only a distribution channel.
 
@@ -99,8 +99,8 @@ implementation; npm is only a distribution channel.
 - Branch `feat/npm-package` based on `origin/main` (`8e47c6b`).
 - Commit code/docs/checks; publish `atlas-agent-pack@0.7.8` from the branch
   using `npm publish` with a temporary userconfig built from the npm token in
-  `Área de trabalho/todos os tokens`.
+  a local credentials file outside the repository.
 - Verify from the registry (`npm view atlas-agent-pack version` and a temp-dir
-  `npx --yes atlas-agent-pack version --json`).
+  `npx -p atlas-agent-pack atlas version --json`).
 - Push the branch to `lucsdevgg/atlas` and open a PR whose body explains what
   changed, why, how it was verified, and how to use it.

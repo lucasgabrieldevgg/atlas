@@ -26,7 +26,7 @@ próprio ou agente web via [`llms.txt`](llms.txt). A busca entende português:
 `python3 agent-pack/bin/atlas.py search "verificação"`.
 **Baixe o pacote:** archive do repositório no GitHub (Code → Download ZIP),
 clone (o pacote é a pasta `agent-pack/`) ou use o pacote npm —
-`npx atlas-agent-pack version` ou `npm install -g atlas-agent-pack`. Sem
+`npx -p atlas-agent-pack atlas version` ou `npm install -g atlas-agent-pack`. Sem
 conta, sem build.
 
 ## O que tem aqui
@@ -48,9 +48,9 @@ conta, sem build.
 
 ```bash
 # Via npm (Node 18+ e Python 3.8+ no PATH):
-npx atlas-agent-pack list
-npx atlas-agent-pack search "skill discovery"
-npx atlas-agent-pack mcp-config
+npx -p atlas-agent-pack atlas list
+npx -p atlas-agent-pack atlas search "skill discovery"
+npx -p atlas-agent-pack atlas mcp-config
 # ou instale globalmente: npm install -g atlas-agent-pack
 # e use `atlas` e `atlas-mcp` diretamente.
 ```
