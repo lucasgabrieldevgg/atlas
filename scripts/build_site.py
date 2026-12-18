@@ -334,7 +334,12 @@ def build_reader_pages() -> dict:
         prefix = "../" * depth
 
         def resolve(href: str, source=source, output=output, prefix=prefix) -> str:
-            if re.match(r"^(https?://|mailto:|data:|#)", href):
+            # Absolute URLs, anchors and any scheme pass through untouched;
+            # markdown_reader.safe_url decides what may become clickable
+            # (javascript:/data:/protocol-relative render as plain text).
+            if re.match(r"^(https?://|mailto:|#)", href) or \
+                    re.match(r"^[a-zA-Z][a-zA-Z0-9+.-]*:", href) or \
+                    href.startswith("//"):
                 return href
             path, _, fragment = href.partition("#")
             if not path:
@@ -352,8 +357,13 @@ def build_reader_pages() -> dict:
         title_match = re.search(r"^#\s+(.+)$", text, re.M)
         title = re.sub(r"[`*_]", "", title_match.group(1)).strip() if title_match else source.stem
         body = render_markdown(text, resolve)
+        pt_br = source.name.endswith(".pt-BR.md")
+        lang = "pt-BR" if pt_br else "en"
+        nav_label = "Leitor" if pt_br else "Reader"
+        back_label = "&larr; Voltar ao ATLAS" if pt_br else "&larr; Back to ATLAS"
+        raw_label = "Markdown original" if pt_br else "raw Markdown"
         pages[output.as_posix()] = f"""<!DOCTYPE html>
-<html lang="en">
+<html lang="{lang}">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -365,9 +375,9 @@ def build_reader_pages() -> dict:
 </head>
 <body>
 <div class="wrap">
-<nav class="reader-nav" aria-label="Reader">
-  <a href="{prefix}index.html">&larr; Back to ATLAS</a>
-  <span>pack v{html_escape(str(version))} · <a href="{prefix}{source.as_posix()}">raw Markdown</a></span>
+<nav class="reader-nav" aria-label="{nav_label}">
+  <a href="{prefix}index.html">{back_label}</a>
+  <span>pack v{html_escape(str(version))} · <a href="{prefix}{source.as_posix()}">{raw_label}</a></span>
 </nav>
 <main>
 {body}

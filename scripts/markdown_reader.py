@@ -12,6 +12,24 @@ from __future__ import annotations
 import html
 import re
 
+_SAFE_SCHEMES = ("https:", "http:", "mailto:")
+
+
+def safe_url(url: str) -> bool:
+    """Allowlist for link/image targets in reader pages.
+
+    Only https/http/mailto, in-page anchors and relative paths may become
+    clickable. javascript:, data:, vbscript:, any other scheme and
+    protocol-relative //host targets render as plain text, so a future
+    contributed document cannot smuggle a clickable XSS into read/.
+    """
+    candidate = re.sub(r"[\x00-\x20]", "", url).lower()
+    if candidate.startswith(_SAFE_SCHEMES) or candidate.startswith("#"):
+        return True
+    if candidate.startswith("//"):
+        return False
+    return not re.match(r"^[a-z][a-z0-9+.-]*:", candidate)
+
 
 def _inline(text: str, resolve) -> str:
     code_spans = []
@@ -25,10 +43,14 @@ def _inline(text: str, resolve) -> str:
 
     def image(match):
         alt, src = match.group(1), match.group(2)
+        if not safe_url(src):
+            return alt
         return '<img src="%s" alt="%s">' % (html.escape(resolve(src), quote=True), alt)
 
     def link(match):
         label, href = match.group(1), match.group(2)
+        if not safe_url(href):
+            return label
         return '<a href="%s">%s</a>' % (html.escape(resolve(href), quote=True), label)
 
     text = re.sub(r"!\[([^\]]*)\]\(([^)\s]+)(?:\s+&quot;[^&]*&quot;)?\)", image, text)
@@ -108,9 +130,12 @@ def render_markdown(source: str, resolve) -> str:
         img = re.fullmatch(r'(?:<p>)?<img src="([^"]+)" alt="([^"]*)"[^>]*>(?:</p>)?', stripped)
         if img:
             flush_paragraph(); close_lists(); flush_table()
-            out.append('<p><img src="%s" alt="%s"></p>'
-                       % (html.escape(resolve(img.group(1)), quote=True),
-                          html.escape(img.group(2), quote=True)))
+            if safe_url(img.group(1)):
+                out.append('<p><img src="%s" alt="%s"></p>'
+                           % (html.escape(resolve(img.group(1)), quote=True),
+                              html.escape(img.group(2), quote=True)))
+            else:
+                out.append("<p>%s</p>" % html.escape(img.group(2)))
             continue
         if stripped in ("<p>", "</p>") or re.fullmatch(r'</?a( href="[^"]*")?>', stripped):
             continue

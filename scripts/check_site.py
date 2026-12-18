@@ -382,10 +382,18 @@ if "static:credits:start" not in source:
     fail("credits: generated credits block is missing")
 else:
     credits_block = source[source.find("static:credits:start"):source.find("static:credits:end")]
+    credit_rows = re.findall(r"<tr>.*?</tr>", credits_block, re.S)
     missing = []
     for skill in catalog["skills"]:
         repo = skill.get("repo") or ""
-        if repo and repo != "ATLAS Agent Pack" and skill.get("license", "") not in credits_block:
+        if not repo or repo == "ATLAS Agent Pack":
+            continue
+        # The license must sit in the same row as the skill, not merely
+        # somewhere in the block ("MIT" alone would pass a wrong row).
+        name = skill.get("name") or skill["id"]
+        row = next((r for r in credit_rows
+                    if f"<strong>{name}</strong>" in r), "")
+        if not row or skill.get("license", "") not in row:
             missing.append(skill["id"])
     if missing:
         fail(f"credits: license text diverges from catalog for {missing}")
@@ -443,19 +451,99 @@ else:
         fail("reader: sample page lacks back link or raw Markdown link")
     else:
         import posixpath
+
+        def _ignore_regex(pattern):
+            out, i = [], 0
+            while i < len(pattern):
+                if pattern.startswith("**", i):
+                    out.append(".*"); i += 2
+                elif pattern[i] == "*":
+                    out.append("[^/]*"); i += 1
+                else:
+                    out.append(re.escape(pattern[i])); i += 1
+            return re.compile("^" + "".join(out) + "$")
+
+        def published(rel):
+            """True when .vercelignore lets the deploy serve this path.
+
+            Gitignore semantics, including ! negation: the last matching
+            pattern decides. A reader link to a file that exists in the
+            repo but is not published is a 404 for every visitor (the
+            README screenshots under docs/ were exactly that).
+            """
+            ignored = False
+            for line in (ROOT / ".vercelignore").read_text(
+                    encoding="utf-8").splitlines():
+                line = line.strip()
+                if not line or line.startswith("#"):
+                    continue
+                negated = line.startswith("!")
+                pattern = line[1:] if negated else line
+                if pattern.endswith("/"):
+                    pattern = pattern[:-1]
+                regex = _ignore_regex(pattern)
+                parts = rel.split("/")
+                candidates = ["/".join(parts[:n])
+                              for n in range(1, len(parts) + 1)]
+                if any(regex.match(c) for c in candidates):
+                    ignored = not negated
+            return not ignored
+
         broken_reader = []
         for page in sorted((ROOT / "read").rglob("*.html")):
-            for href in re.findall(r'href="([^"]+)"', page.read_text(encoding="utf-8")):
-                if href.startswith(("http://", "https://", "mailto:", "data:", "#")):
+            page_text = page.read_text(encoding="utf-8")
+            for href in re.findall(r'(?:href|src)="([^"]+)"', page_text):
+                if href.startswith(("http://", "https://", "mailto:", "#")):
+                    continue
+                if re.match(r"^[a-zA-Z][a-zA-Z0-9+.-]*:", href) or \
+                        href.startswith("//"):
+                    broken_reader.append(
+                        f"{page.relative_to(ROOT)} -> unsafe scheme {href}")
                     continue
                 target = posixpath.normpath(posixpath.join(
-                    page.parent.relative_to(ROOT).as_posix(), href.split("#")[0]))
+                    page.parent.relative_to(ROOT).as_posix(),
+                    href.split("#")[0]))
                 if not (ROOT / target).exists():
                     broken_reader.append(f"{page.relative_to(ROOT)} -> {href}")
+                elif not published(target):
+                    broken_reader.append(
+                        f"{page.relative_to(ROOT)} -> {href} "
+                        f"(exists but .vercelignore keeps it unpublished)")
+        pt_page = ROOT / "read/root/README.pt-BR.html"
+        if pt_page.is_file():
+            pt_text = pt_page.read_text(encoding="utf-8")
+            if '<html lang="pt-BR">' not in pt_text or \
+                    "Voltar ao ATLAS" not in pt_text:
+                broken_reader.append(
+                    "read/root/README.pt-BR.html is not served as pt-BR")
         if broken_reader:
             fail(f"reader: broken local links: {broken_reader[:3]}")
         else:
-            ok(f"reader: {len(knowledge['entries'])} search documents have readable pages, all links resolve")
+            ok(f"reader: {len(knowledge['entries'])} search documents have readable pages, all links resolve and are published")
+
+# Renderer allowlist: dangerous schemes must never become clickable in a
+# reader page, however they arrive in a future contributed document.
+try:
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from markdown_reader import render_markdown
+    probe = render_markdown(
+        "<script>alert(1)</script>\n\n"
+        "[a](javascript:alert(1)) [b](data:text/html;base64,PHNjcmlwdD4=) "
+        "[c](//evil.example/x) [d](vbscript:msgbox) "
+        "[e](https://example.com) [f](other.md) [g](#anchor) "
+        "![h](data:image/svg+xml;base64,PHN2Zz4=)",
+        lambda href: href)
+    if "<script>" in probe or 'href="javascript:' in probe or \
+            'href="data:' in probe or 'href="//' in probe or \
+            'href="vbscript:' in probe or 'src="data:' in probe:
+        fail("reader: renderer let a dangerous scheme through")
+    elif 'href="https://example.com"' not in probe or \
+            'href="other.md"' not in probe or 'href="#anchor"' not in probe:
+        fail("reader: renderer blocked a safe link")
+    else:
+        ok("reader: renderer allowlist blocks javascript:/data:// schemes, keeps safe links")
+except Exception as exc:  # noqa: BLE001 - report, do not crash the suite
+    fail(f"reader: could not probe renderer allowlist: {exc}")
 
 # Deployment config must be valid and must point at files that actually exist;
 # a rotted redirect is only discovered by a visitor hitting a 404.

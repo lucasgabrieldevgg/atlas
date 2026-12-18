@@ -6,7 +6,12 @@
 .git/
 .github/
 scripts/
-docs/
+# docs/ stays unpublished except the screenshots the reader pages embed:
+# excluding the parent directory would make the negation below inert, so
+# exclude the children and re-include only docs/screenshots/.
+docs/*
+!docs/screenshots/
+!docs/screenshots/**
 node_modules/
 __pycache__/
 *.pyc

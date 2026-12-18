@@ -7,6 +7,13 @@ Deprecated rules are announced here one version before removal.
 ## Unreleased
 
 ### Fixed
+- **Reader-page review fixes**: the README screenshots embedded by the
+  `read/` pages are published again (`.vercelignore` re-includes only
+  `docs/screenshots/`), the Markdown renderer now allowlists link schemes
+  (`javascript:`/`data:`/protocol-relative targets render as plain text),
+  and the pt-BR README reader page is served as `lang="pt-BR"` with
+  translated navigation. `check_site.py` now fails when a reader link
+  resolves in the repo but would not be published.
 - **Site provenance can no longer diverge**: catalog cards and the credits
   table are both generated from `agent-pack/catalog/skills.json` by
   `scripts/build_site.py`. The credits table previously said the `motion`
