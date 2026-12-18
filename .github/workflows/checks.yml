@@ -8,13 +8,19 @@ on:
 
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
         # The pack advertises Python 3.8+ in its README and on the site, so the
         # oldest supported interpreter is tested, not just the newest.
-        python-version: ["3.8", "3.12"]
+        # Python 3.8 is no longer offered by setup-python on ubuntu-latest
+        # (Ubuntu 26.04), so the oldest interpreter runs on ubuntu-22.04.
+        include:
+          - python-version: "3.8"
+            os: ubuntu-22.04
+          - python-version: "3.12"
+            os: ubuntu-latest
 
     steps:
       - uses: actions/checkout@v4
