@@ -6,12 +6,12 @@
 .git/
 .github/
 scripts/
-# docs/ stays unpublished except the screenshots the reader pages embed:
-# excluding the parent directory would make the negation below inert, so
-# exclude the children and re-include only docs/screenshots/.
-docs/*
-!docs/screenshots/
-!docs/screenshots/**
+# docs/archive/ and docs/use-reports/ stay unpublished; docs/screenshots/
+# IS published (reader pages embed it). No negation patterns: Vercel git
+# deploys do not honor .vercelignore negations (verified live 2026-12-18,
+# screenshots 404'd), so exclude the unpublished subdirectories by name.
+docs/archive/
+docs/use-reports/
 node_modules/
 __pycache__/
 *.pyc
