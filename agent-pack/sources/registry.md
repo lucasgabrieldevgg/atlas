@@ -80,6 +80,9 @@ upstream text copied. Stars/installs are not quality proof.
 | S56 | [public-apis/public-apis](https://github.com/public-apis/public-apis) + Micael San no-key shortlist (`apis-uteis-sem-chave.md`, garimpada pelo agente Kirby) | verified live 2026-12-17 | index (lead only); per-API terms govern | Category/key-class catalog in protocols/public-apis.md; no-key entries re-verified 200 (Openverse anonymous 429 = optional key); limits/licenses from GalaxyCut stock audit same date |
 
 | S57 | [lucsdevgg/motion](https://github.com/lucsdevgg/motion) 1.1.0 `references/shorts-motion.md` + visual proof (storyboard pro-vs-IA, frame-a-frame highlight, MP4 1080×1920/30fps) | 2026-12-17 | own skill | Motion-cinema protocol: reference mechanisms (Vox/Kurzgesagt/Harris/PolyMatter/LEMMiNO/Bass/EFAP), 20-piece catalog, video tokens, anti-slop hard gates; tokens v0.1 starting points, not yet owner-approved in a real Short |
+| S58 | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | Skill reference; design vocabulary, critique/audit, generic-layout detection | 2026-12-17 | Shallow clone at HEAD 71fe3b3 (2026-12-17); Apache-2.0 read from LICENSE. Critique habit adapted, no text copied. Catalog entry `impeccable`. |
+| S59 | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | Skill reference; product-type design rules, style/palette/type data, numeric gates | 2026-12-17 | Shallow clone at HEAD b8120d2 (2026-12-17); MIT read from LICENSE. Rule priority and numeric checks adapted; the data bundle is not redistributed. Catalog entry `ui-ux-pro-max`. |
+| S60 | [obra/superpowers](https://github.com/obra/superpowers) | Skill reference; methodology as skills (brainstorm, plan, TDD, debug, verify) | 2026-12-17 | Shallow clone at HEAD 522986d (release v7.1.0, 2026-12-12); MIT read from LICENSE. Discipline adapted across professions, text not copied. Catalog entry `superpowers`. |
 
 Rejected / not adopted in this sweep: engrshoaibh/owasp-security-audit-skill
 (license NOASSERTION per Skillget listing — no redistribution assumption);
@@ -88,5 +91,44 @@ not verified); SkillMD-only listings without a readable repo+license
 (amanpal3/project-management, abdullahamjad0067-code/motion-animation);
 remotion-dev/skills (official, HEAD 5aa7ec5 2026-12-14, but no root LICENSE
 file found in clone — reference only until license located);
-pbakaus/impeccable, gabros20/3d-skill, RNT56/agent-skill-blender-export-three.js
+gabros20/3d-skill, RNT56/agent-skill-blender-export-three.js
 (clone failed twice 2026-12-17 — claims unverified here, do not cite versions).
+pbakaus/impeccable left this list on 2026-12-17: the shallow clone succeeded on
+retry, so it is registered as S58 with the license read at the pinned ref.
+
+## December 2026 Apple/iOS skills sweep — lote E (checked 2026-12-17)
+
+Method: GitHub metadata plus raw `SKILL.md` and `LICENSE`/`LICENSE.md` read at
+the pinned HEAD; no third-party scripts executed. Synthesis only — no upstream
+text copied. Stars/installs are not quality proof.
+
+| ID | Source | Pinned HEAD (read 2026-12-17) | License (file read at pin) | What informed Atlas |
+|---|---|---|---|---|
+| S61 | [twostraws/SwiftUI-Agent-Skill](https://github.com/twostraws/SwiftUI-Agent-Skill) | f2920b6 (2026-10-26) | MIT | SwiftUI review path: deprecated API, view/modifier cost, data flow, navigation, HIG, resizability incl. folding iPhone Duo, Dynamic Type/VoiceOver/Reduce Motion; suggestions separate from the requested change |
+| S62 | [AvdLee/Swift-Concurrency-Agent-Skill](https://github.com/AvdLee/Swift-Concurrency-Agent-Skill) | 73194a0 (2026-12-14) | MIT | Read Swift mode/strict concurrency/default isolation first; name the isolation boundary; smallest safe fix; verify cancellation, resume-once continuations, deallocation |
+| S63 | [twostraws/SwiftData-Agent-Skill](https://github.com/twostraws/SwiftData-Agent-Skill) | 8051f17 (2026-10-19) | MIT | SwiftData core rules, safe predicates, CloudKit constraints, iOS 18+ indexing and iOS 26+ class inheritance |
+| S64 | [twostraws/Swift-Testing-Agent-Skill](https://github.com/twostraws/Swift-Testing-Agent-Skill) | 2d6bba1 (2026-05-17) | MIT | Swift Testing review path: struct suites, #expect/#require, async confirmations, XCTest kept for UI tests, installed toolchain is authoritative |
+| S65 | [AvdLee/Xcode-Build-Optimization-Agent-Skill](https://github.com/AvdLee/Xcode-Build-Optimization-Agent-Skill) | 6bd7b59 (2026-04-15) | MIT | Recommend-first build optimization: benchmark → analyze → explicit approval → fix → re-benchmark; wall-clock time as the metric; 6-skill router |
+| S66 | [conorluddy/ios-simulator-skill](https://github.com/conorluddy/ios-simulator-skill) | 86fb9ba (2026-11-08) | MIT (LICENSE.md) | Accessibility-label navigation instead of pixels; 31 scripts; verify via screenshots/audits/logs; macOS-only needs (Xcode, Python 3.12+, idb) |
+| S67 | [safaiyeh/app-store-review-skill](https://github.com/safaiyeh/app-store-review-skill) | 7197cff (2026-10-17) | MIT | App Review guidelines checker current through Oct 2026; risk-ranked patterns; evidence before flagging; pre-submission checklist |
+| S68 | [CarlosZiegler/apple-hig-skills](https://github.com/CarlosZiegler/apple-hig-skills) | 2e7bef (2026-10-27) | MIT | 21 HIG design skills, 158 topic references; load platform + topic only; preserve framework; independent synthesis, not Apple-endorsed |
+| S69 | [YordiLorenzo/liquid-glass-skills](https://github.com/YordiLorenzo/liquid-glass-skills) | a6bac94 (2026-08-09) | MIT | Liquid Glass hard rules: availability gates, one GlassEffectContainer, no glass-on-glass/opacity < 1, content to refract, Reduce Transparency, device-not-simulator evidence |
+| S70 | [heyimjames/ios-design-skills](https://github.com/heyimjames/ios-design-skills) | 195b5cc (2026-06-10) | MIT | 5 design-engineering skills: interaction primitives (widgets, Live Activities, Dynamic Island, haptics, App Intents), camera/photos, chat, macOS design, final 5% polish |
+| S71 | [Livsy90/iOS-Performance-Agent-Skills](https://github.com/Livsy90/iOS-Performance-Agent-Skills) | c259885 (2026-07-12) | MIT | 6 performance skills: launch, profiling (Instruments/MetricKit/signposts), perceived performance, SwiftUI invalidation, Swift Concurrency, Swift runtime costs; measure before claiming |
+| S72 | [rgmez/apple-accessibility-skills](https://github.com/rgmez/apple-accessibility-skills) | 2fff4d8 (2026-11-14) | MIT | 3 auditors (SwiftUI/UIKit/AppKit): VoiceOver, Dynamic Type, focus, custom controls; P0/P1/P2 findings, patch-ready fixes, manual verification steps |
+
+Re-checked in this sweep: [vercel-labs/skills find-skills](https://github.com/vercel-labs/skills/tree/main/skills/find-skills)
+HEAD moved from d6a9216 to 97dc068 (2026-12-17); MIT LICENSE read at the new
+ref. The description narrowed (skip ordinary how-to questions without an
+installable-skill need); pin, dates, summary and trigger updated.
+
+Rejected / not adopted in this sweep:
+AyushRajSinghParihar/apple-human-interface-skills (GitHub license
+NOASSERTION despite LICENSE files — license clarity pending);
+haider-nawaz/liquid-glass-skill (no LICENSE file at HEAD 2c1b278);
+twostraws/SwiftAgents (no LICENSE file, and not a SKILL.md skill);
+ivan-magda/uikit-expert-skill, AvdLee/SwiftUI-Agent-Skill,
+AvdLee/Swift-Testing-Agent-Skill and the large Apple collections
+(Prisma-Labs-Dev/apple-skills, rshankras/claude-code-apple-skills) were
+inspected but left out to avoid duplicate SwiftUI/testing coverage and keep
+this lot at 12 focused entries.

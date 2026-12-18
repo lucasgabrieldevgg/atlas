@@ -84,8 +84,9 @@ reproducible test is recorded — see
 
 ![The skill catalog section](docs/screenshots/catalog-1280.png)
 
-These are real captures of the current site (pack 0.7.4), rendered in headless Chromium
-— not mockups.
+These are real captures of the site, rendered in headless Chromium — not mockups.
+They were captured at pack 0.7.4, so the catalog cards and counts in the images
+predate the later catalog sweeps (0.7.7 adds the external skills).
 
 ## Verifying
 
@@ -121,6 +122,6 @@ redistribute them.
 
 ## Status
 
-Pack `0.7.4`, knowledge snapshot `2026-12-17`. Experimental. See
+Pack `0.7.7`, knowledge snapshot `2026-12-17`. Experimental. See
 [`CHANGELOG.md`](CHANGELOG.md) and [`COMPATIBILITY.md`](COMPATIBILITY.md)
 (every host integration is DEMO until a reproducible test is recorded).

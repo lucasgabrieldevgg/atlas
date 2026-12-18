@@ -56,7 +56,7 @@ if command -v xvfb-run >/dev/null 2>&1 && "$PY" -c "import gi; gi.require_versio
     [ "$QUIET" != "--quiet" ] && ok "test_browser.py ($(printf '%s' "$out" | grep -c '^  ok') checks)"
   else
     bad "test_browser.py"
-    printf '%s\n' "$out" | tail -20 | sed 's/^/        /'
+    printf '%s\n' "$out" | tail -40 | sed 's/^/        /'
   fi
 else
   printf '  \033[33mSKIP\033[0m no WebKitGTK/xvfb — browser checks not run (install python3-gi gir1.2-webkit2-4.1 xvfb)\n'

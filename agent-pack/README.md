@@ -52,6 +52,6 @@ Markdown files are the source of truth and can be served statically from GitHub/
 
 ## Version and review
 
-Pack version: `0.7.4` (provenance/attribution protocol, rubric, measured accessibility, Dec 2026 skills sources; see `CHANGELOG.md`)
+Pack version: `0.7.7` (skill-freshness protocol, pinned design/methodology and Apple/iOS skills, catalog 48 entries; see `CHANGELOG.md`)
 Last source review: `2026-12-17`
 Status: experimental; not a claim of measured performance improvement.

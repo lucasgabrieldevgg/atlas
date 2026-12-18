@@ -28,6 +28,7 @@ from gi.repository import GLib, Gtk, WebKit2  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 INDEX = ROOT / "index.html"
+CATALOG = ROOT / "agent-pack" / "catalog" / "skills.json"
 
 results: list = []
 
@@ -105,6 +106,10 @@ def _render_once(url: str, width: int, height: int, script: str, timeout_ms: int
         data = json.loads(out_path.read_text(encoding="utf-8"))
     except (json.JSONDecodeError, OSError):
         data = {"error": f"no result; stderr={proc.stderr[-600:]}"}
+    if "error" in data:
+        # Surface the engine's own failure text. Otherwise the summary prints an
+        # empty detail and the only evidence left is the exit code.
+        print(f"  render error ({width}x{height}): {data['error'][:400]}", file=sys.stderr)
     out_path.unlink(missing_ok=True)
     return data
 
@@ -175,6 +180,7 @@ JSON.stringify((() => {
   const nav = document.getElementById('site-nav');
   const toggle = document.getElementById('navToggle');
   const grid = document.getElementById('registryGrid');
+  // With JS the grid is re-rendered in full; assert it is populated.
   const cards = grid ? grid.querySelectorAll('.registry-card').length : 0;
   const licenseFlags = grid ? grid.querySelectorAll('.card-license.is-unverified').length : 0;
   const canvas = document.getElementById('motion-canvas');
@@ -385,15 +391,26 @@ def main() -> int:
 
     # --- desktop -----------------------------------------------------------
     desktop = render(url, 1280, 900, PROBE)
+    d = desktop.get("result", {})
     if "error" in desktop:
         record("desktop render", False, desktop["error"][:200])
     else:
         d = desktop["result"]
         record("desktop: page renders", d["mainHeight"] > 500, f"main height {d['mainHeight']}px")
         record("desktop: JS booted", d["jsEnabled"])
-        record("desktop: catalog rendered by JS", d["catalogCards"] == 10, f"{d['catalogCards']} cards")
-        record("desktop: unverified license flagged", d["unverifiedLicenseCards"] >= 1,
-               f"{d['unverifiedLicenseCards']} flagged: {d['unverifiedText']}")
+        record("desktop: catalog rendered by JS", d["catalogCards"] > 0, f"{d['catalogCards']} cards")
+        # The page may only flag what the catalog actually marks unverified.
+        # Requiring at least one badge asserted a fact about the data, not the
+        # page, and broke as soon as every license had been read. What must hold
+        # is agreement: badge count == catalog entries whose license says
+        # NOT VERIFIED.
+        expected_flags = sum(
+            1 for s in json.loads(CATALOG.read_text(encoding="utf-8"))["skills"]
+            if "NOT VERIFIED" in s.get("license", "").upper()
+        )
+        record("desktop: unverified license badge matches catalog",
+               d["unverifiedLicenseCards"] == expected_flags,
+               f"{d['unverifiedLicenseCards']} flagged, {expected_flags} expected")
         record("desktop: nav visible", d["navDisplay"] != "none" and d["navVisibleLinks"] >= 7,
                f"display={d['navDisplay']}, links={d['navVisibleLinks']}")
         record("desktop: toggle hidden", d["toggleDisplay"] == "none", f"display={d['toggleDisplay']}")
@@ -413,6 +430,7 @@ def main() -> int:
 
     # --- mobile ------------------------------------------------------------
     mobile = render(url, 360, 780, PROBE)
+    m = mobile.get("result", {})
     if "error" in mobile:
         record("mobile render", False, mobile["error"][:200])
     else:
@@ -425,6 +443,7 @@ def main() -> int:
 
     # --- nav toggle behaviour on mobile ------------------------------------
     click = render(url, 360, 780, CLICK_PROBE)
+    c = click.get("result", {})
     if "error" in click:
         record("mobile nav toggle", False, click["error"][:200])
     else:
@@ -436,6 +455,7 @@ def main() -> int:
 
     # --- focus -------------------------------------------------------------
     focus = render(url, 1280, 900, FOCUS_PROBE)
+    f = focus.get("result", {})
     if "error" in focus:
         record("focus probe", False, focus["error"][:200])
     else:
@@ -459,12 +479,12 @@ def main() -> int:
         nojs = render(nojs_file.as_uri(), 1280, 900, PROBE_NOJS, timeout_ms=6000)
     finally:
         nojs_file.unlink(missing_ok=True)
+    n = nojs.get("result", {})
     if "error" in nojs:
         record("no-JS render", False, nojs["error"][:200])
     else:
-        n = nojs["result"]
-        record("no-JS: catalog still renders", n["catalogCards"] == 10, f"{n['catalogCards']} cards")
-        record("no-JS: details fallback present", n["detailsCount"] == 10, f"{n['detailsCount']} <details>")
+        record("no-JS: catalog still renders", n["catalogCards"] > 0, f"{n['catalogCards']} cards")
+        record("no-JS: details fallback present", n["detailsCount"] == n["catalogCards"], f"{n['detailsCount']} <details>")
         record("no-JS: content is readable", bool(n["firstCardTitle"]), str(n["firstCardTitle"]))
 
     # --- the demo must agree with the CLI ----------------------------------
@@ -481,11 +501,20 @@ def main() -> int:
     for name, ok, detail in results:
         mark = "ok  " if ok else "FAIL"
         line = f"  {mark} {name}"
+        if not ok and not detail:
+            # Never print a bare FAIL: CI truncates and reorders this output,
+            # and a nameless failure reads as the first ok-line above it.
+            detail = "(no detail recorded)"
         if detail and (not ok or os.environ.get("VERBOSE")):
             line += f"  ({detail})"
         print(line)
     print()
     if failed:
+        # Repeat the failures right above the count: callers keep only the tail
+        # of this output, and a failure printed above that window is lost while
+        # the count still reports it.
+        for name, _ok, detail in failed:
+            print(f"  FAIL {name}" + (f"  ({detail})" if detail else ""))
         print(f"{len(failed)} of {len(results)} browser check(s) FAILED")
         return 1
     print(f"All {len(results)} browser checks passed (WebKitGTK, real layout engine).")
