@@ -499,6 +499,11 @@ def main() -> int:
         print(line)
     print()
     if failed:
+        # Repeat the failures right above the count: callers keep only the tail
+        # of this output, and a failure printed above that window is lost while
+        # the count still reports it.
+        for name, _ok, detail in failed:
+            print(f"  FAIL {name}" + (f"  ({detail})" if detail else ""))
         print(f"{len(failed)} of {len(results)} browser check(s) FAILED")
         return 1
     print(f"All {len(results)} browser checks passed (WebKitGTK, real layout engine).")
