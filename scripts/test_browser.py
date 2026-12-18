@@ -28,6 +28,7 @@ from gi.repository import GLib, Gtk, WebKit2  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 INDEX = ROOT / "index.html"
+CATALOG = ROOT / "agent-pack" / "catalog" / "skills.json"
 
 results: list = []
 
@@ -398,8 +399,18 @@ def main() -> int:
         record("desktop: page renders", d["mainHeight"] > 500, f"main height {d['mainHeight']}px")
         record("desktop: JS booted", d["jsEnabled"])
         record("desktop: catalog rendered by JS", d["catalogCards"] > 0, f"{d['catalogCards']} cards")
-        record("desktop: unverified license flagged", d["unverifiedLicenseCards"] >= 1,
-               f"{d['unverifiedLicenseCards']} flagged: {d['unverifiedText']}")
+        # The page may only flag what the catalog actually marks unverified.
+        # Requiring at least one badge asserted a fact about the data, not the
+        # page, and broke as soon as every license had been read. What must hold
+        # is agreement: badge count == catalog entries whose license says
+        # NOT VERIFIED.
+        expected_flags = sum(
+            1 for s in json.loads(CATALOG.read_text(encoding="utf-8"))["skills"]
+            if "NOT VERIFIED" in s.get("license", "").upper()
+        )
+        record("desktop: unverified license badge matches catalog",
+               d["unverifiedLicenseCards"] == expected_flags,
+               f"{d['unverifiedLicenseCards']} flagged, {expected_flags} expected")
         record("desktop: nav visible", d["navDisplay"] != "none" and d["navVisibleLinks"] >= 7,
                f"display={d['navDisplay']}, links={d['navVisibleLinks']}")
         record("desktop: toggle hidden", d["toggleDisplay"] == "none", f"display={d['toggleDisplay']}")

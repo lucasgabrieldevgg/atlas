@@ -318,6 +318,25 @@ if re.search(r"googletagmanager|gtag\(|sendBeacon|analytics\.js", source, re.I):
 else:
     ok("purpose: no telemetry")
 
+# License badge mapping, proven on the builder's own function: an entry whose
+# license says NOT VERIFIED must render the warning class, a verified one must
+# not. Checking it here keeps the rule testable when the catalog happens to
+# contain no unverified entry — the rendered page can only agree with the data,
+# and asserting "at least one badge" would be an assertion about the data.
+try:
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import build_site  # noqa: E402
+
+    flagged = build_site.site_entry({"id": "probe-flag", "kind": "skill", "license": "unknown — NOT VERIFIED"})
+    plain = build_site.site_entry({"id": "probe-plain", "kind": "skill", "license": "MIT (LICENSE read 2026-12-17)"})
+    if flagged["licenseBadge"] != "unverified" or plain["licenseBadge"] != "verified":
+        fail("catalog: license badge mapping wrong "
+             f"(NOT VERIFIED -> {flagged['licenseBadge']!r}, verified -> {plain['licenseBadge']!r})")
+    else:
+        ok("catalog: NOT VERIFIED licenses map to the warning badge")
+except Exception as exc:  # noqa: BLE001
+    fail(f"catalog: could not check license badge mapping: {exc}")
+
 try:
     import subprocess
     build = subprocess.run([sys.executable, str(ROOT / "scripts" / "build_site.py"), "--check"],
