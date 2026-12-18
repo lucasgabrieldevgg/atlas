@@ -6,6 +6,16 @@ Deprecated rules are announced here one version before removal.
 
 ## Unreleased
 
+### Added
+- **npm distribution**: the pack is published as `atlas-agent-pack` (version
+  matches `agent-pack/version.json`). The tarball ships `agent-pack/` plus thin
+  Node wrappers (`atlas`, `atlas-mcp`) that run the existing Python CLI/MCP, so
+  `npx atlas-agent-pack …` or a global install works without cloning the repo.
+  `scripts/check_npm_package.py` validates the manifest, builds the real
+  tarball and smoke-tests CLI/MCP from it (wired as step 9/10 of
+  `scripts/check_all.sh`). Process docs under `docs/superpowers/` stay out of
+  the published site.
+
 ### Fixed
 - **Reader-page review fixes**: the README screenshots embedded by the
   `read/` pages are published again (`.vercelignore` re-includes only
