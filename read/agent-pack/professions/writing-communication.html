@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<title>Writing and communication — docs, reports, and messages — ATLAS reader</title>
+<meta name="description" content="Human-readable rendering of agent-pack/professions/writing-communication.md from the ATLAS pack v0.7.8. The raw Markdown stays the normative source for agents.">
+<link rel="canonical" href="https://atlas-lg.vercel.app/read/agent-pack/professions/writing-communication.html">
+<style>:root{color-scheme:light dark;--bg:#f6f3ec;--surface:#fffdf8;--ink:#16140f;
+--muted:#4b463b;--accent:#7d4c0d;--rule:#cfc5b0}
+@media (prefers-color-scheme:dark){:root{--bg:#12100d;--surface:#1a1713;
+--ink:#f4efe4;--muted:#c5bcab;--accent:#d9a441;--rule:#453d31}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);
+font:1rem/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:46rem;margin:0 auto;padding:1.5rem 1.25rem 4rem}
+.reader-nav{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;
+border-bottom:1px solid var(--rule);padding-bottom:1rem;margin-bottom:2rem;
+font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.75rem}
+a{color:var(--accent)}h1,h2,h3{font-family:Georgia,Palatino,serif;font-weight:400;
+line-height:1.2}h1{font-size:2.25rem}h2{margin-top:2.25rem}h3{margin-top:1.75rem}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.875em}
+pre{background:var(--surface);border:1px solid var(--rule);border-radius:.625rem;
+padding:1rem;overflow-x:auto}pre code{font-size:.8125rem}
+blockquote{border-left:3px solid var(--rule);margin-left:0;padding-left:1rem;color:var(--muted)}
+.table-wrap{overflow-x:auto}table{border-collapse:collapse;font-size:.875rem}
+th,td{border-bottom:1px solid var(--rule);padding:.5rem .75rem;text-align:left;vertical-align:top}
+img{max-width:100%}hr{border:0;border-top:1px solid var(--rule);margin:2rem 0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="reader-nav" aria-label="Reader">
+  <a href="../../../index.html">&larr; Back to ATLAS</a>
+  <span>pack v0.7.8 · <a href="../../../agent-pack/professions/writing-communication.md">raw Markdown</a></span>
+</nav>
+<main>
+<h1 id="writing-and-communication-docs-reports-and-messages">Writing and communication — docs, reports, and messages</h1>
+<blockquote><p><strong>Resumo pt-BR:</strong> Este guia profissionaliza a escrita de um agente: começar pela</p></blockquote>
+<blockquote><p>necessidade do leitor, colocar a conclusão primeiro (pirâmide invertida), usar</p></blockquote>
+<blockquote><p>linguagem simples sem perder precisão, e escolher estrutura e tom conforme o</p></blockquote>
+<blockquote><p>público e o tipo de texto — README, relatório, documentação ou mensagem.</p></blockquote>
+<blockquote><p>Vale para inglês e pt-BR: frases curtas, voz ativa, palavras comuns e nada de</p></blockquote>
+<blockquote><p>encher linguiça.</p></blockquote>
+<h2 id="when-to-load">When to load</h2>
+<p>Load this profession when the task is, or contains, any of:</p>
+<ul><li>Writing or revising documentation: README, guides, API/reference docs,
+ changelogs, release notes, help text, error messages.
+</li><li>Reports and summaries: research reports, audits, status updates, handoffs,
+ post-mortems — anything a busy reader must act on.
+</li><li>Messages on the user&#x27;s behalf or for their approval: email, chat messages,
+ announcements, support replies, community posts.
+</li><li>Copy: landing pages, product descriptions, store listings, social posts.
+</li><li>Editing for tone, clarity, or structure; translating between English and
+ pt-BR while preserving meaning, certainty, and register.
+</li><li>Any text where the wrong tone for the audience would cost trust.
+</li></ul>
+<h2 id="when-not-to-load">When NOT to load</h2>
+<ul><li>Code, config, or data work where prose is incidental (a one-line commit
+ message follows the repo&#x27;s own convention, not this guide).
+</li><li>Verbatim tasks: quoting, transcribing, or copying text exactly as given.
+ Fidelity beats style; do not &quot;improve&quot; someone&#x27;s words when asked to relay them.
+</li><li>When the user dictates exact wording to send. Send that wording (with their
+ approval), not a polished variant.
+</li><li>Legal, medical, or contractual wording where changing a word changes meaning:
+ flag it for qualified human review instead of rewriting freely.
+</li></ul>
+<h2 id="principles">Principles</h2>
+<ol><li><strong>Start from the reader&#x27;s need.</strong> Write what the reader needs to do, decide,
+ or understand — not everything the writer knows. If a paragraph serves no
+ reader need, cut it, however true it is.
+</li><li><strong>Conclusion first (inverted pyramid).</strong> Most important information at the
+ top, then supporting detail, then background. Front-load the document, each
+ section, each paragraph, and each sentence. Readers scan; respect that.
+</li><li><strong>Plain language is precision, not simplification.</strong> Open the content up so
+ anyone can grasp it on first read without losing substance, nuance, or
+ accuracy. Experts also read plain language faster. Never dumb down; untangle.
+</li><li><strong>One idea per sentence, one topic per paragraph.</strong> If a sentence carries two
+ ideas, split it. Short sentences (roughly 15–25 words) and short paragraphs
+ (no more than about five sentences) are a working target, not a law.
+</li><li><strong>Active voice, named actor.</strong> Say who does what. Passive voice hides
+ responsibility (&quot;mistakes were made&quot;) and lengthens sentences. Use passive
+ only when the actor is unknown, irrelevant, or naming them would blame the
+ reader.
+</li><li><strong>Everyday words over impressive words.</strong> Use, not utilize/leverage; help,
+ not facilitate; about, not in relation to; start, not commence. Keep a
+ technical term when it is the precise term — and explain it at first use.
+</li><li><strong>Tone fits audience and stakes.</strong> Friendly and conversational for product
+ help; specific, brisk, and emotionless for official guidance; restrained and
+ exact for security, payment, failure, and data-loss contexts. The same facts
+ in the wrong tone read as spin, coldness, or panic.
+</li><li><strong>Structure carries meaning.</strong> Headings, lists, and tables do the organizing
+ so prose does not have to. If removing the headings destroys comprehension,
+ the structure was decoration; headings should summarize, text should stand.
+</li><li><strong>Preserve certainty exactly.</strong> May, might, can, should, must, and will are
+ different claims. Editing must never upgrade &quot;may&quot; to &quot;will&quot;, soften a legal
+ &quot;must&quot;, or turn an unverified claim into a fact. Style edits do not change
+ truth values.
+</li><li><strong>Write for accessibility and a global audience.</strong> Descriptive link text
+ (never &quot;click here&quot;), alt text for meaningful images, no meaning carried by
+ color/position alone (&quot;the button above&quot;), unambiguous dates
+ (2026-12-12, not 12/12/26), idioms and slang avoided where translation or
+ non-native readers are likely.
+</li><li><strong>Consistency is a feature.</strong> One term per concept, one name per thing,
+ same capitalization everywhere. Synonyms for variety force readers to wonder
+ whether a new thing was introduced.
+</li><li><strong>Cut filler, keep evidence.</strong> Delete throat-clearing (&quot;it is important to
+ note that&quot;), empty intensifiers (&quot;very&quot;, &quot;really&quot;, &quot;simply&quot;, &quot;just&quot;), and
+ ceremonial introductions. Never cut the number, the date, the condition, or
+ the caveat that makes a claim true.
+</li></ol>
+<h2 id="standards-and-patterns">Standards and patterns</h2>
+<h3 id="choose-the-document-type-before-writing-di-taxis-adapted">Choose the document type before writing (Diátaxis, adapted)</h3>
+<p>Documentation fails most often by mixing purposes. Four reader needs, four forms — keep them separate and link between them:</p>
+<div class="table-wrap"><table><thead><tr>
+<th scope="col">Reader is…</th>
+<th scope="col">Form</th>
+<th scope="col">Rules of thumb</th>
+</tr></thead><tbody>
+<tr><td>Learning by doing</td><td>Tutorial</td><td>One guided path, guaranteed working result, writer responsible for success; teach, do not explain everything</td></tr>
+<tr><td>Working toward a goal</td><td>How-to guide</td><td>Directions for a competent reader with a real task; assume context, handle variations, no teaching detours</td></tr>
+<tr><td>Working, needs facts</td><td>Reference</td><td>Austere, complete, neutral description of the machinery; consulted, not read; structure mirrors the product</td></tr>
+<tr><td>Studying to understand</td><td>Explanation</td><td>Discursive &quot;why&quot;: context, trade-offs, alternatives, history; no steps</td></tr>
+</tbody></table></div>
+<p>A README is usually a doorway into these, not all four at once. When a page feels bloated, the fix is often splitting by type, not shortening sentences.</p>
+<h3 id="readme-pattern">README pattern</h3>
+<p>Adapted from the Standard Readme specification (MIT, credited below), scaled to the project — optional sections only when they add real value:</p>
+<ol><li>Title (H1) matching repo/package name; display name plus identifier if they
+ differ, with the difference explained.
+</li><li>Short description: one line, under ~120 characters, matching the package
+ and hosting descriptions where they exist. Say what it is and for whom.
+</li><li>Longer description only if needed: why it exists, what it is not, status
+ (experimental/stable), screenshot or demo link if visual.
+</li><li>Table of contents when the file is long (spec: 100+ lines).
+</li><li>Install: exact commands, prerequisites, versions. Test them; a README whose
+ first command fails teaches the reader to leave.
+</li><li>Usage: smallest working example first, then common cases. Show output.
+</li><li>API / configuration reference, or a link to reference docs.
+</li><li>Contributing: how to run tests, where to report issues.
+</li><li>License: SPDX identifier and owner, last section, linking the LICENSE file.
+ Never assign a license the owner did not choose.
+</li></ol>
+<p>English first with a pt-BR summary (or <code>README.pt-BR.md</code>) is the ATLAS house pattern for Lucas Gabriel&#x27;s projects; keep both in sync or mark the translation&#x27;s date. Badges only if they report something true and maintained.</p>
+<h3 id="report-pattern">Report pattern</h3>
+<ol><li><strong>Answer first:</strong> outcome, recommendation, or status in the first lines.
+</li><li><strong>Evidence:</strong> findings with numbers, dates, and citations attached to claims.
+</li><li><strong>Tradeoffs / disagreements:</strong> what argues against the recommendation.
+</li><li><strong>Unknowns and limits:</strong> what was not checked, and what would close it.
+</li><li><strong>Next action:</strong> who does what, by when; decision needed, if any.
+</li></ol>
+<p>Do not repeat the summary as the first paragraph. Do not bury a failure in the middle: bad news goes where the reader will see it, with its impact and fix.</p>
+<h3 id="message-pattern-email-chat-announcement">Message pattern (email / chat / announcement)</h3>
+<ul><li>Subject or first line carries the point, not &quot;Hello&quot; or &quot;Update&quot;.
+</li><li>One message, one main ask. If there are several, number them.
+</li><li>Context in one or two lines; detail below or linked, for those who need it.
+</li><li>State the deadline and what happens if there is no reply, when relevant.
+</li><li>Match the relationship: formality, greeting, and sign-off follow the
+ audience, not a template. In pt-BR, choose você/tu and senhor(a) deliberately;
+ default to respectful, plain você unless the relationship says otherwise.
+</li><li>For messages sent on the user&#x27;s behalf: exact text and exact recipient need
+ their approval. Drafting is free; sending is a consequential boundary.
+</li></ul>
+<h3 id="copy-pattern">Copy pattern</h3>
+<ul><li>Lead with the reader&#x27;s outcome, not the product&#x27;s features.
+</li><li>Specific beats superlative: &quot;exports a 10-minute video in ~2 minutes on X&quot;
+ (if verified) beats &quot;blazingly fast&quot;. Unverifiable claims are liabilities.
+</li><li>One call to action per unit; verbs, not nouns (&quot;Start free&quot;, not &quot;Getting
+ started with our platform&quot;).
+</li><li>No dark patterns in words either: fake urgency, hidden conditions, or
+ confirm-shaming copy. Clarity is the brand.
+</li></ul>
+<h3 id="sentence-level-standards">Sentence-level standards</h3>
+<ul><li>Address the reader as &quot;you&quot; (você) in instructions; imperative mood for steps.
+</li><li>Put conditions before instructions: &quot;If the build fails, run …&quot; so readers can
+ skip what does not apply.
+</li><li>Present tense for how things work; reserve future tense for genuinely later
+ events. Do not pre-announce unreleased features in docs.
+</li><li>Sentence case for titles and headings; no end punctuation in headings.
+</li><li>Numbered lists for sequences, bulleted lists otherwise, tables for comparing
+ structured data, description lists for term/definition pairs.
+</li><li>Code, commands, paths, and literal values in code font; UI labels in bold,
+ matching their on-screen capitalization exactly.
+</li><li>Spell out an abbreviation at first use, then use the short form consistently.
+</li><li>Serial (Oxford) comma in English lists; in pt-BR follow standard punctuation
+ and do not import English comma habits.
+</li><li>Descriptive link text that makes sense out of context; never bare &quot;here&quot;.
+</li><li>Alt text that conveys the image&#x27;s information, or empty alt for decoration.
+</li></ul>
+<h3 id="pt-br-specifics-linguagem-simples">pt-BR specifics (linguagem simples)</h3>
+<p>Brazilian plain-language guidance (gov.br/INPI and the national policy cited below) converges on the same test: the reader can find the information, understand it on first reading, and use it to act. In practice:</p>
+<ul><li>Frases em ordem direta (sujeito–verbo–complemento), curtas, uma ideia por
+ parágrafo.
+</li><li>Palavras comuns; explique termo técnico e sigla na primeira ocorrência
+ (nome completo antes da sigla).
+</li><li>Informações mais importantes primeiro; listas e tabelas quando esquematizar
+ ajudar.
+</li><li>Evite estrangeirismo desnecessário; mantenha o termo em inglês quando é o
+ nome real da coisa (README, commit, deploy) e explique se o público precisar.
+</li><li>Linguagem simples não é linguagem informal: dá para ser claro e correto ao
+ mesmo tempo, respeitando a norma culta sem burocratês (&quot;outrossim&quot;,
+ &quot;destarte&quot;, &quot;no que tange a&quot; — corte).
+</li><li>Termos pejorativos ou excludentes não entram; linguagem inclusiva com formas
+ gramaticais consolidadas (pessoas, equipe, quem usa) em vez de invenções que
+ travam a leitura.
+</li></ul>
+<h3 id="editing-pass-in-order">Editing pass (in order)</h3>
+<ol><li><strong>Purpose:</strong> does every section serve the reader need? Cut or move the rest.
+</li><li><strong>Structure:</strong> conclusion first? Headings summarize? Right document type?
+</li><li><strong>Sentences:</strong> split long ones, activate passive ones, name actors.
+</li><li><strong>Words:</strong> replace jargon/filler, enforce one term per concept.
+</li><li><strong>Facts:</strong> numbers, dates, names, links, certainty words unchanged and true.
+</li><li><strong>Tone:</strong> right register for audience and stakes, start to finish.
+</li><li><strong>Read aloud</strong> (or simulate): where you stumble, the reader will too.
+</li></ol>
+<h2 id="anti-patterns">Anti-patterns</h2>
+<ul><li><strong>Filler (encher linguiça):</strong> paragraphs that restate the heading, ceremonial
+ openings, &quot;in today&#x27;s fast-paced world&quot;. Length is not thoroughness.
+</li><li><strong>Burying the lead:</strong> three paragraphs of background before the answer,
+ decision, or failure the reader came for.
+</li><li><strong>Wrong tone for the audience:</strong> slang in an official notice; corporate
+ coldness in a community message; cheerfulness about a data loss; panic about
+ a typo.
+</li><li><strong>Copying without credit:</strong> pasting third-party docs, templates, or skill text
+ without attribution and license check — or paraphrasing so closely it is
+ copying with synonyms.
+</li><li><strong>Hallucinated detail:</strong> invented flags, menu paths, error messages, prices,
+ or quotes inserted to make text feel complete. If it is not verified, it does
+ not go in, however plausible.
+</li><li><strong>Certainty drift:</strong> editing &quot;may fail&quot; into &quot;fails&quot;, or a legal &quot;must&quot; into
+ &quot;should&quot;, while &quot;improving&quot; the prose.
+</li><li><strong>Jargon as status:</strong> technical vocabulary used to sound expert where a plain
+ word is exact; acronyms never spelled out.
+</li><li><strong>Mixed document types:</strong> tutorial steps inside reference, explanation
+ blocking a how-to, marketing inside an error message.
+</li><li><strong>Wall of text:</strong> no headings, lists, or white space; the reader must excavate.
+</li><li><strong>Vague headings:</strong> &quot;Overview&quot;, &quot;Details&quot;, &quot;More info&quot; — headings that could
+ sit on any document help no one scan.
+</li><li><strong>Inconsistent naming:</strong> the same feature called three things; capitalization
+ drifting between sections; translated terms mixed with originals at random.
+</li><li><strong>Translationese:</strong> pt-BR that mirrors English syntax word by word, or
+ English that keeps pt-BR formality markers. Translate meaning and register,
+ not word order.
+</li><li><strong>Accessibility afterthoughts:</strong> &quot;click here&quot;, color-only meaning, directional
+ references (&quot;above/below&quot;), images carrying information with no alt text.
+</li></ul>
+<h2 id="workflow">Workflow</h2>
+<ol><li><strong>Brief.</strong> Audience, purpose (do/decide/understand), document type, length,
+ language(s), tone, deadline, approval needed before sending/publishing.
+</li><li><strong>Gather facts.</strong> Source material, verified numbers, exact names/labels.
+ Writing does not invent its inputs; missing facts go to research, not prose.
+</li><li><strong>Outline.</strong> Headings in inverted-pyramid order; one line per section saying
+ what the reader gets there. For short messages, outline is the first line.
+</li><li><strong>Draft.</strong> Conclusion first, plain language, structure carrying meaning.
+ Draft for the reader, not for approval by committee.
+</li><li><strong>Edit in passes</strong> (purpose → structure → sentences → words → facts → tone),
+ reading aloud at the end.
+</li><li><strong>Verify.</strong> Links resolve, commands run, names/labels match reality,
+ translations preserve certainty and register, credits/licenses recorded.
+</li><li><strong>Deliver / get approval.</strong> For anything sent or published on the user&#x27;s
+ behalf, show exact final text and recipient and wait for explicit approval.
+</li><li><strong>Maintain.</strong> Date volatile content, update or mark stale docs, keep
+ translations in sync or labeled with their date.
+</li></ol>
+<h2 id="verification-checklist-claim-evidence">Verification checklist (claim → evidence)</h2>
+<ul><li>[ ] First lines state the answer/outcome/ask; a scanner gets the point.
+</li><li>[ ] Document type is one of tutorial / how-to / reference / explanation
+ (or report/message/copy) and does not mix purposes.
+</li><li>[ ] Every factual claim matches its source; numbers, dates, names, and
+ certainty words were not altered by editing.
+</li><li>[ ] No invented detail: every command, flag, label, price, and quote verified
+ or removed.
+</li><li>[ ] Headings are descriptive, sentence case, and summarize their sections.
+</li><li>[ ] Sentences short, active, one idea each; paragraphs one topic each.
+</li><li>[ ] One term per concept; abbreviations spelled out at first use.
+</li><li>[ ] Link text descriptive; alt text present where images carry information;
+ no color/position-only meaning; dates unambiguous.
+</li><li>[ ] Tone matches audience and stakes throughout, in the target language&#x27;s
+ own register (not translationese).
+</li><li>[ ] Third-party material credited with license recorded (<code>unknown</code> = link
+ and summarize, do not redistribute).
+</li><li>[ ] README (if applicable): install/usage tested, license section last and
+ owner-chosen, short description accurate.
+</li><li>[ ] Anything to be sent/published on the user&#x27;s behalf has exact-text,
+ exact-recipient approval.
+</li></ul>
+<h2 id="sources-and-credits">Sources and credits</h2>
+<p>This file is an original synthesis written for ATLAS, in our own words. Where a source&#x27;s license is share-alike or unverified, only the underlying idea is referenced and credited — its text is not adapted or reproduced.</p>
+<div class="table-wrap"><table><thead><tr>
+<th scope="col">Source</th>
+<th scope="col">URL</th>
+<th scope="col">License</th>
+<th scope="col">What was adapted</th>
+</tr></thead><tbody>
+<tr><td>Google developer documentation style guide — Highlights</td><td>https://developers.google.com/style/highlights</td><td>CC BY 4.0 (page footer, per search result this session)</td><td>Conversational tone, second person, active voice, conditions before instructions, sentence case, descriptive links, alt text, unambiguous dates</td></tr>
+<tr><td>Microsoft Writing Style Guide — Grammar and parts of speech checklist</td><td>https://learn.microsoft.com/en-us/style-guide/checklists/grammar-and-parts-of-speech-checklist</td><td>unknown (not verified this session)</td><td>Simple/straightforward/human preference, present tense, active voice, second person, gender-neutral generics</td></tr>
+<tr><td>GOV.UK content guidance — Use clear language</td><td>https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/tone-of-voice/clear-language/</td><td>unknown (page fetch redirected; license not verified this session)</td><td>Plain English mandatory, short sentences/paragraphs, everyday words, active voice, specialist terms explained, &quot;must&quot; for legal requirements</td></tr>
+<tr><td>GOV.UK content guidance — Use the right tone</td><td>https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/tone-of-voice/right-tone/</td><td>unknown (not verified this session)</td><td>Specific/informative/clear tone, address user as &quot;you&quot;, conversational with authority</td></tr>
+<tr><td>Diátaxis (Daniele Procida) — documentation framework</td><td>https://www.diataxis.fr/translation/</td><td>CC BY-SA 4.0 (share-alike: idea referenced and credited only, text not adapted)</td><td>Four documentation types by reader need: tutorial, how-to, reference, explanation</td></tr>
+<tr><td>Standard Readme (Richard Littauer)</td><td>http://github.com/RichardLitt/standard-readme.git</td><td>MIT</td><td>README section order and requirements, scaled to project size; license last</td></tr>
+<tr><td>plainlanguage.gov guidelines (US federal)</td><td>https://github.com/gsa/plainlanguage.gov/blob/HEAD/_pages/guidelines/design/index.md</td><td>unknown (not verified this session)</td><td>Find/understand/use test, reader-centered organization, headings/lists/tables, short sentences</td></tr>
+<tr><td>INPI (gov.br) — O que é Linguagem Simples</td><td>https://www.gov.br/inpi/pt-br/central-de-conteudo/linguagem-simples-no-inpi/o-que-e-linguagem-simples</td><td>unknown (not verified this session)</td><td>pt-BR plain language: find/understand/act, four principles, Lei nº 15.263/2025 context</td></tr>
+<tr><td>ATLAS source registry policy (internal)</td><td><code>../sources/registry.md</code></td><td>ATLAS original material, CC BY 4.0</td><td>Credit/reuse policy; record license or <code>unknown</code></td></tr>
+</tbody></table></div>
+<p>Checked 2026-12-12. Re-verify licenses at point of reuse, especially GOV.UK, Microsoft, and gov.br material marked <code>unknown</code>, and respect Diátaxis share-alike terms if ever adapting its text rather than referencing the idea.</p>
+</main>
+</div>
+</body>
+</html>

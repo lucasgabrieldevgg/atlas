@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<title>Code &amp; Software Engineering — ATLAS reader</title>
+<meta name="description" content="Human-readable rendering of agent-pack/professions/code-engineering.md from the ATLAS pack v0.7.8. The raw Markdown stays the normative source for agents.">
+<link rel="canonical" href="https://atlas-lg.vercel.app/read/agent-pack/professions/code-engineering.html">
+<style>:root{color-scheme:light dark;--bg:#f6f3ec;--surface:#fffdf8;--ink:#16140f;
+--muted:#4b463b;--accent:#7d4c0d;--rule:#cfc5b0}
+@media (prefers-color-scheme:dark){:root{--bg:#12100d;--surface:#1a1713;
+--ink:#f4efe4;--muted:#c5bcab;--accent:#d9a441;--rule:#453d31}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);
+font:1rem/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:46rem;margin:0 auto;padding:1.5rem 1.25rem 4rem}
+.reader-nav{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;
+border-bottom:1px solid var(--rule);padding-bottom:1rem;margin-bottom:2rem;
+font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.75rem}
+a{color:var(--accent)}h1,h2,h3{font-family:Georgia,Palatino,serif;font-weight:400;
+line-height:1.2}h1{font-size:2.25rem}h2{margin-top:2.25rem}h3{margin-top:1.75rem}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.875em}
+pre{background:var(--surface);border:1px solid var(--rule);border-radius:.625rem;
+padding:1rem;overflow-x:auto}pre code{font-size:.8125rem}
+blockquote{border-left:3px solid var(--rule);margin-left:0;padding-left:1rem;color:var(--muted)}
+.table-wrap{overflow-x:auto}table{border-collapse:collapse;font-size:.875rem}
+th,td{border-bottom:1px solid var(--rule);padding:.5rem .75rem;text-align:left;vertical-align:top}
+img{max-width:100%}hr{border:0;border-top:1px solid var(--rule);margin:2rem 0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="reader-nav" aria-label="Reader">
+  <a href="../../../index.html">&larr; Back to ATLAS</a>
+  <span>pack v0.7.8 · <a href="../../../agent-pack/professions/code-engineering.md">raw Markdown</a></span>
+</nav>
+<main>
+<h1 id="code-software-engineering">Code &amp; Software Engineering</h1>
+<blockquote><p><strong>Resumo pt-BR:</strong> Guia profissional para projetar, escrever, refatorar, depurar e revisar código.</p></blockquote>
+<blockquote><p>Priorize mudanças pequenas e revisáveis, fronteiras claras, contratos explícitos e evidência</p></blockquote>
+<blockquote><p>executada nesta sessão. Performance só se otimiza com medição; revisão aprova o que melhora a</p></blockquote>
+<blockquote><p>saúde do código, sem exigir perfeição nem aceitar regressão. Síntese original do ATLAS a partir</p></blockquote>
+<blockquote><p>das fontes creditadas no fim — nenhum texto de terceiros é copiado aqui.</p></blockquote>
+<h2 id="when-to-load">When to load</h2>
+<ul><li>Designing a module, feature, API, or data flow; choosing where code should live.
+</li><li>Writing or refactoring production code, especially across files or layers.
+</li><li>Debugging a bug, failing test, flaky behavior, or performance problem.
+</li><li>Reviewing a diff/PR (your own, a human&#x27;s, or another agent&#x27;s) before merge.
+</li><li>Deciding trade-offs: abstraction vs. duplication, library vs. hand-rolled, sync vs. async.
+</li></ul>
+<h2 id="when-not-to-load">When NOT to load</h2>
+<ul><li>Pure content, copy, design, or research tasks with no code decision.
+</li><li>One-line typo/config fixes where the project&#x27;s own conventions already answer everything.
+</li><li>Deep test-strategy design: load <code>testing-qa</code> instead (this file only covers the tests that
+ must travel with a change).
+</li><li>Security audit as the main task: use the ATLAS security protocol; here security is one review axis.
+</li></ul>
+<h2 id="principles">Principles</h2>
+<ol><li><strong>Evidence before claims.</strong> &quot;Done / fixed / faster&quot; requires output produced and read in this
+ session: test run, build, benchmark, rendered page, diff inspected. Confidence is not evidence.
+</li><li><strong>Small, self-contained changes.</strong> One change, one concern, tests included. A reviewer should
+ understand it without archaeology. Split before you code, not after.
+</li><li><strong>Improve code health, don&#x27;t chase perfection.</strong> Approve/ship when the change clearly makes the
+ system better; block when it makes health, correctness, or operability worse (true emergencies
+ excepted, with explicit follow-up cleanup).
+</li><li><strong>Boundaries before cleverness.</strong> Decide module ownership and dependency direction first.
+ Feature logic lives in its owning layer; shared modules stay generic and stable.
+</li><li><strong>Explicit contracts at boundaries.</strong> Types, schemas, error shapes, and invariants are stated
+ where data crosses a boundary (network, disk, user input, another team/agent). Inside a module,
+ trust your own code; at the edge, validate.
+</li><li><strong>Delete before you add.</strong> Removing an abstraction, branch, or dependency usually beats
+ polishing it. Count the concepts a reader must hold; a &quot;cleaner&quot; version that keeps the count
+ is not cleaner.
+</li><li><strong>Measure, then optimize.</strong> No performance change without a before/after number on a
+ representative workload. Fix the expensive thing first (waterfalls, N+1, bundle), not micro-opts.
+</li><li><strong>Root cause before fix.</strong> A fix you cannot explain is a guess. Reproduce first; if you cannot
+ reproduce, say so and instrument instead of patching blind.
+</li><li><strong>Follow the codebase, then the guide.</strong> Existing project conventions win over this file;
+ this file wins over personal taste. Report conflicts instead of silently picking one.
+</li><li><strong>Proportionality.</strong> Ceremony scales with risk and irreversibility. A script for one afternoon
+ does not need an ADR; a public API does.
+</li></ol>
+<h2 id="standards-patterns">Standards &amp; patterns</h2>
+<h3 id="change-size-and-shape-heuristics-not-laws">Change size and shape (heuristics, not laws)</h3>
+<ul><li>~100 changed lines is usually a comfortable review unit; ~1000 lines is usually too large and
+ should be split (Google eng-practices). File count matters: 200 lines in 1 file ≠ 200 in 50.
+</li><li>Separate refactorings from behavior changes. Rename/move/format in their own change so the
+ behavior diff stays readable; tiny local renames may ride along.
+</li><li>Keep the tests for a change in the same change. Logic without its test is an unfinished change.
+</li><li>Split strategies: by layer (schema → service → API → client), by file group/reviewer, by
+ independent feature, or stacked changes where each lands on the previous.
+</li><li>Commit/PR description: first line = imperative summary that stands alone in history; body =
+ what was wrong, why this approach, known limits, links/numbers that motivated it. Re-read it
+ before merging — descriptions drift during review.
+</li></ul>
+<h3 id="architecture-and-modules">Architecture and modules</h3>
+<ul><li>Dependencies flow one way. If A needs B and B needs A, they are one module or need a third
+ contract module. Circular imports are a design bug, not a tooling annoyance.
+</li><li>Rule of three for abstraction: duplicate twice, abstract on the third real use case. Abstracting
+ for imagined futures creates the wrong interface with confidence.
+</li><li>Prefer composition and plain functions/data over inheritance hierarchies and framework magic.
+ A new pattern must pay rent: name the problem it removes.
+</li><li>Keep the &quot;seams&quot; where change is likely (external services, storage, clock, randomness) behind
+ small interfaces you own; keep stable domain logic free of framework types.
+</li><li>Record consequential decisions (ADR-style, 5–10 lines): context, decision, alternatives
+ rejected, consequences, date. Future agents/humans must not re-litigate blind.
+</li><li>Strangler approach for legacy: route new behavior around the old path, migrate in slices,
+ delete the old path only when traffic/tests prove it is dead.
+</li></ul>
+<h3 id="clean-code-atlas-heuristics-flag-don-t-auto-fail">Clean code (ATLAS heuristics — flag, don&#x27;t auto-fail)</h3>
+<ul><li>Function does one thing at one level of abstraction. Smells to investigate: &gt;50 lines,
+ nesting deeper than 3, &gt;4 parameters (use an options object/record), boolean flag parameters
+ that switch behavior (split the function), duplicated conditionals on the same shape
+ (missing model/dispatcher).
+</li><li>Names say intent and units: <code>timeoutMs</code>, <code>userCount</code>, <code>isExpired</code>. No <code>data</code>, <code>temp</code>, <code>result</code>,
+ <code>manager</code>, <code>helper</code> without a qualifier. Booleans read as predicates.
+</li><li>Early returns over nested else-chains. No nested ternaries. No &quot;clever&quot; one-liners that need a
+ comment to decode.
+</li><li>Comments explain <em>why</em> (constraint, trade-off, external quirk, link), never restate <em>what</em>.
+ Delete commented-out code; version control remembers.
+</li><li>Errors: fail fast at boundaries with actionable messages; never swallow exceptions silently;
+ distinguish expected domain errors (typed/result) from bugs (throw + log with context).
+ No secrets or personal data in logs, errors, or commits — ever.
+</li><li>Types: strict mode on where the language offers it (e.g. TypeScript <code>strict: true</code>). Treat
+ external data as <code>unknown</code> and narrow it; <code>any</code>/casts/<code>unknown</code>-laundering at boundaries must
+ be justified in review. Make illegal states unrepresentable (discriminated unions, enums)
+ instead of validating the same invariant in five places.
+</li></ul>
+<h3 id="apis-http-rest-shown-principles-transfer">APIs (HTTP/REST shown; principles transfer)</h3>
+<ul><li>Resources are nouns, methods are verbs; collections plural. Standard semantics: <code>GET</code> 200,
+ create <code>POST</code> 201 + <code>Location</code>, full replace <code>PUT</code> (idempotent), partial <code>PATCH</code>,
+ <code>DELETE</code> 204, async accepted <code>202</code> + status resource to poll.
+</li><li>Status codes mean something: 400 invalid input, 401 unauthenticated, 403 unauthorized,
+ 404 not found, 409 conflict, 422 semantic validation, 429 rate-limited (+ <code>Retry-After</code>),
+ 5xx server fault. Never return 200 with an error body.
+</li><li>One canonical error shape everywhere, e.g. <code>{ error: { code, message, details[] } }</code> where
+ <code>code</code> is a stable machine-readable string separate from the HTTP status; <code>message</code> is for
+ developers, not end users.
+</li><li>Version from day one (path <code>/v1/</code> or dated <code>?api-version=</code> — pick one, commit). Breaking =
+ removing/renaming fields, changing types/defaults/status codes, tightening validation.
+ Additive optional fields are non-breaking; clients must ignore unknown fields.
+</li><li>Lists: cursor pagination (<code>page_size</code> + opaque token) over offset for anything that mutates;
+ always cap page size; state the sort order.
+</li><li>Idempotency: <code>GET/PUT/DELETE</code> idempotent by design; unsafe <code>POST</code>s that clients may retry
+ accept an idempotency key. Retries only on idempotent operations, with exponential backoff +
+ jitter, bounded attempts, and a total deadline.
+</li><li>Every network call has a timeout. Long work (&gt;~1s p99) becomes an async operation, not a
+ hanging request. Validate and authorize on the server even if the client already did.
+</li><li>Contract first for multi-consumer APIs: schema/spec reviewed before implementation, with at
+ least one real usage example in the same change so reviewers see how it will be consumed.
+</li></ul>
+<h3 id="debugging-four-phases-in-order">Debugging (four phases, in order)</h3>
+<ol><li><strong>Reproduce.</strong> Minimal, deterministic reproduction: exact input, environment, expected vs.
+ actual. No reproduction → no fix claim; gather logs/traces instead.
+</li><li><strong>Localize.</strong> Bisect (code, data, config, time — <code>git bisect</code> when history helps). Read the
+ error fully; check recent changes to the failing path first.
+</li><li><strong>Hypothesize and test one variable at a time.</strong> State the hypothesis before the experiment;
+ a test that cannot disprove it is not a test. Trace the bad value back to where it was born,
+ not where it exploded.
+</li><li><strong>Fix at the root, then defend.</strong> Fix the cause, add the regression test that fails without
+ the fix, and check siblings: same bug pattern elsewhere? Add validation at the boundary so
+ the class of bug cannot re-enter silently.
+</li><li>After 2–3 failed fix attempts, stop and re-question the model: wrong layer? wrong assumption
+ about the data? Escalate with evidence instead of trying random patches.
+</li></ol>
+<h3 id="refactoring-safely">Refactoring safely</h3>
+<ul><li>Refactor = behavior preserved, structure improved. If behavior changes, it is not a refactor;
+ split it.
+</li><li>No tests covering the area? Write characterization tests first (pin current behavior, even
+ quirks), then refactor under their protection. See <code>testing-qa</code>.
+</li><li>Small steps, green between steps: rename → extract → move → inline, running the relevant suite
+ after each. A red suite mid-refactor means the step was too big.
+</li><li>Prefer deleting dead code, unused exports, and stale feature flags over keeping &quot;just in case&quot;
+ paths. Verify deadness with search + tests, not vibes; ask before deleting public API surface.
+</li><li>Dependencies: add one only when it removes more complexity than it brings (maintenance,
+ supply-chain, bundle, license). Pin versions; read the changelog before major upgrades;
+ never upgrade everything in the same change as a feature.
+</li></ul>
+<h3 id="performance-of-code">Performance of code</h3>
+<ul><li>Order of attack (highest impact first): eliminate request waterfalls (parallelize independent
+ awaits), kill N+1 queries and chatty loops, shrink payloads/bundles (avoid barrel imports that
+ drag whole libraries), cache at the right layer, then rendering/re-render and micro-opts.
+</li><li>Budgets beat vibes: state a number before optimizing (e.g. p95 latency, bundle KB, query count)
+ and report before/after on the same workload, same machine class, warmed up, repeated runs.
+ Report p50/p95, not a single best run.
+</li><li>Algorithmic complexity first: an O(n²) loop over growing data will outrun any constant-factor
+ tweak. Check the data size the code will actually meet in production, not in the demo.
+</li><li>Frontend: prefer platform features over library weight (modern-web-guidance); lazy-load below
+ the fold; memoize only where profiling shows re-render cost — premature memo is clutter.
+</li><li>Never trade correctness, accessibility, or security for speed without saying so explicitly
+ and getting the human&#x27;s decision.
+</li></ul>
+<h3 id="code-review-five-axes">Code review (five axes)</h3>
+<p>Review every change before merge — including your own and other agents&#x27;. Evaluate:</p>
+<ol><li><strong>Correctness</strong> — matches spec; edge cases (null/empty/boundary), error paths, races,
+ off-by-one; tests actually test the behavior.
+</li><li><strong>Readability</strong> — names, control flow, organization; could it be fewer lines? Do abstractions
+ earn their complexity? Dead code, leftover shims, bolted-on conditionals?
+</li><li><strong>Architecture</strong> — fits existing patterns (or justifies a new one); boundaries respected;
+ dependency direction; duplication vs. wrong sharing; feature logic leaking into shared code.
+</li><li><strong>Security</strong> — input validated at boundaries, authz checked, queries parameterized, output
+ encoded, secrets absent, external data treated as untrusted, dependencies trustworthy.
+</li><li><strong>Performance</strong> — waterfalls, N+1, unbounded lists/loops, bundle/payload growth, missing
+ pagination/timeouts.
+</li></ol>
+<ul><li>Label comment severity: <code>BLOCKER</code> (must fix), <code>IMPORTANT</code> (fix or justify in writing),
+ <code>QUESTION</code>, <code>NIT</code> (polish, never blocks). Facts, data, and the style guide outrank taste;
+ where several designs are defensible, the author&#x27;s choice stands.
+</li><li>Review the tests as code: would they fail if the behavior broke? Is the regression test
+ actually red without the fix?
+</li><li>Verdicts: approve / approve-with-comments / request-changes / needs-specialist. &quot;Looks good&quot;
+ without having read the diff is not a review.
+</li></ul>
+<h2 id="anti-patterns">Anti-patterns</h2>
+<ul><li><strong>Big-bang change:</strong> feature + refactor + formatting + dependency upgrades in one diff.
+</li><li><strong>Speculative generality:</strong> interfaces, factories, and config for one implementation and zero
+ known second cases.
+</li><li><strong>Shotgun debugging:</strong> changing several things at once until the symptom moves.
+</li><li><strong>Fix-forward without reproduction:</strong> &quot;should work now&quot; with no failing-then-passing evidence.
+</li><li><strong>Boundary laundering:</strong> <code>any</code> casts, silent fallbacks, and default values that paper over an
+ unclear invariant instead of making it explicit.
+</li><li><strong>Copy-paste drift:</strong> the same logic in 3+ places, each slightly different; or the opposite —
+ one mega-helper with flag parameters serving unrelated callers.
+</li><li><strong>Premature optimization / memo-everything:</strong> complexity spent where no measurement pointed.
+</li><li><strong>Error swallowing:</strong> empty <code>catch</code>, ignored return codes, retries without backoff or deadline.
+</li><li><strong>Review theater:</strong> approving unread diffs, blocking on taste, or nits presented as blockers.
+</li><li><strong>Comment archaeology:</strong> <code>// removed</code>, TODO without owner/date/issue, commented-out code kept
+ as &quot;reference&quot;.
+</li></ul>
+<h2 id="workflow">Workflow</h2>
+<ol><li><strong>Frame.</strong> Restate the outcome in 1–2 lines; name scope, non-goals, and how &quot;done&quot; will be
+ proven. For non-trivial work (&gt;~30 min, multi-file, architectural), write the spec/plan first
+ and surface assumptions for the human to correct cheaply.
+</li><li><strong>Explore before editing.</strong> Read the touched modules, their tests, and one similar existing
+ feature. Match its patterns unless you can justify deviating.
+</li><li><strong>Isolate.</strong> Work on a branch/worktree when the task is risky or parallel; never fight the
+ harness&#x27;s native isolation. Check for existing isolation before creating more.
+</li><li><strong>Slice.</strong> Break the work into small self-contained changes, each with its tests, each leaving
+ the system working. Refactor-first slice when the ground must be prepared.
+</li><li><strong>Implement test-first where behavior is new or fixed</strong> (see <code>testing-qa</code>): failing test →
+ minimal code → refactor green. For pure refactors, characterization tests first.
+</li><li><strong>Self-review the diff</strong> on the five axes before asking anyone else. Read your own diff as a
+ stranger; fix nits yourself.
+</li><li><strong>Verify with fresh evidence</strong> (checklist below). Run the full relevant suite, not only the
+ new test; typecheck/lint/build as the project defines them.
+</li><li><strong>Describe and hand off.</strong> Imperative summary + why + evidence + known limits + follow-ups.
+ State plainly what was not checked.
+</li></ol>
+<h2 id="verification-checklist">Verification checklist</h2>
+<div class="table-wrap"><table><thead><tr>
+<th scope="col">Claim</th>
+<th scope="col">Evidence required</th>
+<th scope="col">Does NOT count</th>
+</tr></thead><tbody>
+<tr><td>&quot;Tests pass&quot;</td><td>Test command run fresh in this session; output + exit code read; counts stated</td><td>Previous run, &quot;should pass&quot;, another agent&#x27;s report</td></tr>
+<tr><td>&quot;Bug fixed&quot;</td><td>Original reproduction failing before, passing after; regression test red without the fix</td><td>Code changed and symptom not re-run</td></tr>
+<tr><td>&quot;Refactor is safe&quot;</td><td>Same suite green before and after; diff shows no behavior change; characterization tests where coverage was missing</td><td>&quot;Only moved code&quot; by inspection</td></tr>
+<tr><td>&quot;It&#x27;s faster&quot;</td><td>Before/after numbers, same workload/machine, repeated runs, p50/p95</td><td>One run, different data, dev-mode vs prod-mode</td></tr>
+<tr><td>&quot;API is compatible&quot;</td><td>Contract/schema diff reviewed; old client example still works; breaking-change list empty or versioned</td><td>&quot;Only added fields&quot; without checking defaults/validation</td></tr>
+<tr><td>&quot;Review done&quot;</td><td>Diff actually read; five axes considered; severity-labeled comments or explicit approval rationale</td><td>Skimming file names, CI green alone</td></tr>
+<tr><td>&quot;Nothing else broke&quot;</td><td>Relevant full suite + typecheck/lint/build run; changed-file list reviewed</td><td>The one happy path still works</td></tr>
+<tr><td>&quot;Ready to merge&quot;</td><td>All above + description accurate + no secrets/dead code/debug leftovers in diff</td><td>Confidence, effort spent, deadline pressure</td></tr>
+</tbody></table></div>
+<p>If evidence cannot be produced (no shell, no access, blocked check), the honest claim is &quot;unverified because …&quot; — never upgrade it silently.</p>
+<h2 id="sources-credits">Sources &amp; credits</h2>
+<p>Original ATLAS synthesis in our own words, informed by the sources below. Checked 2026-12-12. Inclusion is not endorsement; verify license and current text at the source before reusing.</p>
+<div class="table-wrap"><table><thead><tr>
+<th scope="col">Source</th>
+<th scope="col">URL</th>
+<th scope="col">License</th>
+<th scope="col">What was adapted</th>
+</tr></thead><tbody>
+<tr><td>Superpowers (obra / Jesse Vincent) — systematic-debugging, verification-before-completion, using-git-worktrees</td><td>https://github.com/obra/superpowers</td><td>MIT</td><td>Root-cause-before-fix discipline, evidence gate, isolation-first worktrees</td></tr>
+<tr><td>Agent Skills (Addy Osmani) — code-review-and-quality, spec-driven-development</td><td>https://github.com/addyosmani/agent-skills</td><td>MIT</td><td>Five-axis review, approval standard, spec-before-code for non-trivial work</td></tr>
+<tr><td>Google Engineering Practices — Small CLs</td><td>https://google.github.io/eng-practices/review/developer/small-cls.html</td><td>CC BY 3.0</td><td>~100/~1000-line guidance, split strategies, tests travel with the change</td></tr>
+<tr><td>Google Engineering Practices — Standard of Code Review</td><td>https://google.github.io/eng-practices/review/reviewer/standard.html</td><td>CC BY 3.0</td><td>Approve when code health improves; facts over taste; nit labeling</td></tr>
+<tr><td>Vercel Agent Skills — react-best-practices</td><td>https://github.com/vercel-labs/agent-skills</td><td>MIT (stated in repo README/skill frontmatter; verify LICENSE at source)</td><td>Impact-ordered performance rules: waterfalls and bundle before micro-opts</td></tr>
+<tr><td>Modern Web Guidance (GoogleChrome)</td><td>https://github.com/GoogleChrome/modern-web-guidance</td><td>Apache-2.0 (code) / CC BY 4.0 (guides)</td><td>Prefer modern platform features over library weight</td></tr>
+<tr><td>Microsoft Azure REST API Guidelines</td><td>https://github.com/microsoft/api-guidelines/blob/vNext/azure/Guidelines.md</td><td>unknown</td><td>Versioning, canonical errors, idempotency/retries, long-running operations</td></tr>
+<tr><td>TypeScript TSConfig — strict</td><td>https://www.typescriptlang.org/tsconfig/strict.html</td><td>unknown (docs)</td><td>Strict family as default; unknown-and-narrow at boundaries</td></tr>
+<tr><td>MDN — HTTP response status codes</td><td>https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status</td><td>unknown (docs)</td><td>Status-code semantics used in the API section</td></tr>
+<tr><td>Lucas&#x27;s local pack <code>harness-skills-garantidas/</code> (spec-driven-development, code-review-and-quality, using-git-worktrees, verification-before-completion)</td><td>local: <code>~/workspace/harness-skills-garantidas/</code> (upstream via https://github.com/beginwithu/agent-skills)</td><td>MIT (LICENSE files in each skill folder)</td><td>The exact skill set Lucas already trusts; workflow steps mirror it</td></tr>
+<tr><td>ATLAS protocols — verification-and-evals, security-and-consent; catalog</td><td>local: <code>agent-pack/protocols/</code>, <code>agent-pack/catalog/skills.json</code></td><td>CC BY 4.0 (ATLAS original)</td><td>Evidence-gate table shape, trust boundary, catalog entries (theskill, vercel-agent-skills)</td></tr>
+</tbody></table></div>
+<p>Classic references (Clean Code, Refactoring, The Pragmatic Programmer) informed the heuristics generally; no text, examples, or structure were copied from them.</p>
+</main>
+</div>
+</body>
+</html>

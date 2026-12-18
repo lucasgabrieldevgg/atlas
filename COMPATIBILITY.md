@@ -16,6 +16,7 @@ Last updated: **2026-12-18** · Pack: **0.7.8**
 | Custom harness | `AGENTS.md` + JSON data files / CLI `--json` | read `SKILL.md` files | optional | DEMO — contract documented in `BOOTSTRAP.md`, not tested |
 | Web agent (no shell) | copy-paste phrase / `llms.txt` fetch | fetched `SKILL.md` text | cannot reach local stdio | DEMO — entry designed for it, not tested |
 | Chat-only / weak model | pasted minimal block (`BOOTSTRAP.md`) | pasted skill text | no | DEMO — not tested |
+| Muse agent (Meta), shell + files | root `AGENTS.md` read from a local clone | read `SKILL.md` files as text; not installed | not tested | TESTED 2026-12-18 for the file/CLI entry only; MCP stays DEMO |
 
 ## Recording a test (how a row stops being DEMO)
 
@@ -23,7 +24,7 @@ Append a row below; do not edit history.
 
 | Date | Host + version | OS | Pack | Surface | Observed |
 |---|---|---|---|---|---|
-| — | — | — | — | — | no tests recorded yet |
+| 2026-12-18 | Muse agent (Meta); host version not exposed to the agent | Linux x86_64 VM, Python 3.12.3 | 0.7.8 | Local clone: root `AGENTS.md`, `agent-pack/catalog/skills.json`, CLI, build and checks | Read the bootstrap and catalog, ran `atlas.py version` (reported pack v0.7.8, snapshot 2026-12-17) and `atlas.py search "skill discovery"` (8 ranked results, top hit `protocols/skill-discovery`), then `bash scripts/check_all.sh` on the clean main tree: All checks passed, with the WebKitGTK browser step skipped locally (not installed). The agent then used the pack guidance to review and patch this repository. Not covered: MCP stdio, skill installation, any other host. |
 
 ## Notes
 

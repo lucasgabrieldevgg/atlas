@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<title>Projects &amp; Product — ATLAS reader</title>
+<meta name="description" content="Human-readable rendering of agent-pack/professions/projects-product.md from the ATLAS pack v0.7.8. The raw Markdown stays the normative source for agents.">
+<link rel="canonical" href="https://atlas-lg.vercel.app/read/agent-pack/professions/projects-product.html">
+<style>:root{color-scheme:light dark;--bg:#f6f3ec;--surface:#fffdf8;--ink:#16140f;
+--muted:#4b463b;--accent:#7d4c0d;--rule:#cfc5b0}
+@media (prefers-color-scheme:dark){:root{--bg:#12100d;--surface:#1a1713;
+--ink:#f4efe4;--muted:#c5bcab;--accent:#d9a441;--rule:#453d31}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);
+font:1rem/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:46rem;margin:0 auto;padding:1.5rem 1.25rem 4rem}
+.reader-nav{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;
+border-bottom:1px solid var(--rule);padding-bottom:1rem;margin-bottom:2rem;
+font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.75rem}
+a{color:var(--accent)}h1,h2,h3{font-family:Georgia,Palatino,serif;font-weight:400;
+line-height:1.2}h1{font-size:2.25rem}h2{margin-top:2.25rem}h3{margin-top:1.75rem}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.875em}
+pre{background:var(--surface);border:1px solid var(--rule);border-radius:.625rem;
+padding:1rem;overflow-x:auto}pre code{font-size:.8125rem}
+blockquote{border-left:3px solid var(--rule);margin-left:0;padding-left:1rem;color:var(--muted)}
+.table-wrap{overflow-x:auto}table{border-collapse:collapse;font-size:.875rem}
+th,td{border-bottom:1px solid var(--rule);padding:.5rem .75rem;text-align:left;vertical-align:top}
+img{max-width:100%}hr{border:0;border-top:1px solid var(--rule);margin:2rem 0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="reader-nav" aria-label="Reader">
+  <a href="../../../index.html">&larr; Back to ATLAS</a>
+  <span>pack v0.7.8 · <a href="../../../agent-pack/professions/projects-product.md">raw Markdown</a></span>
+</nav>
+<main>
+<h1 id="projects-product">Projects &amp; Product</h1>
+<blockquote><p><strong>Resumo pt-BR:</strong> Como transformar uma ideia vaga em trabalho entregável sem</p></blockquote>
+<blockquote><p>burocracia desnecessária: definir problema e público, escrever uma spec</p></blockquote>
+<blockquote><p>proporcional ao risco, priorizar com evidência, fatiar em entregas verificáveis</p></blockquote>
+<blockquote><p>e fechar com prova — não com impressão. Cerimônia escala com risco e</p></blockquote>
+<blockquote><p>irreversibilidade, nunca com hábito. Se a tarefa é trivial e reversível,</p></blockquote>
+<blockquote><p>faça direto e não carregue este arquivo inteiro.</p></blockquote>
+<h2 id="when-to-load">When to load</h2>
+<ul><li>Planning a feature, product, site, app, or multi-step project before building.
+</li><li>Writing or reviewing a spec, PRD, pitch, roadmap, or task breakdown.
+</li><li>Prioritizing competing ideas, requests, or backlog items.
+</li><li>A project is stuck, growing without bound, or &quot;almost done&quot; for too long.
+</li><li>Deciding scope: what is in, what is out, what can be cut to ship.
+</li><li>Handoff between people or agents where state must survive the session.
+</li><li>Portuguese triggers: planejar projeto, escrever spec, priorizar, roadmap,
+ escopo, entrega, produto, MVP, critérios de aceite.
+</li></ul>
+<h2 id="when-not-to-load">When NOT to load</h2>
+<ul><li>A trivial, reversible, self-contained task (rename, typo, one-line fix,
+ direct factual answer). Do it, verify it, report it. No spec ceremony.
+</li><li>Pure implementation of an already-approved, unambiguous plan — load the
+ engineering guidance for that stack instead.
+</li><li>Pure visual design, copywriting, or marketing execution with scope already
+ fixed — see <code>business-marketing.md</code> or the web-studio modules.
+</li><li>Legal, financial, medical, or contractual decisions. This file can structure
+ the decision; it cannot make it. Escalate to the human / a professional.
+</li><li>Estimating a date to please someone. If confidence is low, say so and give
+ order + dependencies instead of inventing a deadline.
+</li></ul>
+<h2 id="principles">Principles</h2>
+<ol><li><strong>Problem before solution.</strong> Name who has the problem, in what situation,
+ what they do today, and what &quot;better&quot; looks like. A solution in search of
+ a problem is inventory, not product.
+</li><li><strong>Proportionality.</strong> Ceremony scales with risk, irreversibility, cost, and
+ number of people affected — not with habit or with how impressive the
+ document looks. Small task, small artifact; risky bet, written pitch.
+</li><li><strong>What/why before how.</strong> Separate the behavior contract (what the user
+ gets, why it matters) from the technical approach (how it is built).
+ Mixing them early locks in a stack before the problem is understood.
+</li><li><strong>Fixed time, variable scope — when time is the constraint.</strong> Decide the
+ appetite (&quot;how much time is this worth?&quot;) before designing, then hammer
+ scope to fit. The opposite (fixed scope, slipping time) is how projects
+ never end. When scope is truly fixed (compliance, contract), say so and
+ price the time honestly instead.
+</li><li><strong>Evidence before claims.</strong> &quot;Done&quot;, &quot;users love it&quot;, &quot;faster&quot; need an
+ artifact produced in this session: test output, rendered page, measured
+ number, dated source. Impressions are labeled as impressions.
+</li><li><strong>One primary outcome per slice.</strong> Each delivery should move one
+ observable thing. If a slice needs three outcomes to justify itself,
+ split it or question it.
+</li><li><strong>Write decisions down where the next reader will find them.</strong> Memory is
+ not state. Spec, decision log, and handoff live in the repo/project, dated.
+</li><li><strong>Saying no is product work.</strong> Explicit no-gos and a &quot;not now&quot; list protect
+ the yes. Unbounded scope is a decision too — usually a bad one.
+</li><li><strong>Users&#x27; words over internal jargon.</strong> Specs and roadmaps use the language
+ of the person with the problem. Internal codenames get translated at the
+ boundary.
+</li><li><strong>Reversibility first.</strong> Prefer the smallest step that produces real
+ feedback and can be undone. Irreversible steps get approval, backup,
+ and a rollback note before execution.
+</li></ol>
+<h2 id="standards-patterns">Standards &amp; patterns</h2>
+<h3 id="choosing-the-artifact-size">Choosing the artifact size</h3>
+<div class="table-wrap"><table><thead><tr>
+<th scope="col">Situation</th>
+<th scope="col">Artifact</th>
+<th scope="col">Typical size</th>
+</tr></thead><tbody>
+<tr><td>Trivial, reversible, one person</td><td>Task line + acceptance check</td><td>1–3 lines</td></tr>
+<tr><td>Small feature, known codebase</td><td>Brief: goal, scope, no-gos, checks</td><td>Half a page</td></tr>
+<tr><td>New feature / change to existing behavior</td><td>Spec or change proposal (below)</td><td>1–3 pages</td></tr>
+<tr><td>New product / large bet</td><td>Pitch or PR/FAQ + spec + roadmap entry</td><td>Pitch ≤1 page + FAQ</td></tr>
+<tr><td>Recurring navigation in a big repo</td><td>Project map, dated, re-verified</td><td>1 page, maintained</td></tr>
+</tbody></table></div>
+<p>If the artifact costs more than the work it describes, shrink the artifact.</p>
+<h3 id="spec-format-behavior-contract">Spec format (behavior contract)</h3>
+<p>Adapted synthesis of spec-driven practice (see Sources). Keep technology choices out of the spec; they belong in the plan/design.</p>
+<pre><code class="language-text"># &lt;Feature / change name&gt;
+Status: draft | approved | in progress | done | archived   Date: YYYY-MM-DD
+Owner: &lt;who decides&gt;                                       Appetite: &lt;time box&gt;
+
+## Problem
+Who, in what situation, doing what today, with what pain/cost.
+Evidence: &lt;quote, ticket, metric, observation — with date/source&gt;
+
+## Goal / outcome
+What will be observably different, for whom. One primary outcome.
+
+## Scope
+In:  ...
+Out (no-gos): ...        &lt;- explicit, not implied
+
+## Requirements
+### Requirement: &lt;name&gt;
+The system SHALL &lt;observable behavior&gt;.
+#### Scenario: &lt;name&gt;
+- WHEN &lt;trigger / condition&gt;
+- THEN &lt;observable result&gt;
+- AND &lt;edge case result, if relevant&gt;
+
+## Acceptance criteria
+- [ ] &lt;check a third party could run and pass/fail&gt;
+- [ ] &lt;check for the main edge case / failure mode&gt;
+
+## Risks &amp; rabbit holes
+Known unknowns, dependencies, things that could blow the appetite.
+
+## Open questions
+Only questions whose answer changes scope, risk, or cost. With defaults.</code></pre>
+<p>Rules that make specs work:</p>
+<ul><li>Requirements state <strong>behavior</strong>, not implementation (&quot;SHALL let the user
+ switch theme&quot;, not &quot;add a <code>ThemeToggle</code> component using localStorage&quot;).
+</li><li>Every requirement has at least one concrete scenario; happy path plus the
+ most likely failure/edge case. Vague adjectives (&quot;fast&quot;, &quot;modern&quot;,
+ &quot;intuitive&quot;) are replaced by a checkable condition or deleted.
+</li><li>Deltas for existing systems are marked <strong>ADDED / MODIFIED / REMOVED</strong> so a
+ reviewer sees the change, not a rewritten world.
+</li><li>Clarify ambiguity before planning: a short list of material questions
+ (a handful at most), answers folded back into the spec. Do not interrogate
+ the human about details they delegated and that change nothing.
+</li><li>The spec is reviewed and approved <strong>before</strong> code when cost/risk justify
+ it. Approval is explicit; silence is not consent for consequential work.
+</li></ul>
+<h3 id="pitch-format-for-bets-worth-arguing-about">Pitch format (for bets worth arguing about)</h3>
+<p>Five ingredients, one page: <strong>Problem</strong> (with a real use case), <strong>Appetite</strong> (time worth spending, set before designing), <strong>Solution</strong> (rough sketch at the right abstraction — breadboard/fat-marker level, not pixel-perfect), <strong>Rabbit holes</strong> (known complications to avoid), <strong>No-gos</strong> (explicitly excluded). Shaped work is rough but not vague: bounded, solved at the core, free in the details. If the pitch cannot fit the appetite, narrow the problem or break off a meaningful part — do not quietly extend the box.</p>
+<h3 id="pr-faq-working-backwards-for-new-products">PR/FAQ (working backwards, for new products)</h3>
+<p>Write the launch announcement before building: headline naming the product, subheading naming the customer and benefit, problem paragraph in the customer&#x27;s words, solution paragraph stating how it beats what they use today, and how to start — under one page, plain language, no internal metrics. Then an FAQ in two halves: external (price, switching effort, what it does not do) and internal (cost, feasibility, dependencies, legal/ operational risk, top reasons it could fail). If the press release is not exciting or the FAQ cannot be answered honestly, the idea dies on paper — which is the point. Most PR/FAQs should not become products.</p>
+<h3 id="plan-and-task-breakdown">Plan and task breakdown</h3>
+<ul><li>Plan = technical approach: stack/architecture choices, data model,
+ contracts/interfaces, migration and rollback, test strategy. It answers
+ &quot;how&quot;, and it is reviewed against the spec and the project&#x27;s standing
+ principles (constitution: quality, testing, maintainability rules that
+ apply to every feature).
+</li><li>Tasks = small, ordered, checkable units. Each task names: exact files/
+ areas touched, the behavior it delivers, and the verification step
+ (command to run, page to render, scenario to check) with the expected
+ result. A task without a verification step is a wish.
+</li><li>Order by dependency and by risk: prove the riskiest unknown first
+ (spike/prototype), then build vertical slices (one thin end-to-end path
+ that works) before widening. Horizontal layers that only meet at the end
+ hide integration risk until it is expensive.
+</li><li>Group tasks into scopes: meaningful chunks that can be finished and shown
+ independently. Progress is reported per scope (&quot;login scope done, billing
+ scope uphill — unknowns remain&quot;), not as a percentage invented from task
+ counts.
+</li></ul>
+<h3 id="prioritization">Prioritization</h3>
+<ul><li><strong>RICE</strong> for comparing candidates on one list:
+ <code>score = (Reach × Impact × Confidence) / Effort</code>.
+ Reach = people/events affected in a fixed period (real count, same period
+ for all). Impact per person on a fixed scale (3 massive, 2 high, 1 medium,
+ 0.5 low, 0.25 minimal). Confidence 100% / 80% / 50% (below that it is a
+ moonshot, decide on other grounds). Effort in person-time, all disciplines
+ included. The score is &quot;impact per time worked&quot; — useful for ranking
+ inside one list, meaningless across teams or as an absolute threshold.
+ Show the inputs; a score with hidden inputs is false precision.
+</li><li><strong>Appetite / betting</strong> for committing capacity: shaped pitches compete for
+ a fixed cycle; what is not bet on is not scheduled, and there is no
+ ever-growing backlog pretending to be a plan. Unfinished at the end of the
+ box does not auto-extend — re-pitch with new information or drop it
+ (circuit breaker).
+</li><li><strong>MoSCoW-style scope hammering</strong> inside a delivery: must-haves (core
+ value), nice-to-haves (cut first, marked explicitly), no-gos. Cutting
+ scope to ship the core is professional judgment, not lowered quality.
+</li><li>Whatever the method: state the goal each item serves, the evidence for
+ reach/impact, and what was decided against. Prioritization without a
+ &quot;not now&quot; list is just a wish list sorted by enthusiasm.
+</li></ul>
+<h3 id="roadmap">Roadmap</h3>
+<ul><li>Default format: <strong>Now / Next / Later</strong> by confidence, not by date.
+ Now = actively being built, scoped, owned, measured. Next = validated
+ problems queued next, scope still forming. Later = direction/themes,
+ low detail on purpose. Detail decreases to the right because knowledge
+ does; a Later column as detailed as Now is fabricated certainty.
+</li><li>Cards are problems/outcomes with a measure, not feature promises.
+ &quot;Repeat customers retype the same order → share of repeat orders via
+ reorder&quot; beats &quot;Reorder button — Q3&quot;.
+</li><li>Include: owner, last-reviewed date, 2–3 goals with one measure each, and
+ a <strong>Not now</strong> list. Add a dated disclaimer: current plan, not a commitment
+ to features/dates, review cadence stated.
+</li><li>Dates only where real: external deadline, contractual date, or high-
+ confidence in-progress work (give a range). Never invent a date to end a
+ conversation — it will be repeated to a customer by afternoon.
+</li></ul>
+<h3 id="metrics-that-matter-vs-vanity-metrics">Metrics that matter vs vanity metrics</h3>
+<p>Define metrics with Goals → Signals → Metrics: state the goal first, choose an observable signal, then quantify it. A metric with no goal is decoration.</p>
+<div class="table-wrap"><table><thead><tr>
+<th scope="col">Matters (decision-changing)</th>
+<th scope="col">Vanity (looks good, decides nothing)</th>
+</tr></thead><tbody>
+<tr><td>Task success: completion rate, time, error rate on the core task</td><td>Page views / impressions alone</td></tr>
+<tr><td>Activation: % of new users reaching first value, time to it</td><td>Total registered accounts (cumulative)</td></tr>
+<tr><td>Retention: cohort still active after N periods; churn</td><td>Follower/subscriber count alone</td></tr>
+<tr><td>Adoption of the specific feature by its target segment</td><td>Downloads without active use</td></tr>
+<tr><td>Happiness: satisfaction / perceived ease, sampled steadily</td><td>Cherry-picked testimonials, star average with no n</td></tr>
+<tr><td>Revenue per customer, conversion rate with denominator + period</td><td>&quot;Engagement&quot; with no definition</td></tr>
+<tr><td>Support tickets per active user on the changed flow</td><td>Lines of code, commits, tasks closed</td></tr>
+</tbody></table></div>
+<p>HEART is a useful menu (Happiness, Engagement, Adoption, Retention, Task success) — pick the categories that fit the product, explicitly skip the rest, and never report a metric without denominator, period, and segment. Engagement without task success can mean people are stuck, not delighted.</p>
+<h3 id="delivery-and-closing-the-loop">Delivery and closing the loop</h3>
+<ul><li>Ship in slices that can be shown and verified; each slice updates the
+ spec/tasks state (done means checked, not written).
+</li><li>Converge check before declaring done: re-read spec + acceptance criteria
+ against the actual result; list gaps as new tasks or explicit scope cuts.
+</li><li>Archive the change: merge delta specs into the standing spec/source of
+ truth, record decisions and dates, keep the audit trail. Stale specs that
+ contradict the product are worse than no spec.
+</li><li>Report: what changed, what was verified and how, what was not checked,
+ remaining risks, one sensible next action. No invented percentages.
+</li></ul>
+<h2 id="anti-patterns">Anti-patterns</h2>
+<ul><li><strong>Heavy ceremony for a trivial task.</strong> Constitution + spec + plan + tasks
+ to rename a button. Proportionality is a law, not a suggestion.
+</li><li><strong>Spec as implementation dump.</strong> Class names and library choices in the
+ behavior contract; or the opposite, a spec so vague (&quot;improve UX&quot;) that
+ any result passes.
+</li><li><strong>Estimate theater.</strong> Precise dates/points for unshaped work; confidence
+ hidden; deadline invented to end the meeting.
+</li><li><strong>Fixed scope, slipping time, no circuit breaker.</strong> The project that is
+ always two weeks from done.
+</li><li><strong>Backlog as strategy.</strong> Hundreds of unranked requests treated as a plan;
+ nothing ever deleted; &quot;not now&quot; never said.
+</li><li><strong>Vanity-metric roadmap.</strong> Prioritizing by views/followers/downloads while
+ task success and retention quietly rot.
+</li><li><strong>Promise without evidence.</strong> Launch claims, testimonials, counters, or
+ urgency that cannot be sourced. Mark unknowns; do not invent proof.
+</li><li><strong>Building the whole horizontal stack first.</strong> Backend complete, frontend
+ complete, integration surprise at the end.
+</li><li><strong>Scope creep by silence.</strong> Additions absorbed without re-checking appetite
+ or approval; no-gos quietly violated.
+</li><li><strong>Questionnaire intake.</strong> Ten questions for a low-risk request; asking what
+ the workspace/code already answers; one question at a time when they could
+ be bundled — or the reverse, guessing on a consequential ambiguity.
+</li><li><strong>Handoff by memory.</strong> State kept in chat/head instead of a dated file the
+ next agent or person can read.
+</li></ul>
+<h2 id="workflow">Workflow</h2>
+<ol><li><strong>Parse.</strong> Outcome, deliverable, audience, constraints, exclusions,
+ success evidence. Restate in 1–2 lines. Preserve the human&#x27;s intent;
+ &quot;help me explore&quot; is not permission to implement.
+</li><li><strong>Triage size.</strong> Trivial/reversible → act directly. Otherwise choose the
+ artifact size from the table above and say which one and why.
+</li><li><strong>Inspect before asking.</strong> Read the project: README, AGENTS.md/local
+ guidance, existing specs/roadmap, relevant code paths (map → trace →
+ depth, only as far as needed). Never ask what the workspace answers.
+</li><li><strong>Clarify blockers only.</strong> Bundle the few questions that materially change
+ scope, risk, cost, or direction; offer a recommended default for each.
+ State reversible assumptions and proceed on the rest.
+</li><li><strong>Shape.</strong> Problem + evidence, appetite, rough solution, rabbit holes,
+ no-gos. For a new product, draft the PR/FAQ first and run the &quot;so what —
+ meaningfully better than today&#x27;s alternative?&quot; test.
+</li><li><strong>Specify.</strong> Behavior contract with requirements, scenarios, acceptance
+ criteria. Mark deltas ADDED/MODIFIED/REMOVED for existing systems.
+</li><li><strong>Prioritize / bet.</strong> Rank candidates (RICE inputs shown, or appetite
+ betting); write the Not-now list; place outcomes on Now/Next/Later.
+</li><li><strong>Plan.</strong> Technical approach, contracts, data, risks, test strategy,
+ rollback. Check against project principles/constitution if one exists.
+</li><li><strong>Break into tasks/scopes.</strong> Small, ordered, each with files/areas and a
+ verification step. Riskiest unknown first; vertical slices.
+</li><li><strong>Get explicit approval</strong> at consequential boundaries (scope commitment,
+ spend, publish, delete, external send). Silence is not consent.
+</li><li><strong>Execute in slices</strong>, updating task/spec state as checks pass. Hammer
+ scope (nice-to-haves first) when the box tightens; escalate instead of
+ silently extending.
+</li><li><strong>Converge and verify.</strong> Spec vs result, acceptance criteria run,
+ metrics defined with denominator/period. Report verified / inferred /
+ unchecked separately.
+</li><li><strong>Archive and hand off.</strong> Merge deltas into the standing spec, date the
+ roadmap review, write state down for the next reader.
+</li></ol>
+<h2 id="verification-checklist">Verification checklist</h2>
+<div class="table-wrap"><table><thead><tr>
+<th scope="col">Claim</th>
+<th scope="col">Evidence required</th>
+</tr></thead><tbody>
+<tr><td>&quot;Problem is real&quot;</td><td>Dated quote/ticket/metric/observation, source named</td></tr>
+<tr><td>&quot;Scope is agreed&quot;</td><td>Spec/pitch with in/out/no-gos + explicit approval</td></tr>
+<tr><td>&quot;This is the priority&quot;</td><td>Ranking inputs shown (reach/impact/confidence/effort or appetite), Not-now list exists</td></tr>
+<tr><td>&quot;Roadmap is current&quot;</td><td>Owner + last-reviewed date + disclaimer; Now items have owners</td></tr>
+<tr><td>&quot;Task is done&quot;</td><td>Its verification step run in this session, output read</td></tr>
+<tr><td>&quot;Feature meets spec&quot;</td><td>Acceptance criteria checked one by one against the result</td></tr>
+<tr><td>&quot;Users benefit&quot;</td><td>Task-success/activation/retention metric, denominator + period + segment</td></tr>
+<tr><td>&quot;It is faster/better&quot;</td><td>Before/after measurement, same conditions, method stated</td></tr>
+<tr><td>&quot;Ready to ship&quot;</td><td>Converge check done; gaps listed as tasks or explicit cuts; rollback noted if irreversible</td></tr>
+<tr><td>&quot;Handoff is complete&quot;</td><td>Dated state file in the project, not only chat memory</td></tr>
+</tbody></table></div>
+<h2 id="sources-credits">Sources &amp; credits</h2>
+<p>Original synthesis in ATLAS&#x27;s own words; no third-party text reproduced. Checked 2026-12-12. License <code>unknown</code> = no explicit license verified for reuse; link and summarize only.</p>
+<div class="table-wrap"><table><thead><tr>
+<th scope="col">Source</th>
+<th scope="col">URL</th>
+<th scope="col">License</th>
+<th scope="col">What was adapted</th>
+</tr></thead><tbody>
+<tr><td>GitHub Spec Kit</td><td>https://github.com/github/spec-kit</td><td>MIT</td><td>Constitution → specify (what/why) → plan → tasks → implement → converge flow; spec before code, reviewed artifacts</td></tr>
+<tr><td>OpenSpec (Fission-AI)</td><td>https://github.com/Fission-AI/OpenSpec/</td><td>MIT</td><td>Change folder (proposal/specs/design/tasks), delta specs ADDED/MODIFIED/REMOVED, SHALL + WHEN/THEN scenarios, archive step</td></tr>
+<tr><td>Superpowers (obra / Jesse Vincent, Prime Radiant)</td><td>https://github.com/obra/superpowers</td><td>MIT</td><td>Brainstorming before building (alternatives, design approval gate), writing-plans (small tasks, exact files, verification steps)</td></tr>
+<tr><td>Shape Up — Ryan Singer, Basecamp</td><td>https://basecamp.com/shapeup</td><td>unknown (free to read; copyright Basecamp)</td><td>Pitch ingredients, appetite, fixed time/variable scope, scope hammering, circuit breaker, scopes</td></tr>
+<tr><td>Working Backwards PR/FAQ — Amazon practice, Bryar &amp; Carr</td><td>https://www.pmmkb.com/framework/working-backwards-pr-faq</td><td>unknown</td><td>Press-release-first, external/internal FAQ split, so-what test (secondary summary)</td></tr>
+<tr><td>RICE — Sean McBride, Intercom (2018)</td><td>https://resources.rework.com/libraries/project-management/rice-prioritization</td><td>unknown</td><td>Formula and fixed Impact/Confidence scales (secondary summary)</td></tr>
+<tr><td>HEART — Rodden, Hutchinson &amp; Fu, Google (CHI 2010)</td><td>https://resources.rework.com/libraries/growth-frameworks/heart-framework</td><td>unknown</td><td>Five metric categories + Goals-Signals-Metrics process (secondary summary)</td></tr>
+<tr><td>Now/Next/Later roadmap — ProdPad/Janna Bastow tradition</td><td>https://whimsical.com/learn/guides/product-roadmap</td><td>unknown</td><td>Confidence horizons, outcome cards, Not-now list, dated disclaimer (secondary summary)</td></tr>
+<tr><td>ATLAS task-lifecycle protocol</td><td>protocols/task-lifecycle.md</td><td>CC BY 4.0 (ATLAS original)</td><td>Intake proportionality, blocker questions, brief structure, closing report</td></tr>
+<tr><td>ATLAS context-management protocol</td><td>protocols/context-management.md</td><td>CC BY 4.0 (ATLAS original)</td><td>Progressive inspection, project map only when reuse justifies cost</td></tr>
+<tr><td>ATLAS web-studio 01 product &amp; content</td><td>knowledge/web-studio/01-product-and-content.md</td><td>CC BY 4.0 (ATLAS original)</td><td>Brief → contract, one primary action, evidence over invented proof</td></tr>
+<tr><td>ATLAS catalog (skills.json)</td><td>catalog/skills.json</td><td>CC BY 4.0 (ATLAS original)</td><td>Checked 2026-12-12: no <code>projects</code> skill entry exists in the catalog yet — honest gap, nothing adapted from it</td></tr>
+</tbody></table></div>
+<p>Limits: secondary summaries were used where the primary book/paper is paywalled or not freely licensed; verify against the primary source before quoting. Frameworks are heuristics from specific companies/contexts, not laws; adapt appetite, cycle length, and scales to the team in front of you.</p>
+<h2 id="house-i18n-pattern-lucas-2026-12-17">House i18n pattern — Lucas (2026-12-17)</h2>
+<p>Scaffold decision for Lucas&#x27;s user-facing products, unless he says otherwise: English original/default, language selector on first open, choice persisted in <code>localStorage</code>, applied consistently across pages/sessions, selector stays reachable, <code>&lt;html lang&gt;</code> follows the choice, one string dictionary per language. This overrides generic &quot;PT-BR UI by default&quot; and &quot;resist i18n scaffolding&quot; advice for his products — the second language is a known requirement, not speculation. Acceptance rows: first-open selector, reload persistence, full-surface switch, no wrong-language flash. (Design detail: professions/design-ux.md, same heading.)</p>
+</main>
+</div>
+</body>
+</html>

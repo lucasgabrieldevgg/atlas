@@ -1,0 +1,5 @@
+# ATLAS is public and meant to be read by agents and humans alike.
+User-agent: *
+Allow: /
+
+Sitemap: https://atlas-lg.vercel.app/sitemap.xml

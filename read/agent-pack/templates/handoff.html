@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<title>Handoff — &lt;task name&gt; (&lt;YYYY-MM-DD&gt;) — ATLAS reader</title>
+<meta name="description" content="Human-readable rendering of agent-pack/templates/handoff.md from the ATLAS pack v0.7.8. The raw Markdown stays the normative source for agents.">
+<link rel="canonical" href="https://atlas-lg.vercel.app/read/agent-pack/templates/handoff.html">
+<style>:root{color-scheme:light dark;--bg:#f6f3ec;--surface:#fffdf8;--ink:#16140f;
+--muted:#4b463b;--accent:#7d4c0d;--rule:#cfc5b0}
+@media (prefers-color-scheme:dark){:root{--bg:#12100d;--surface:#1a1713;
+--ink:#f4efe4;--muted:#c5bcab;--accent:#d9a441;--rule:#453d31}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);
+font:1rem/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:46rem;margin:0 auto;padding:1.5rem 1.25rem 4rem}
+.reader-nav{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;
+border-bottom:1px solid var(--rule);padding-bottom:1rem;margin-bottom:2rem;
+font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.75rem}
+a{color:var(--accent)}h1,h2,h3{font-family:Georgia,Palatino,serif;font-weight:400;
+line-height:1.2}h1{font-size:2.25rem}h2{margin-top:2.25rem}h3{margin-top:1.75rem}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.875em}
+pre{background:var(--surface);border:1px solid var(--rule);border-radius:.625rem;
+padding:1rem;overflow-x:auto}pre code{font-size:.8125rem}
+blockquote{border-left:3px solid var(--rule);margin-left:0;padding-left:1rem;color:var(--muted)}
+.table-wrap{overflow-x:auto}table{border-collapse:collapse;font-size:.875rem}
+th,td{border-bottom:1px solid var(--rule);padding:.5rem .75rem;text-align:left;vertical-align:top}
+img{max-width:100%}hr{border:0;border-top:1px solid var(--rule);margin:2rem 0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="reader-nav" aria-label="Reader">
+  <a href="../../../index.html">&larr; Back to ATLAS</a>
+  <span>pack v0.7.8 · <a href="../../../agent-pack/templates/handoff.md">raw Markdown</a></span>
+</nav>
+<main>
+<h1 id="handoff-task-name-yyyy-mm-dd">Handoff — &lt;task name&gt; (&lt;YYYY-MM-DD&gt;)</h1>
+<ul><li>Goal: &lt;one line, human&#x27;s wording&gt;
+</li><li>State: done / in progress / blocked — &lt;one line&gt;
+</li><li>Done, with evidence: &lt;step — command/file — result&gt;
+</li><li>Not done (explicit): &lt;list; &quot;nothing&quot; only if true&gt;
+</li><li>Files changed: &lt;paths&gt;
+</li><li>Decisions: &lt;choice — why — rejected alternative&gt;
+</li><li><strong>Open question awaiting the owner:</strong> &lt;exact question as asked, verbatim;
+ options offered; what happens by default if unanswered; when it was asked.
+ &quot;none&quot; only if truly none. A context reset / new agent must carry this
+ question forward unchanged — never silently assume the answer, never
+ re-ask it reworded as if new, never let work that depends on it proceed
+ as if it were answered.&gt;
+</li><li>Other blockers: &lt;list&gt;
+</li><li>Next concrete step: &lt;one action a fresh agent can start immediately&gt;
+</li><li>Verify with: &lt;exact command or check + expected result&gt;
+</li></ul>
+<p>Budget: ≤2,000 tokens (target 800–1,200) — see <code>protocols/token-economy.md</code>. Agent-to-agent compact field form (TASK/IN/OUT/DO/NOT/DONE-WHEN/EVID/RISKS/NEXT): <code>protocols/atlas-compact.md</code>. To the owner, always normal Portuguese.</p>
+</main>
+</div>
+</body>
+</html>

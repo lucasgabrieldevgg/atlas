@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<title>Skill Discovery: Find, assess, recommend, install safely — ATLAS reader</title>
+<meta name="description" content="Human-readable rendering of agent-pack/protocols/skill-discovery.md from the ATLAS pack v0.7.8. The raw Markdown stays the normative source for agents.">
+<link rel="canonical" href="https://atlas-lg.vercel.app/read/agent-pack/protocols/skill-discovery.html">
+<style>:root{color-scheme:light dark;--bg:#f6f3ec;--surface:#fffdf8;--ink:#16140f;
+--muted:#4b463b;--accent:#7d4c0d;--rule:#cfc5b0}
+@media (prefers-color-scheme:dark){:root{--bg:#12100d;--surface:#1a1713;
+--ink:#f4efe4;--muted:#c5bcab;--accent:#d9a441;--rule:#453d31}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);
+font:1rem/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:46rem;margin:0 auto;padding:1.5rem 1.25rem 4rem}
+.reader-nav{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;
+border-bottom:1px solid var(--rule);padding-bottom:1rem;margin-bottom:2rem;
+font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.75rem}
+a{color:var(--accent)}h1,h2,h3{font-family:Georgia,Palatino,serif;font-weight:400;
+line-height:1.2}h1{font-size:2.25rem}h2{margin-top:2.25rem}h3{margin-top:1.75rem}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.875em}
+pre{background:var(--surface);border:1px solid var(--rule);border-radius:.625rem;
+padding:1rem;overflow-x:auto}pre code{font-size:.8125rem}
+blockquote{border-left:3px solid var(--rule);margin-left:0;padding-left:1rem;color:var(--muted)}
+.table-wrap{overflow-x:auto}table{border-collapse:collapse;font-size:.875rem}
+th,td{border-bottom:1px solid var(--rule);padding:.5rem .75rem;text-align:left;vertical-align:top}
+img{max-width:100%}hr{border:0;border-top:1px solid var(--rule);margin:2rem 0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="reader-nav" aria-label="Reader">
+  <a href="../../../index.html">&larr; Back to ATLAS</a>
+  <span>pack v0.7.8 · <a href="../../../agent-pack/protocols/skill-discovery.md">raw Markdown</a></span>
+</nav>
+<main>
+<h1 id="skill-discovery-find-assess-recommend-install-safely">Skill Discovery: Find, assess, recommend, install safely</h1>
+<h2 id="purpose-and-boundary">Purpose and boundary</h2>
+<p>Use discovery when the task would materially benefit from reusable specialized instructions or tooling that the current agent lacks. Skills package workflows/instructions; they do not add model intelligence automatically, guarantee results, or necessarily provide executable tools. Search the ecosystem rather than limiting recommendations to ATLAS or the platform author&#x27;s repositories.</p>
+<h2 id="discovery-path">Discovery path</h2>
+<ol><li>Translate the user&#x27;s need into a short capability query (task + domain + desired outcome).
+</li><li>If available, use Vercel Labs&#x27; <code>find-skills</code> workflow and Skills CLI: <code>npx skills find &lt;specific query&gt;</code>. The CLI is a discovery/package tool for the skills ecosystem, not a source of independent quality assurance.
+</li><li>Search relevant trusted repositories and official vendor/maintainer collections. If CLI or network access is unavailable, say so and use the available website/search tools; do not pretend to have run the CLI.
+</li><li>Open the skill&#x27;s original repository and inspect <code>SKILL.md</code>, supporting files, scripts, license, recent changes, and any security notes. A marketplace page is for discovery, not sufficient review.
+</li><li>Compare a shortlist (usually no more than 3) against the task and existing capability. Mention why each fits, tradeoffs, provenance, and what was not verified.
+</li><li>Recommend installation only if it helps beyond direct execution. Show the exact command and scope (project or user-level) after verifying them against current CLI docs.
+</li><li>Obtain explicit approval before installing, running bundled scripts, or granting new permissions. Never add <code>-y</code> or global flags just to bypass review unless user explicitly requests that scope.
+</li><li>After installation, inspect the installed content and verify the agent can discover it. Do not claim it is active in this session unless the host confirms it.
+</li></ol>
+<h2 id="vercel-find-skills-reference">Vercel Find Skills reference</h2>
+<p>The Vercel Labs repository provides a <code>find-skills</code> meta-skill for discovering skills with the Skills CLI. Official source: <code>https://github.com/vercel-labs/skills/tree/main/skills/find-skills</code>. The documented manual install command is <code>npx skills add vercel-labs/skills --skill find-skills</code>; verify the latest instructions before use. The website <code>https://skills.sh/</code> is a discovery/catalog surface; consult the original repo for authoritative content and licensing.</p>
+<h2 id="portable-packages-agent-plugins-interoperable-context">Portable packages: Agent Plugins / Interoperable Context</h2>
+<p>Since Dec 2026 the ecosystem also packages capability as <strong>Agent Plugins</strong> (spec 1.0.0, registry S45): a directory with a required <code>plugin.json</code> (closed schema), optional <code>skills/</code> (<code>SKILL.md</code> in immediate children) and optional <code>mcp.json</code> — exactly two portable component types, skills and MCP servers. The <strong>Interoperable Context</strong> letter (S46) names MCP, <code>AGENTS.md</code>, Agent Skills and Agent Plugins as shared foundations; it is a direction statement with a working group, not a spec with deadlines or governance.</p>
+<p>Portable ≠ safe. The spec deliberately leaves installation, permissions and trust to each client, so a well-formed package proves format, not intent. Before installing any plugin, audit every component as you would a skill: read <code>plugin.json</code>, each <code>SKILL.md</code>, every bundled script, and <code>mcp.json</code> (server commands, URLs, environment variables it expects). An MCP server entry is executable capability with the client&#x27;s permissions — approve it explicitly, never as a side effect of installing the skills beside it.</p>
+<h2 id="assessment-rubric-qualitative-evidence-backed">Assessment rubric (qualitative, evidence-backed)</h2>
+<p>Assess each item; do not manufacture a numeric “trust score”:</p>
+<ul><li><strong>Fit:</strong> task match is specific, not merely keyword overlap.
+</li><li><strong>Scope:</strong> clear activation conditions, boundaries, fallbacks, and expected output.
+</li><li><strong>Evidence:</strong> sources, author, maintainer, examples, tests/evals, and update history are inspectable.
+</li><li><strong>Supply-chain risk:</strong> scripts/dependencies/network/secret access are identified; review before execution.
+</li><li><strong>License:</strong> explicit license and permissions verified in repo; <code>unknown</code> if absent/unclear.
+</li><li><strong>Compatibility:</strong> required runtime, agent clients, permissions, and platform constraints.
+</li><li><strong>Maintenance:</strong> last release/commit and open compatibility issues; old does not automatically mean unsafe, new does not automatically mean trustworthy.
+</li><li><strong>Redundancy:</strong> whether an existing skill or direct research already solves the problem with less overhead.
+</li></ul>
+<p>Install counts, stars, and catalog ranking can help prioritize discovery but are not proof of quality, safety, or correctness.</p>
+<h2 id="what-to-show-the-user">What to show the user</h2>
+<p>Only show choices when installation or workflow preference matters. Keep the recommendation concise:</p>
+<pre><code class="language-text">Recommended: &lt;skill&gt; — &lt;why it helps this task&gt;.
+Source: &lt;original repository/file&gt; | License: &lt;verified / unknown&gt;.
+Requirements / risk: &lt;short note&gt;.
+Install: &lt;exact command&gt; (not run; approval needed).</code></pre>
+<p>If no useful skill exists, say so and continue using the agent&#x27;s available capability, or suggest creating a focused skill only after a repeatable workflow is demonstrated.</p>
+</main>
+</div>
+</body>
+</html>

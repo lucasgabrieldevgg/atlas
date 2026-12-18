@@ -278,6 +278,37 @@ JSON.stringify((() => {
 
 
 
+CATALOG_PROBE = r"""
+JSON.stringify((() => {
+  const input = document.getElementById('catalogSearch');
+  const status = document.getElementById('catalogStatus');
+  const grid = document.getElementById('registryGrid');
+  const buttons = [...document.querySelectorAll('#filterTags .tag-btn')];
+  const initial = grid ? grid.querySelectorAll('.registry-card').length : 0;
+  const pressed = buttons.map(b => b.getAttribute('aria-pressed'));
+  const counts = buttons.map(b => b.textContent.trim());
+  if (input) {
+    input.value = 'motion';
+    input.dispatchEvent(new Event('input', {bubbles: true}));
+  }
+  return {initial, pressed, counts, hasInput: !!input,
+          status: status ? status.textContent.trim() : null,
+          live: status ? status.getAttribute('aria-live') : null};
+})())
+"""
+
+CATALOG_AFTER_PROBE = r"""
+JSON.stringify((() => {
+  const grid = document.getElementById('registryGrid');
+  const status = document.getElementById('catalogStatus');
+  const titles = grid ? [...grid.querySelectorAll('.card-title')].map(e => e.textContent.trim()) : [];
+  const research = document.querySelector('#filterTags .tag-btn[data-cat="research"]');
+  if (research) research.click();
+  return {titles, status: status ? status.textContent.trim() : null,
+          researchPressed: research ? research.getAttribute('aria-pressed') : null};
+})())
+"""
+
 SEARCH_QUERIES = [
     "how do I verify",
     "skill discovery",
@@ -333,7 +364,7 @@ def _browser_ranking(url: str, queries: list) -> dict:
         def read(_ignored=None) -> bool:
             def store(raw: str) -> None:
                 results[query] = (
-                    [h.replace("agent-pack/", "").replace(".md", "") for h in json.loads(raw)]
+                    [h.replace("read/agent-pack/", "").replace(".html", "") for h in json.loads(raw)]
                     if raw.startswith("[") else []
                 )
                 ask(index + 1)
@@ -486,6 +517,29 @@ def main() -> int:
         record("no-JS: catalog still renders", n["catalogCards"] > 0, f"{n['catalogCards']} cards")
         record("no-JS: details fallback present", n["detailsCount"] == n["catalogCards"], f"{n['detailsCount']} <details>")
         record("no-JS: content is readable", bool(n["firstCardTitle"]), str(n["firstCardTitle"]))
+
+    # --- catalog search and filters ---------------------------------------
+    catalog_probe = render(url, 1280, 900, CATALOG_PROBE)
+    cp = catalog_probe.get("result", {})
+    if "error" in catalog_probe:
+        record("catalog probe", False, catalog_probe["error"][:200])
+    else:
+        record("catalog: text search present", bool(cp["hasInput"]))
+        record("catalog: filters expose aria-pressed",
+               cp["pressed"] and cp["pressed"][0] == "true"
+               and all(v == "false" for v in cp["pressed"][1:]),
+               str(cp["pressed"]))
+        record("catalog: filter labels carry counts",
+               all("(" in label for label in cp["counts"]), str(cp["counts"]))
+        record("catalog: result count is live", cp["live"] == "polite", str(cp["status"]))
+
+    catalog_after = render(url, 1280, 900, CATALOG_AFTER_PROBE)
+    ca = catalog_after.get("result", {})
+    if "error" in catalog_after:
+        record("catalog filter probe", False, catalog_after["error"][:200])
+    else:
+        record("catalog: category filter sets aria-pressed",
+               ca["researchPressed"] == "true", str(ca["researchPressed"]))
 
     # --- the demo must agree with the CLI ----------------------------------
     # A demo that ranks differently from `atlas.py search` would teach visitors

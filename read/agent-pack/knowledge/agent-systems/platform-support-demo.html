@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<title>ATLAS platform integration matrix — DEMO — ATLAS reader</title>
+<meta name="description" content="Human-readable rendering of agent-pack/knowledge/agent-systems/platform-support-demo.md from the ATLAS pack v0.7.8. The raw Markdown stays the normative source for agents.">
+<link rel="canonical" href="https://atlas-lg.vercel.app/read/agent-pack/knowledge/agent-systems/platform-support-demo.html">
+<style>:root{color-scheme:light dark;--bg:#f6f3ec;--surface:#fffdf8;--ink:#16140f;
+--muted:#4b463b;--accent:#7d4c0d;--rule:#cfc5b0}
+@media (prefers-color-scheme:dark){:root{--bg:#12100d;--surface:#1a1713;
+--ink:#f4efe4;--muted:#c5bcab;--accent:#d9a441;--rule:#453d31}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);
+font:1rem/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:46rem;margin:0 auto;padding:1.5rem 1.25rem 4rem}
+.reader-nav{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;
+border-bottom:1px solid var(--rule);padding-bottom:1rem;margin-bottom:2rem;
+font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.75rem}
+a{color:var(--accent)}h1,h2,h3{font-family:Georgia,Palatino,serif;font-weight:400;
+line-height:1.2}h1{font-size:2.25rem}h2{margin-top:2.25rem}h3{margin-top:1.75rem}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.875em}
+pre{background:var(--surface);border:1px solid var(--rule);border-radius:.625rem;
+padding:1rem;overflow-x:auto}pre code{font-size:.8125rem}
+blockquote{border-left:3px solid var(--rule);margin-left:0;padding-left:1rem;color:var(--muted)}
+.table-wrap{overflow-x:auto}table{border-collapse:collapse;font-size:.875rem}
+th,td{border-bottom:1px solid var(--rule);padding:.5rem .75rem;text-align:left;vertical-align:top}
+img{max-width:100%}hr{border:0;border-top:1px solid var(--rule);margin:2rem 0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="reader-nav" aria-label="Reader">
+  <a href="../../../../index.html">&larr; Back to ATLAS</a>
+  <span>pack v0.7.8 · <a href="../../../../agent-pack/knowledge/agent-systems/platform-support-demo.md">raw Markdown</a></span>
+</nav>
+<main>
+<h1 id="atlas-platform-integration-matrix-demo">ATLAS platform integration matrix — DEMO</h1>
+<p><strong>Status: DEMO / unverified.</strong> This matrix is a design and test plan, not a claim that ATLAS has been installed or validated in every host. Every platform entry below must remain visibly labeled <code>DEMO</code> until a reproducible end-to-end test is recorded for the exact product, version, OS, account tier, transport, and setup path.</p>
+<h2 id="core-rule-where-can-the-agent-reach-the-runtime">Core rule: where can the agent reach the runtime?</h2>
+<p>MCP is a protocol, not a bridge through a sandbox boundary. A local <code>stdio</code> MCP server runs as a child process of a client on that same machine. It is a fit for desktop/CLI agents that can launch local commands. A web agent whose tools execute in a provider cloud cannot launch a process on the user&#x27;s PC or read its files. It needs either (a) a remotely reachable, authenticated MCP endpoint, or (b) an explicit upload/mount of a static pack into that agent&#x27;s own workspace/sandbox. A local tunnel is another bridge but adds a persistent network/security dependency and is not in the initial demo.</p>
+<p>“Sandbox” is not one uniform capability: some products provide a temporary execution container with mounted project files, some run tools on a remote provider, and some web chat products expose no user-controlled filesystem at all. Never assume that browser access implies access to local files, shell, MCP, or uploaded data.</p>
+<h2 id="demo-support-targets-and-case-by-case-route">DEMO support targets and case-by-case route</h2>
+<div class="table-wrap"><table><thead><tr>
+<th scope="col">Product/surface</th>
+<th scope="col">Execution location and documented path</th>
+<th scope="col">ATLAS DEMO integration route</th>
+<th scope="col">Important caveat</th>
+</tr></thead><tbody>
+<tr><td>Claude Code</td><td>Local terminal; local stdio MCP documented</td><td>Local pack + stdio MCP</td><td>Exact OS/version/config still needs a smoke test.</td></tr>
+<tr><td>Codex CLI / desktop / IDE</td><td>Local client; local stdio MCP documented</td><td>Local pack + stdio MCP</td><td>Cloud-hosted tasks must not be assumed to see PC files; use a separately approved remote endpoint or attach files.</td></tr>
+<tr><td>Cursor</td><td>Local editor/CLI; MCP documented</td><td>Local pack + stdio MCP</td><td>Validate editor and CLI separately.</td></tr>
+<tr><td>Claude Desktop</td><td>Desktop app; local stdio plus remote custom connectors documented</td><td>Local stdio for PC; remote HTTPS connector for web/cloud surfaces</td><td>Claude web/custom connectors connect from Anthropic cloud, not from the PC; local config is not shared with claude.ai.</td></tr>
+<tr><td>VS Code / GitHub Copilot</td><td>Local IDE/CLI offers stdio MCP; hosted agents are separate execution surfaces</td><td>Local stdio in IDE/CLI; remote MCP or explicit repository files for cloud agent</td><td>Do not conflate Copilot CLI, IDE chat, cloud agent, and copilot.microsoft.com.</td></tr>
+<tr><td>Gemini CLI</td><td>Local CLI MCP documented</td><td>Local stdio; remote MCP where supported by the specific CLI version</td><td>Consumer Gemini web app is a separate surface; eligibility and custom-app availability vary.</td></tr>
+<tr><td>Gemini web app</td><td>Cloud service; custom MCP app via URL documented for eligible accounts</td><td>Remote HTTPS MCP demo only</td><td>Google help conditions/rollout can vary by region, account and plan; no local stdio from web.</td></tr>
+<tr><td>ChatGPT web</td><td>Provider cloud; custom MCP uses remote endpoint, not local stdio</td><td>Remote HTTPS MCP demo; local PC connection only through an explicitly configured secure tunnel</td><td>Plan/workspace eligibility, admin approval, and product mode constrain availability. In particular, not every web mode/agent flow can use custom apps.</td></tr>
+<tr><td>Cline</td><td>Local IDE/CLI; stdio MCP documented</td><td>Local stdio</td><td>Test extension and CLI; sandbox mode can restrict local filesystem/process access.</td></tr>
+<tr><td>Windsurf / Cascade</td><td>Local editor; stdio and remote MCP documented</td><td>Local stdio; remote HTTPS for hosted contexts if supported</td><td>Verify current product naming/config path and enterprise policy.</td></tr>
+<tr><td>Roo Code</td><td>Local editor; stdio MCP documented</td><td>Local stdio</td><td>Test exact extension build and configuration.</td></tr>
+<tr><td>Perplexity web / API</td><td>Web surface uses remote MCP; Agent API offers remote MCP/connectors and isolated sandbox features</td><td>Remote HTTPS endpoint for web/API; pack files must be deliberately provided to any sandbox</td><td>API Agent and consumer web are distinct products; connector credentials do not automatically become sandbox file access.</td></tr>
+<tr><td>Microsoft Copilot web / M365</td><td>Cloud surface; commonly mediated through a published agent/connector and remote endpoint</td><td>Treat as remote/tenant integration DEMO; do not advertise generic stdio support</td><td>Consumer Copilot, Microsoft 365 Copilot, Copilot Studio and VS Code Copilot are different hosts and have different admin/licensing requirements.</td></tr>
+</tbody></table></div>
+<h2 id="safe-demo-boundaries">Safe demo boundaries</h2>
+<ul><li>Current ATLAS MCP implementation is local stdio and read-only. It is <strong>not</strong> a remote HTTP service and is not reachable from web agents.
+</li><li>The remote/web route is a future/demo target requiring a separately designed Streamable HTTP server, authentication, TLS, access controls, privacy notice, deployment, monitoring, and explicit consent. Do not expose the current local process to the network or create an unauthenticated public endpoint.
+</li><li>No remote hosting, account, tunnel, telemetry, or data upload is enabled by this pack.
+</li><li>A pack copied/uploaded into a cloud sandbox is a snapshot in that sandbox, not a live link to the user&#x27;s PC. Use only user-approved files and disclose that the provider may process them.
+</li><li>Read/search are the only intended capabilities. Never add writes, shell execution, skill installation, or automatic updates to the demo integration.
+</li></ul>
+<h2 id="test-gate-before-changing-demo-to-verified">Test gate before changing DEMO to verified</h2>
+<p>Record product/surface, version/build, OS, account tier, installation steps, transport, successful <code>initialize</code>, <code>tools/list</code>, one <code>atlas_search</code>, one <code>atlas_read</code>, read-only boundary check, and whether data stayed local. Keep logs scrubbed of user data. A platform is only verified for the tested configuration, not for every account or variant.</p>
+<h2 id="primary-documentation-consulted">Primary documentation consulted</h2>
+<ul><li>Claude Code MCP: https://docs.anthropic.com/en/docs/claude-code/mcp
+</li><li>Codex MCP: https://developers.openai.com/codex/mcp
+</li><li>Cursor MCP: https://docs.cursor.com/context/mcp
+</li><li>VS Code Copilot MCP: https://code.visualstudio.com/docs/copilot/chat/mcp-servers
+</li><li>Gemini CLI MCP: https://google.github.io/gemini-cli/docs/tools/mcp-server.html
+</li><li>Cline MCP: https://docs.cline.bot/mcp/mcp-overview
+</li><li>Windsurf MCP: https://docs.windsurf.com/plugins/cascade/mcp
+</li><li>Roo Code MCP transports: https://docs.roocode.com/features/mcp/server-transports
+</li><li>ChatGPT custom MCP and local-server limitation: https://help.openai.com/en/articles/12584461-developer-mode-and-mcp-apps-in-chatgpt
+</li><li>Claude remote connectors: https://support.anthropic.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp
+</li><li>Perplexity connectors and sandbox: https://docs.perplexity.ai/docs/agent-api/tools/connectors
+</li></ul>
+</main>
+</div>
+</body>
+</html>

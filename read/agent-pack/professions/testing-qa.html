@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<title>Testing &amp; QA — ATLAS reader</title>
+<meta name="description" content="Human-readable rendering of agent-pack/professions/testing-qa.md from the ATLAS pack v0.7.8. The raw Markdown stays the normative source for agents.">
+<link rel="canonical" href="https://atlas-lg.vercel.app/read/agent-pack/professions/testing-qa.html">
+<style>:root{color-scheme:light dark;--bg:#f6f3ec;--surface:#fffdf8;--ink:#16140f;
+--muted:#4b463b;--accent:#7d4c0d;--rule:#cfc5b0}
+@media (prefers-color-scheme:dark){:root{--bg:#12100d;--surface:#1a1713;
+--ink:#f4efe4;--muted:#c5bcab;--accent:#d9a441;--rule:#453d31}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);
+font:1rem/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:46rem;margin:0 auto;padding:1.5rem 1.25rem 4rem}
+.reader-nav{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;
+border-bottom:1px solid var(--rule);padding-bottom:1rem;margin-bottom:2rem;
+font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.75rem}
+a{color:var(--accent)}h1,h2,h3{font-family:Georgia,Palatino,serif;font-weight:400;
+line-height:1.2}h1{font-size:2.25rem}h2{margin-top:2.25rem}h3{margin-top:1.75rem}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.875em}
+pre{background:var(--surface);border:1px solid var(--rule);border-radius:.625rem;
+padding:1rem;overflow-x:auto}pre code{font-size:.8125rem}
+blockquote{border-left:3px solid var(--rule);margin-left:0;padding-left:1rem;color:var(--muted)}
+.table-wrap{overflow-x:auto}table{border-collapse:collapse;font-size:.875rem}
+th,td{border-bottom:1px solid var(--rule);padding:.5rem .75rem;text-align:left;vertical-align:top}
+img{max-width:100%}hr{border:0;border-top:1px solid var(--rule);margin:2rem 0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="reader-nav" aria-label="Reader">
+  <a href="../../../index.html">&larr; Back to ATLAS</a>
+  <span>pack v0.7.8 · <a href="../../../agent-pack/professions/testing-qa.md">raw Markdown</a></span>
+</nav>
+<main>
+<h1 id="testing-qa">Testing &amp; QA</h1>
+<blockquote><p><strong>Resumo pt-BR:</strong> Guia profissional para testar software com evidência: pirâmide de testes como</p></blockquote>
+<blockquote><p>heurística (não cota), TDD quando comportamento muda, testes que nomeiam a quebra que pegam,</p></blockquote>
+<blockquote><p>E2E isolado e sem sleeps, e regressão provada com red→green. Cobertura é sinal, não meta;</p></blockquote>
+<blockquote><p>teste que nunca falha não prova nada. Síntese original do ATLAS a partir das fontes creditadas</p></blockquote>
+<blockquote><p>no fim — nenhum texto de terceiros é copiado aqui.</p></blockquote>
+<h2 id="when-to-load">When to load</h2>
+<ul><li>Writing or fixing tests at any level: unit, integration, contract, E2E, visual, accessibility.
+</li><li>Implementing a feature or bug fix test-first (TDD), or adding a regression test.
+</li><li>Designing a test strategy for a project/feature, or auditing an existing suite.
+</li><li>Triaging flaky, slow, or brittle tests; deciding what to delete, quarantine, or push down a level.
+</li><li>Verifying a deliverable before claiming done/fixed/passing (with <code>code-engineering</code>).
+</li></ul>
+<h2 id="when-not-to-load">When NOT to load</h2>
+<ul><li>Pure code design/refactor decisions with no test question: load <code>code-engineering</code>.
+</li><li>Load/stress/soak testing as the main task (capacity engineering), penetration testing
+ (security), or usability research — this file only flags where they plug in.
+</li><li>One-off manual exploration with no intention to keep evidence: still write down what you
+ checked, but you don&#x27;t need the full ceremony.
+</li></ul>
+<h2 id="principles">Principles</h2>
+<ol><li><strong>A test exists to catch a specific break.</strong> Before writing the body, name the production
+ change that should make it fail. If you can&#x27;t name one, redesign around observable behavior.
+</li><li><strong>Watch it fail.</strong> A test never seen red proves nothing — it may assert nothing, test a mock,
+ or pass for the wrong reason. Red first, for the right reason, then green.
+</li><li><strong>Test behavior, not implementation.</strong> Assert what consumers/users observe (outputs, side
+ effects, rendered UI), not private structure, exact wording, or source text.
+</li><li><strong>Lowest level that can catch the bug.</strong> Push tests down the pyramid; duplicate coverage at a
+ higher level only for what the lower level cannot see (wiring, real I/O, real browser).
+</li><li><strong>Deterministic or it doesn&#x27;t gate.</strong> Same code + same test = same result, any order, any
+ worker, any machine. Flakiness is a bug in the test or the product — never &quot;just re-run CI&quot;.
+</li><li><strong>Evidence before claims.</strong> &quot;Passing&quot; means the command ran fresh in this session and the
+ output was read. Screenshots, old runs, and agent reports are not test evidence.
+</li><li><strong>Coverage is a signal, not a goal.</strong> 100% lines with mirror assertions catches nothing;
+ uncovered critical paths matter more than the percentage. Use coverage to find blind spots.
+</li><li><strong>Tests are code.</strong> Same review, naming, and refactoring standards as production code.
+ A brittle suite that everyone ignores is worse than a smaller suite everyone trusts.
+</li><li><strong>Only test what you control.</strong> Third-party services, live websites, and the framework itself
+ are their maintainers&#x27; tests. Stub at your boundary; contract-test the seam you depend on.
+</li><li><strong>Proportionality.</strong> Risk decides depth: money, auth, data loss, and public APIs get the
+ full treatment; a throwaway prototype gets a smoke check and an honest label.
+</li><li><strong>The owner&#x27;s complaint is a reproduction step, not an opinion to rebut.</strong> When the
+ owner reports &quot;it doesn&#x27;t work / it stopped / it&#x27;s wrong&quot;, first turn their exact
+ words into reproduction steps and run them on the real thing (their data, their
+ device state if reachable) <em>before</em> explaining, theorizing or answering from code
+ reading. If you cannot reproduce it, report what you ran, what differed from their
+ setup, and ask for the one missing detail — never close with &quot;works here&quot;.
+</li></ol>
+<h2 id="standards-patterns">Standards &amp; patterns</h2>
+<h3 id="the-pyramid-heuristic-not-quota">The pyramid (heuristic, not quota)</h3>
+<ul><li>Many small fast <strong>unit</strong> tests (milliseconds, no network/disk/clock), some <strong>integration</strong>
+ tests (real DB/API/filesystem at one seam at a time, ~100ms–seconds), very few <strong>E2E</strong> tests
+ (whole system as a user, seconds+). Shape follows cost: higher = slower, brittler, pricier.
+</li><li>Two rules of thumb: (1) if a high-level test catches a bug no low-level test caught, add the
+ low-level test; (2) push every test as far down as it can go without losing its meaning.
+</li><li>Anti-shape: the ice-cream cone (mostly E2E, few unit) — slow feedback, cascading failures,
+ bugs localized to &quot;somewhere in the app&quot;.
+</li><li>Legitimate deviations: thin orchestration over SaaS APIs (integration-heavy), UI-heavy apps
+ with little logic (component/integration-heavy), fast reliable E2E infra. Justify the shape;
+ don&#x27;t worship it. Ratios like 70/20/10 are conversation starters, never targets.
+</li></ul>
+<h3 id="tdd-cycle-features-and-bug-fixes">TDD cycle (features and bug fixes)</h3>
+<ol><li><strong>RED</strong> — write one minimal test for the next behavior; run it; confirm it fails *because the
+ behavior is missing*, not because of a typo, import error, or wrong fixture.
+</li><li><strong>GREEN</strong> — write the smallest production change that passes. No speculative extras.
+</li><li><strong>REFACTOR</strong> — clean up under green; re-run after each step. Then repeat with the next behavior.
+</li><li>Code written before its test: don&#x27;t &quot;adapt&quot; it into compliance — the test must be able to
+ fail against real code. Exceptions need the human&#x27;s explicit call: throwaway prototypes,
+ generated code, pure config.
+</li><li>Bug fix = regression test first: reproduce the bug as a failing test, fix, watch it pass,
+ and verify red again by reverting the fix locally (red→green proof) before claiming done.
+</li></ol>
+<h3 id="writing-a-good-test">Writing a good test</h3>
+<ul><li>Name = behavior + condition + expectation: <code>retries failed fetch 3 times then surfaces error</code>,
+ not <code>testRetry2</code>. A failing name should tell the debugger what broke.
+</li><li>Structure: Arrange / Act / Assert, one behavior per test, assertions about that behavior.
+ Table-driven cases with literal expected values for boundary families.
+</li><li>Expectations derived independently: literals and hand-checked fixtures. Never compute the
+ expected value with the code under test or its helpers (mirror assertion — always true).
+</li><li>No change detectors: asserting a constant&#x27;s value, exact message text, or private layout
+ fires on redesign and sleeps through bugs. Assert the behavior that depends on the decision.
+</li><li>Cover the edges that break in production: empty, null/missing, zero, negative, max/boundary,
+ duplicate, out-of-order, concurrent, malformed input, timeout, partial failure.
+</li><li>Fast and isolated: unit tests target &lt;100ms each and a full unit suite that developers will
+ actually run (aim: under ~1–2 min locally; shard/parallelize before tolerating slow). No
+ shared mutable state, no order dependence, no leftover files/rows.
+</li><li>Determinism kit: inject clock, randomness (seeded), IDs, and network. Freeze time instead of
+ sleeping; never assert on wall-clock durations in gating tests.
+</li></ul>
+<h3 id="test-doubles-mock-stub-fake-spy">Test doubles (mock / stub / fake / spy)</h3>
+<ul><li>Prefer real collaborators when they are fast and side-effect-free (sociable unit tests);
+ double only what is slow, external, nondeterministic, or dangerous (payments, email, third APIs).
+</li><li>Mock at the right level: the slow/external operation, not the component whose behavior you are
+ asserting. Asserting the mock was called/rendered proves the mock exists, nothing more.
+</li><li>Doubles must be specific and complete: assert arguments/count/order when they are the contract;
+ mirror the real data structure fully (all documented fields), with a distinct fixture per
+ branch (success / error / malformed) so the wrong branch can&#x27;t satisfy the test.
+</li><li>Fakes (in-memory DB, fake HTTP server in-process) beat deep mock chains: they keep behavior
+ real while staying fast. If mocking needs &gt;2–3 collaborators, the design seam is wrong —
+ fix the design, not the test.
+</li><li>Verify doubles against reality periodically: contract tests or one integration test per seam
+ so a drifting stub can&#x27;t hide a breaking API change.
+</li></ul>
+<h3 id="integration-and-contract-tests">Integration and contract tests</h3>
+<ul><li>One seam at a time: your code + real database, or handler + real serialization, or client +
+ fake provider. Everything else doubled. This localizes failures to the seam.
+</li><li>Test what unit tests cannot: SQL/migrations actually apply, queries return the right shape,
+ serialization round-trips, auth middleware really rejects, file/queue formats match.
+</li><li>Ephemeral real dependencies (testcontainers-style) over shared staging: each run gets a clean
+ instance; migrations run from zero in CI so &quot;works on my migrated DB&quot; can&#x27;t hide breakage.
+</li><li>Consumer-driven contracts when two teams/services evolve independently: the consumer&#x27;s
+ expectations run against the provider in the provider&#x27;s CI. Breaking change = red build
+ before deploy, not a 3 a.m. page.
+</li></ul>
+<h3 id="e2e-and-browser-tests">E2E and browser tests</h3>
+<ul><li>Few, precious, user-shaped: critical journeys only (signup, checkout, core task). Everything
+ else belongs lower. Test user-visible behavior, not CSS classes or component state.
+</li><li>Locate like a user: role + accessible name first, then label, text, placeholder; <code>data-testid</code>
+ only when no stable user-facing handle exists. Avoid XPath and long CSS chains.
+</li><li>Web-first assertions that auto-wait/retry (<code>expect(locator).toBeVisible()</code>), never fixed
+ sleeps (<code>waitForTimeout</code>) and never one-shot checks (<code>isVisible()</code> then assert). Lint for
+ missing <code>await</code> (floating promises) — a top flake source.
+</li><li>Isolation: fresh context/storage/cookies per test, data each test owns (seed via API, not UI;
+ clean up or use unique tenants), login once via saved storage state instead of UI login per test.
+</li><li>Mock what you don&#x27;t control (third-party widgets, analytics, payment sandboxes that flake);
+ never gate on live external sites.
+</li><li>Evidence on failure: trace/screenshot/video/console captured in CI (trace on first retry is a
+ good default), HTML report uploaded as artifact, global timeout set so a hang still reports.
+</li><li>Run the matrix that matters (Chromium/Firefox/WebKit, key viewports) on the critical set;
+ shard for speed instead of deleting coverage. <code>forbidOnly</code> in CI so a stray <code>.only</code> can&#x27;t
+ silently shrink the suite.
+</li></ul>
+<h3 id="snapshots-property-and-other-techniques">Snapshots, property, and other techniques</h3>
+<ul><li>Snapshots: only for stable, reviewable output (serialized config, small DOM/ARIA trees).
+ A snapshot nobody reads is a change detector. Review every snapshot diff; never bulk-update
+ (<code>-u</code>) to make CI green without reading what changed.
+</li><li>Property-based tests for pure logic with invariants (parsers, money math, sorting, codecs):
+ state the invariant, let the framework hunt counterexamples, shrink failures into regression cases.
+</li><li>Fuzz/robustness at input boundaries: parsers and decoders must never crash on hostile bytes.
+</li><li>Mutation testing (optional, periodic): if mutants survive everywhere, assertions are weak —
+ a better quality signal than line coverage for critical modules.
+</li><li>Accessibility checks: automated scans catch a subset (labels, contrast, roles); keyboard path
+ and screen-reader sanity still need human/agent traversal. Report scope honestly.
+</li><li>Performance tests are separate from correctness gates: budgets + repeated runs + p50/p95,
+ on representative data; a single timing assertion in unit CI is a flake factory.
+</li></ul>
+<h3 id="flaky-tests-policy">Flaky tests: policy</h3>
+<ul><li>A flake is a defect with an owner and a deadline, not weather. Quarantine = removed from the
+ gate + tracked issue + expiry date (e.g. fix or delete within 2 weeks); silent retries that
+ hide flakes are forbidden unless the retry itself is reported and counted.
+</li><li>Usual causes, in order: fixed sleeps/races, shared state/order dependence, wall-clock/timezone,
+ network/third parties, animation timing, resource contention in CI. Fix the cause; raising
+ timeouts is the last resort, with evidence.
+</li><li>Track flake rate per test in CI. A suite people re-run until green trains everyone to ignore red.
+</li></ul>
+<h3 id="qa-beyond-automation">QA beyond automation</h3>
+<ul><li>Exploratory testing with a charter (mission, areas, timebox ~30–60 min) finds what scripted
+ tests can&#x27;t imagine. Record findings as bugs or new automated tests, not as vibes.
+</li><li>Long-loop apps (poller, watcher, reminder, sync): walk one complete real cycle with
+ the real data source before claiming done — fixtures only prove the author&#x27;s model
+ (protocol: <code>protocols/verification-and-evals.md</code>, &quot;Walk one real cycle&quot;).
+</li><li>Bug report that gets fixed fast: title = symptom + context; steps to reproduce (minimal);
+ expected vs. actual; environment/version; evidence (log, trace, screenshot, failing test);
+ severity/impact; regression? (when did it last work — bisect if known).
+</li><li>Regression pass before release: critical journeys + areas touched by the change + previously
+ fixed bugs in those areas. Automate the repeatable part; keep the checklist short and current.
+</li><li>Test data: fictional, minimal, no real personal data or secrets in fixtures, ever. Factories/
+ builders over giant shared fixtures; each test states only the fields it cares about.
+</li></ul>
+<h3 id="ci-gates-minimum-professional-set">CI gates (minimum professional set)</h3>
+<ul><li>On every change: typecheck/lint, unit + integration suite, build. On merge/nightly: E2E
+ critical set, broader matrix, slower checks. Fail fast: cheapest disproving check first.
+</li><li>Deterministic installs (lockfile, <code>npm ci</code>-style), pinned tool/browser versions, artifacts
+ (reports/traces) retained on failure, global timeouts, no <code>.only</code>, no skipped-without-issue.
+</li><li>A red gate blocks merge; overriding requires a named human decision recorded in the PR —
+ never an agent quietly weakening a test to get green. Deleting/weakening a test needs the
+ same justification as deleting production code.
+</li></ul>
+<h2 id="anti-patterns">Anti-patterns</h2>
+<ul><li><strong>Mirror assertions / change detectors:</strong> expected value computed by the code under test;
+ asserting constants, exact strings, or source text.
+</li><li><strong>Mock theater:</strong> asserting mocks were called/rendered while real behavior goes untested;
+ mocking the thing under test.
+</li><li><strong>Ice-cream cone:</strong> hundreds of E2E, handful of unit; every failure is a mystery novel.
+</li><li><strong>Sleep-based synchronization:</strong> <code>sleep(2000)</code> instead of waiting for a condition.
+</li><li><strong>Shared-state suites:</strong> tests that pass only in order, only together, or only on one machine.
+</li><li><strong>Coverage chasing:</strong> trivial tests for getters/constants to raise a percentage.
+</li><li><strong>Snapshot rubber-stamp:</strong> bulk-updating snapshots unread to force green.
+</li><li><strong>Retry-until-green CI:</strong> flakes hidden by re-runs; red loses meaning.
+</li><li><strong>Testing the framework/third party:</strong> asserting the router routes, the live site is up.
+</li><li><strong>Weakening tests to pass:</strong> loosening assertions, deleting cases, or adding <code>.skip</code> as the fix.
+</li><li><strong>Happy-path-only:</strong> no error, empty, boundary, or malformed cases where production will find them.
+</li></ul>
+<h2 id="workflow">Workflow</h2>
+<ol><li><strong>Frame the risk.</strong> What behavior, for whom, what breaks if it&#x27;s wrong? Pick the lowest test
+ level(s) that can catch those breaks; state what will deliberately not be tested and why.
+</li><li><strong>Reproduce / specify.</strong> Bug: failing regression test first. Feature: first failing test for
+ the smallest slice of behavior. Confirm red for the right reason.
+</li><li><strong>Implement to green</strong> with the smallest change (see <code>code-engineering</code> for the code side).
+</li><li><strong>Refactor under green</strong>, tests included — rename, extract builders, delete duplication that
+ hides intent. Re-run after each step.
+</li><li><strong>Broaden deliberately:</strong> edge cases, error paths, one integration test per new seam, E2E only
+ if a critical journey changed. Push anything duplicated at a high level back down.
+</li><li><strong>Run the full relevant suite fresh</strong> (not only new tests), plus typecheck/lint/build.
+ Check order-independence for new tests (run alone, run shuffled/reversed if supported).
+</li><li><strong>Review tests as code:</strong> each names its break, expectations independent, doubles specific,
+ no sleeps/shared state, failure message would help a stranger.
+</li><li><strong>Report with evidence:</strong> command, counts (pass/fail/skip), duration, what was not run and
+ why, known flakes/quarantines with owners and expiry.
+</li></ol>
+<h2 id="verification-checklist">Verification checklist</h2>
+<div class="table-wrap"><table><thead><tr>
+<th scope="col">Claim</th>
+<th scope="col">Evidence required</th>
+<th scope="col">Does NOT count</th>
+</tr></thead><tbody>
+<tr><td>&quot;Tests pass&quot;</td><td>Fresh run in this session; command + output + exit code + counts read</td><td>Old run, &quot;should pass&quot;, subagent/CI badge alone</td></tr>
+<tr><td>&quot;Regression test works&quot;</td><td>Red without the fix, green with it (both observed)</td><td>Test passes once, after the fix only</td></tr>
+<tr><td>&quot;Bug is fixed&quot;</td><td>Original reproduction now passes + regression test in suite + siblings checked</td><td>Symptom not re-run; fix by inspection</td></tr>
+<tr><td>&quot;Owner&#x27;s complaint addressed&quot;</td><td>Owner&#x27;s exact steps reproduced first, then re-run after fix on real data/state</td><td>Explanation from code reading; &quot;works on my fixture&quot;</td></tr>
+<tr><td>&quot;Loop app works&quot;</td><td>One full real cycle observed end to end with the real data source</td><td>Unit tests + author fixture only</td></tr>
+<tr><td>&quot;Coverage is good&quot;</td><td>Report inspected; critical paths/branches covered; blind spots named</td><td>A percentage with no look at what is uncovered</td></tr>
+<tr><td>&quot;E2E proves the flow&quot;</td><td>Real browser run, user-visible assertions, trace/report available on failure</td><td>Screenshot alone; DOM/class assertions; mocked-away core</td></tr>
+<tr><td>&quot;Not flaky&quot;</td><td>Repeated runs (e.g. 10×) and/or CI history with flake rate; isolated data/state</td><td>Passed twice; retries hiding failures</td></tr>
+<tr><td>&quot;Suite is fast enough&quot;</td><td>Timed full run, per-level breakdown, slowest tests named</td><td>One file&#x27;s runtime; developer-machine-only timing</td></tr>
+<tr><td>&quot;Nothing else broke&quot;</td><td>Full relevant suite + typecheck/lint/build green in this session</td><td>Only the new test ran</td></tr>
+<tr><td>&quot;Accessible&quot;</td><td>Automated scan scope stated + keyboard path traversed</td><td>Scan presented as full compliance</td></tr>
+</tbody></table></div>
+<p>If evidence cannot be produced (no shell/browser/access), say &quot;unverified because …&quot; and name the exact check the human or a later run must perform. Never upgrade silently.</p>
+<h2 id="sources-credits">Sources &amp; credits</h2>
+<p>Original ATLAS synthesis in our own words, informed by the sources below. Checked 2026-12-12. Inclusion is not endorsement; verify license and current text at the source before reusing.</p>
+<div class="table-wrap"><table><thead><tr>
+<th scope="col">Source</th>
+<th scope="col">URL</th>
+<th scope="col">License</th>
+<th scope="col">What was adapted</th>
+</tr></thead><tbody>
+<tr><td>Superpowers (obra / Jesse Vincent) — test-driven-development (+ writing-good-tests), verification-before-completion</td><td>https://github.com/obra/superpowers</td><td>MIT</td><td>Red→green→refactor discipline, name-the-break, exercise-the-real-thing, evidence gate</td></tr>
+<tr><td>Agent Skills (Addy Osmani) — code-review-and-quality</td><td>https://github.com/addyosmani/agent-skills</td><td>MIT</td><td>Reviewing tests as code; five-axis review applied to suites</td></tr>
+<tr><td>Anthropic Skills — webapp-testing</td><td>https://github.com/anthropics/skills/tree/main/skills/webapp-testing</td><td>Apache-2.0 (per-skill LICENSE.txt; repo licensing is mixed — check the folder)</td><td>Drive a real browser, inspect rendered state/console before asserting</td></tr>
+<tr><td>Ham Vocke — The Practical Test Pyramid (martinfowler.com)</td><td>https://www.martinfowler.com/articles/practical-test-pyramid.html</td><td>unknown</td><td>Pyramid shape, push-tests-down and add-lower-level rules, narrow integration tests</td></tr>
+<tr><td>Martin Fowler — Test Pyramid (bliki)</td><td>https://www.martinfowler.com/bliki/TestPyramid.html</td><td>unknown</td><td>Broad-stack tests as second line of defense; cost/brittleness rationale</td></tr>
+<tr><td>Playwright docs — Continuous Integration</td><td>https://playwright.dev/docs/ci</td><td>unknown (docs)</td><td>CI workers/timeouts, artifacts, sharding, fail-fast with --only-changed</td></tr>
+<tr><td>Google Engineering Practices — Small CLs</td><td>https://google.github.io/eng-practices/review/developer/small-cls.html</td><td>CC BY 3.0</td><td>Tests travel in the same change as the logic</td></tr>
+<tr><td>Lucas&#x27;s local pack <code>harness-skills-garantidas/</code> (test-driven-development, verification-before-completion)</td><td>local: <code>~/workspace/harness-skills-garantidas/</code> (upstream via https://github.com/beginwithu/agent-skills)</td><td>MIT (LICENSE files in each skill folder)</td><td>The exact TDD/verification skills Lucas already trusts</td></tr>
+<tr><td>ATLAS protocol — verification-and-evals; catalog</td><td>local: <code>agent-pack/protocols/verification-and-evals.md</code>, <code>agent-pack/catalog/skills.json</code></td><td>CC BY 4.0 (ATLAS original)</td><td>Claim→evidence table shape; verification-gate and theskill catalog entries</td></tr>
+</tbody></table></div>
+<p>Classic references (xUnit Test Patterns, Growing Object-Oriented Software Guided by Tests, Working Effectively with Legacy Code) informed the heuristics generally; no text, examples, or structure were copied from them.</p>
+</main>
+</div>
+</body>
+</html>

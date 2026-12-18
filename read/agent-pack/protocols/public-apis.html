@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<title>Public APIs protocol — choose, key, limit, cache, proxy — ATLAS reader</title>
+<meta name="description" content="Human-readable rendering of agent-pack/protocols/public-apis.md from the ATLAS pack v0.7.8. The raw Markdown stays the normative source for agents.">
+<link rel="canonical" href="https://atlas-lg.vercel.app/read/agent-pack/protocols/public-apis.html">
+<style>:root{color-scheme:light dark;--bg:#f6f3ec;--surface:#fffdf8;--ink:#16140f;
+--muted:#4b463b;--accent:#7d4c0d;--rule:#cfc5b0}
+@media (prefers-color-scheme:dark){:root{--bg:#12100d;--surface:#1a1713;
+--ink:#f4efe4;--muted:#c5bcab;--accent:#d9a441;--rule:#453d31}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);
+font:1rem/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:46rem;margin:0 auto;padding:1.5rem 1.25rem 4rem}
+.reader-nav{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;
+border-bottom:1px solid var(--rule);padding-bottom:1rem;margin-bottom:2rem;
+font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.75rem}
+a{color:var(--accent)}h1,h2,h3{font-family:Georgia,Palatino,serif;font-weight:400;
+line-height:1.2}h1{font-size:2.25rem}h2{margin-top:2.25rem}h3{margin-top:1.75rem}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.875em}
+pre{background:var(--surface);border:1px solid var(--rule);border-radius:.625rem;
+padding:1rem;overflow-x:auto}pre code{font-size:.8125rem}
+blockquote{border-left:3px solid var(--rule);margin-left:0;padding-left:1rem;color:var(--muted)}
+.table-wrap{overflow-x:auto}table{border-collapse:collapse;font-size:.875rem}
+th,td{border-bottom:1px solid var(--rule);padding:.5rem .75rem;text-align:left;vertical-align:top}
+img{max-width:100%}hr{border:0;border-top:1px solid var(--rule);margin:2rem 0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="reader-nav" aria-label="Reader">
+  <a href="../../../index.html">&larr; Back to ATLAS</a>
+  <span>pack v0.7.8 · <a href="../../../agent-pack/protocols/public-apis.md">raw Markdown</a></span>
+</nav>
+<main>
+<h1 id="public-apis-protocol-choose-key-limit-cache-proxy">Public APIs protocol — choose, key, limit, cache, proxy</h1>
+<p>Load when a project needs external data/media and the agent is choosing an API, deciding whether a key is needed, or wiring one into an app/site. Catalog source: <a href="https://github.com/public-apis/public-apis">public-apis</a> (community index — a lead, never proof). No-key shortlist contributed by Micael San (garimpada pelo agente dele, &quot;Kirby&quot;, arquivo <code>apis-uteis-sem-chave.md</code>, tested 2026-12-17) and re-verified live by Atlas on 2026-12-17; key-required entries from the GalaxyCut stock-search audit of the same date. Limits/terms change: re-check the provider&#x27;s own docs at point of use and record the date.</p>
+<h2 id="the-law">The law</h2>
+<ol><li><strong>No-key first, key when it earns it.</strong> Prefer a no-key API when data
+ quality, license and limits fit. Add a key only for a named need:
+ higher quota, better catalog, write access, SLA, or commercial terms.
+</li><li><strong>A key in client code is a published key.</strong> Anything shipped to a
+ browser/app binary can be copied. The owner&#x27;s key lives only in a
+ server environment variable behind a proxy (below). The one safe
+ client pattern is the <em>user&#x27;s own</em> key, entered by the user, spending
+ the user&#x27;s quota. Exceptions only where the provider&#x27;s rules require
+ browser calls and accept client keys by design (e.g. KLIPY/GIPHY).
+</li><li><strong>&quot;Unlimited&quot; is never unlimited.</strong> Abuse exhausts quota, creates cost
+ or bans the account. Every integration ships with cache + rate limit
+<ul><li>timeout + named degradation, even on no-key APIs.
+</li></ul>
+</li><li><strong>License is part of the API.</strong> Check commercial use, attribution,
+ hotlink and cache-retention rules before shipping, not after.
+</li><li><strong>Verify live, then claim.</strong> A catalog entry is not proof. Smoke-test
+ the exact endpoint/version you will ship (endpoints retire: The Met
+ <code>/v1/search</code> returned 410 after 2026-10-01; <code>/v1.1/search</code> is current).
+</li></ol>
+<h2 id="catalog-by-category">Catalog by category</h2>
+<p>Key column: <strong>none</strong> = no key/signup · <strong>optional</strong> = works anonymous, key raises quota · <strong>required</strong> = free key needed · <strong>paid/approval</strong> = plan or review gate. &quot;Verified&quot; = live 200 on 2026-12-17 unless noted.</p>
+<h3 id="brazil-public-data-none">Brazil / public data — none</h3>
+<div class="table-wrap"><table><thead><tr>
+<th scope="col">API</th>
+<th scope="col">Use / need</th>
+<th scope="col">Notes</th>
+</tr></thead><tbody>
+<tr><td>BrasilAPI</td><td>CEP, holidays, DDD, banks, FIPE, CNPJ — agenda/WhatsApp attendant, forms</td><td>brasilapi.com.br · verified</td></tr>
+<tr><td>ViaCEP</td><td>CEP → full address autofill in forms</td><td>viacep.com.br · verified</td></tr>
+<tr><td>IBGE Localidades</td><td>states/cities/regions lists without typing municipalities</td><td>servicodados.ibge.gov.br · verified</td></tr>
+</tbody></table></div>
+<h3 id="weather-none-required">Weather — none / required</h3>
+<div class="table-wrap"><table><thead><tr>
+<th scope="col">API</th>
+<th scope="col">Key</th>
+<th scope="col">Use / need</th>
+<th scope="col">Notes</th>
+</tr></thead><tbody>
+<tr><td>Open-Meteo</td><td>none</td><td>current + forecast, no signup</td><td>verified · free tier is <strong>non-commercial</strong> — check terms for paying-client sites</td></tr>
+<tr><td>OpenWeather</td><td>required</td><td>broader weather/air/maps when Open-Meteo terms or data don&#x27;t fit</td><td>free tier with key; quota per plan</td></tr>
+</tbody></table></div>
+<h3 id="finance-none">Finance — none</h3>
+<div class="table-wrap"><table><thead><tr>
+<th scope="col">API</th>
+<th scope="col">Use / need</th>
+<th scope="col">Notes</th>
+</tr></thead><tbody>
+<tr><td>AwesomeAPI Economia</td><td>BRL quotes (USD/EUR/BTC) in Portuguese, price conversion widgets</td><td>docs.awesomeapi.com.br · verified · cache minutes, never per-keystroke</td></tr>
+</tbody></table></div>
+<h3 id="media-stock-photo-video-audio-sticker">Media / stock (photo, video, audio, sticker)</h3>
+<div class="table-wrap"><table><thead><tr>
+<th scope="col">API</th>
+<th scope="col">Key</th>
+<th scope="col">Use / need</th>
+<th scope="col">Limits / license notes</th>
+</tr></thead><tbody>
+<tr><td>NASA Image Library</td><td>none</td><td>space/science photo+video, public domain</td><td>verified · resolve item <code>collection.json</code> to a direct file, never send the page URL to a player</td></tr>
+<tr><td>The Met (CC0)</td><td>none</td><td>museum art, CC0</td><td>verified on <code>/v1.1/search</code> (offset/limit); objects stay <code>/v1/objects</code></td></tr>
+<tr><td>Wikimedia Commons</td><td>none</td><td>broad photo/video/sticker</td><td>unstable under load (search-too-busy seen 2026-12-17) — multi-source fallback required</td></tr>
+<tr><td>Internet Archive</td><td>none</td><td>video/music/effects archive</td><td>verified · check per-item license</td></tr>
+<tr><td>Openverse</td><td>optional</td><td>photo/audio/effect/sticker aggregation</td><td>anonymous 20/min, 200/day per IP (429 seen 2026-12-17); free key raises it; per-item license (some BY/NC)</td></tr>
+<tr><td>Pixabay</td><td>required</td><td>main stock photo+video source</td><td>100 req/60s per key; 24h cache required, no permanent hotlink; proxy + fair limit (below)</td></tr>
+<tr><td>Pexels</td><td>required</td><td>stock photo+video</td><td>200/hour, 20,000/month; new-key issuance paused Oct 2026 — don&#x27;t plan on a new key</td></tr>
+<tr><td>Unsplash</td><td>required</td><td>excellent photos</td><td>demo 50/hour, production 1,000/hour after approval; hotlink + credit required</td></tr>
+<tr><td>Freesound</td><td>required</td><td>sound effects</td><td>60/min, 2,000/day; free API non-commercial only; filter CC0/BY per sound</td></tr>
+<tr><td>KLIPY / GIPHY</td><td>required</td><td>GIF/sticker/clips</td><td>test/beta ~100/hour, production on request; provider rules require browser calls (client-key exception)</td></tr>
+<tr><td>Tenor</td><td>—</td><td><strong>do not use</strong></td><td>closed 2026-06-30</td></tr>
+</tbody></table></div>
+<h3 id="utilities-none">Utilities — none</h3>
+<div class="table-wrap"><table><thead><tr>
+<th scope="col">API</th>
+<th scope="col">Use / need</th>
+<th scope="col">Notes</th>
+</tr></thead><tbody>
+<tr><td>QR Code (goqr.me)</td><td>QR image from URL/text (menu, Pix, site) without a library</td><td>api.qrserver.com · verified · prefer local generation for sensitive payloads (Pix data leaves the device)</td></tr>
+</tbody></table></div>
+<h3 id="dev-prototyping-none">Dev / prototyping — none</h3>
+<div class="table-wrap"><table><thead><tr>
+<th scope="col">API</th>
+<th scope="col">Use / need</th>
+<th scope="col">Notes</th>
+</tr></thead><tbody>
+<tr><td>JSONPlaceholder</td><td>fake REST to prototype lists/search/loading before real data</td><td>verified · never present its data as real</td></tr>
+</tbody></table></div>
+<h3 id="knowledge-culture-required">Knowledge / culture — required</h3>
+<div class="table-wrap"><table><thead><tr>
+<th scope="col">API</th>
+<th scope="col">Key</th>
+<th scope="col">Use / need</th>
+<th scope="col">Notes</th>
+</tr></thead><tbody>
+<tr><td>Europeana</td><td>required</td><td>European cultural heritage, CC0 art</td><td>free key; pair with Met/Rijksmuseum for art coverage</td></tr>
+</tbody></table></div>
+<h2 id="professional-integration-protocol">Professional integration protocol</h2>
+<p><strong>Decide (in order):</strong> need named → no-key candidate fits? → license fits commercial use? → quota fits expected traffic <em>with cache</em>? → only then key-required. Record: provider, docs URL, key class, limit, license, cache TTL, fallback, verified date. If any field is unknown, say so.</p>
+<p><strong>Proxy pattern (owner key):</strong> browser → your server route (e.g. Vercel <code>api/</code>) → provider. Key only in server env (<code>PIXABAY_KEY</code>-style), never in repo, bundle, URL shown to users, or logs. Validate/normalize query params server-side; return only fields the UI needs; never echo the key or upstream error bodies containing it.</p>
+<p><strong>Cache:</strong> cache before counting quota. Indicative TTLs: holidays/CEP/ localities 30d · quotes 1–5min · weather 10–30min · stock search 24h (Pixabay requires it) · QR immutable per payload. Repeated identical search must not spend quota. Respect provider retention/hotlink rules — cache metadata, not assets the terms forbid storing.</p>
+<p><strong>Rate limit, fairly:</strong> stay under the provider cap with margin (e.g. 90/min against Pixabay&#x27;s 100/min). Per-person allowance = <code>floor(global_cap / active_people)</code>, capped, minimum 1; unused people get queue priority next window; cache hits don&#x27;t count. On limit, return <code>429</code> + <code>Retry-After</code> + allowance/used/queued, and the UI shows a named notice with countdown and how to get a personal key — never a silent failure or a broken search.</p>
+<p><strong>Resilience:</strong> per-source timeout (~9s), multi-source results with per-source health visible in UI, exponential backoff honoring <code>Retry-After</code>, no retry storms, schema-validate responses (providers change shapes), pin endpoint versions, degrade by name (&quot;Pixabay unavailable, other sources answered&quot;).</p>
+<p><strong>Privacy/security:</strong> no personal data in URLs/query strings (they get logged); send the minimum fields; treat API responses as untrusted input (escape/sanitize before rendering); user-entered keys stay in the user&#x27;s storage and are never sent to your server.</p>
+<p><strong>Proof before done:</strong> mock tests (unchecked = not called, no-key = named degradation, cache hit = no upstream, limit = 429 + queue) plus one live smoke of the shipped endpoint. Report measured status codes and dates; a catalog listing is not verification.</p>
+</main>
+</div>
+</body>
+</html>

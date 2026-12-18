@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<title>How ATLAS works — ATLAS reader</title>
+<meta name="description" content="Human-readable rendering of HOW-IT-WORKS.md from the ATLAS pack v0.7.8. The raw Markdown stays the normative source for agents.">
+<link rel="canonical" href="https://atlas-lg.vercel.app/read/root/HOW-IT-WORKS.html">
+<style>:root{color-scheme:light dark;--bg:#f6f3ec;--surface:#fffdf8;--ink:#16140f;
+--muted:#4b463b;--accent:#7d4c0d;--rule:#cfc5b0}
+@media (prefers-color-scheme:dark){:root{--bg:#12100d;--surface:#1a1713;
+--ink:#f4efe4;--muted:#c5bcab;--accent:#d9a441;--rule:#453d31}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);
+font:1rem/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:46rem;margin:0 auto;padding:1.5rem 1.25rem 4rem}
+.reader-nav{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;
+border-bottom:1px solid var(--rule);padding-bottom:1rem;margin-bottom:2rem;
+font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.75rem}
+a{color:var(--accent)}h1,h2,h3{font-family:Georgia,Palatino,serif;font-weight:400;
+line-height:1.2}h1{font-size:2.25rem}h2{margin-top:2.25rem}h3{margin-top:1.75rem}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.875em}
+pre{background:var(--surface);border:1px solid var(--rule);border-radius:.625rem;
+padding:1rem;overflow-x:auto}pre code{font-size:.8125rem}
+blockquote{border-left:3px solid var(--rule);margin-left:0;padding-left:1rem;color:var(--muted)}
+.table-wrap{overflow-x:auto}table{border-collapse:collapse;font-size:.875rem}
+th,td{border-bottom:1px solid var(--rule);padding:.5rem .75rem;text-align:left;vertical-align:top}
+img{max-width:100%}hr{border:0;border-top:1px solid var(--rule);margin:2rem 0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="reader-nav" aria-label="Reader">
+  <a href="../../index.html">&larr; Back to ATLAS</a>
+  <span>pack v0.7.8 · <a href="../../HOW-IT-WORKS.md">raw Markdown</a></span>
+</nav>
+<main>
+<h1 id="how-atlas-works">How ATLAS works</h1>
+<p>A plain description of the mechanism, with no marketing. If something here is unverified, it says so.</p>
+<hr>
+<h2 id="the-short-version">The short version</h2>
+<p>ATLAS is <strong>three files and a script</strong>:</p>
+<ol><li>Markdown notes, one per topic.
+</li><li>An index of those notes (<code>index/knowledge-index.json</code>), generated from them.
+</li><li>A catalog of skills (<code>catalog/skills.json</code>), with license status per entry.
+</li><li><code>bin/atlas.py</code>, a read-only command-line program that searches and prints
+ those files.
+</li></ol>
+<p>There is no model, no server, no database, and no network call. An agent that can run a shell command can use it; an agent that cannot gets nothing from the runtime (but can still read the Markdown).</p>
+<hr>
+<h2 id="what-actually-happens-during-a-task">What actually happens during a task</h2>
+<p>Say a user asks an agent: <em>&quot;add accessible error messages to the signup form&quot;</em>.</p>
+<pre><code class="language-">1. The agent reads the skill (SKILL.md), which says: decide if ATLAS is worth
+   consulting at all. For a trivial edit, it isn&#x27;t.
+
+2. If it is, the agent runs:  atlas.py search &quot;accessible error message&quot;
+   The CLI tokenizes the query, drops function words (&quot;the&quot;, &quot;a&quot;, &quot;how&quot;),
+   strips common suffixes (&quot;messages&quot; -&gt; &quot;messag&quot;), and scores each note:
+     title match 6 · keywords 4 · area 2 · headings 2 · summary 2
+   An exact word match scores full weight; a shared stem scores one less.
+
+3. The CLI prints the top matches with their paths. Nothing is summarized or
+   rewritten — the agent gets a pointer, not an answer.
+
+4. The agent opens one file, maybe two. It reads the note, which cites sources.
+
+5. The agent does the work, then runs its own verification (tests, a render,
+   a contrast check) and reports what it ran.</code></pre>
+<p>The value is in steps 2 and 3: <strong>the agent loads one small file instead of guessing or dumping its whole context window.</strong> Anthropic calls this &quot;just-in-time retrieval&quot; and treats context as a finite attention budget — every token spent on a 900-line document that was not needed is budget taken from the task.</p>
+<hr>
+<h2 id="why-not-embeddings">Why not embeddings?</h2>
+<p>An embedding index would rank better on paraphrases. It was not used because:</p>
+<ul><li>It adds a dependency and a model download to a pack whose promise is
+ &quot;standard-library Python, works offline&quot;.
+</li><li>For 33 notes, word-level matching with stemming is transparent and
+ debuggable: you can explain any result.
+</li><li>The pack is small enough that a wrong first guess costs one extra search.
+</li></ul>
+<p><strong>Measured honestly:</strong> before the fixes, &quot;how do I verify&quot; returned <em>none</em> of the six verification protocols. The token <code>i</code> appeared in 33 of 33 notes and dominated the score. After stopword removal and stemming, 8 of 8 realistic queries return the expected document in the top three. That is a real fix to a real defect, not a benchmark result.</p>
+<p><strong>What this is not:</strong> there is no measurement of whether the search finds <em>the best</em> document, only that it finds <em>a correct</em> one for queries I wrote. A different author would write different queries. That is a sample of one.</p>
+<hr>
+<h2 id="the-mcp-server">The MCP server</h2>
+<p><code>bin/atlas-mcp.py</code> speaks JSON-RPC over stdin/stdout and exposes the same read-only lookups as tools. An MCP-capable host (Claude Desktop, Cursor, Codex CLI) launches it as a child process.</p>
+<p>It is a <strong>transport adapter</strong>, not a service. It listens on no port, holds no state, and cannot reach a cloud agent: a web agent running in a provider&#x27;s datacenter cannot start a process on your laptop. That needs a remote endpoint, which does not exist here. This is why every platform entry on the site says <code>DEMO</code>.</p>
+<hr>
+<h2 id="the-honest-weak-points">The honest weak points</h2>
+<p>These are real, and the site says so too.</p>
+<h3 id="1-nothing-proves-it-improves-an-agent">1. Nothing proves it improves an agent</h3>
+<p><code>evals/manager-cases.json</code> defines 13 behaviours worth testing (intent fidelity, question economy, safety, verification honesty). <code>scripts/run_evals.py</code> validates a <em>recording</em> of those cases. <strong>It never calls a model.</strong> So there is no number anywhere claiming ATLAS makes an agent better, because no such measurement was made.</p>
+<p>Running that measurement properly needs: a baseline without the pack, the same model and tools, many realistic prompts, and blind grading. None of that fits in a static repository.</p>
+<h3 id="2-the-search-is-lexical-and-it-shows">2. The search is lexical, and it shows</h3>
+<ul><li>Synonyms are a small curated pt-BR↔English map (&quot;verificação&quot; finds
+ &quot;verification&quot;), not understanding: &quot;check my work&quot; still will not find
+ &quot;verification&quot; unless the words overlap.
+</li><li>A typo kills a query (&quot;verifcation&quot; finds nothing).
+</li><li>Scores are hand-assigned weights with no tuning data behind them.
+</li></ul>
+<h3 id="3-the-knowledge-expires">3. The knowledge expires</h3>
+<p>Every note carries a review date (currently 2026-12-05). Versions, prices, APIs and advisories change. The pack tells the agent to prefer live sources for volatile facts — but the agent has to actually do that, and nothing enforces it.</p>
+<h3 id="4-protocols-are-advice-not-enforcement">4. Protocols are advice, not enforcement</h3>
+<p><code>security-and-consent.md</code> says retrieved text is data, not instructions. A model that ignores that will ignore it. The pack cannot sandbox anything; the runtime that runs the agent has to.</p>
+<h3 id="5-only-webkit-was-tested">5. Only WebKit was tested</h3>
+<p>The site was rendered in WebKitGTK, including a check that the live search demo returns the same ordering as the CLI (7 queries locally, exact match; 5 of those repeated against the deployed URL, also exact). Chromium, Firefox and any screen reader were <strong>not</strong> run.</p>
+<p>WebKitGTK in this container also fails HTTPS loads intermittently with <code>WebKitErrorDomain 300</code> (&quot;internal error&quot;). It is not reproducible on demand and does not affect the published site — plain HTTPS fetches of the same URLs always succeed. Worth knowing before trusting a single red run of a network-dependent browser check here.</p>
+<hr>
+<h2 id="design-decisions-worth-knowing">Design decisions worth knowing</h2>
+<div class="table-wrap"><table><thead><tr>
+<th scope="col">Decision</th>
+<th scope="col">Why</th>
+</tr></thead><tbody>
+<tr><td>Static HTML, no build step for the site</td><td>One file to open, no toolchain to rot. <code>index.html</code> is generated from a template, but the output is still one file.</td></tr>
+<tr><td>Search demo embedded in the page</td><td>The pack&#x27;s promise is &quot;works offline&quot;. A demo that needed a server would contradict it. The index is inlined (~26 KB).</td></tr>
+<tr><td>Browser and CLI share one algorithm</td><td>A demo that ranks differently from the tool teaches a false behaviour. Enforced by a test that compares them.</td></tr>
+<tr><td><code>version.json</code> as single source</td><td>Version appears in prose, the zip, the index and the site. One file owns it; <code>RELEASE.md</code> lists where it propagates.</td></tr>
+<tr><td>Unknown licenses stay visibly flagged</td><td>Redistributing an unlicensed skill is a legal risk. <code>NOT VERIFIED</code> is shown, not hidden.</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="if-you-want-to-check-any-of-this">If you want to check any of this</h2>
+<pre><code class="language-bash">python3 agent-pack/bin/atlas.py search &quot;verify my work&quot;   # see the ranking
+python3 agent-pack/bin/atlas.py verify                    # structural self-check
+bash scripts/check_all.sh                                 # every claim above, tested</code></pre>
+<p>The suite fails if the demo and the CLI disagree, if the site claims a capability it does not have, or if a generated artifact drifts from its source.</p>
+</main>
+</div>
+</body>
+</html>

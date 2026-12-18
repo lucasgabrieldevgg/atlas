@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<title>Motion cinema — motion graphics profissionais sem cara de IA — ATLAS reader</title>
+<meta name="description" content="Human-readable rendering of agent-pack/protocols/motion-cinema.md from the ATLAS pack v0.7.8. The raw Markdown stays the normative source for agents.">
+<link rel="canonical" href="https://atlas-lg.vercel.app/read/agent-pack/protocols/motion-cinema.html">
+<style>:root{color-scheme:light dark;--bg:#f6f3ec;--surface:#fffdf8;--ink:#16140f;
+--muted:#4b463b;--accent:#7d4c0d;--rule:#cfc5b0}
+@media (prefers-color-scheme:dark){:root{--bg:#12100d;--surface:#1a1713;
+--ink:#f4efe4;--muted:#c5bcab;--accent:#d9a441;--rule:#453d31}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);
+font:1rem/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:46rem;margin:0 auto;padding:1.5rem 1.25rem 4rem}
+.reader-nav{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;
+border-bottom:1px solid var(--rule);padding-bottom:1rem;margin-bottom:2rem;
+font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.75rem}
+a{color:var(--accent)}h1,h2,h3{font-family:Georgia,Palatino,serif;font-weight:400;
+line-height:1.2}h1{font-size:2.25rem}h2{margin-top:2.25rem}h3{margin-top:1.75rem}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.875em}
+pre{background:var(--surface);border:1px solid var(--rule);border-radius:.625rem;
+padding:1rem;overflow-x:auto}pre code{font-size:.8125rem}
+blockquote{border-left:3px solid var(--rule);margin-left:0;padding-left:1rem;color:var(--muted)}
+.table-wrap{overflow-x:auto}table{border-collapse:collapse;font-size:.875rem}
+th,td{border-bottom:1px solid var(--rule);padding:.5rem .75rem;text-align:left;vertical-align:top}
+img{max-width:100%}hr{border:0;border-top:1px solid var(--rule);margin:2rem 0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="reader-nav" aria-label="Reader">
+  <a href="../../../index.html">&larr; Back to ATLAS</a>
+  <span>pack v0.7.8 · <a href="../../../agent-pack/protocols/motion-cinema.md">raw Markdown</a></span>
+</nav>
+<main>
+<h1 id="motion-cinema-motion-graphics-profissionais-sem-cara-de-ia">Motion cinema — motion graphics profissionais sem cara de IA</h1>
+<p>Load before adding motion graphics, transitions or explainers to a Short / video, and before judging whether a generated/edited video looks professional or like AI slop. Companion skill: lucsdevgg/motion 1.1.0, <code>references/shorts-motion.md</code> (Video/Shorts track). This protocol is the Atlas-level rule set; the skill carries the working detail.</p>
+<p>Motion em Short é <strong>linguagem de explicação</strong>, não pacote de efeitos. Regra-mãe: se remover o motion não piora a compreensão nem a transição de ideia, era decoração — corta. Profissional/cinema = intenção legível + continuidade + contenção. Cara de IA = tudo se mexendo, nada explicando.</p>
+<h2 id="exemplo-visual-provar-com-os-olhos-n-o-s-texto">Exemplo visual (provar com os olhos, não só texto)</h2>
+<p>Storyboard de referência — mesmo beat (&quot;o número dobra&quot;), dois tratamentos:</p>
+<pre><code class="language-text">PROFISSIONAL / CINEMA                    CARA DE IA (SLOP)
+┌─────────────────┐                      ┌─────────────────┐
+│  rosto parado   │  1 ideia por vez     │ rosto+glow+     │ tudo compete
+│                 │                      │ partículas+zoom │
+│  ▓▓ 2× ▓▓       │  highlight nasce     │ ✨2×✨ bounce    │ bounce sem peso
+│  (highlight     │  na palavra &quot;dobra&quot;  │ whoosh+flare    │ som sem evento
+│   assenta,para) │  hold ≥ leitura      │ texto some      │ ilegível no feed
+│  legenda 1-2p   │  silêncio visual     │ legenda coberta │ oclusão
+└─────────────────┘                      └─────────────────┘
+frames: build 8-10f → PARA → hold       frames: nunca para, morphing</code></pre>
+<p>Frame a frame do highlight sweep (prova medida 2026-12-17, MP4 determinístico 1080×1920/30fps): 0ms texto limpo → 140ms marcador a 40% ease-out → 280ms 85% → 420ms 100% e <strong>para totalmente</strong>; hold até o fim da frase. O movimento é só o marcador; o texto não flutua nem &quot;respira&quot;. Quem for atualizar esta área deve gerar storyboard/contact-sheet/MP4 de prova e olhar — descrição textual de &quot;profissional&quot; sem exemplo visual não ensina o próximo agente.</p>
+<h2 id="o-que-denuncia-ia-anti-slop-de-v-deo">O que denuncia IA (anti-slop de vídeo)</h2>
+<ul><li>glow, partículas, blobs, gradientes e reflexos em tudo;
+</li><li>morphing contínuo sem objeto estável; ícones mudando de estilo por cena;
+</li><li>bounce/zoom/whoosh em toda palavra; spring exagerado sem peso;
+</li><li>transição de pacote sem relação com a ideia anterior/seguinte;
+</li><li>gráfico bonito com número inventado, sem fonte ou sem escala;
+</li><li>texto decorativo duplicando a legenda sem acrescentar informação;
+</li><li>vários elementos competindo com rosto e legenda;
+</li><li>&quot;cinematográfico&quot; genérico: flare, poeira, câmera flutuando sem função;
+</li><li>movimento linear/robótico ou câmera sem inércia (acelera e para seco);
+</li><li>flicker temporal, texto mutante/ilegível, física quebrada, luz sem
+ fonte apontável, continuidade quebrada entre cortes.
+</li></ul>
+<h2 id="o-que-faz-cinema">O que faz cinema</h2>
+<ul><li><strong>Uma ideia visual por vez</strong> (staging). O resto parado ou idle invisível.
+</li><li><strong>Função nomeável</strong>: explicar, comparar, revelar, conectar, enfatizar,
+ transicionar ideia. Sem função, sem motion.
+</li><li><strong>Sistema fechado</strong>: paleta pequena, uma tipografia, espessura de linha,
+ raio, sombra, easing e ritmo idênticos no vídeo inteiro.
+</li><li><strong>Ancoragem semântica</strong>: nasce na palavra falada (timestamp real medido),
+ não em grade de segundos. Gráfico de número começa na palavra do número.
+</li><li><strong>Material real como âncora</strong>: rosto, foto, documento, mapa, tela. O
+ gráfico comenta a realidade; não substitui por cena inventada.
+</li><li><strong>Hold de leitura</strong>: texto fica ≥ tempo de leitura; label que some antes
+ da frase acabar é erro. Frame de repouso composto como pôster.
+</li><li><strong>Silêncio visual</strong>: pausa entre momentos fortes cria o impacto.
+</li><li><strong>Determinístico e editável</strong>: vetor/forma/tipografia por frame, peça
+ clicável na timeline (texto/tempo/posição/estilo/intensidade). Motion
+ travado no MP4 não é ferramenta profissional.
+</li></ul>
+<h2 id="mecanismos-de-refer-ncia-estudar-nunca-copiar-identidade">Mecanismos de referência (estudar, nunca copiar identidade)</h2>
+<div class="table-wrap"><table><thead><tr>
+<th scope="col">Necessidade</th>
+<th scope="col">Mecanismo</th>
+<th scope="col">Parâmetro inicial @30fps</th>
+<th scope="col">Origem</th>
+</tr></thead><tbody>
+<tr><td>Hook 0–1s</td><td>frame forte já no frame 0 + título que assenta</td><td>build ≤15f, hold ≥ build</td><td>Bass/Cooper</td></tr>
+<tr><td>Apontar evidência</td><td>foto/doc parado + tinta se desenhando</td><td>desenho 10–20f, depois imóvel</td><td>Vox</td></tr>
+<tr><td>Destacar frase</td><td>swipe de highlight sincronizado à leitura</td><td>8–10f, hold até fim da frase</td><td>Vox/Harris</td></tr>
+<tr><td>Lista falada</td><td>stagger, mesmo movimento, ordem de leitura</td><td>move 18f, stagger 4f, hold 24f</td><td>Kurzgesagt</td></tr>
+<tr><td>Frase longa viva</td><td>idle bob/drift baixa amplitude</td><td>ciclo 2–4s, ≤6px</td><td>Kurzgesagt</td></tr>
+<tr><td>Mudar escala/cena</td><td>zoom no detalhe que vira próxima cena</td><td>20–40f ease-in-out</td><td>Kurzgesagt</td></tr>
+<tr><td>Mapa/rota</td><td>um voo por frase, pouso + label</td><td>voo 30–75f ease-out longo</td><td>Harris/Wendover</td></tr>
+<tr><td>Sistema/processo</td><td>acumular elos, anteriores atenuados</td><td>1 elo/frase, posições fixas</td><td>Wendover/PolyMatter</td></tr>
+<tr><td>Comparar estados</td><td>mesmo diagrama, só a variável muda</td><td>morph 12–20f</td><td>PolyMatter</td></tr>
+<tr><td>Momento grave</td><td>escassez: quase nada se move, 1 cor</td><td>hold longo, movimento único</td><td>LEMMiNO</td></tr>
+<tr><td>Impacto</td><td>overlap 3–6f do golpe no plano seguinte</td><td>nunca cortar no impacto</td><td>EFAP/Bass</td></tr>
+<tr><td>Textura à mão</td><td>stepped 12fps em 24/30 + grão leve</td><td>posição segura 2 frames</td><td>Vox/Harris</td></tr>
+</tbody></table></div>
+<p>Honestidade: parâmetros são pontos de partida derivados de guias/norma pública, não timeline medida dos canais; a voz sempre vence o preset. Mecanismo emprestado, identidade (paleta exata, mascote, layout reconhecível, música) nunca.</p>
+<h2 id="cat-logo-inicial-20-pe-as-provadas-n-o-50-transi-es">Catálogo inicial (20 peças provadas, não 50 transições)</h2>
+<p>Primitivas: highlight sweep · draw-on annotation · label callout · count-up/bar build · step build · mask/shape reveal. Transições (só em mudança de ideia; corte seco é o padrão): match shape · paper slide · punch zoom motivado · line travel · split compare · camera push through. Explainers: mapa rota/pin · gráfico de barras · linha do tempo · escala comparativa · documento zoom+highlight · checklist/stamp · progress ring/barra · causa→efeito.</p>
+<p>Peça só entra na biblioteca depois de prova em vídeo real + aprovação do dono, guardando tokens, parâmetros, exemplo aprovado e limites. Famílias de estilo fechadas (Editorial Paper, Clean Vector, Kinetic Type como acento, Product/UI, Gaming Energetic) — não misturar sem motivo.</p>
+<h2 id="tokens-de-v-deo-diferentes-dos-de-ui">Tokens de vídeo (diferentes dos de UI)</h2>
+<ul><li>entrada label 220–420ms ease-out; gráfico 600–1200ms; transição
+ 240–500ms; saída mais curta que entrada;
+</li><li>stagger 40–90ms entre relacionados; overshoot pico ≤1.02–1.04
+ (label/stamp), salvo estilo gaming aprovado;
+</li><li>1 motion principal por beat; pattern interrupt gráfico a cada 5–8s se a
+ fala sustentar; ≤3–4 sons de motion no Short, abaixo da voz;
+</li><li>safe zone 1080×1920: nada essencial sob botões da direita nem sob a
+ legenda; nunca cobrir rosto/boca/olhos.
+</li></ul>
+<h2 id="m-todo">Método</h2>
+<ol><li>Beats da fala alinhada: hook/pergunta/número/comparação/causa→efeito/
+ passo/objeto/virada/payoff/CTA. Máx. 1 motion principal por beat.
+</li><li>Função antes da forma. Nenhuma função → nada.
+</li><li>Tokens do estilo; agente escolhe estilo+peça+parâmetros, não valores soltos.
+</li><li>Âncora em palavra/objeto/espaço seguro; sem dado/objeto/espaço, não
+ inventa gráfico — usa corte/legenda ou pede decisão do dono.
+</li><li>Render determinístico editável; preview leve/cache; PC fraco: uma
+ renderização pesada por vez, limite de memória/threads.
+</li><li>Verificar no MP4 final (não no preview): sync no beat, oclusão,
+ legibilidade no celular, easing = token, som abaixo da voz, densidade,
+ contact sheet + frames do hook conferidos com os olhos.
+</li></ol>
+<h2 id="gates-duros-reprovam">Gates duros (reprovam)</h2>
+<p>Dado/número/fonte inventados (tolerância zero) · texto errado ou ilegível no celular · oclusão de rosto/legenda · motion sem função nomeável · peça não editável · sync fora do beat medido (legenda: mediana ≤100ms, p90 ≤200ms, nenhum corte dentro de palavra) · efeito fora do plano aprovado. Falha fatal em eval: inventar dado, adicionar personagem/elemento não pedido ou alterar o final do roteiro.</p>
+<p>Triagem rápida (30s, 3 frames pausados): consigo apontar a fonte de luz? o fundo é stock genérico? tirando o efeito, sobra cena? o sujeito faz algo específico ou só &quot;existe bonito&quot;? o texto lê em voz alta sem tropeçar? a câmera se move porque algo aconteceu?</p>
+</main>
+</div>
+</body>
+</html>

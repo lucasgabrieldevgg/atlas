@@ -52,8 +52,8 @@ agent-pack.zip
 agent-pack/**            (needed: the site links into it)
 ```
 
-Do **not** publish `.git/`, `legacy/`, `scripts/`, or `PLANO-DESENVOLVIMENTO.md`.
-`legacy/` is the old PT-BR catalog; nothing links to it.
+Do **not** publish `.git/`, `docs/`, or `scripts/`. Historical documents and
+the old PT-BR catalog live in `docs/archive/` and stay out of the deployment.
 
 ## 3. Origin, canonical and social preview
 
@@ -124,7 +124,7 @@ host-agnostic:
 {
   "hosting": {
     "public": ".",
-    "ignore": ["firebase.json", "**/.*", "**/node_modules/**", "legacy/**", "scripts/**"],
+    "ignore": ["firebase.json", "**/.*", "**/node_modules/**", "docs/**", "scripts/**"],
     "headers": [
       { "source": "/agent-pack.zip", "headers": [{ "key": "Content-Type", "value": "application/zip" }] },
       { "source": "**/*.@(md|json)", "headers": [{ "key": "Content-Type", "value": "text/plain; charset=utf-8" }] }

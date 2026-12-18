@@ -348,6 +348,115 @@ try:
 except Exception as exc:  # noqa: BLE001
     fail(f"catalog: could not run build check: {exc}")
 
+# Catalog controls: text search, pressed state, counts and an announced
+# result total. These regressed once as visual-only state; keep them honest.
+catalog = json.loads((PACK / "catalog" / "skills.json").read_text(encoding="utf-8"))
+if 'id="catalogSearch"' not in source:
+    fail("catalog: no text search input for the catalog")
+elif 'id="catalogStatus"' not in source or 'aria-live="polite"' not in source:
+    fail("catalog: result count is not announced (aria-live status missing)")
+else:
+    ok("catalog: text search with announced result count")
+
+filter_buttons = re.findall(r'<button class="tag-btn[^"]*"[^>]*data-cat="([^"]+)"[^>]*>([^<]+)</button>', source)
+expected_counts = {"all": len(catalog["skills"])}
+for skill in catalog["skills"]:
+    expected_counts[skill["category"]] = expected_counts.get(skill["category"], 0) + 1
+filter_problems = []
+for category, label in filter_buttons:
+    button = re.search(r'<button class="tag-btn[^"]*"[^>]*data-cat="' + category + r'"[^>]*>', source)
+    if not button or "aria-pressed=" not in button.group(0):
+        filter_problems.append(f"{category}: missing aria-pressed")
+    count = re.search(r"\((\d+)\)", label)
+    if not count or int(count.group(1)) != expected_counts.get(category):
+        filter_problems.append(f"{category}: label count {label!r} != catalog {expected_counts.get(category)}")
+if filter_problems:
+    fail("catalog filters: " + "; ".join(filter_problems))
+else:
+    ok(f"catalog filters: aria-pressed and counts agree with the catalog ({len(filter_buttons)} buttons)")
+
+# Credits rows for cataloged externals are generated from the same catalog
+# as the cards. Assert agreement directly so the motion-license divergence
+# (verified on the card, unverified in the credits) cannot come back.
+if "static:credits:start" not in source:
+    fail("credits: generated credits block is missing")
+else:
+    credits_block = source[source.find("static:credits:start"):source.find("static:credits:end")]
+    missing = []
+    for skill in catalog["skills"]:
+        repo = skill.get("repo") or ""
+        if repo and repo != "ATLAS Agent Pack" and skill.get("license", "") not in credits_block:
+            missing.append(skill["id"])
+    if missing:
+        fail(f"credits: license text diverges from catalog for {missing}")
+    else:
+        ok("credits: every external license matches the catalog")
+
+# Minimum label size: provenance metadata is the product, so it does not get
+# set in 10px/11px type.
+small_fonts = []
+for value, unit in re.findall(r"font-size:\s*([0-9.]+)(rem|px)", css_text):
+    px = float(value) * 16 if unit == "rem" else float(value)
+    if px < 12:
+        small_fonts.append(f"{value}{unit}")
+if small_fonts:
+    fail(f"a11y: font sizes below 12px remain: {sorted(set(small_fonts))}")
+else:
+    ok("a11y: no font size below 12px")
+
+# SEO files and structured data must exist and agree with the pack version.
+version = json.loads((PACK / "version.json").read_text(encoding="utf-8"))["version"]
+robots = ROOT / "robots.txt"
+sitemap = ROOT / "sitemap.xml"
+if not robots.is_file() or "Sitemap:" not in robots.read_text(encoding="utf-8"):
+    fail("seo: robots.txt missing or does not declare the sitemap")
+elif not sitemap.is_file() or "atlas-lg.vercel.app/" not in sitemap.read_text(encoding="utf-8"):
+    fail("seo: sitemap.xml missing or does not list the site")
+else:
+    ok("seo: robots.txt and sitemap.xml present")
+json_ld = re.search(r'<script type="application/ld\+json">(.*?)</script>', source, re.S)
+if not json_ld:
+    fail("seo: no JSON-LD structured data")
+else:
+    try:
+        structured = json.loads(json_ld.group(1))
+        if structured.get("softwareVersion") != version:
+            fail(f"seo: JSON-LD softwareVersion {structured.get('softwareVersion')!r} != pack {version!r}")
+        else:
+            ok("seo: JSON-LD version matches version.json")
+    except json.JSONDecodeError as exc:
+        fail(f"seo: JSON-LD is not valid JSON: {exc}")
+
+# Reader pages: every document the search demo can link to must have a
+# human-readable page with a way back and a raw-Markdown link.
+knowledge = json.loads((PACK / "index" / "knowledge-index.json").read_text(encoding="utf-8"))
+reader_missing = []
+for entry in knowledge["entries"]:
+    rel = "read/agent-pack/" + entry["path"].removesuffix(".md") + ".html"
+    if not (ROOT / rel).is_file():
+        reader_missing.append(rel)
+if reader_missing:
+    fail(f"reader: missing pages for search results: {reader_missing[:3]}")
+else:
+    sample = (ROOT / "read/agent-pack/protocols/skill-discovery.html").read_text(encoding="utf-8")
+    if "Back to ATLAS" not in sample or "raw Markdown" not in sample:
+        fail("reader: sample page lacks back link or raw Markdown link")
+    else:
+        import posixpath
+        broken_reader = []
+        for page in sorted((ROOT / "read").rglob("*.html")):
+            for href in re.findall(r'href="([^"]+)"', page.read_text(encoding="utf-8")):
+                if href.startswith(("http://", "https://", "mailto:", "data:", "#")):
+                    continue
+                target = posixpath.normpath(posixpath.join(
+                    page.parent.relative_to(ROOT).as_posix(), href.split("#")[0]))
+                if not (ROOT / target).exists():
+                    broken_reader.append(f"{page.relative_to(ROOT)} -> {href}")
+        if broken_reader:
+            fail(f"reader: broken local links: {broken_reader[:3]}")
+        else:
+            ok(f"reader: {len(knowledge['entries'])} search documents have readable pages, all links resolve")
+
 # Deployment config must be valid and must point at files that actually exist;
 # a rotted redirect is only discovered by a visitor hitting a 404.
 vercel = ROOT / "vercel.json"

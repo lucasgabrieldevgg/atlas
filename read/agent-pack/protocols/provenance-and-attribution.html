@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<title>Provenance and Attribution — ATLAS reader</title>
+<meta name="description" content="Human-readable rendering of agent-pack/protocols/provenance-and-attribution.md from the ATLAS pack v0.7.8. The raw Markdown stays the normative source for agents.">
+<link rel="canonical" href="https://atlas-lg.vercel.app/read/agent-pack/protocols/provenance-and-attribution.html">
+<style>:root{color-scheme:light dark;--bg:#f6f3ec;--surface:#fffdf8;--ink:#16140f;
+--muted:#4b463b;--accent:#7d4c0d;--rule:#cfc5b0}
+@media (prefers-color-scheme:dark){:root{--bg:#12100d;--surface:#1a1713;
+--ink:#f4efe4;--muted:#c5bcab;--accent:#d9a441;--rule:#453d31}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);
+font:1rem/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:46rem;margin:0 auto;padding:1.5rem 1.25rem 4rem}
+.reader-nav{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;
+border-bottom:1px solid var(--rule);padding-bottom:1rem;margin-bottom:2rem;
+font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.75rem}
+a{color:var(--accent)}h1,h2,h3{font-family:Georgia,Palatino,serif;font-weight:400;
+line-height:1.2}h1{font-size:2.25rem}h2{margin-top:2.25rem}h3{margin-top:1.75rem}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.875em}
+pre{background:var(--surface);border:1px solid var(--rule);border-radius:.625rem;
+padding:1rem;overflow-x:auto}pre code{font-size:.8125rem}
+blockquote{border-left:3px solid var(--rule);margin-left:0;padding-left:1rem;color:var(--muted)}
+.table-wrap{overflow-x:auto}table{border-collapse:collapse;font-size:.875rem}
+th,td{border-bottom:1px solid var(--rule);padding:.5rem .75rem;text-align:left;vertical-align:top}
+img{max-width:100%}hr{border:0;border-top:1px solid var(--rule);margin:2rem 0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="reader-nav" aria-label="Reader">
+  <a href="../../../index.html">&larr; Back to ATLAS</a>
+  <span>pack v0.7.8 · <a href="../../../agent-pack/protocols/provenance-and-attribution.md">raw Markdown</a></span>
+</nav>
+<main>
+<h1 id="provenance-and-attribution">Provenance and Attribution</h1>
+<blockquote><p>Resumo pt-BR: como registrar que você consultou o Atlas (versão, hash,</p></blockquote>
+<blockquote><p>licença), separar o que é princípio Atlas / decisão do dono /</p></blockquote>
+<blockquote><p>implementação própria / proposta futura, avaliar com rubrica registrada</p></blockquote>
+<blockquote><p>antes, e provar acessibilidade com números. Atlas é orientação, nunca</p></blockquote>
+<blockquote><p>certificação.</p></blockquote>
+<p>Born from a real use report (Pesquisador Profissional de Produtos, 2026-12-16): Atlas helped as a work map, but provenance was only partially recorded and the gain was qualitative, not measured. This protocol closes that gap.</p>
+<h2 id="consultation-manifest-copy-into-your-project">Consultation manifest (copy into your project)</h2>
+<pre><code class="language-md">## Atlas consultation manifest
+- Pack version / snapshot: (from agent-pack/version.json)
+- Consulted on: YYYY-MM-DD
+- Formations/protocols used:
+  - name, version, updated date
+  - canonical URL (pinned commit URL preferred over main)
+  - commit SHA or content hash
+  - license / provenance verified: yes/no, where
+- How it was used: reference only / adapted synthesis / code dependency
+- Re-check before release: external pages change; main is mutable.</code></pre>
+<p>Pinning rule: cite a commit-pinned URL or record the hash. A bare <code>main</code> URL proves what exists today, not what you read.</p>
+<h2 id="honest-attribution-labels">Honest attribution labels</h2>
+<p>Label every claim in plans, reports and landing pages:</p>
+<div class="table-wrap"><table><thead><tr>
+<th scope="col">Label</th>
+<th scope="col">Meaning</th>
+</tr></thead><tbody>
+<tr><td>Atlas principle</td><td>Guidance taken from a formation/protocol</td></tr>
+<tr><td>Owner decision</td><td>Product requirement the human explicitly set</td></tr>
+<tr><td>Own implementation</td><td>Code/design the project itself built</td></tr>
+<tr><td>Future proposal</td><td>Planned, not delivered — never marketed as done</td></tr>
+</tbody></table></div>
+<p>Never claim Atlas certified, guaranteed or proved a product. Test counts are the project&#x27;s tests, not &quot;Atlas tests&quot;. A collected source, even validated and confirmed by the user, is not automatically trustworthy, current or correct.</p>
+<h2 id="evaluation-rubric-register-before-evaluating">Evaluation rubric (register before evaluating)</h2>
+<ol><li>Dimensions: hierarchy, comprehension, accessibility, trust, security,
+ verification — pick the ones the task actually claims.
+</li><li>Pass/fail examples per dimension, written before scoring.
+</li><li>Comparison: equivalent revisions with/without the criteria, same task,
+ comparable evaluators; report sample, method, limitations.
+</li><li>Public claims regression: every landing-page claim points to a test,
+ document or stated limitation; remove or qualify the rest.
+</li></ol>
+<p>Without this, the honest sentence is: &quot;useful as guidance (qualitative); gain not measured.&quot;</p>
+<h2 id="measured-accessibility">Measured accessibility</h2>
+<p>Contrast numbers (light/dark), keyboard path, visible focus, screen reader names/states, zoom/reflow, target sizes, all UI states in the real surface. Scope stated; automated check alone is not compliance.</p>
+<h2 id="december-2026-skills-research-credited-synthesis">December 2026 skills research (credited synthesis)</h2>
+<p>Reviewed 2026-12-17; adopt habits, never copy text; read SKILL.md and any scripts before installing — skills run with your permissions.</p>
+<ul><li>obra/superpowers (MIT): spec -&gt; plan -&gt; subagent build, red-green TDD.
+</li><li>addyosmani/agent-skills (MIT): 26 production engineering skills,
+ define/plan/build/verify/review/ship lifecycle.
+</li><li>pbakaus/impeccable (Apache-2.0): design critique + generic-layout audit.
+</li><li>OthmanAdi/planning-with-files (MIT): file-based plans surviving context
+ resets — pairs with Atlas handoff rules.
+</li><li>anthropics/skills (license per skill): official document/skill-creator/
+ mcp-builder skills; check each folder&#x27;s license.
+</li><li>trailofbits/skills (CC-BY-SA-4.0): security audit workflows;
+ share-alike — credit and license derivatives accordingly.
+</li></ul>
+<h2 id="skill-intake-rubric-lote-d-2026-12-17">Skill intake rubric (lote D, 2026-12-17)</h2>
+<p>Before a third-party skill informs a formation or enters the catalog, record: pinned commit + date, LICENSE file actually read at that commit (NOASSERTION / missing = reference only, never assume MIT), script inventory (count + what they execute; reading is not running), trigger description length/spec fit, evals shipped (cases + trigger evals), stale-claim sweep (edition years, package versions, &quot;paid plugin&quot; claims), and what was synthesized vs rejected. Re-verify on the catalog <code>reverify_due</code> date or when upstream HEAD moves past the pin. Update drift is a named risk (OWASP Agentic Skills AST07, secondary coverage S55): a skill reviewed once is not reviewed forever.</p>
+</main>
+</div>
+</body>
+</html>

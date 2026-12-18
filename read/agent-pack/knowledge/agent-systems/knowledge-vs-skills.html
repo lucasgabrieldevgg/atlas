@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<title>Instructions, knowledge, Skills, and tools are different layers — ATLAS reader</title>
+<meta name="description" content="Human-readable rendering of agent-pack/knowledge/agent-systems/knowledge-vs-skills.md from the ATLAS pack v0.7.8. The raw Markdown stays the normative source for agents.">
+<link rel="canonical" href="https://atlas-lg.vercel.app/read/agent-pack/knowledge/agent-systems/knowledge-vs-skills.html">
+<style>:root{color-scheme:light dark;--bg:#f6f3ec;--surface:#fffdf8;--ink:#16140f;
+--muted:#4b463b;--accent:#7d4c0d;--rule:#cfc5b0}
+@media (prefers-color-scheme:dark){:root{--bg:#12100d;--surface:#1a1713;
+--ink:#f4efe4;--muted:#c5bcab;--accent:#d9a441;--rule:#453d31}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);
+font:1rem/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:46rem;margin:0 auto;padding:1.5rem 1.25rem 4rem}
+.reader-nav{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;
+border-bottom:1px solid var(--rule);padding-bottom:1rem;margin-bottom:2rem;
+font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.75rem}
+a{color:var(--accent)}h1,h2,h3{font-family:Georgia,Palatino,serif;font-weight:400;
+line-height:1.2}h1{font-size:2.25rem}h2{margin-top:2.25rem}h3{margin-top:1.75rem}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.875em}
+pre{background:var(--surface);border:1px solid var(--rule);border-radius:.625rem;
+padding:1rem;overflow-x:auto}pre code{font-size:.8125rem}
+blockquote{border-left:3px solid var(--rule);margin-left:0;padding-left:1rem;color:var(--muted)}
+.table-wrap{overflow-x:auto}table{border-collapse:collapse;font-size:.875rem}
+th,td{border-bottom:1px solid var(--rule);padding:.5rem .75rem;text-align:left;vertical-align:top}
+img{max-width:100%}hr{border:0;border-top:1px solid var(--rule);margin:2rem 0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="reader-nav" aria-label="Reader">
+  <a href="../../../../index.html">&larr; Back to ATLAS</a>
+  <span>pack v0.7.8 · <a href="../../../../agent-pack/knowledge/agent-systems/knowledge-vs-skills.md">raw Markdown</a></span>
+</nav>
+<main>
+<h1 id="instructions-knowledge-skills-and-tools-are-different-layers">Instructions, knowledge, Skills, and tools are different layers</h1>
+<blockquote><p>Scope: portable distinction for agents and builders of agent-facing libraries. Host-specific activation behavior varies; verify a client&#x27;s own documentation before relying on it.</p></blockquote>
+<blockquote><p>Status: researched synthesis</p></blockquote>
+<blockquote><p>Last researched: 2026-11-28</p></blockquote>
+<blockquote><p>Review trigger: changes to Agent Skills, AGENTS.md, or MCP specifications</p></blockquote>
+<h2 id="short-answer">Short answer</h2>
+<p>Use the lightest layer that solves the need. A dependable setup usually combines concise always-relevant instructions, focused on-demand Skills, source-backed knowledge, and explicitly authorized tools. These layers complement one another; none automatically makes an agent more capable or correct.</p>
+<div class="table-wrap"><table><thead><tr>
+<th scope="col">Layer</th>
+<th scope="col">Main question</th>
+<th scope="col">Typical contents</th>
+<th scope="col">Loaded / used</th>
+</tr></thead><tbody>
+<tr><td>Project instructions (<code>AGENTS.md</code>, host-specific equivalent)</td><td>What local rules/context must shape work here?</td><td>Project purpose, conventions, commands, safety constraints, pointers to docs</td><td>Whenever the host recognizes the file; behavior varies by host and path</td></tr>
+<tr><td>Knowledge note / library</td><td>What evidence or explanation is relevant?</td><td>Facts, concepts, decisions, source links, caveats, dates</td><td>Retrieved when relevant; not necessarily executable</td></tr>
+<tr><td>Agent Skill (<code>SKILL.md</code>)</td><td>How should a repeatable specialized task be done?</td><td>Activation description, explicit steps, references, optional scripts/assets</td><td>Progressive disclosure in compatible hosts: description first, instructions on activation, resources as needed</td></tr>
+<tr><td>Tool / MCP server</td><td>What can the agent retrieve or do through an integration?</td><td>Read/search APIs, resources, prompts, actions, permissions</td><td>Only if configured and supported; tool use can have privacy and side-effect risks</td></tr>
+<tr><td>Model</td><td>What can be inferred or generated from available context?</td><td>Language/model capability</td><td>Always part of the runtime; ATLAS does not replace or retrain it</td></tr>
+</tbody></table></div>
+<h2 id="selection-procedure">Selection procedure</h2>
+<ol><li><strong>Need a local invariant or project fact?</strong> Use a short project instruction and link to the source of truth. Avoid putting every fact in an always-loaded file.
+</li><li><strong>Need a verified explanation or reference?</strong> Retrieve a knowledge note, then validate volatile facts against its original source.
+</li><li><strong>Need a repeatable procedure?</strong> Consider a narrowly scoped Skill with a good activation description, prerequisites, steps, failure modes, and tests.
+</li><li><strong>Need live data or an action?</strong> A tool/integration may be necessary. Verify it is available, understand its permissions, and ask before consequential actions.
+</li><li><strong>Can the base agent already do it reliably without extra context or tools?</strong> Do not add a Skill merely to increase the inventory.
+</li></ol>
+<h2 id="progressive-disclosure-and-context-cost">Progressive disclosure and context cost</h2>
+<p>Agent Skills specifies a directory with <code>SKILL.md</code> metadata/instructions and optional supporting resources; clients may load metadata, full instructions, and references in stages. This helps avoid loading every full Skill at once <strong>when the client implements this behavior</strong>. It does not establish that every agent client behaves identically or guarantee a particular token saving. Measure context and task outcomes if efficiency is a product claim.</p>
+<p>A knowledge library can also use an index and focused notes. This is a retrieval pattern, not proof that Markdown, Obsidian, embeddings, or a graph is automatically better. Start with stable links and a searchable index; only add retrieval infrastructure when users cannot reliably find relevant material.</p>
+<h2 id="boundaries-and-failure-modes">Boundaries and failure modes</h2>
+<ul><li>Do not treat a Skill as truth; it is authored guidance that can be wrong, stale, unsafe, or outside scope.
+</li><li>Do not treat an instruction file as a security boundary. Enforce authorization in tools/runtime.
+</li><li>Do not tell the agent to “read everything” or to create a project map on every request.
+</li><li>Do not imply MCP is a drop-in universal “Skill API”; protocol support and feature sets vary.
+</li><li>Keep user content, retrieved evidence, and trusted instructions distinguishable.
+</li></ul>
+<h2 id="sources-and-synthesis">Sources and synthesis</h2>
+<ul><li>Agent Skills specification: https://agentskills.io/specification
+</li><li>Agent Skills best practices: https://agentskills.io/skill-creation/best-practices
+</li><li>AGENTS.md format overview: https://agents.md/
+</li><li>MCP specification: https://modelcontextprotocol.io/specification/2025-11-25
+</li><li>GitHub Copilot custom instructions (host-specific example): https://docs.github.com/en/copilot/concepts/prompting-and-context/custom-instructions
+</li></ul>
+<p>The table is an ATLAS synthesis of the cited formats/protocols, not a universal guarantee of how every client discovers or prioritizes files.</p>
+</main>
+</div>
+</body>
+</html>
