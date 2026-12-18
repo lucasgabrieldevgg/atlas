@@ -4,30 +4,23 @@ The site is fully static: HTML, CSS and JavaScript in one file, plus the
 `agent-pack/` folder and `agent-pack.zip`. Any static host works. There is no
 build step for the site itself.
 
-## Current deployments (2026-12-18)
+## Current deployment (2026-12-05)
 
 | | |
 |---|---|
 | Repository | https://github.com/lucsdevgg/atlas |
-| Short link | https://atlas-lg.vercel.app |
-| Auto-deploy production | https://atlas-zeta-six-81.vercel.app (`atlas` project, team `sanpedromicael-8758s-projects`) |
+| Live site | https://atlas-lg.vercel.app |
 
-Pushes to `main` run `.github/workflows/deploy-site.yml`, which builds
-`agent-pack.zip` and calls `scripts/deploy_vercel.py` to create a production
-deployment in the Vercel project in `VERCEL_PROJECT_ID` (repository secrets:
-`VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`).
-
-The short link `atlas-lg.vercel.app` lives in another Vercel account without a
-Git integration, so it does **not** receive auto-deploys. Until that project is
-re-pointed to this repository (or redeployed there), the auto-deployed build
-lives at the production URL above.
+Both were created without the Vercel Git integration being available, so this
+deployment is **not** wired for auto-deploy on push. Redeploying means
+re-running the upload (see "Deploying again" below).
 
 ### What was verified on the live host
 
 - `/` returns 200 and serves the real page (not a Vercel login screen).
 - `/agent-pack.zip` returns `application/zip` and its SHA-256 is identical to
   the local file.
-- `/agent-pack/version.json` reports `0.7.7` (auto-deploy production URL).
+- `/agent-pack/version.json` reports `0.4.0`.
 - `.md` files are served as `text/markdown`, so browsers display them instead
   of downloading.
 
@@ -115,23 +108,12 @@ because the pack needs the real paths once extracted.
 
 ## 5. Deploying again
 
-Pushes to `main` deploy automatically through `.github/workflows/deploy-site.yml`
-using the repository secrets `VERCEL_TOKEN`, `VERCEL_ORG_ID` and
-`VERCEL_PROJECT_ID`. The workflow rebuilds `agent-pack.zip` and runs
-`scripts/deploy_vercel.py`, which uploads every file not excluded by
-`.vercelignore` to Vercel production (`POST /v13/deployments`) and waits until
-the deployment is `READY`.
-
-Manual deploy from a checkout of `main`:
-
-```bash
-python3 scripts/build_agent_pack.py
-VERCEL_TOKEN=... VERCEL_ORG_ID=... VERCEL_PROJECT_ID=... \
-  python3 scripts/deploy_vercel.py
-```
-
-The short link `atlas-lg.vercel.app` is on another Vercel account; redeploying
-that one still needs that account's dashboard or CLI.
+There is no `git push` from this environment: any network operation performed
+by git itself (`push`, `fetch`, `ls-remote`) aborts with a glibc crash before
+reaching GitHub. `scripts/push_via_api.py` replays the local history through
+the GitHub REST API instead, preserving messages, dates and byte-identical
+blobs. Then redeploy with the Vercel REST API (`POST /v13/deployments`) or the
+Vercel CLI from a machine that has git.
 
 ## 6. Reference configuration
 
