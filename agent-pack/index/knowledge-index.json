@@ -1,6 +1,6 @@
 {
   "pack": "atlas-agent-pack",
-  "version": "0.7.9",
+  "version": "0.7.10",
   "generated": "2026-12-17",
   "note": "Generated index. Read-only. Knowledge snapshot; verify volatile facts against the listed sources.",
   "entries": [
@@ -375,14 +375,14 @@
         "atlas",
         "changelog",
         "unreleased",
+        "added",
         "fixed",
         "what",
         "agent",
         "should",
         "differently",
         "2026",
-        "changed",
-        "added"
+        "changed"
       ],
       "body_keywords": [
         "agent",
@@ -399,44 +399,46 @@
         "read",
         "never",
         "site",
-        "before",
         "entries",
-        "only",
         "added",
+        "before",
+        "only",
+        "version",
         "index",
         "report",
-        "version",
         "compact",
         "knowledge",
+        "sources",
         "data",
         "json",
         "release",
         "rules",
-        "sources",
         "bootstrap",
         "design",
         "entry",
         "motion",
+        "protocols",
         "search",
         "both",
         "checklist",
         "differently",
         "first",
         "host",
-        "link",
-        "llms"
+        "link"
       ],
       "headings": [
+        "Unreleased",
+        "Added",
         "Unreleased",
         "Unreleased",
         "Fixed",
         "What an agent should do differently",
         "0.7.8 — 2026-12-18",
-        "Changed",
-        "What an agent should do differently",
-        "0.7.7 — 2026-12-17"
+        "Changed"
       ],
-      "sources": [],
+      "sources": [
+        "https://github.com/lucsdevgg/professional-standard"
+      ],
       "license": "CC BY 4.0 (ATLAS original)",
       "reviewed": "2026-12-17"
     },
@@ -2682,12 +2684,13 @@
         "layout",
         "accessibility",
         "first",
+        "https",
         "license",
+        "professional",
         "subject",
         "color",
         "contrast",
         "default",
-        "https",
         "tokens",
         "animation",
         "error",
@@ -2698,7 +2701,6 @@
         "atlas",
         "focus",
         "material",
-        "professional",
         "size",
         "spacing",
         "visual",
@@ -2786,10 +2788,10 @@
         "deploy",
         "live",
         "deployment",
+        "release",
         "build",
         "domain",
         "plan",
-        "release",
         "before",
         "branch",
         "real",
@@ -2798,9 +2800,9 @@
         "limits",
         "migration",
         "never",
+        "github",
         "verify",
         "first",
-        "github",
         "only",
         "time",
         "version",
@@ -2812,14 +2814,14 @@
         "variables",
         "vercel",
         "atlas",
+        "https",
         "push",
         "secrets",
         "target",
         "tested",
         "uptime",
         "action",
-        "after",
-        "alert"
+        "after"
       ],
       "headings": [
         "When to load",
@@ -2834,7 +2836,8 @@
       "sources": [
         "https://example.com",
         "https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/control-deployments",
-        "https://vercel.com/academy/vercel-foundations/vercel-account-setup"
+        "https://vercel.com/academy/vercel-foundations/vercel-account-setup",
+        "https://github.com/lucsdevgg/professional-standard"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
       "reviewed": "2026-12-17"
@@ -3484,9 +3487,9 @@
         "tone",
         "readme",
         "headings",
+        "writing",
         "license",
         "words",
-        "writing",
         "exact",
         "language",
         "linguagem",
@@ -3498,6 +3501,7 @@
         "verified",
         "approval",
         "audience",
+        "https",
         "meaning",
         "only",
         "structure",
@@ -3505,7 +3509,6 @@
         "docs",
         "document",
         "english",
-        "https",
         "link",
         "lists",
         "must",
@@ -3513,11 +3516,11 @@
         "reference",
         "sentence",
         "simples",
+        "standard",
         "voice",
         "certainty",
         "dates",
-        "documentation",
-        "editing"
+        "documentation"
       ],
       "headings": [
         "When to load",
@@ -4102,6 +4105,72 @@
         "Gates duros (reprovam)"
       ],
       "sources": [],
+      "license": "CC BY 4.0 (ATLAS original)",
+      "reviewed": "2026-12-17"
+    },
+    {
+      "id": "protocols/professional-standard",
+      "title": "Professional Standard (distilled protocol)",
+      "area": "protocol",
+      "path": "protocols/professional-standard.md",
+      "summary": "A shipping standard, distilled. Full guide with human teaching",
+      "keywords": [
+        "professional",
+        "standard",
+        "distilled",
+        "protocol",
+        "negotiables",
+        "applying"
+      ],
+      "body_keywords": [
+        "real",
+        "before",
+        "only",
+        "first",
+        "live",
+        "device",
+        "done",
+        "every",
+        "guide",
+        "never",
+        "owner",
+        "professional",
+        "site",
+        "standard",
+        "visible",
+        "algorithm",
+        "announcing",
+        "anti",
+        "controls",
+        "default",
+        "desktop",
+        "distilled",
+        "each",
+        "english",
+        "inside",
+        "installer",
+        "language",
+        "llms",
+        "lucsdevgg",
+        "mankidev",
+        "method",
+        "motion",
+        "negotiables",
+        "over",
+        "project",
+        "proof",
+        "protocol",
+        "proven",
+        "public",
+        "release"
+      ],
+      "headings": [
+        "Non-negotiables",
+        "Applying it"
+      ],
+      "sources": [
+        "https://github.com/lucsdevgg/professional-standard"
+      ],
       "license": "CC BY 4.0 (ATLAS original)",
       "reviewed": "2026-12-17"
     },
@@ -5176,13 +5245,13 @@
         "https",
         "skills",
         "skill",
-        "agent",
         "github",
+        "agent",
         "license",
         "before",
-        "docs",
         "read",
         "source",
+        "docs",
         "security",
         "guidance",
         "vercel",
@@ -7389,6 +7458,46 @@
         "transicoes",
         "micro-interactions"
       ]
+    },
+    {
+      "id": "professional-standard",
+      "name": "Professional Standard — owner's shipping standard",
+      "kind": "protocol",
+      "title": "Professional Standard — distilled non-negotiables, full guide in its own repo",
+      "area": "Web Platform",
+      "category": "protocol",
+      "source_url": "protocols/professional-standard.md",
+      "pack_path": "protocols/professional-standard.md",
+      "repo": "ATLAS Agent Pack",
+      "origins": [
+        "pack"
+      ],
+      "license": "CC BY 4.0 (Lucas Gabriel; anti-algorithm method mankidev MIT, credited in file)",
+      "install_hint": "Nothing to install. Read protocols/professional-standard.md, then the full guide at https://github.com/lucsdevgg/professional-standard (llms.txt, then ai/AGENTS.md).",
+      "summary": "The owner's shipping standard distilled: discoverable truthful sites, proportional legal, English-first i18n, beautiful responsive, installer releases, functional motion, anti-generic writing, proof before done, legacies handled. Full guide: github.com/lucsdevgg/professional-standard.",
+      "trigger": "Shipping like a big company, professional standard, padrão profissional, launch quality, responsive polish, release quality",
+      "checklist": [
+        "llms.txt/robots/sitemap/meta respond live and truthful",
+        "Privacy/terms proportional and true to the code",
+        "English default, saved language choice, selector never over logo",
+        "Responsive beautiful in every proportion, verified",
+        "Desktop ships installer, motion has function, proof before done"
+      ],
+      "gate": "Every claim verified on the visible/live state before announcing done.",
+      "risk": "Owner's house standard, not universal law; conscious exceptions are declared, not accidental.",
+      "keywords": [
+        "professional",
+        "standard",
+        "padrao",
+        "profissional",
+        "launch",
+        "lancamento",
+        "responsive",
+        "responsivo",
+        "release",
+        "quality",
+        "qualidade"
+      ]
     }
   ],
   "sources": [
@@ -7999,6 +8108,14 @@
       "type": "—",
       "accessed": "credited, not copied",
       "notes": "Proportional legal checklist items"
+    },
+    {
+      "id": "S77",
+      "title": "lucsdevgg/professional-standard",
+      "url": "https://github.com/lucsdevgg/professional-standard",
+      "type": "read 2026-12-19",
+      "accessed": "CC-BY-4.0 (Lucas Gabriel)",
+      "notes": "Professional Standard protocol distilled; guide repo is the full source"
     }
   ]
 }
