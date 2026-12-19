@@ -1,6 +1,6 @@
 # Professional Standard (distilled protocol)
 
-The owner's shipping standard, distilled. Full guide with human teaching
+A shipping standard, distilled. Full guide with human teaching
 and per-topic agent rules: https://github.com/lucsdevgg/professional-standard
 (read its `llms.txt`, then `ai/AGENTS.md`). This protocol is the
 non-negotiables; the guide is the depth.
