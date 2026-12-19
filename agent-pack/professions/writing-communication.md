@@ -310,3 +310,4 @@ Microsoft, and gov.br material marked `unknown`, and respect Diátaxis
 share-alike terms if ever adapting its text rather than referencing the idea.
 
 - Names, taglines and creative copy without cliché: `skills/anti-algorithm/SKILL.md`.
+- Professional standard (anti-generic writing): `protocols/professional-standard.md`; full guide: https://github.com/lucsdevgg/professional-standard

@@ -389,3 +389,4 @@ text scattered in components. Verify: first visit (selector appears), reload
 carry this pattern; lucsdevgg/projects still defaults to PT-BR UI text.
 
 - Creative direction without the generic first pick: `skills/anti-algorithm/SKILL.md`; micro-transitions catalog: `protocols/site-launch.md`.
+- Professional standard (responsive, motion, proof): `protocols/professional-standard.md`; full guide: https://github.com/lucsdevgg/professional-standard

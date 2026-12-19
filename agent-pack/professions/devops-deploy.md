@@ -304,3 +304,4 @@ on the live docs/account. Rollback depth and protection-rule availability
 vary by plan.
 
 - Putting a site online (technical + proportional legal checklist): `protocols/site-launch.md`.
+- Professional standard (site launch, desktop release, legacies): `protocols/professional-standard.md`; full guide: https://github.com/lucsdevgg/professional-standard
