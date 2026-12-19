@@ -19,6 +19,7 @@ Everything else is derived or verified:
 | `bin/atlas.py` (`version`, `verify`, banner) | read at import from `version.json` |
 | `agent-pack/README.md` | must be edited by hand; **not enforced** |
 | `agent-pack/evals/manager-cases.json` | must be edited by hand; **enforced** by the validator |
+| `package.json` (root) | must equal `version.json`; **enforced** by `scripts/check_npm_package.py` |
 | `agent-pack.zip` | local build artifact only — **not committed** (binary, unreviewable, drifts); distribution is the repo archive/clone, pack = `agent-pack/` |
 | `CHANGELOG.md` (root + pack copy) | edited by hand every release; what changed + what to do differently |
 | Site version/snapshot | injected by `build_site.py` from `version.json` (`{{PACK_VERSION}}`/`{{SNAPSHOT}}`) |
