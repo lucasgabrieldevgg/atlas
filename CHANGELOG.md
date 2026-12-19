@@ -7,6 +7,7 @@ Deprecated rules are announced here one version before removal.
 ## Unreleased
 
 ### Added
+- n8n agent skills catalog entry (`n8n-agent-skills`, tmolavi/n8n-agent-skills, MIT read at pinned ref b95b940 on 2026-12-19; source S78): 16-skill router pack for designing, building, linting, debugging and operating n8n workflows. Catalog 51 -> 52 entries, sources 77 -> 78. No pack version bump; entry only.
 - Professional Standard protocol (`agent-pack/protocols/professional-standard.md`): owner's shipping standard distilled from https://github.com/lucsdevgg/professional-standard (S77, CC-BY-4.0; anti-algorithm method mankidev MIT). Catalog 50 -> 51 entries, sources 76 -> 77. Pack version 0.7.10.
 
 ## Unreleased
