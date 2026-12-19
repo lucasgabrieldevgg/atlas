@@ -1,6 +1,6 @@
 # ATLAS
 
-> Reference home for AI agents (pack 0.7.9, knowledge snapshot 2026-12-17,
+> Reference home for AI agents (pack 0.7.10, knowledge snapshot 2026-12-17,
 > experimental). Guidance, protocols, skills catalog and verification rules
 > for any agent Lucas Gabriel points here. Start with AGENTS.md; load only
 > what the task needs. Host integrations are DEMO until tested and recorded.
@@ -67,4 +67,5 @@ Site (short link): https://atlas-lg.vercel.app
 - [README.pt-BR.md](https://raw.githubusercontent.com/lucsdevgg/atlas/main/README.pt-BR.md): resumo em português.
 - Anti-Algorithm skill: agent-pack/skills/anti-algorithm/SKILL.md
 - Site-launch protocol: agent-pack/protocols/site-launch.md
+- [professional-standard](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/protocols/professional-standard.md): owner shipping standard distilled; full guide https://github.com/lucsdevgg/professional-standard
 - Privacy: /privacy.html

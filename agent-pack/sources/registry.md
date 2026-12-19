@@ -137,3 +137,4 @@ this lot at 12 focused entries.
 | S74 | [@omestredosites — 10 coisas ao colocar o site no ar](https://www.instagram.com/reel/Dgqgxt8PQ71/) | — | credited, not copied | Site-launch technical checklist items |
 | S75 | [@jorgedaweb — 10 transições que a IA não faz se você não pedir](https://www.instagram.com/reel/DhBkty8hMb9/) | — | credited, not copied | 10 named micro-transitions |
 | S76 | [@o.lucasevangelista — 19 coisas pro site não dar problema jurídico](https://www.instagram.com/reel/DgaJZF4zL2f/) | — | credited, not copied | Proportional legal checklist items |
+| S77 | [lucsdevgg/professional-standard](https://github.com/lucsdevgg/professional-standard) | read 2026-12-19 | CC-BY-4.0 (Lucas Gabriel) | Professional Standard protocol distilled; guide repo is the full source |
