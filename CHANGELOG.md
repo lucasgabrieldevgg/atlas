@@ -6,6 +6,11 @@ Deprecated rules are announced here one version before removal.
 
 ## Unreleased
 
+### Added
+- Professional Standard protocol (`agent-pack/protocols/professional-standard.md`): owner's shipping standard distilled from https://github.com/lucsdevgg/professional-standard (S77, CC-BY-4.0; anti-algorithm method mankidev MIT). Catalog 50 -> 51 entries, sources 76 -> 77. Pack version 0.7.10.
+
+## Unreleased
+
 - Anti-Algorithm skill adapted into the pack (MIT, credit mankidev):
   name the obvious default, escape through the specific.
 - Site-launch protocol: technical checklist, proportional legal

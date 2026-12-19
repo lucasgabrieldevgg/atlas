@@ -62,6 +62,7 @@
 - `protocols/atlas-compact.md` — optional compact agent-to-agent notation (not a magic language; never with the owner).
 - `protocols/security-and-consent.md` — untrusted content, tools, permissions, and approval boundaries.
 - `protocols/verification-and-evals.md` — verification gates and evaluation loop.
+- `protocols/professional-standard.md` — owner shipping standard distilled; full guide in lucsdevgg/professional-standard.
 - `sources/registry.md` — primary references, attribution, and review metadata.
 
 ## Limitations
